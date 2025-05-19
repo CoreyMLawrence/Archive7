@@ -1,0 +1,189 @@
+/**
+ * Audience Tabs Animation - EXACT MATCH to map legend animation properties 
+ * while preserving existing tab styles
+ * Created for Ashton Gray Development - 2025
+ */
+
+/* EXACTLY match map-legend-navigation */
+.audience-tabs {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  z-index: 100;
+  /* CSS variables for ultra smooth transitions - EXACTLY match map legend */
+  --tab-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --tab-bg-color: rgba(126, 126, 126, 0.25);
+  --tab-bg-opacity: 1;
+  --tab-glow-opacity: 0;
+  --tab-glow-spread: 0px;
+  --tab-glow-color: rgba(226, 64, 122, 0.8);
+  padding-top: 1rem;
+}
+
+/* Ensures tabs are centered in the contact section */
+.audience-tabs {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+
+/* Visible state - EXACTLY like map legend */
+.audience-tabs.visible {
+  opacity: 1;
+  display: flex;
+}
+
+/* EXACTLY match map-legend-wrapper */
+.audience-tabs-wrapper {
+  padding: 0.3rem 0.3rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Background transitions - keep the same for the wrapper */
+.audience-tabs-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: var(--tab-bg-opacity);
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.audience-tabs-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-color);
+  z-index: -1;
+  opacity: calc(1 - var(--tab-bg-opacity));
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Audience-specific indicator colors */
+.audience-indicator[data-audience='realestate'] {
+  background: rgba(17, 196, 212, 0.1);
+  box-shadow: 0 0 15px rgba(17, 196, 212, 0.1);
+  border: 1px solid rgba(17, 196, 212, 0.3);
+}
+
+.audience-indicator[data-audience='investors'] {
+  background: rgba(80, 200, 120, 0.1);
+  box-shadow: 0 0 15px rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.3);
+}
+
+/* Circle state - EXACT MATCH to map legend */
+.audience-tabs-wrapper.circle {
+  width: 40px;
+  height: 40px;
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+/* Expanded state - EXACT MATCH to map legend */
+.audience-tabs-wrapper.expanded {
+  transform: scale(1);
+  opacity: 1;
+  border-radius: 3rem;
+  width: 100%;
+  max-width: 450px;
+}
+
+/* EXACT MATCH to map legend button states */
+.audience-tabs-wrapper.circle .audience-tab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audience-tabs-wrapper.expanded .audience-tab {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s ease 0.3s; /* EXACT MATCH - delayed reveal */
+}
+
+/* EXACT MATCH to map legend indicator states */
+.audience-tabs-wrapper.circle .audience-indicator {
+  opacity: 0;
+}
+
+.audience-tabs-wrapper.expanded .audience-indicator {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.3s,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* EXACT MATCH to map legend placeholder */
+.audience-tabs-placeholder {
+  height: 0px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.audience-tabs-placeholder.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Maintain existing tag styles from contact.css */
+.audience-tab {
+  opacity: 0; /* Initially hidden until animation completes */
+  transition: opacity 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 140px; /* Ensure each tab has enough width with just two tabs */
+}
+
+.audience-tab:hover {
+  color: white;
+}
+
+/* Active tab colors for updated tabs */
+.audience-tab.active[data-audience='realestate'] {
+  color: var(--cyan);
+}
+
+.audience-tab.active[data-audience='investors'] {
+  color: #50c878;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .audience-tabs {
+    width: 100% !important;
+  }
+
+  .audience-tab {
+    min-width: 120px;
+    padding: 0.7rem 2rem;
+    font-size: 0.95rem;
+  }
+}

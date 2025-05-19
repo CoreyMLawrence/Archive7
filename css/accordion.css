@@ -1,0 +1,739 @@
+/* Apple-style Accordion */
+.accordion-section {
+  position: relative;
+  background-color: var(--dark-charcoal);
+  padding: var(--space-xl) 0;
+  color: var(--white);
+  /* Create section overlap with negative margins */
+  padding: calc(var(--space-xl) + 6rem) 0 calc(var(--space-xl) + 6rem);
+  /* Ensure section has enough padding for the tab */
+  padding-top: calc(var(--space-xl) + 60px);
+  z-index: 2; /* Higher than partners section */
+  overflow: hidden;
+}
+
+.tab-navigation-wrapper {
+  height: 3rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tab navigation with standard positioning */
+.tab-navigation {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 1;
+  display: flex; /* Always display as flex */
+  position: static !important;
+  z-index: 100;
+  /* CSS variables for ultra smooth transitions */
+  --tab-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --tab-bg-color: rgb(18, 18, 18);
+  --tab-bg-opacity: 1;
+  --tab-glow-opacity: 0;
+  --tab-glow-spread: 0px;
+  --tab-glow-color: rgba(226, 64, 122, 0.8);
+  --tab-bg-blend: 100%;
+}
+
+/* Add gradient glow effect for the entry animation */
+.tab-wrapper.gradient-glow {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  box-shadow: 0 0 25px rgba(226, 64, 122, 0.8);
+  transition: box-shadow 0.3s ease-out;
+}
+
+.tab-navigation.visible {
+  opacity: 1;
+}
+
+/* Tab wrapper with improved CSS variable-based transition */
+.tab-wrapper {
+  background-color: rgb(18, 18, 18);
+  padding: 0.5rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 40px; /* Match JS state */
+  height: 40px; /* Match JS state */
+  transform: scale(0); /* Match JS scale(0) */
+  opacity: 0; /* Match JS opacity */
+  border-radius: 50%;
+  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gradient state when active - use solid color instead */
+.tab-wrapper.gradient-active {
+  background: rgb(18, 18, 18);
+}
+
+/* Use pseudo-element for background transition to avoid abrupt changes */
+.tab-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: 0; /* Set to 0 to prevent gradient from showing */
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Add another pseudo-element for the final background */
+.tab-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-color);
+  z-index: -1;
+  opacity: 1; /* Set to 1 to ensure solid color is fully visible */
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Make sure the tab wrapper retains a pseudo-element for gradient transitions */
+.tab-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: var(--tab-bg-opacity);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Remove or update circle class to match JS settings */
+.tab-wrapper.circle {
+  width: 40px; /* Match JS 40px not 60px */
+  height: 40px; /* Match JS 40px not 60px */
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Tab button styles */
+.tab-button {
+  border: none;
+  background: transparent !important;
+  color: var(--white);
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  margin: 0 0.7rem;
+  border-radius: 2.5rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* Hide button text during circle state */
+.tab-wrapper.circle .tab-button {
+  opacity: 0;
+}
+
+/* Active state styling for tab buttons - audience-specific colors */
+.tab-button.active[data-type='realestate'] {
+  color: #50c878 !important; /* Match providers color */
+}
+
+.tab-button.active[data-type='investors'] {
+  color: var(--cyan) !important; /* Match investors color */
+}
+
+/* Glass-style indicator */
+.tab-indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 0rem;
+  height: calc(100% - 0.5rem);
+  border-radius: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease,
+    width 0.4s ease;
+  z-index: 1;
+  opacity: 0;
+}
+
+/* Type-specific indicator styles */
+.tab-indicator[data-active-tab='investors'] {
+  background: rgba(17, 196, 212, 0.1);
+  box-shadow: 0 0 15px rgba(17, 196, 212, 0.1);
+  border: 1px solid rgba(17, 196, 212, 0.3);
+}
+
+.tab-indicator[data-active-tab='realestate'] {
+  background: rgba(80, 200, 120, 0.1);
+  box-shadow: 0 0 15px rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.3);
+}
+
+/* Hide indicator during circle state */
+.tab-wrapper.circle .tab-indicator {
+  opacity: 0;
+}
+
+/* Hidden utility class - strengthen to ensure it overrides other display settings */
+.hidden {
+  display: none !important;
+}
+
+.accordion-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section-title {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-lg);
+  font-weight: 600;
+}
+
+/* New split layout box */
+.accordion-box {
+  position: relative;
+  display: flex;
+  background-color: var(--rich-black);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  height: 100%;
+  padding: 5.5rem;
+  /* Add these properties to prevent size collapse during transitions */
+  min-height: 500px; /* Minimum height to prevent collapse */
+  transition: width 0.3s ease, height 0.3s ease;
+  /* Use position relative as base for absolute positioning */
+  position: relative;
+}
+
+/* Make the hidden tabs use absolute positioning instead of display:none */
+.accordion-box.hidden {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  /* Keep it in the layout flow */
+  display: flex !important;
+}
+/* Left side with accordion items - 40% */
+.accordion-content-side {
+  width: 45%;
+  padding: var(--space-md);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+}
+
+/* Right side with images - 70% */
+.accordion-image-side {
+  width: 55%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accordion-wrapper {
+  margin-bottom: 0;
+}
+
+.accordion-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+/* Remove border from first child */
+.accordion-item:first-child {
+  border-top: none; /* Remove top border */
+}
+
+/* Remove border from last child */
+.accordion-item:last-child {
+  border-bottom: none; /* Remove bottom border */
+}
+
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.25rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  color: var(--white);
+}
+
+.accordion-title {
+  font-size: 1.75rem; /* Increased from 1.25rem */
+  font-weight: 600; /* Increased from 500 */
+  letter-spacing: -0.01em; /* Slight letter spacing adjustment */
+}
+
+.accordion-icon {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  margin-right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0.8;
+  margin-left: 0.5rem;
+  transform-origin: center;
+}
+
+.accordion-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Remove the old plus/minus styles */
+.accordion-icon:before,
+.accordion-icon:after {
+  content: none;
+}
+
+.accordion-item.active .accordion-icon:before {
+  transform: rotate(90deg);
+}
+
+.accordion-content {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0 2rem 0 0;
+}
+
+.accordion-item.active .accordion-content {
+  opacity: 1;
+}
+
+.accordion-content-inner {
+  padding-bottom: 2rem;
+  max-width: 100%; /* Full width */
+  margin: 0; /* Align with heading */
+}
+
+.accordion-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.accordion-list li {
+  padding: 0.5rem 0;
+  color: var(--light-gray);
+  font-size: 1.125rem;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* New styles for paragraph text */
+.accordion-text {
+  padding: 0;
+  color: var(--light-gray);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 0 0 1.25rem 0; /* Add bottom margin to match header padding */
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Update animation targets */
+.accordion-item.active .accordion-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Results section styles */
+.results-section {
+  background-color: var(--dark-charcoal);
+  padding: var(--space-xl) 0;
+}
+
+/* Metrics container */
+.metrics-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.metric-group {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  /* Remove transition to let GSAP handle everything */
+  transition: none;
+}
+
+.metric-group.active {
+  /* Only set visibility, let GSAP handle opacity */
+  visibility: visible;
+  /* No opacity setting here - controlled by GSAP */
+}
+
+/* Make all child elements initially invisible */
+.metric-group .metric-value,
+.metric-group .metric-label,
+.metric-group .metric-tagline {
+  opacity: 0;
+}
+
+.metric-group.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.metric {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.metric-value {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 1rem;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Define different gradient styles */
+.gradient-1 {
+  background-image: linear-gradient(
+    to right,
+    var(--gradient-blue),
+    var(--cyan)
+  );
+}
+
+.gradient-2 {
+  background-image: linear-gradient(
+    to right,
+    var(--gradient-purple),
+    var(--teal)
+  );
+}
+
+.gradient-3 {
+  background-image: linear-gradient(
+    to right,
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+}
+
+.metric-label {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  color: var(--white);
+  max-width: 80%;
+  min-width: 200px;
+  margin: 0 auto;
+}
+
+.metric-tagline {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  text-align: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  max-width: 80%;
+  line-height: 1.3;
+}
+
+/* Mobile metrics container styles */
+.mobile-metrics-container {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+/* Mobile metric group styles */
+.mobile-metric-group {
+  position: relative !important;
+  padding: 1rem 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Mobile metrics styling */
+.mobile-metric-group .metric-value {
+  font-size: 4.5rem; /* Increased from 3.5rem */
+  opacity: 1;
+}
+
+.mobile-metric-group .metric-label {
+  font-size: 1.2rem; /* Increased from 1rem */
+  opacity: 1;
+}
+
+.mobile-metric-group .metric-tagline {
+  font-size: 1.6rem; /* Increased from 1.25rem */
+  margin-top: 1.5rem;
+  opacity: 1;
+  max-width: 100%;
+}
+
+/* Mobile styles */
+@media (max-width: 1050px) {
+  .accordion-container {
+    padding: 0 1rem;
+  }
+
+  .accordion-box {
+    flex-direction: column;
+    padding: 3rem 2rem;
+  }
+
+  .accordion-content-side,
+  .accordion-image-side {
+    width: 100%;
+  }
+
+  .accordion-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .accordion-image-side {
+    display: none; /* Hide the right side completely on mobile */
+  }
+
+  .accordion-content-side {
+    padding: 0;
+  }
+
+  .accordion-content {
+    padding-right: 0;
+  }
+
+  /* Remove separator by removing the border on mobile */
+  .mobile-metrics-container {
+    border-top: none;
+    padding-top: 0.5rem;
+  }
+
+  /* Make metric groups non-absolute for mobile */
+  .mobile-metric-group {
+    top: auto;
+    left: auto;
+  }
+
+  /* Increase size of mobile metrics for more impact */
+  .mobile-metric-group .metric-value {
+    font-size: 5.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .mobile-metric-group .metric-label {
+    font-size: 1.3rem;
+    font-weight: 500;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .mobile-metric-group .metric-tagline {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 1.75rem;
+  }
+
+  /* Remove margin between subtitle and metrics on mobile */
+  .accordion-text {
+    margin-bottom: 0;
+  }
+}
+/* Blue gradients with seamless transitions */
+.gradient-1 {
+  background-image: linear-gradient(
+    to bottom,
+    #095fb8,
+    #1b7ed8
+  ); /* End matches gradient-2 start */
+}
+
+.gradient-2 {
+  background-image: linear-gradient(
+    to bottom,
+    #1b7ed8,
+    #3a94e0
+  ); /* End matches gradient-3 start */
+}
+
+.gradient-3 {
+  background-image: linear-gradient(
+    to bottom,
+    #3a94e0,
+    #63c7fb
+  ); /* Keeps original end color */
+}
+
+/* Green gradients with seamless transitions */
+.gradient-green-1 {
+  background-image: linear-gradient(
+    to bottom,
+    #0d8048,
+    #1dbf73
+  ); /* End matches gradient-green-2 start */
+}
+
+.gradient-green-2 {
+  background-image: linear-gradient(
+    to bottom,
+    #1dbf73,
+    #3fdc91
+  ); /* End matches gradient-green-3 start */
+}
+
+.gradient-green-3 {
+  background-image: linear-gradient(
+    to bottom,
+    #3fdc91,
+    #63f7b5
+  ); /* Keeps original end color */
+}
+
+/* Reversed blue gradients with seamless transitions */
+.gradient-1-r {
+  background-image: linear-gradient(
+    to bottom,
+    #63c7fb,
+    #3a94e0
+  ); /* Start matches gradient-3 end */
+}
+
+.gradient-2-r {
+  background-image: linear-gradient(
+    to bottom,
+    #3a94e0,
+    #1b7ed8
+  ); /* Start matches gradient-2 end, end matches gradient-1 start */
+}
+
+.gradient-3-r {
+  background-image: linear-gradient(
+    to bottom,
+    #1b7ed8,
+    #095fb8
+  ); /* Start matches gradient-1 end */
+}
+
+/* Reversed green gradients with seamless transitions */
+.gradient-green-1-r {
+  background-image: linear-gradient(
+    to bottom,
+    #63f7b5,
+    #3fdc91
+  ); /* Start matches gradient-green-3 end */
+}
+
+.gradient-green-2-r {
+  background-image: linear-gradient(
+    to bottom,
+    #3fdc91,
+    #1dbf73
+  ); /* Start matches gradient-green-2 end, end matches gradient-green-1 start */
+}
+
+.gradient-green-3-r {
+  background-image: linear-gradient(
+    to bottom,
+    #1dbf73,
+    #0d8048
+  ); /* Start matches gradient-green-1 end */
+}
+
+/* at media mobile screen */
+@media (max-width: 380px) {
+  .oversized-metric {
+    font-size: 5.1rem !important;
+  }
+}
+
+.accordion-disclaimer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--light-gray);
+  text-align: center;
+  opacity: 0.8;
+}
+
+.accordion-disclaimer a {
+  color: #63f7b5;
+  text-decoration: underline;
+}

@@ -1,0 +1,321 @@
+/* Property Slider Controls Navigation - Styled after map-legend */
+.property-slider-controls-navigation {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  z-index: 100;
+  /* CSS variables for ultra smooth transitions */
+  --controls-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --controls-bg-color: rgba(126, 126, 126, 0.2);
+  --controls-bg-opacity: 1;
+  --controls-glow-opacity: 0;
+  --controls-glow-spread: 0px;
+  --controls-glow-color: rgba(226, 64, 122, 0.8);
+  /* Default positioning - will be overridden by JS */
+  top: 20px;
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Center horizontally */
+  right: auto; /* Remove right positioning */
+  /* Add touch-action to prevent double-tap zoom */
+  touch-action: manipulation;
+}
+
+/* Fixed navigation state - updated to match map-legend */
+.property-slider-controls-navigation.fixed {
+  display: flex;
+  position: fixed;
+  /* Position values set dynamically via JS */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Center horizontally */
+}
+
+/* Absolute positioning state - updated for consistency */
+.property-slider-controls-navigation.absolute {
+  display: flex;
+  position: absolute;
+  /* Position values set dynamically via JS */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Center horizontally */
+}
+
+.property-slider-controls-navigation.visible {
+  opacity: 1;
+}
+
+/* Controls wrapper */
+.property-slider-controls-wrapper {
+  padding: 0.5rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--controls-glow-spread) var(--controls-glow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, width, height, border-radius;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  isolation: isolate;
+}
+
+/* Background transitions - keep the same for the wrapper */
+.property-slider-controls-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--controls-bg-gradient);
+  opacity: var(--controls-bg-opacity);
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-slider-controls-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--controls-bg-color);
+  z-index: -1;
+  opacity: calc(1 - var(--controls-bg-opacity));
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slider navigation buttons */
+.slider-nav {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden; /* Start hidden to avoid FOUC */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Prevent double tap zoom on mobile */
+  touch-action: manipulation;
+  will-change: opacity, transform;
+}
+
+.slider-nav:hover {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.slider-nav svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.slider-nav.disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+  transform: none;
+}
+
+.prev-property {
+  margin-right: 0.25rem;
+}
+.next-property {
+  margin-left: 0.25rem;
+}
+
+.prev-property svg {
+  margin-right: 0.1rem;
+}
+
+.next-property svg {
+  margin-left: 0.1rem;
+}
+
+/* Controls placeholder */
+.property-slider-controls-placeholder {
+  height: 0px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.property-slider-controls-placeholder.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .property-slider-controls-navigation.fixed {
+    bottom: 2rem;
+    right: 2rem;
+  }
+
+  .slider-nav {
+    width: 45px;
+    height: 45px;
+  }
+
+  .slider-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .property-slider-controls-navigation.fixed {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .slider-nav {
+    width: 40px;
+    height: 40px;
+    margin: 0 0.2rem;
+  }
+
+  .slider-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Dot indicators for property slider */
+.property-slider-dots {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  bottom: 3rem;
+  left: 5rem;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-slider-dots.visible {
+  opacity: 1;
+}
+
+.property-slider-dots.fixed {
+  position: fixed;
+}
+
+.property-slider-dots.absolute {
+  position: absolute;
+}
+
+.property-slider-dots-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 10rem; /* Increased to give more room for dots */
+  overflow: hidden; /* Changed from 'scroll' to 'hidden' */
+  position: relative;
+  visibility: hidden; /* Start hidden to avoid FOUC */
+  opacity: 0;
+  /* Hide scrollbars for all browsers while keeping scroll functionality */
+  -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+  padding: 0 8px;
+  /* Add mask for faded edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    white 10%,
+    white 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    white 10%,
+    white 90%,
+    transparent 100%
+  );
+  will-change: opacity, transform;
+}
+
+.property-slider-dots-container::-webkit-scrollbar {
+  display: none;
+}
+
+.property-slider-dot {
+  width: 0.625rem; /* 10px */
+  height: 0.625rem; /* 10px */
+  border-radius: 0.3125rem; /* 5px */
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  cursor: pointer;
+  /* Prevent double tap zoom */
+  touch-action: manipulation;
+}
+
+.property-slider-dot.active {
+  background-color: var(--white);
+  opacity: 0.75;
+  width: 2rem; /* 10px */
+}
+
+.property-slider-dot:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Separator between dots and controls */
+.property-controls-separator {
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 1);
+  margin: auto 1rem;
+  opacity: 0.08;
+  border-radius: 1rem;
+}
+
+/* Responsive styles for dots */
+@media (max-width: 768px) {
+  .property-slider-dots {
+    bottom: 2rem;
+    left: 2rem;
+  }
+
+  .property-slider-dots-container {
+    max-width: 18rem;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .property-slider-dots {
+    bottom: 1.5rem;
+    left: 1.5rem;
+  }
+
+  .property-slider-dots-container {
+    max-width: 12rem;
+  }
+}

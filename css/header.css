@@ -1,0 +1,188 @@
+/**
+ * Header Styles
+ *
+ * Core styling for the site header with smooth transitions between states.
+ * Handles both in-hero (transparent gradient) and below-hero (solid) appearances.
+ */
+
+/* Base header styling */
+header {
+  position: fixed; /* Default to fixed positioning */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 0;
+  transform: translateY(0);
+}
+
+/* Disable transitions for initial setup */
+header.no-transition {
+  transition: none !important;
+}
+
+/* Header state: In hero section (transparent gradient) */
+header.in-hero {
+  position: absolute; /* Switch to absolute when in hero */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.5) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  height: 5em;
+  box-shadow: none;
+  transition: background-color 0.3s ease, height 0.3s ease;
+  margin-top: -0.75rem;
+}
+
+/* Header state: Below hero section (solid background) */
+header.below-hero {
+  position: fixed;
+  background-color: var(--pure-black);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  height: 3em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, height 0.3s ease;
+}
+
+/* Animation for sliding down when reappearing */
+header.animate-down {
+  animation: slideDown 0.4s cubic-bezier(0.2, 0.88, 0.3, 1) forwards;
+}
+
+/* Animation for sliding up when disappearing */
+header.animate-up {
+  animation: slideUp 0.4s cubic-bezier(0.2, 0.88, 0.3, 1) forwards;
+}
+
+/* Slide-down animation from off-screen to visible */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide-up animation from visible to off-screen */
+@keyframes slideUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* Header layout */
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 4rem;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Logo styling */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 1.25rem;
+}
+
+/* Smaller logo when below hero section - applied immediately */
+header.below-hero .logo img {
+  height: 1.15rem;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  align-items: center;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+nav ul li a {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--white);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-transform: none;
+  padding: 0.25rem 1.2rem;
+  border-radius: 100px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Pill-shaped hover effect for nav links */
+nav ul li a:hover {
+  background: rgba(66, 133, 244, 0.15);
+  color: var(--gradient-blue);
+  box-shadow: 0 0 4px rgba(66, 133, 244, 0.5);
+}
+
+/* Contact button */
+.btn-contact {
+  padding: 6px 16px;
+  margin-left: 1.5rem;
+  background-color: var(--gradient-blue);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+  background-color: var(--gradient-blue-hover);
+  color: var(--white);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 1rem;
+  }
+
+  nav ul li a {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .btn-contact {
+    padding: 5px 12px;
+    margin-left: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  nav ul {
+    gap: 0.5rem;
+  }
+
+  nav ul li a {
+    padding: 0.3rem 0.5rem;
+  }
+}

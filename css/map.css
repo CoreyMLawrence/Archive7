@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Map Styles - Main Import File
+   ========================================================================== */
+
+/**
+ * This file imports all the modular map CSS components.
+ * Each component handles a specific aspect of the map interface.
+ */
+
+/* Import map layout and container styles */
+@import 'maps/map-layout.css';
+
+/* Import map control and UI element styles */
+@import 'maps/map-controls.css';
+
+/* Import popup and info window styles */
+@import 'maps/map-popups.css';
+
+/* Import marker styles */
+@import 'maps/map-markers.css';
+
+/* Import map legend styles - using main file now */
+/* @import 'map-legend.css'; */
+
+/* Animation-related styles */
+.map-container {
+  position: relative;
+  overflow: hidden;
+  min-height: 500px; /* Ensure container has height even before map loads */
+  background-color: var(--dark-charcoal);
+  width: 100%;
+  margin: 0;
+  padding: 5rem;
+}
+
+.map-wrapper {
+  position: relative;
+  will-change: transform, opacity, border-radius;
+  overflow: hidden; /* Ensures the map respects the border-radius */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.5s ease;
+}
+
+.map-intro-overlay {
+  background-color: rgba(
+    17,
+    17,
+    21,
+    0.95
+  ); /* Slightly more opaque to hide map loading */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Ensure map starts hidden until animation completes */
+#map {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  background-color: #1b1b1b; /* Match the dark theme base color */
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  /* Animation-related styles */
+  .map-container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}

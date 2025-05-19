@@ -1,0 +1,989 @@
+/* ==========================================================================
+   Property Full Screen Modal
+   ========================================================================== */
+
+.property-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px) brightness(2);
+  -webkit-backdrop-filter: blur(12px) brightness(2);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1); /* iOS-like easing */
+  will-change: opacity, visibility;
+}
+
+.property-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.property-modal {
+  background: rgba(18, 18, 18, 0.92);
+  border-radius: 1.5rem; /* 24px */
+  width: 85%;
+  max-width: 75rem; /* 1200px */
+  height: 92%;
+  max-height: 38rem !important;
+  box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.5); /* 0 25px 50px */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: scale(0.98); /* Removed translateY */
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+  top: 0 !important;
+  border: solid 1px rgba(255, 255, 255, 0.1);
+}
+
+.property-modal * {
+  box-sizing: border-box;
+}
+
+.property-modal-content {
+  padding-bottom: 1.5rem !important;
+}
+
+.property-modal-overlay.active .property-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Modal Header */
+.property-modal-header {
+  padding: 0.75rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.1); /* 1px */
+  position: relative;
+}
+
+/* Make close button absolutely positioned at top-right corner */
+.property-modal-close {
+  position: absolute;
+  top: 0.75rem; /* Reduced from 1rem */
+  right: 1rem;
+  width: 2.25rem; /* Reduced from 2.625rem (42px) */
+  height: 2.25rem; /* Reduced from 2.625rem (42px) */
+  border-radius: 50%;
+  background: rgba(30, 30, 30, 0.6);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.16); /* 1px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 10; /* Increased z-index to ensure it's always on top */
+}
+
+.property-modal-close:hover {
+  background: rgba(60, 60, 60, 0.7);
+  transform: scale(1.05);
+}
+
+.property-modal-close svg {
+  width: 1rem; /* Reduced from 1.125rem */
+  height: 1rem; /* Reduced from 1.125rem */
+  stroke: white;
+  stroke-width: 2;
+}
+
+/* Modal Title */
+.property-modal-title {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.property-modal-title h2 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.property-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.property-modal-badge {
+  display: inline-flex;
+  padding: 0.35rem 1.25rem;
+  border-radius: 6.25rem; /* 100px */
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.property-modal-badge.available {
+  background-color: var(--teal);
+  color: var(--rich-black);
+}
+
+.property-modal-badge.completed {
+  background-color: var(--gradient-orange);
+  color: var(--white);
+}
+
+.property-modal-badge.coming-soon,
+.property-modal-badge.development,
+.property-modal-badge.in-development {
+  background-color: var(--gradient-purple);
+  color: var(--white);
+}
+
+.property-modal-location {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.property-modal-location svg {
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+  color: var(--cyan);
+}
+
+/* Modal Content Layout */
+.property-modal-content {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  gap: 2rem;
+  padding: 1.5rem;
+  flex: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-height: calc(92vh - 4rem);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+
+  /* Remove previous "hiding" styles */
+  -ms-overflow-style: auto;
+}
+
+/* Webkit scrollbar styling (Chrome, Safari, Edge) */
+.property-modal-content::-webkit-scrollbar {
+  height: 2px; /* Ultra thin scrollbar */
+  background: transparent;
+}
+
+.property-modal-content::-webkit-scrollbar-track {
+  background: transparent; /* Completely invisible track */
+  margin: 0 20%; /* More centered */
+}
+
+.property-modal-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15); /* Lower opacity */
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+
+/* Very subtle hover effect */
+.property-modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Modal Details Section */
+.property-modal-details {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: auto;
+  padding: 0.25rem 0;
+  overflow: visible !important;
+}
+
+.property-modal-details::-webkit-scrollbar {
+  width: 0.25rem; /* 4px */
+}
+
+.property-modal-details::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.property-modal-details::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 1.25rem; /* 20px */
+}
+
+/* Property Details Grid */
+.property-detail-grid {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-bottom: 0 !important;
+  overflow: hidden !important;
+  flex: 1; /* 1 part of 4 total = 25% */
+  min-height: 0; /* Allows proper flex shrinking */
+  max-width: 100%;
+}
+
+.detail-item {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem; /* 16px */
+  border: 0.0625rem solid rgba(255, 255, 255, 0.08); /* 1px */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  min-height: 0; /* Allow items to shrink below content height */
+}
+
+.detail-item:hover {
+  transform: translateY(-0.125rem); /* -2px */
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.detail-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: var(--white);
+  overflow: visible;
+  width: 100%;
+  display: block;
+  line-height: 1.3;
+  text-align: left;
+  position: relative;
+  /* Remove these properties to allow text wrapping */
+  /* white-space: nowrap; */
+  /* text-overflow: clip; */
+  word-break: normal;
+  hyphens: none;
+  margin: auto;
+}
+
+/* Special handling for size values which often contain ranges */
+.detail-item:first-child .detail-value {
+  white-space: normal;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.detail-value:only-child {
+  font-size: 1rem;
+}
+
+/* Property Description */
+.property-description {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  font-size: 1rem;
+  padding-bottom: 1.5rem;
+  padding-left: 0.5rem;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.property-description-list {
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.property-description-list li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Features Section */
+.property-features {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  max-height: calc(100% - 23.75rem); /* 380px */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.property-features h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.property-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  list-style: none;
+}
+
+.property-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.property-feature-list svg {
+  width: 1.375rem; /* 22px */
+  height: 1.375rem; /* 22px */
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.property-feature-list span {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Action Buttons */
+.property-modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  height: auto;
+  min-height: 2.5rem;
+}
+
+.modal-btn svg {
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.modal-btn-primary {
+  background: var(--gradient-blue);
+  color: var(--white);
+  box-shadow: 0 0.375rem 1rem rgba(66, 133, 244, 0.25); /* 0 6px 16px */
+}
+
+.modal-btn-primary:hover,
+.modal-btn-primary:focus {
+  transform: translateY(-0.1875rem); /* -3px */
+  box-shadow: 0 0.625rem 1.25rem rgba(66, 133, 244, 0.35); /* 0 10px 20px */
+}
+
+.modal-btn-primary:active {
+  transform: translateY(0);
+}
+
+.modal-btn-primary:hover svg {
+  transform: translateX(0.1875rem); /* 3px */
+}
+
+.modal-btn-secondary {
+  background: rgba(66, 133, 244, 0.1);
+  color: var(--gradient-blue);
+  border: 0.0625rem solid rgba(66, 133, 244, 0.3); /* 1px */
+}
+
+.modal-btn-secondary:hover,
+.modal-btn-secondary:focus {
+  background: rgba(66, 133, 244, 0.15);
+  transform: translateY(-0.125rem); /* -2px */
+}
+
+.modal-btn-secondary:active {
+  transform: translateY(0);
+}
+
+.modal-btn-secondary:hover svg {
+  transform: scale(1.1); /* 3px */
+}
+
+/* Disabled brochure button styling */
+.modal-btn-secondary.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.modal-btn-secondary.disabled:hover {
+  background: rgba(66, 133, 244, 0.1);
+  transform: none;
+}
+
+/* Media Carousel */
+.property-modal-media-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: calc(100% - 2rem);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.property-modal-media {
+  flex: 3; /* 3 parts of 4 total = 75% */
+  min-height: 0; /* Allows proper flex shrinking */
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.5rem 1.875rem rgba(0, 0, 0, 0.15); /* 0 8px 30px */
+  border: solid 1px rgba(255, 255, 255, 0.1);
+}
+
+.property-modal-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Carousel Slide Container with Snap Scroll */
+.carousel-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Carousel Slide */
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fix for image sizing - remove border radius from images */
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0; /* Remove border radius from images */
+}
+
+.carousel-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 26, 0.8),
+    rgba(18, 18, 18, 0.9)
+  );
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+.carousel-placeholder svg {
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+  color: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.2;
+}
+
+.carousel-placeholder h3 {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Carousel Navigation */
+.carousel-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.carousel-button {
+  width: 2.75rem; /* 44px */
+  height: 2.75rem; /* 44px */
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.25); /* 1px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: auto;
+  color: white;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.carousel-button:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.carousel-button:active {
+  transform: scale(0.98);
+}
+
+.carousel-button svg {
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.carousel-next svg {
+  padding-left: 2px;
+}
+
+.carousel-prev svg {
+  padding-right: 2px;
+}
+
+.carousel-nav {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Pill-shaped container for dots */
+.carousel-nav::before {
+  content: '';
+  position: absolute;
+  height: 1.75rem;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 1rem;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: -1;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -0.625rem;
+  bottom: -0.625rem;
+  /* Calculate width based on dot count - carousel-dot (0.5rem) + active dot difference (0.75rem) + gap (0.75rem) + padding (1.5rem) */
+  width: calc(
+    (var(--dot-count, 3) * 0.5rem) + 0.75rem +
+      ((var(--dot-count, 3) - 1) * 0.75rem + 1.5rem)
+  );
+}
+
+.carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+  pointer-events: auto;
+  z-index: 2;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Create a larger tap target for mobile */
+.carousel-dot::before {
+  content: '';
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.carousel-dot.active {
+  background-color: white;
+  width: 1.25rem;
+  border-radius: 0.25rem;
+  transition: all 0.1s ease-out;
+}
+
+.carousel-dot:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   Loading Spinner
+   ========================================================================== */
+
+.carousel-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.spinner-svg {
+  width: 80px;
+  height: 80px;
+  animation: spinner-rotate 2s linear infinite;
+  transform-origin: center center;
+}
+
+.spinner-circle {
+  stroke-dasharray: 150, 200;
+  stroke-dashoffset: -10;
+  stroke-linecap: round;
+  animation: spinner-dash 1.5s ease-in-out infinite,
+    spinner-color 6s ease-in-out infinite;
+}
+
+@keyframes spinner-rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinner-dash {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -124;
+  }
+}
+
+@keyframes spinner-color {
+  0%,
+  100% {
+    stroke: var(--teal);
+  }
+  20% {
+    stroke: var(--gradient-orange);
+  }
+  40% {
+    stroke: var(--gradient-purple);
+  }
+  60% {
+    stroke: var(--gradient-blue);
+  }
+  80% {
+    stroke: var(--cyan);
+  }
+}
+
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+
+/* Large screens (1200px and below) */
+@media (max-width: 1200px) {
+  .property-modal-content {
+    grid-template-columns: 40% 60%;
+    gap: 1.5rem;
+  }
+
+  .property-modal-media {
+    aspect-ratio: 16/10; /* Keep consistent aspect ratio */
+  }
+}
+/* ---------- Mobile & Tablet ( ≤1050 px ) ---------- */
+@media (max-width: 1050px) {
+  .property-modal-media-section {
+    order: 0;
+  }
+  .property-modal-details {
+    order: 1;
+  }
+
+  /* ---------- Modal shell ---------- */
+  .property-modal-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh !important;
+  }
+
+  .property-modal {
+    width: 95%;
+    min-height: 96dvh;
+    max-height: 94vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: -3rem;
+  }
+
+  /* ---------- Header ---------- */
+  .property-modal-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    flex-shrink: 0; /* never collapses */
+    position: relative; /* z-index context for close btn */
+    z-index: 5; /* Ensure header stays above other content */
+    background-color: rgba(18, 18, 18, 0.92); /* Match modal background */
+  }
+
+  .property-modal-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .property-modal-title h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    margin: 0;
+  }
+
+  .property-modal-meta {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    gap: 0.75rem;
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+  }
+
+  .property-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    z-index: 3;
+  }
+
+  /* ---------- Scrollable body ---------- */
+  .property-modal-content {
+    flex: 1 1 auto; /* fills leftover vertical space */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Changed from center to flex-start */
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* keeps CTA clear of bottom UI + safe areas */
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0));
+    position: relative; /* Create new stacking context */
+    z-index: 1; /* Lower than header */
+  }
+
+  /* ---------- Media / carousel ---------- */
+  .property-modal-media-section {
+    flex: 0 0 auto;
+    width: 100%;
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+    min-height: max(100vw, 60rem);
+    max-height: max-content;
+  }
+
+  @media (max-width: 480px) {
+    .property-modal-media-section {
+      min-height: max(100vw, 44rem);
+    }
+  }
+
+  .property-modal-media {
+    width: 100%;
+    min-height: 0;
+    max-height: max-content;
+    border-radius: 16px;
+    aspect-ratio: 1/1;
+    position: relative;
+  }
+
+  /* ---------- Detail grid ---------- */
+  .property-modal-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: none;
+    margin-top: 2rem;
+    z-index: 2;
+    order: 1;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .property-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
+    gap: 0.85rem;
+    width: 100%;
+    max-height: 22rem;
+    margin-top: 0;
+  }
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    padding: 1rem;
+    min-height: 6.5rem;
+    max-height: 10rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+  }
+  .detail-label {
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+  }
+  .detail-value {
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+  }
+
+  /* ---------- Description & features ---------- */
+  .property-description,
+  .property-features {
+    width: 100%;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    flex: 0 0 auto;
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .property-description-list {
+    padding-top: 1.5rem;
+  }
+  /* ---------- CTA buttons ---------- */
+  .property-modal-buttons {
+    width: 100%;
+    margin-top: auto; /* sticks to bottom of scroll area */
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .modal-btn {
+    width: 100%;
+    height: 3rem;
+    font-size: 1rem;
+  }
+
+  /* ---------- Carousel controls ---------- */
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Space arrows to the sides */
+    padding: 0 0.75rem; /* Add padding to keep arrows slightly inset */
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+  }
+  .carousel-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .carousel-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  .carousel-dot.active {
+    width: 1rem;
+  }
+}
+
+/* Safe-area fallback for iOS notches (kept outside main query) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .property-modal-content {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}

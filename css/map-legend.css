@@ -1,0 +1,465 @@
+/* Map Legend Navigation - Multi-select filter buttons */
+.map-legend-navigation {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  z-index: 100;
+  /* CSS variables for ultra smooth transitions */
+  --tab-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --tab-bg-color: rgba(126, 126, 126, 0.25);
+  --tab-bg-opacity: 1;
+  --tab-glow-opacity: 0;
+  --tab-glow-spread: 0px;
+  --tab-glow-color: rgba(226, 64, 122, 0.8);
+  padding-top: 3rem;
+}
+
+/* Fixed navigation state */
+.map-legend-navigation.fixed {
+  display: flex;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+  padding-top: 3rem;
+}
+
+/* Absolute positioning state */
+.map-legend-navigation.absolute {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+}
+
+.map-legend-navigation.visible {
+  opacity: 1;
+}
+
+/* Legend wrapper */
+.map-legend-wrapper {
+  padding: 0.5rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Background transitions - keep the same for the wrapper */
+.map-legend-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: var(--tab-bg-opacity);
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-legend-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-color);
+  z-index: -1;
+  opacity: calc(1 - var(--tab-bg-opacity));
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Updated Legend buttons to be multi-select filter buttons */
+.map-legend-button {
+  border: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  font-size: 1.1rem;
+  padding: 0.5rem 1.5rem;
+  margin: 0 0.4rem;
+  border-radius: 2.5rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Add checkbox style indicator */
+.map-legend-button::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  margin-right: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Active button styling for multi-select */
+.map-legend-button.active {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+/* Active button checkbox indicator */
+.map-legend-button.active::before {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+/* Status-specific active button styling */
+.map-legend-button[data-status='available'].active {
+  background: linear-gradient(
+    135deg,
+    rgba(32, 237, 176, 0.5) 0%,
+    rgba(16, 179, 120, 0.5) 100%
+  );
+  border-color: rgba(32, 237, 176, 0.6);
+}
+
+.map-legend-button[data-status='available'].active::before {
+  background-color: #20edb0;
+  border-color: #20edb0;
+}
+
+.map-legend-button[data-status='completed'].active {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 125, 53, 0.5) 0%,
+    rgba(232, 95, 17, 0.5) 100%
+  );
+  border-color: rgba(255, 125, 53, 0.6);
+}
+
+.map-legend-button[data-status='completed'].active::before {
+  background-color: #ff7d35;
+  border-color: #ff7d35;
+}
+
+.map-legend-button[data-status='development'].active {
+  background: linear-gradient(
+    135deg,
+    rgba(182, 90, 255, 0.5) 0%,
+    rgba(144, 53, 222, 0.5) 100%
+  );
+  border-color: rgba(182, 90, 255, 0.6);
+}
+
+.map-legend-button[data-status='development'].active::before {
+  background-color: #b65aff;
+  border-color: #b65aff;
+}
+
+.map-legend-wrapper.circle .map-legend-button {
+  opacity: 0;
+}
+
+/* Remove the indicator since we're not using sliding tab anymore */
+.map-legend-indicator {
+  display: none;
+}
+
+/* Legend placeholder */
+.map-legend-placeholder {
+  height: 0px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.map-legend-placeholder.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Hover effects for buttons */
+.map-legend-button:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .map-legend-navigation.fixed {
+    width: 90%;
+  }
+
+  .map-legend-button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+  /* Add checkbox style indicator */
+  .map-legend-button::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-legend-navigation {
+    width: 95%;
+  }
+
+  .map-legend-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    margin: 0 0.2rem;
+  }
+
+  .map-legend-button::before {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+}
+
+.tab-navigation {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  z-index: 100;
+  --tab-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --tab-bg-color: rgba(255, 255, 255, 0.1);
+  --tab-bg-opacity: 1;
+}
+
+.tab-navigation.fixed {
+  display: flex;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+}
+
+.tab-navigation.visible {
+  opacity: 1;
+}
+
+.tab-wrapper {
+  padding: 0.5rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: var(--tab-bg-opacity);
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-color);
+  z-index: -1;
+  opacity: calc(1 - var(--tab-bg-opacity));
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-button {
+  border: none;
+  background: transparent;
+  color: var(--white);
+  font-size: 1.1rem;
+  padding: 0.5rem 1.5rem;
+  margin: 0 -1px;
+  border-radius: 2.5rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.tab-wrapper.circle .tab-button {
+  opacity: 0;
+}
+
+.tab-button.active {
+  color: var(--dark-charcoal);
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 0.25rem;
+  left: 0rem;
+  height: calc(100% - 0.5rem);
+  border-radius: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease,
+    width 0.4s ease;
+  z-index: 1;
+  opacity: 0;
+}
+
+.tab-wrapper.circle .tab-indicator {
+  opacity: 0;
+}
+
+/* Status-specific indicators */
+.tab-button[data-status='available'].active ~ .tab-indicator {
+  background: linear-gradient(135deg, #20edb0 0%, #10b378 100%);
+}
+
+.tab-button[data-status='completed'].active ~ .tab-indicator {
+  background: linear-gradient(135deg, #ff7d35 0%, #e85f11 100%);
+}
+
+.tab-button[data-status='development'].active ~ .tab-indicator {
+  background: linear-gradient(135deg, #b65aff 0%, #9035de 100%);
+}
+
+.tab-navigation-placeholder {
+  height: 0px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tab-navigation-placeholder.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.map-section {
+  /* Ensure section has enough padding for the legend */
+  padding-top: calc(var(--space-xl) + 60px);
+}
+
+.map-legend {
+  width: 300px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+  z-index: 10;
+  transition: none;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: none;
+  position: fixed;
+  z-index: 100;
+}
+
+/* Fixed state */
+.map-legend.fixed {
+  position: fixed;
+  top: 80px; /* Match ScrollTrigger start offset */
+  right: 2rem;
+  display: flex;
+  position: fixed;
+  top: calc(20px + 3rem); /* Always dock to top with header offset */
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+  z-index: 100;
+}
+
+/* Absolute positioning state */
+.map-legend.absolute {
+  position: absolute;
+  right: 2rem;
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+  z-index: 100;
+}
+
+/* Legend placeholder */
+.map-legend-placeholder {
+  width: 300px;
+  height: 0;
+  display: none;
+  height: 60px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.map-legend-placeholder.active {
+  display: block;
+  height: auto;
+  visibility: visible;
+  opacity: 1;
+}

@@ -1,0 +1,104 @@
+/**
+ * Global CSS Variables
+ * Core design system for AshtonGray
+ */
+:root {
+  /* Core Colors */
+  --pure-black: #000000;
+  --rich-black: #030303;
+  --dark-charcoal: #161617;
+  --card-bg: #1a1a1a;
+  --white: #ffffff;
+  --light-gray: #e0e0e0;
+
+  /* Accent Colors */
+  --dark-blue: #0c4e8c;
+  --bright-blue: #4285f4;
+  --cyan: #11c4d4;
+  --teal: #4fe7af;
+
+  /* Gradient Colors - used more sparingly */
+  --gradient-blue: #4285f4;
+  --gradient-purple: #a142f4;
+  --gradient-pink: #e6427a;
+  --gradient-orange: #fb6b14;
+
+  /* Gradient Colors - Hover States */
+  --gradient-blue-hover: #3367d6;
+  --gradient-purple-hover: #842ed1;
+  --gradient-pink-hover: #c13667;
+  --gradient-orange-hover: #c6560f;
+
+  /* Font Variables - simplified */
+  --font-primary: poppins;
+  --font-secondary: 'Inter', sans-serif;
+
+  /* Design Variables - with triangular focus */
+  --border-radius: 4px;
+  --small-radius: 2px;
+  --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --subtle-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --glow-shadow: 0 0 20px rgba(17, 196, 212, 0.3);
+
+  /* Backdrop blur for glass effects - refined */
+  --glass-blur: blur(15px);
+  --glass-bg: rgba(26, 26, 26, 0.7);
+
+  /* Spacing variables */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+}
+
+/**
+ * Base Styles
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--pure-black);
+  color: var(--white);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/**
+ * Media Queries
+ */
+@media (max-width: 992px) {
+  html {
+    font-size: 15px;
+  }
+  .section-title {
+    font-size: 2.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  .section-title {
+    font-size: 3.5rem !important;
+  }
+}

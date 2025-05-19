@@ -1,0 +1,1085 @@
+/**
+ * Contact Section Styles
+ * Apple iOS-inspired design with simplified layout
+ * Created for Ashton Gray Development - 2025
+ */
+
+/* ======================================
+   1. MAIN CONTAINER STYLES
+   ====================================== */
+.contact-section {
+  background-color: var(--pure-black);
+  position: relative;
+  padding: 8rem 0;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.contact-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* ======================================
+   2. BACKGROUND ACCENTS
+   ====================================== */
+.contact-section .contact-glow {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(
+    circle,
+    rgba(17, 196, 212, 0.08) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.contact-section .contact-glow-1 {
+  top: -20%;
+  right: -20%;
+}
+
+.contact-section .contact-glow-2 {
+  bottom: -20%;
+  left: -20%;
+  background: radial-gradient(
+    circle,
+    rgba(161, 66, 244, 0.06) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+/* ======================================
+   3. SECTION HEADER STYLES
+   ====================================== */
+.contact-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1rem;
+  overflow: visible; /* Allow the beam to extend beyond */
+}
+
+.contact-title {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+}
+
+/**
+ * Special treatment for the "Together" text element with scroll-based glow effect
+ * The glow effect is controlled via JS with ScrollTrigger
+ */
+.contact-title .together {
+  display: inline-block;
+  position: relative;
+  color: rgba(255, 255, 255, 0.98);
+  font-weight: 800;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 1), 0 0 2px rgba(66, 133, 244, 0.7),
+    0 0 4px rgba(66, 133, 244, 0.5);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.98);
+  background: none;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+/**
+ * Pseudo-element used for the scroll-based stretching glow effect
+ * Enhanced with deeper blue color and more pronounced stretching behavior
+ */
+.contact-title .together::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0; /* Start with zero height, will stretch down */
+  color: #4285f4; /* Google blue */
+  -webkit-text-fill-color: #4285f4;
+  font-weight: inherit;
+  text-align: inherit;
+  z-index: -1;
+  pointer-events: none;
+  /* Enhanced text-shadow with deeper blue glow */
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 0 7px rgba(66, 133, 244, 1),
+    0 0 15px rgba(66, 133, 244, 1), 0 0 30px rgba(66, 133, 244, 0.8);
+  transform-origin: center top;
+  opacity: 0;
+  filter: blur(10px);
+  border-radius: 50% / 100% 100% 0 0; /* Creates a softer edge at the bottom */
+  will-change: height, opacity, filter, transform;
+}
+
+/* Keep the existing neon pulse animation */
+@keyframes neonPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.9),
+      0 0 4px rgba(66, 133, 244, 0.7), 0 0 7px rgba(66, 133, 244, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 1px rgba(255, 255, 255, 1), 0 0 5px rgba(66, 133, 244, 0.8),
+      0 0 9px rgba(66, 133, 244, 0.6);
+  }
+}
+
+.contact-subtitle {
+  font-size: 1.25rem;
+  color: var(--light-gray);
+  max-width: 700px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ======================================
+   4. AUDIENCE TABS & INDICATORS
+   ====================================== */
+
+/* Simple fixed container for audience tabs */
+.audience-tabs-container {
+  height: 90px; /* Fixed height to prevent layout shifts */
+  position: relative;
+  margin: 1rem 0;
+  display: flex; /* Make it a flex container */
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+}
+
+.audience-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+.audience-tabs-wrapper {
+  background-color: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  border-radius: 100px;
+  padding: 0.3rem;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 450px;
+  justify-content: space-around;
+}
+
+/* Tab styling - neutral when inactive, audience-colored when active */
+.audience-tab {
+  flex: 1;
+  padding: 0.8rem 2rem;
+  border: none;
+  background: transparent;
+  color: var(--white); /* Default neutral color */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  border-radius: 100px;
+  text-align: center;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Only apply audience-specific colors when hovering or active */
+.audience-tab:hover {
+  color: rgba(255, 255, 255, 0.8); /* Subtle hover effect for all tabs */
+}
+
+/* Active states with audience-specific colors */
+.audience-tab.active[data-audience='realestate'] {
+  color: var(--cyan); /* Blue treatment */
+}
+
+.audience-tab.active[data-audience='investors'] {
+  color: #50c878; /* Green treatment */
+}
+
+/* Remove tenant-reps styles */
+
+/* Dynamic audience indicator - adjusted position */
+.audience-indicator {
+  position: absolute;
+  height: calc(100% - 0.6rem);
+  border-radius: 100px;
+  background: rgba(17, 196, 212, 0.15);
+  box-shadow: 0 0 15px rgba(17, 196, 212, 0.15);
+  border: 1px solid rgba(17, 196, 212, 0.4);
+  top: 0.3rem;
+  left: 0.2rem;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.audience-indicator[data-audience='realestate'] {
+  background: rgba(17, 196, 212, 0.1);
+  box-shadow: 0 0 15px rgba(17, 196, 212, 0.1);
+  border: 1px solid rgba(17, 196, 212, 0.3);
+}
+
+.audience-indicator[data-audience='investors'] {
+  background: rgba(80, 200, 120, 0.1);
+  box-shadow: 0 0 15px rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.3);
+}
+
+/* Remove tenant-reps indicator styles */
+
+/* ======================================
+   5. FORM CONTAINERS
+   ====================================== */
+.contact-forms {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.form-panel {
+  background-color: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 3.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 5;
+}
+
+/* Form panel layered glow system */
+.form-glow-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 0.5rem);
+  height: calc(100% + 0.5rem);
+  background: linear-gradient(
+    60deg,
+    var(--gradient-blue) 0%,
+    var(--gradient-purple) 33%,
+    var(--gradient-pink) 66%,
+    var(--gradient-orange) 100%
+  );
+  opacity: 1;
+  filter: blur(15px);
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 28px;
+  overflow: visible !important;
+}
+
+/* Background panel to keep content from being affected by glow */
+.form-dark-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 0.5rem);
+  height: calc(100% - 0.5rem);
+  background: rgb(21, 21, 21);
+  border-radius: 24px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(3px);
+}
+
+/* ======================================
+   6. AUDIENCE-SPECIFIC CONTENT
+   ====================================== */
+.audience-specific {
+  display: none;
+}
+
+.audience-specific.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Audience-specific headers & tags */
+.audience-tagline {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.providers-tag {
+  background-color: rgba(80, 200, 120, 0.1);
+  color: #50c878;
+}
+
+.investors-tag {
+  background-color: rgba(17, 196, 212, 0.1);
+  color: var(--cyan);
+}
+
+.tenant-reps-tag {
+  background-color: rgba(251, 107, 20, 0.1);
+  color: #fb6b14;
+}
+
+.audience-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.audience-description {
+  color: var(--light-gray);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+/* ======================================
+   7. FORM GRID LAYOUT
+   ====================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-grid-full {
+  grid-column: span 2;
+}
+
+.form-row {
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--light-gray);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ======================================
+   8. FORM INPUT STYLING
+   ====================================== */
+.form-input {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: var(--white);
+  font-size: 16px; /* Ensure font size is at least 16px to prevent zoom on mobile */
+  transition: all 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-input:focus {
+  outline: none;
+  background-color: rgba(30, 30, 30, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  color: var(--white) !important;
+}
+
+/* Style for filled inputs */
+.form-input:not(:placeholder-shown),
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus,
+.form-input:-webkit-autofill:active {
+  background-color: rgba(40, 40, 40, 0.8) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  -webkit-text-fill-color: var(--white) !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Specific handling for textarea */
+textarea.form-input:not(:placeholder-shown),
+textarea.form-input:-webkit-autofill,
+textarea.form-input:-webkit-autofill:hover,
+textarea.form-input:-webkit-autofill:focus,
+textarea.form-input:-webkit-autofill:active {
+  background-color: rgba(40, 40, 40, 0.8) !important;
+  -webkit-text-fill-color: var(--white) !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+}
+
+/* Remove audience-specific focus glows */
+[data-audience='providers'] .form-input:focus,
+[data-audience='investors'] .form-input:focus,
+[data-audience='tenant-reps'] .form-input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-error {
+  display: none;
+  color: var(--gradient-pink);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.form-error.visible {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Enhanced validation states */
+.form-input.error {
+  border-color: rgba(255, 60, 60, 0.4) !important;
+  background-color: rgba(255, 60, 60, 0.03) !important;
+}
+
+/* Success indicator styling - fixed absolute positioning */
+.success-indicator {
+  position: absolute;
+  right: 1rem;
+  top: calc(50% + 6px); /* Center precisely with the input */
+  color: var(--cyan); /* Default color for success indicators */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+  width: 16px;
+  height: 16px;
+}
+
+/* Ensure the icon remains centered */
+.success-indicator svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  margin: auto; /* Center the SVG within the container */
+}
+
+/* Honeypot field styling */
+.honeypot-field {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  width: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Screen reader only class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Form status messages */
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.form-status.visible {
+  opacity: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin-bottom: 1rem;
+}
+
+/* Audience-specific validation colors */
+[data-audience='providers'] .success-indicator {
+  color: #50c878;
+}
+
+[data-audience='investors'] .success-indicator {
+  color: var(--cyan);
+}
+
+[data-audience='tenant-reps'] .success-indicator {
+  color: #fb6b14;
+}
+
+/* Audience-specific validation colors - fixed to match their respective accent colors */
+[data-audience='realestate'] .success-indicator {
+  color: var(--cyan); /* Cyan for Real Estate section */
+}
+
+[data-audience='investors'] .success-indicator {
+  color: #50c878; /* Green for Investors section */
+}
+
+/* Legacy color - keeping for fallback */
+[data-audience='tenant-reps'] .success-indicator {
+  color: #fb6b14;
+}
+
+/* Fix for providers (old naming) - just in case it's still used in some places */
+[data-audience='providers'] .success-indicator {
+  color: #50c878; /* Green color */
+}
+
+/* Improved form error styling */
+.form-error {
+  display: none;
+  color: rgba(255, 80, 80, 0.9);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  transform: translateY(-5px);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.form-error.visible {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  animation: errorEntrance 0.3s ease forwards;
+}
+
+@keyframes errorEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* State dropdown styling to match form inputs */
+select.form-input {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 1rem) center;
+  padding-right: 2.5rem;
+}
+
+select.form-input::-ms-expand {
+  display: none;
+}
+
+/* Custom scrollbar for state dropdown */
+select.form-input::-webkit-scrollbar {
+  width: 0.75rem; /* 4px */
+}
+
+select.form-input::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+select.form-input::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 1.25rem; /* 20px */
+}
+
+/* Ensure dropdown options have appropriate styling */
+select.form-input option {
+  background-color: rgb(30, 30, 30);
+  color: var(--white);
+}
+
+/* ======================================
+   9. FORM SUBMISSION ELEMENTS
+   ====================================== */
+/* Submit wrapper */
+.form-submit-wrapper {
+  text-align: right;
+  margin-top: 0;
+  margin-bottom: 3rem;
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Base submit button */
+.form-submit {
+  border: none;
+  color: var(--white);
+  padding: 0.8rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: pointer;
+  width: auto;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  visibility: visible;
+  opacity: 1;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 100px;
+  max-width: 160px;
+}
+
+/* Audience-specific submit buttons - updated to match tagline colors */
+.providers-submit {
+  background-color: rgba(80, 200, 120, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(80, 200, 120, 0.1) !important;
+  color: #50c878 !important;
+  border: 1px solid rgba(80, 200, 120, 0.3) !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.investors-submit {
+  background-color: rgba(17, 196, 212, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(17, 196, 212, 0.1) !important;
+  color: var(--cyan) !important;
+  border: 1px solid rgba(17, 196, 212, 0.3) !important;
+}
+
+.tenant-reps-submit {
+  background-color: rgba(251, 107, 20, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(251, 107, 20, 0.1) !important;
+  color: #fb6b14 !important;
+  border: 1px solid rgba(251, 107, 20, 0.3) !important;
+}
+
+/* Hover effects for submit buttons */
+.providers-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(80, 200, 120, 0.2) !important;
+  background-color: rgba(80, 200, 120, 0.15) !important;
+}
+
+.investors-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(17, 196, 212, 0.2) !important;
+  background-color: rgba(17, 196, 212, 0.15) !important;
+}
+
+.tenant-reps-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(251, 107, 20, 0.2) !important;
+  background-color: rgba(251, 107, 20, 0.15) !important;
+}
+
+/* Ensure buttons are visible within active tabs */
+.audience-specific.active .form-submit {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+}
+
+/* ======================================
+   10. ALTERNATIVE CONTACT METHODS
+   ====================================== */
+.alt-contact {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.alt-contact-title {
+  font-size: 0.9rem;
+  color: var(--light-gray);
+  margin: 0 1rem 1rem 0;
+}
+
+.alt-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.alt-method {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  padding: 0.75rem 1.25rem;
+  color: var(--white);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.alt-method:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.alt-method i {
+  margin-right: 0.5rem;
+}
+
+/* Audience-specific alternative method button icons */
+[data-audience='providers'] .alt-method i {
+  color: #50c878;
+}
+
+[data-audience='investors'] .alt-method i {
+  color: var(--cyan);
+}
+
+[data-audience='tenant-reps'] .alt-method i {
+  color: #fb6b14;
+}
+
+/* Audience-specific alternative method button icons - updated colors */
+[data-audience='realestate'] .alt-method i {
+  color: rgba(17, 196, 212, 0.8); /* Semi-transparent cyan for Real Estate */
+}
+
+[data-audience='investors'] .alt-method i {
+  color: rgba(80, 200, 120, 0.8); /* Semi-transparent green for Investors */
+}
+
+/* Legacy color - keeping for fallback */
+[data-audience='tenant-reps'] .alt-method i {
+  color: rgba(251, 107, 20, 0.8); /* Semi-transparent orange */
+}
+
+/* Adding audience-specific hover effects for alternative methods */
+[data-audience='realestate'] .alt-method:hover {
+  background-color: rgba(17, 196, 212, 0.1);
+  box-shadow: 0 4px 12px rgba(17, 196, 212, 0.1);
+}
+
+[data-audience='investors'] .alt-method:hover {
+  background-color: rgba(80, 200, 120, 0.1);
+  box-shadow: 0 4px 12px rgba(80, 200, 120, 0.1);
+}
+
+[data-audience='tenant-reps'] .alt-method:hover {
+  background-color: rgba(251, 107, 20, 0.1);
+  box-shadow: 0 4px 12px rgba(251, 107, 20, 0.1);
+}
+
+.privacy-notice {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--light-gray);
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* ======================================
+   11. THANK YOU MESSAGE & SUCCESS STATES
+   ====================================== */
+.thank-you-message {
+  display: none;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.thank-you-message.visible {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+.thank-you-icon {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+/* Audience-specific success colors */
+[data-audience='providers'] .thank-you-icon {
+  color: #50c878;
+}
+
+[data-audience='investors'] .thank-you-icon {
+  color: var(--cyan);
+}
+
+[data-audience='tenant-reps'] .thank-you-icon {
+  color: #fb6b14;
+}
+
+/* Audience-specific success colors for the thank you checkmark */
+[data-audience='realestate'] .thank-you-icon {
+  color: var(--cyan); /* Cyan for Real Estate section */
+}
+
+[data-audience='investors'] .thank-you-icon {
+  color: #50c878; /* Green for Investors section */
+}
+
+/* Legacy color - keeping for fallback */
+[data-audience='tenant-reps'] .thank-you-icon {
+  color: #fb6b14;
+}
+
+/* Fix for providers (old naming) - just in case it's still used in some places */
+[data-audience='providers'] .thank-you-icon {
+  color: #50c878; /* Green color */
+}
+
+.thank-you-title {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.thank-you-text {
+  color: var(--light-gray);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ======================================
+   12. CALENDAR WIDGET
+   ====================================== */
+.calendly-container {
+  display: none;
+  height: 650px;
+  margin-top: 2rem;
+}
+
+.calendly-container.visible {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ======================================
+   13. UTILITY ANIMATIONS
+   ====================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ======================================
+   14. RESPONSIVE DESIGN
+   ====================================== */
+@media (max-width: 1200px) {
+  .contact-title {
+    font-size: 3.5rem;
+  }
+
+  .audience-heading {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .contact-section {
+    padding: 6rem 0;
+  }
+
+  .contact-title {
+    font-size: 4rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid-full {
+    grid-column: span 1;
+  }
+
+  .form-panel {
+    padding: 2rem;
+  }
+
+  .audience-tab {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-title {
+    font-size: 4rem;
+  }
+
+  .contact-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .audience-tabs-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .audience-tab {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem !important;
+  }
+
+  .form-panel {
+    padding: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .audience-heading {
+    font-size: 2rem;
+  }
+
+  .alt-contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alt-methods {
+    width: 100%;
+  }
+
+  .calendly-container {
+    height: 580px;
+  }
+
+  .form-submit {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.95rem;
+    width: auto;
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-section {
+    padding: 4rem 0;
+  }
+
+  .contact-container {
+    padding: 0 1rem;
+  }
+
+  .contact-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-title {
+    font-size: 4rem;
+  }
+
+  .audience-tab {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .form-label {
+    font-size: 14px; /* Can be smaller as it doesn't trigger zoom */
+  }
+
+  .form-input {
+    font-size: 16px; /* Keep at 16px minimum */
+  }
+
+  /* Fix for placeholder text which can also trigger zoom */
+  .form-input::placeholder {
+    font-size: 16px;
+  }
+}
+
+/* ======================================
+   iOS PERFORMANCE OPTIMIZATIONS
+   ====================================== */
+
+@supports (-webkit-overflow-scrolling: touch) {
+  /* iOS-specific optimizations */
+  .form-input,
+  .form-submit,
+  .audience-tab {
+    /* Remove tap highlight effect on iOS */
+    -webkit-tap-highlight-color: transparent;
+    font-size: 16px; /* Ensure font size is at least 16px on iOS devices */
+  }
+
+  /* Improve scrolling on iOS */
+  .form-panel {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent zoom on form focus for iOS devices */
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea,
+  select {
+    font-size: 16px !important; /* Safari on iOS won't zoom if font-size is at least 16px */
+  }
+
+  /* Sharpen text rendering on iOS */
+  .contact-title,
+  .audience-heading {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Prevent text size adjustment during orientation changes */
+  .form-label,
+  .form-input::placeholder {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+}

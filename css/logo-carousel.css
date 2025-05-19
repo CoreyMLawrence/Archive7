@@ -1,0 +1,151 @@
+.logo-carousel {
+  margin-left: -1rem !important;
+}
+
+/* Logo Carousel Section */
+.logo-carousel-section {
+  position: relative;
+  padding: 6rem 0;
+  background-color: var(--rich-black);
+  overflow: hidden;
+}
+
+.logo-carousel-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.logo-carousel-container .section-title {
+  text-align: left; /* Changed from center to left */
+  color: var(--white);
+  margin-bottom: 4rem;
+  padding-left: calc((100% - 75vw) / 2); /* Match other section titles */
+  margin-left: 0;
+}
+
+/* Logo Row Styling */
+.logo-row {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  overflow: hidden;
+  padding: 1.5rem auto 1.5rem auto; /* Increased bottom margin from 4rem to 6rem */
+}
+
+.logo-row:last-child {
+  margin-bottom: 0; /* Keep last row without bottom margin */
+}
+
+/* Offset the second row */
+.logo-row:nth-child(2) {
+  transform: none; /* Removed the horizontal shift */
+}
+
+/* Logo Card Styling */
+.logo-card {
+  flex: 0 0 auto;
+  width: 8rem; /* ~1.5 inches on desktop */
+  height: 5rem; /* ~1 inch on desktop */
+  background-color: rgba(47, 47, 47, 0.7); /* Dark charcoal */
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Logo SVG/Image Styling */
+.logo-card img,
+.logo-card svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  fill: var(--white);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+  object-fit: contain;
+}
+
+.logo-card:hover img,
+.logo-card:hover svg {
+  opacity: 1;
+}
+
+/* Animation Keyframes - Fixed */
+@keyframes scrollRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1rem));
+  }
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1rem));
+  }
+}
+
+/* Apply animations to rows */
+.logo-row.scroll-right .logo-scroll-wrapper {
+  display: flex;
+  gap: 2rem;
+  animation: scrollRight 120s linear infinite; /* Slow down from 60s */
+  width: fit-content;
+}
+
+.logo-row.scroll-left .logo-scroll-wrapper {
+  display: flex;
+  gap: 2rem;
+  animation: scrollLeft 120s linear reverse infinite; /* Slow down from 60s */
+  width: fit-content;
+}
+
+/* Wrapper for doubling the logos for infinite scroll */
+.logo-scroll-wrapper {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .logo-carousel-section {
+    padding: 4rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-carousel-section {
+    padding: 3rem 0;
+  }
+
+  .logo-card {
+    width: 7rem;
+    height: 4.5rem;
+  }
+
+  .logo-row {
+    margin-bottom: 5rem; /* Slightly less space on mobile but still substantial */
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-carousel-section {
+    padding: 2rem 0;
+  }
+
+  .logo-card {
+    width: 6rem;
+    height: 4rem;
+  }
+}

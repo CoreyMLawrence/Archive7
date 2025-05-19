@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ashton Gray - Property Portfolio Map" />
+    <link rel="icon" href="../images/favicon.png" type="image/png" />
+    <title>Ashton Gray | Property Portfolio</title>
+
+    <!-- Site Styles -->
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/map.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  </head>
+  <body>
+    <main class="map-container">
+      <div class="map-header">
+        <h1>Property Portfolio</h1>
+        <p class="map-subheading">
+          Explore our medical retail developments across the United States
+        </p>
+      </div>
+
+      <!-- Map Wrapper -->
+      <div class="map-wrapper">
+        <div id="map"></div>
+        <!-- Layer Toggle Button -->
+        <div class="layer-switcher-control">
+          <div class="layer-toggle-button" data-current-mode="dark">
+            <div class="layer-thumbnail satellite-mode">
+              <span class="layer-label">Satellite</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <div class="legend-item">
+          <div class="legend-marker available"></div>
+          <span>Available</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-marker leased"></div>
+          <span>Leased</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-marker development"></div>
+          <span>In Development</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- Company Column -->
+          <div class="footer-column">
+            <div class="footer-logo">
+              <img
+                src="../images/AG-Horizontal-Logo-White.png"
+                alt="Ashton Gray Logo"
+              />
+            </div>
+            <p class="footer-tagline">Medical Retail Development Reimagined</p>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../#solution">Our Approach</a></li>
+              <li><a href="../#process">Your Journey</a></li>
+              <li><a href="../#properties">Featured Properties</a></li>
+              <li><a href="../#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services Column -->
+          <div class="footer-column">
+            <h4 class="footer-heading">Services</h4>
+            <ul class="footer-links">
+              <li><a href="#">Medical Office Space</a></li>
+              <li><a href="#">Retail Development</a></li>
+              <li><a href="#">Property Management</a></li>
+              <li><a href="#">Leasing Opportunities</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Column -->
+          <div class="footer-column">
+            <h4 class="footer-heading">Contact</h4>
+            <address class="footer-address">
+              600 N. Robinson Ave, Suite 1000<br />
+              Oklahoma City, OK 73102
+            </address>
+            <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
+
+            <div class="footer-social">
+              <a
+                href="https://www.facebook.com/Ashton-Gray-429080484298518/"
+                target="_blank"
+                aria-label="Facebook"
+                class="social-link"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/ashton-gray/"
+                target="_blank"
+                aria-label="LinkedIn"
+                class="social-link"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw"
+                target="_blank"
+                aria-label="YouTube"
+                class="social-link"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright">
+            &copy; <span id="current-year">2023</span> Ashton Gray Development.
+            All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="#">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/footer.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="../js/maps/map-animation.js"></script>
+    <script src="../js/map.js" type="module"></script>
+  </body>
+</html>

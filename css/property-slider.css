@@ -1,0 +1,851 @@
+/* Property Slider Section */
+.property-slider-section {
+  position: relative;
+  background-color: var(--dark-charcoal);
+  overflow: hidden;
+  will-change: opacity;
+  padding: 16rem 0;
+}
+
+/* Add floor effect that connects with the wall - more diffused */
+.property-slider-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  /* centered calculated based on 200vw*/
+  left: calc((100% - 150vw) / 2); /* Wider spread */
+  width: 150vw; /* Increased from 120vw for more spread */
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(17, 196, 212, 0.005) 10%,
+    /* More subtle start */ rgba(17, 196, 212, 0.015) 30%,
+    /* Reduced opacity */ rgba(17, 196, 212, 0.025) 60%,
+    /* Reduced opacity */ rgba(17, 196, 212, 0.04) 100% /* Reduced opacity */
+  );
+  transform-origin: bottom center;
+  transform: perspective(2000px) rotateX(60deg);
+  pointer-events: none;
+  z-index: 0;
+  /* Increased blur for more diffusion */
+  filter: blur(25px);
+  opacity: 0.8; /* Slightly reduced opacity */
+}
+
+.property-slider-container {
+  max-width: 1800px;
+  margin: 0;
+  padding: 0;
+}
+
+.property-slider-container .section-title {
+  text-align: left;
+  margin-bottom: 3rem;
+  color: var(--white);
+  padding-left: 5rem;
+  margin-left: 0;
+  -moz-user-select: -moz-none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Scrollbar styling - ultra subtle Apple-inspired design */
+.property-slider {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+
+  /* Remove previous "hiding" styles */
+  -ms-overflow-style: auto;
+}
+
+/* Webkit scrollbar styling (Chrome, Safari, Edge) */
+.property-slider::-webkit-scrollbar {
+  height: 2px; /* Ultra thin scrollbar */
+  background: transparent;
+}
+
+.property-slider::-webkit-scrollbar-track {
+  background: transparent; /* Completely invisible track */
+  margin: 0 20%; /* More centered */
+}
+
+.property-slider::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15); /* Lower opacity */
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+
+/* Very subtle hover effect */
+.property-slider::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.property-slider-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+  padding: 0 5rem; /* Increased from 450px to 1200px */
+  position: relative;
+}
+
+/* Add padding elements for the beginning and end of the slider */
+.property-slider-padding {
+  flex: 0 0 380px; /* Match the width of property-card */
+  height: 550px;
+  pointer-events: none;
+}
+
+.property-slider-track::after {
+  content: '';
+  display: block;
+  flex: 0 0 calc((100vw - 1200px) / 2); /* Adjusted to match new width */
+  min-width: calc((100vw - 1200px) / 2 - 1.5rem);
+  height: 1px;
+}
+
+/* Property cards - now all fully visible with stage effect */
+.property-card {
+  position: relative;
+  width: 380px; /* Reduced from 400px to create better spacing */
+  height: 550px;
+  flex-shrink: 0;
+  margin: auto 1.25rem; /* Reduced from 1.5rem to tighten spacing */
+  border-radius: 1rem;
+  overflow: hidden;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  opacity: 1; /* All cards fully visible */
+  transform: scale(1) translateZ(0); /* No scale reduction */
+  transition: none; /* Remove transition initially */
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35),
+    /* Increased blur, reduced opacity */ 0 0 40px rgba(0, 0, 0, 0.25),
+    /* Increased blur, reduced opacity */ 0 10px 30px rgba(17, 196, 212, 0.08); /* Increased blur, slight opacity increase for glow */
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform-style: preserve-3d; /* Enable 3D effects */
+  backface-visibility: hidden; /* Prevent rendering issues */
+  perspective: 1000px; /* Add perspective for 3D transformations */
+  will-change: transform, opacity, box-shadow;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s ease !important;
+}
+
+/* Remove active state styles */
+.property-card.active {
+  /* Remove the active class styling */
+}
+
+.property-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+.property-card:hover .property-image {
+  transform: none;
+}
+
+.property-card:hover .property-link {
+  color: var(--bright-blue);
+}
+
+.property-card:hover .property-link:after {
+  width: 0;
+}
+
+.property-card:hover .property-link svg {
+  transform: none;
+}
+
+/* Card elements */
+.property-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transition: none; /* Remove transition initially */
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.property-card:hover .property-image {
+  transform: none;
+}
+
+.property-card.active .property-image {
+  /* No transition here - managed by JS */
+}
+
+.property-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%; /* Reduced height */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.75) 15%,
+    rgba(0, 0, 0, 0.5) 90%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* Status badges - improved visual hierarchy */
+.property-status {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  color: var(--white);
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: pulseStatus 3s infinite alternate ease-in-out;
+}
+
+.property-card[data-status='available'] .property-status {
+  background-color: var(--teal);
+}
+
+.property-card[data-status='leased'] .property-status {
+  background-color: var(--gradient-orange);
+}
+
+.property-card[data-status='coming-soon'] .property-status {
+  background-color: var(--gradient-blue);
+}
+
+/* Property information - repositioned for vertical card */
+.property-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  color: var(--white);
+  z-index: 2;
+  will-change: transform, opacity;
+  transform: translateY(5px);
+}
+
+.property-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.property-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+  max-width: 85%; /* Improved readability */
+}
+
+/* Link button - enhanced visual appeal */
+.property-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--bright-blue);
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  white-space: nowrap;
+  will-change: transform;
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.property-link:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cyan);
+  transition: width 0.3s ease;
+}
+
+.property-link svg {
+  margin-left: 0.4rem;
+  transition: none; /* Remove transition initially */
+  will-change: transform;
+}
+
+.property-card:hover .property-link {
+  color: var(--bright-blue);
+}
+
+.property-card:hover .property-link:after {
+  width: 0;
+}
+
+.property-card:hover .property-link svg {
+  transform: none;
+}
+
+.property-link:hover {
+  color: var(--bright-blue) !important;
+  transform: translateX(5px);
+}
+
+.property-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Slider controls - adjust to proper size */
+.property-slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Increased from 0.75rem */
+  justify-content: flex-end;
+  z-index: 1000;
+  will-change: opacity;
+  pointer-events: auto;
+  opacity: 0;
+  position: fixed;
+  bottom: 3rem;
+  right: 12.5vw;
+}
+
+/* Add enhanced reflection to the card - more diffused */
+.property-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -70px;
+  width: 120%; /* Wider reflection */
+  height: 80px; /* Taller reflection */
+  background: radial-gradient(
+    ellipse at center,
+    rgba(17, 196, 212, 0.12) 0%,
+    transparent 85%
+  );
+  opacity: 0.15; /* Reduced from 0.25 */
+  filter: blur(15px); /* Increased blur */
+  transform: scaleY(0.15) translateX(-8%); /* Centered under card */
+  z-index: -1;
+}
+
+/* Clean frosted-glass CTA card with iOS-style design */
+.property-cta-card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced frosted glass effect */
+.property-cta-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  background-color: rgba(15, 15, 18, 0.2);
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+}
+
+/* Vibrant gradient background inspired by Apple Intelligence */
+.property-cta-gradient {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  filter: blur(35px);
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue) 0%,
+    var(--gradient-purple) 25%,
+    var(--gradient-pink) 60%,
+    var(--gradient-orange) 100%
+  );
+  opacity: 0.85;
+  animation: subtle-pulse 16s linear infinite;
+  z-index: 0;
+}
+
+@keyframes subtle-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05) rotate(180deg);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+/* Add subtle inner glow effect */
+.property-cta-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.15);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Enhanced content container */
+.property-cta-content {
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem 2.8rem;
+  text-align: center;
+  color: var(--white);
+  width: 100%;
+}
+
+/* Bolder, more impactful headline with improved gradient for all widths */
+.property-cta-headline {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    to right,
+    #ffffff 100%,
+    rgba(66, 133, 244, 0.4) 10%
+  );
+  background-size: 100% 100%; /* Standard size instead of 200% */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  width: fit-content; /* Contain gradient to text width */
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block; /* Ensure proper width calculation */
+}
+
+/* More concise, conversion-focused description */
+.property-cta-description {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin-bottom: 2.2rem;
+  opacity: 0.95;
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 400;
+}
+
+/* Enhanced CTA button with more prominence */
+.property-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 14px 26px;
+  background: #ffffff;
+  color: #111;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  border-radius: 100px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.property-cta-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  background: #f8f8f8;
+  color: #111;
+}
+
+.property-cta-button svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.property-cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+/* Enhanced floating elements with better animation */
+.floating-element {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.property-cta-card .element-1 {
+  width: 180px;
+  height: 180px;
+  top: -60px;
+  right: -40px;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.8) 0%,
+    rgba(17, 196, 212, 0.7) 100%
+  );
+  opacity: 0.8;
+  animation: float-1 15s infinite alternate ease-in-out;
+}
+
+.property-cta-card .element-2 {
+  width: 150px;
+  height: 150px;
+  bottom: -40px;
+  left: -30px;
+  background: linear-gradient(
+    135deg,
+    rgba(241, 147, 70, 0.8) 0%,
+    rgba(226, 64, 122, 0.7) 100%
+  );
+  opacity: 0.8;
+  animation: float-2 18s infinite alternate-reverse ease-in-out;
+}
+
+.property-cta-card .element-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 40%;
+  right: 5%;
+  background: linear-gradient(
+    135deg,
+    rgba(226, 64, 122, 0.7) 0%,
+    rgba(153, 51, 255, 0.6) 100%
+  );
+  opacity: 0.8;
+  animation: float-3 12s infinite alternate ease-in-out;
+}
+
+@keyframes float-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-15px, -20px) scale(1.1);
+  }
+}
+
+@keyframes float-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(15px, -15px) scale(1.05);
+  }
+}
+
+@keyframes float-3 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-10px, -15px) scale(1.1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .property-card {
+    width: 375px;
+    height: 560px;
+  }
+
+  .property-slider-padding {
+    flex: 0 0 375px;
+    height: 560px;
+  }
+
+  @keyframes floatCard {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  .property-cta-headline {
+    font-size: 2rem;
+  }
+  .property-cta-description {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .property-slider-section {
+    padding: 12rem 0;
+  }
+
+  .property-card {
+    width: 75vw; /* Much wider cards on mobile */
+    min-height: 80svh;
+    margin: auto 0.75rem; /* Reduced margin between cards */
+  }
+
+  .property-slider-padding {
+    flex: 0 0 80vw; /* Match card width at this breakpoint */
+    height: 520px;
+  }
+
+  .property-info {
+    padding: 1.5rem;
+  }
+
+  .property-title {
+    font-size: 1.8rem;
+  }
+
+  .property-slider-controls {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  @keyframes floatCard {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  .property-cta-description {
+    font-size: 1rem;
+  }
+  .property-cta-button {
+    padding: 10px 20px;
+  }
+  .property-cta-card .element-1 {
+    width: 120px;
+    height: 120px;
+  }
+  .property-cta-card .element-2 {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 576px) {
+  .property-slider-section {
+    padding: 10rem 0;
+  }
+
+  .property-card {
+    width: 85vw; /* Even wider on smallest screens */
+    height: 480px; /* Adjusted height for proportion */
+    margin: auto 0.5rem; /* Further reduced margin */
+  }
+
+  .property-slider-padding {
+    flex: 0 0 85vw; /* Match card width at this breakpoint */
+    height: 480px;
+  }
+
+  .property-info {
+    padding: 1.25rem;
+  }
+
+  .property-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .property-description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .property-status {
+    top: 1.25rem;
+    right: 1.25rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .property-slider-controls {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  @keyframes floatCard {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  .property-cta-content {
+    padding: 2rem 1.5rem;
+  }
+  .property-cta-headline {
+    background: linear-gradient(
+      to right,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.95) 100%,
+      rgba(66, 133, 244, 0.1) 75%
+    );
+    width: auto; /* Allow full width */
+    display: block; /* Full width on smallest screens */
+    font-size: 1.6rem;
+  }
+  .property-cta-description {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .property-cta-card .element-1 {
+    width: 80px;
+    height: 80px;
+  }
+  .property-cta-card .element-2 {
+    width: 70px;
+    height: 70px;
+  }
+  .property-cta-card .element-3 {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@keyframes pulseStatus {
+  0% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(17, 196, 212, 0.2);
+  }
+}
+
+/* Add animation class for initial state */
+.slider-visible .property-card {
+  transition: transform 0.4s, box-shadow 0.5s;
+}
+
+.slider-visible .property-image {
+  transition: transform 0.8s ease-out;
+}
+
+.slider-visible .property-link svg {
+  transition: transform 0.3s ease;
+}
+
+/* Re-enable transitions after animation completes */
+.slider-visible .property-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.slider-visible .property-image {
+  transition: transform 0.8s ease-out !important;
+}
+
+.slider-visible .property-link svg {
+  transition: transform 0.3s ease !important;
+}
+
+@media (hover: none) {
+  .property-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .property-link:hover {
+    transform: none;
+  }
+}
+
+/* Hover Effect Restoration */
+.property-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s ease !important;
+}
+.property-card:hover {
+  transform: translateY(-5px) scale(1.02) translateZ(0);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), 0 0 40px rgba(17, 196, 212, 0.15) !important;
+  z-index: 2;
+}
+
+.property-link {
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.property-link:hover {
+  color: var(--bright-blue) !important;
+  transform: translateX(8px);
+}
+.property-link:hover svg {
+  transform: translateX(4px) !important;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+/* Mobile Optimization Additions */
+@media (max-width: 768px) {
+  .property-card {
+    border-radius: 1rem !important;
+    overflow: visible !important;
+    transform: translateZ(0) scale(1) !important;
+    transition: none !important;
+  }
+  .property-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .property-slider-track {
+    padding: 0 2rem;
+  }
+  .property-slider-padding {
+    flex-basis: calc(85vw - 4rem) !important;
+  }
+}

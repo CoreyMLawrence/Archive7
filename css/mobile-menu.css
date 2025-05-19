@@ -1,0 +1,217 @@
+/**
+ * Mobile Menu Styles
+ * 
+ * Styles for the mobile navigation menu that appears on smaller screens.
+ * Works in conjunction with mobile-menu.js to handle interactions.
+ */
+
+/* Show/hide based on screen size */
+@media screen and (min-width: 1050px) {
+  #mobile-menu {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1049px) {
+  header:not(#mobile-menu) {
+    display: none;
+  }
+
+  #mobile-menu {
+    height: 60px; /* Increased from 60px to properly fit content */
+    background-color: rgba(0, 0, 0, 0.75); /* Match with closedBGC in JS */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 996; /* Match closedZIndex in JS */
+    transition: background-color 0.5s, height 0.5s; /* Match transitionDuration in JS */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    cursor: pointer; /* Make the entire menu feel clickable */
+    margin: 0;
+    padding: 0.5rem 0;
+  }
+}
+
+/* Mobile menu general styles */
+#mobile-menu nav {
+  overflow: hidden;
+  flex-direction: column;
+  height: 100%;
+  padding: 0; /* Match with existing header padding */
+  position: relative; /* Add this to establish positioning context */
+}
+
+#menu-visible {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 40px; /* Fixed height that matches closedHeight */
+  position: absolute; /* Fix it in place */
+  top: 0;
+  left: 0;
+  padding: 0 5%; /* Match parent padding */
+  z-index: 2; /* Keep above other content */
+}
+
+#mobile-menu .logo {
+  pointer-events: none; /* Prevent logo from capturing clicks separately */
+}
+
+#mobile-menu .logo img {
+  height: 1.25rem; /* Slightly increased for better visibility */
+}
+
+#menu-hidden {
+  display: none;
+  position: absolute; /* Position it below the fixed top bar */
+  top: calc(40px + 1rem); /* Match the closed height */
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  opacity: 0; /* Start hidden */
+  transition: opacity 0.3s ease; /* Smooth fade effect */
+  max-height: calc(100vh - 80px); /* Allow for tall content */
+  overflow-y: auto; /* Enable scrolling if needed */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+#menu-hidden ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px; /* As in example code */
+  padding: 1.5rem 2em 2.25em; /* Adjusted padding */
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+#menu-hidden li {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 8px;
+  padding-top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Match example code separator style */
+  cursor: pointer; /* Indicate that the entire li is clickable */
+}
+
+#menu-hidden a {
+  color: var(--white);
+  font-family: var(--font-primary);
+  font-size: 1rem !important; /* Match example code */
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  width: fit-content; /* Only as wide as content plus padding */
+  display: inline-block; /* Allow for width: fit-content to work */
+  white-space: nowrap; /* Prevent text wrapping */
+  border-radius: 100px; /* Pill shape for hover effect */
+  transition: all 0.3s ease;
+}
+
+/* Apply hover effects when hovering over either the list item or the anchor */
+#menu-hidden a:hover,
+#menu-hidden li:hover > a {
+  color: var(--gradient-blue);
+  background: rgba(66, 133, 244, 0.15); /* Pill background on hover */
+}
+
+.full-width {
+  padding-right: 20px; /* Reasonable padding */
+  padding-left: 5px;
+  white-space: nowrap; /* Ensure no wrapping */
+  display: block;
+  width: calc(100% - 25px); /* Account for padding */
+}
+
+.menu-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center; /* Match example code */
+  width: 10em; /* Match example code */
+  gap: 5px; /* Match example code */
+}
+
+.menu-actions img {
+  padding-bottom: 4px; /* Match example code */
+}
+
+#menu-indicator-down {
+  width: 36px;
+  height: 36px;
+  opacity: 0.8;
+  cursor: pointer;
+  filter: invert(1); /* Make it white */
+  transition: opacity 0.5s; /* Match JS transitionDuration */
+  margin: 0;
+  padding: 5px;
+}
+
+.email-button-container {
+  width: 11rem; /* Match example code */
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 5; /* Ensure contact button remains clickable */
+}
+
+@media screen and (max-width: 768px) {
+  .email-button-container {
+    width: auto;
+  }
+}
+
+.cta-mobile {
+  background-color: var(--gradient-blue);
+  color: var(--white);
+  padding: 0.3rem 0.8rem; /* Match example code */
+  border-radius: 30px; /* Keep the same border radius */
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.3s;
+  font-size: 1rem; /* Match example code */
+  text-align: center;
+  white-space: nowrap; /* Ensure no wrapping */
+  min-width: 6rem;
+  display: inline-block; /* Better control over sizing */
+  cursor: pointer;
+  position: relative;
+  z-index: 5; /* Ensure contact button remains clickable */
+}
+
+.cta-mobile a {
+  white-space: nowrap !important; /* Redundant but for extra security */
+}
+
+.cta-mobile:hover {
+  background-color: var(--gradient-blue-hover);
+  color: var(--white);
+}
+
+/* Media queries for responsive menu adjustments */
+@media screen and (max-height: 600px) {
+  #menu-hidden ul {
+    gap: 4px; /* Reduce spacing on very small heights */
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #menu-hidden li {
+    padding-bottom: 4px;
+  }
+}
+
+@media screen and (min-height: 800px) {
+  #menu-hidden ul {
+    gap: 12px; /* Increase spacing on taller screens */
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+}
