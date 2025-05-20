@@ -76,8 +76,137 @@
       </noscript>
 
       <!-- Load GSAP scripts with defer attribute -->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+      <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"
+        defer
+      ></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+      <style>
+        /* Font loading optimization to prevent layout shifts */
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: local('Inter'),
+            url(https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2)
+              format('woff2');
+        }
+
+        @font-face {
+          font-family: 'Poppins';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: local('Poppins'),
+            url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
+              format('woff2');
+        }
+
+        body {
+          font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+            Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        button,
+        .logo,
+        nav {
+          font-family: Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+            Roboto, sans-serif;
+        }
+
+        /* Critical mobile menu styles to prevent layout shifts */
+        @media screen and (max-width: 1049px) {
+          header:not(#mobile-menu) {
+            display: none;
+          }
+        }
+
+        @media screen and (min-width: 1050px) {
+          #mobile-menu {
+            display: none;
+          }
+        }
+
+        #mobile-menu {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 60px;
+          z-index: 996;
+          background-color: rgba(0, 0, 0, 0.75);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        #mobile-menu .logo img {
+          height: 1.25rem;
+          width: 180px;
+        }
+
+        #menu-visible {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          height: 40px;
+          padding: 0 5%;
+        }
+
+        #menu-hidden {
+          display: none;
+        }
+
+        #menu-indicator-down {
+          width: 36px;
+          height: 36px;
+        }
+
+        .cta-mobile {
+          padding: 0.3rem 0.8rem;
+          border-radius: 30px;
+          min-width: 80px;
+        }
+      </style>
+      <script>
+        // Prevent mobile menu flash during load
+        (function () {
+          const isMobile = window.innerWidth < 1050;
+
+          // Set initial visibility based on screen width
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMenuVisibility);
+          } else {
+            initMenuVisibility();
+          }
+
+          function initMenuVisibility() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const regularHeader = document.querySelector(
+              'header:not(#mobile-menu)'
+            );
+
+            if (mobileMenu && regularHeader) {
+              if (isMobile) {
+                mobileMenu.style.display = 'block';
+                regularHeader.style.display = 'none';
+              } else {
+                mobileMenu.style.display = 'none';
+                regularHeader.style.display = 'block';
+              }
+            }
+          }
+        })();
+      </script>
     </head>
     <body>
       <!-- Hide the header -->
