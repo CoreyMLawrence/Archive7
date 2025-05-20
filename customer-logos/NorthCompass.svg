@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500">
+  <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill-rule: evenodd;
+      }
+
+      .st0, .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        filter: url(#drop-shadow-1);
+        opacity: .85;
+      }
+    </style>
+    <filter id="drop-shadow-1" x="130.42" y="40.52" width="244.22" height="418.12" filterUnits="userSpaceOnUse">
+      <feOffset dx="2.88" dy="2.88"/>
+      <feGaussianBlur result="blur" stdDeviation=".72"/>
+      <feFlood flood-color="#000" flood-opacity=".85"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g class="st2">
+    <path class="st0" d="M242.52,139.88l-111.58,302.87c-2.64,7.14,5.29,13.57,11.73,9.5l107.33-67.68,107.33,67.68c6.44,4.05,14.36-2.36,11.73-9.5l-111.58-302.87c-1.4-3.57-3.77-5.19-7.48-5.18-3.71,0-6.34,2.07-7.48,5.18ZM242.17,187.32v183.45l-88.02,55.5,88.02-238.94Z"/>
+    <path class="st1" d="M281.53,40.52v68.76h-13.07l-34.28-41.75v41.75h-15.72V40.52h13.16l34.19,41.75v-41.75h15.72Z"/>
+  </g>
+</svg>

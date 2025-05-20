@@ -713,13 +713,6 @@
   ); /* Start matches gradient-green-1 end */
 }
 
-/* at media mobile screen */
-@media (max-width: 380px) {
-  .oversized-metric {
-    font-size: 5.1rem !important;
-  }
-}
-
 .accordion-disclaimer {
   position: absolute;
   bottom: 20px;

@@ -1,2 +1,2 @@
-# website2.0
-2025 Ashton Gray website redesign
+# AshtonGray
+ Website Redesign for Ashton Gray

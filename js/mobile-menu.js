@@ -26,20 +26,6 @@ const MobileMenu = {
 
   state: {
     isOpen: false,
-    initialized: false,
-  },
-
-  // Initialize before page load to prevent flash of unstyled content
-  preInit() {
-    if (document.readyState === 'loading') {
-      // Initialize menu structure immediately to prevent layout shift
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenu && window.innerWidth <= 1050) {
-        mobileMenu.style.height = '60px';
-        mobileMenu.style.backgroundColor = '#000';
-        mobileMenu.style.visibility = 'visible';
-      }
-    }
   },
 
   init() {
@@ -52,15 +38,10 @@ const MobileMenu = {
 
     if (!this.elements.menu) return;
 
-    // Mark as initialized to prevent duplicate initialization
-    if (this.state.initialized) return;
-    this.state.initialized = true;
-
     // Set initial state
     this.elements.menu.style.height = this.config.closedHeight;
     this.elements.menu.style.zIndex = this.config.closedZIndex;
     this.elements.menu.style.backgroundColor = this.config.closedBGC;
-    this.elements.menu.style.visibility = 'visible'; // Make sure menu is visible after CSS loads
 
     // Setup GSAP animation timeline
     this.timeline = gsap.timeline({ paused: true });
@@ -217,9 +198,6 @@ const MobileMenu = {
     }
   },
 };
-
-// Initialize before page load to prevent flash of unstyled content
-MobileMenu.preInit();
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => MobileMenu.init());
