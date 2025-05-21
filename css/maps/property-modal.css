@@ -305,11 +305,12 @@
   padding-bottom: 1.5rem;
   padding-left: 0.5rem;
   flex: 1;
-  overflow-y: auto;
   padding-right: 0.5rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  max-height: 20rem;
+  overflow-y: scroll;
 }
 
 .property-description-list {
@@ -922,6 +923,12 @@
   }
 
   /* ---------- Description & features ---------- */
+
+  .property-description {
+    overflow: auto;
+    max-height: none !important;
+  }
+
   .property-description,
   .property-features {
     width: 100%;
