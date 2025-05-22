@@ -13,6 +13,7 @@ let fullscreenOverlay = null;
 let fullscreenContainer = null;
 let originalControls = null;
 let originalNav = null;
+let resizeTimeoutId = null;
 
 /**
  * Initialize the fullscreen carousel functionality
@@ -116,6 +117,9 @@ function setupFullscreenEvents() {
     { passive: true }
   );
 
+  // Listen for window resize events to adjust fullscreen dimensions
+  window.addEventListener('resize', handleFullscreenResize);
+
   // Listen for clicks on the overlay (to close when clicking outside)
   fullscreenOverlay?.addEventListener(
     'click',
@@ -160,6 +164,9 @@ function setupFullscreenEvents() {
 
   // Setup focus trap for accessibility
   setupFullscreenFocusTrap();
+
+  // Listen for window resize events
+  window.addEventListener('resize', handleFullscreenResize);
 }
 
 /**
@@ -257,12 +264,14 @@ function enterFullscreen() {
 
   // Play the animation
   fullscreenTimeline.play();
-
   // Update state
   isFullScreenActive = true;
 
   // Lock body scroll to prevent background content scrolling
   document.body.style.overflow = 'hidden';
+
+  // Initial resize check in case the window dimensions changed since page load
+  handleFullscreenResize();
 
   // Ensure focus moves to fullscreen close button for accessibility
   setTimeout(() => {
@@ -305,12 +314,17 @@ function exitFullscreen() {
 
   // Update button to show expand icon
   updateFullscreenButtonIcon(false);
-
   // Update state
   isFullScreenActive = false;
 
   // Restore body scroll
   document.body.style.overflow = '';
+
+  // Clear any pending resize timeout
+  if (resizeTimeoutId) {
+    clearTimeout(resizeTimeoutId);
+    resizeTimeoutId = null;
+  }
 
   // Restore focus to the original fullscreen button after animation completes
   setTimeout(() => {
@@ -406,8 +420,8 @@ function createFullscreenTimeline() {
   const nav = originalNav;
 
   if (!carousel || !overlay || !container) return;
-
   // Calculate how to center carousel in the viewport
+  // These values will be used for the initial animation and can be updated by the resize handler
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
   const targetWidth = Math.min(viewportWidth * 0.9, 1600);
@@ -828,6 +842,67 @@ function getActiveCarouselIndex() {
   }
 
   return 0;
+}
+
+/**
+ * Handle window resize events when the carousel is in fullscreen mode
+ * This ensures the carousel dimensions are updated properly when the browser window is resized
+ */
+function handleFullscreenResize() {
+  // Only process if fullscreen is active
+  if (!isFullScreenActive || !carouselElement || !fullscreenContainer) return;
+
+  // Debounce the resize event to avoid excessive calculations
+  if (resizeTimeoutId) {
+    clearTimeout(resizeTimeoutId);
+  }
+  resizeTimeoutId = setTimeout(() => {
+    // Calculate new dimensions based on current viewport
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const newWidth = Math.min(viewportWidth * 0.9, 1600);
+    const newHeight = viewportHeight * 0.9;
+
+    // Store the current active index before resize
+    const activeIndex = parseInt(carouselElement.dataset.activeIndex || 0, 10);
+
+    // Update the fullscreen container dimensions
+    gsap.to(fullscreenContainer, {
+      width: newWidth,
+      height: newHeight,
+      duration: 0.3,
+      ease: 'power2.out',
+      onUpdate: function () {
+        // Continuously update scroll position during resize to keep active slide in view
+        if (carouselElement) {
+          carouselElement.scrollLeft =
+            carouselElement.offsetWidth * activeIndex;
+        }
+      },
+      onComplete: function () {
+        // After resizing, ensure the carousel is correctly positioned one final time
+        if (carouselElement) {
+          // Force a small delay to ensure all DOM measurements are finalized
+          setTimeout(() => {
+            carouselElement.scrollLeft =
+              carouselElement.offsetWidth * activeIndex;
+
+            // Update dots if available
+            if (window.propertyCarouselModule) {
+              window.propertyCarouselModule.updateActiveCarouselDot(
+                activeIndex
+              );
+              window.propertyCarouselModule.updateCarouselDotsProgress(
+                activeIndex
+              );
+            }
+          }, 50);
+        }
+      },
+    });
+
+    resizeTimeoutId = null;
+  }, 100); // 100ms debounce delay
 }
 
 // Patch the event listener to stop propagation if fullscreen is open

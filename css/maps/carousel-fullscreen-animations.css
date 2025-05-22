@@ -30,8 +30,10 @@
 /* When in fullscreen overlay, ensure proper centering and scaling behavior */
 .carousel-fullscreen-container .carousel-container {
   transform-origin: center center !important;
-  transition: border-radius 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform, border-radius;
+  transition: border-radius 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+              width 0.3s ease-out,
+              height 0.3s ease-out;
+  will-change: transform, border-radius, width, height;
   overflow-x: scroll !important; /* Ensure horizontal scrolling always works */
   scroll-snap-type: x mandatory !important; /* Maintain snap behavior */
   scrollbar-width: none !important; /* Hide scrollbar in Firefox */
