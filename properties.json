@@ -601,21 +601,6 @@
       "description": "• Strong visibility medical center fronting Washington Blvd. in North Bartlesville\n• Newly completed property with high end finishes ready for turn key delivery"
     },
     {
-      "id": "ag-elm-elgin",
-      "name": "AG Elm and Elgin",
-      "address": "701 W Elgin St, Broken Arrow, OK 74012",
-      "lat": "36.0602",
-      "lng": "-95.7958",
-      "type": "Medtail Space",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "7,000 SF",
-      "available_space": "1,000-1,800 SF",
-      "co_tenants": "Medical User",
-      "description": "• MOB Space fronting Elm St.\n• Quick access to Hwy 51"
-    },
-    {
       "id": "ag-the-half",
       "name": "AG The Half",
       "address": "101 NE 82nd St., OKC, OK 73114",

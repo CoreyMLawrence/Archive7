@@ -5,36 +5,229 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ashton Gray Privacy Policy - Learn how we collect, use, and protect your information."
+      content="Privacy Policy - Ashton Gray - Medical Retail Development. Information on how we collect, use, and protect your data."
     />
-    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="../images/favicon.png" type="image/png" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Privacy Policy - Ashton Gray Development</title>
+
+    <title>Privacy Policy | Ashton Gray</title>
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="../css/styles.css" as="style" />
+    <link rel="preload" href="../css/header.css" as="style" />
+    <link rel="preload" href="../css/footer.css" as="style" />
+
+    <!-- Critical CSS that blocks rendering -->
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="stylesheet" href="../css/header.css" />
     <link rel="stylesheet" href="../css/footer.css" />
-    <link rel="stylesheet" href="../css/mobile-menu.css" />
-    <link rel="stylesheet" href="privacy.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Non-critical CSS loaded asynchronously -->
+    <link
+      rel="stylesheet"
+      href="../css/mobile-menu.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <!-- Defer JavaScript -->
+    <script defer src="../js/header.js"></script>
+    <script defer src="../js/mobile-menu.js"></script>
+
+    <!-- Load GSAP scripts with defer attribute -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"
+      defer
+    ></script>
+
+    <!-- Load Google Fonts asynchronously -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Load Font Awesome asynchronously -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      />
+    </noscript>
+
+    <style>
+      /* Font loading optimization to prevent layout shifts */
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: local('Poppins'),
+          url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
+            format('woff2');
+      }
+
+      /* Critical mobile menu styles to prevent layout shifts */
+      @media screen and (max-width: 1049px) {
+        header:not(#mobile-menu) {
+          display: none;
+        }
+      }
+
+      @media screen and (min-width: 1050px) {
+        #mobile-menu {
+          display: none;
+        }
+      }
+
+      #mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        z-index: 996;
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      #mobile-menu .logo img {
+        height: 1.25rem;
+        width: 180px;
+      }
+
+      /* Legal page specific styles */
+      .legal-content-section {
+        padding: 120px 5% 80px;
+        max-width: 1200px;
+        margin: 0 auto;
+        min-height: 70vh;
+      }
+
+      .legal-content {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .legal-content h1 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        margin-bottom: 2rem;
+        font-size: 3rem;
+      }
+
+      .legal-content h2 {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.75rem;
+      }
+
+      .legal-content p {
+        margin-bottom: 20px;
+      }
+
+      .legal-content ul,
+      .legal-content ol {
+        margin-bottom: 20px;
+        padding-left: 25px;
+      }
+
+      .legal-content .toc {
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .legal-content .toc-item {
+        margin-bottom: 0.5rem;
+      }
+
+      .legal-content .toc-item a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .legal-content .toc-item a:hover {
+        color: var(--accent-color-hover);
+        text-decoration: underline;
+      }
+
+      .legal-content .last-updated {
+        display: inline-block;
+        font-style: italic;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .legal-content section {
+        margin-bottom: 3rem;
+      }
+
+      /* Ensure proper spacing on mobile devices */
+      @media (max-width: 768px) {
+        .legal-content-section {
+          padding: 100px 5% 60px;
+        }
+
+        .legal-content h1 {
+          font-size: 2rem;
+        }
+
+        .legal-content h2 {
+          font-size: 1.5rem;
+        }
+
+        .legal-content .toc {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- Header -->
-    <header>
+    <!-- Main header -->
+    <header
+      style="
+        background-color: black;
+        height: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      "
+    >
       <div class="container">
         <div class="logo">
           <a href="/"
@@ -45,11 +238,11 @@
         </div>
         <nav>
           <ul>
-            <li><a href="/#solution">OUR APPROACH</a></li>
-            <li><a href="/#partners">OUR PARTNERS</a></li>
-            <li><a href="/#services">SERVICES</a></li>
-            <li><a href="/#properties">PROPERTIES</a></li>
-            <li><a href="/#contact" class="btn-contact">CONTACT US</a></li>
+            <li><a href="../#solution">OUR APPROACH</a></li>
+            <li><a href="../#partners">OUR PARTNERS</a></li>
+            <li><a href="../#services">SERVICES</a></li>
+            <li><a href="../#properties">PROPERTIES</a></li>
+            <li><a href="../#contact" class="btn-contact">CONTACT US</a></li>
           </ul>
         </nav>
       </div>
@@ -60,7 +253,6 @@
       <nav>
         <div id="menu-visible">
           <div class="logo">
-            <!-- Logo is no longer a link -->
             <img
               src="../images/AG-Horizontal-Logo-White.png"
               alt="Ashton Gray Logo"
@@ -73,32 +265,54 @@
               alt="Menu Toggle"
             />
             <div class="email-button-container">
-              <a href="/#contact" class="cta-mobile">CONTACT</a>
+              <a href="../#contact" class="cta-mobile">CONTACT</a>
             </div>
           </div>
         </div>
         <div id="menu-hidden">
           <ul>
-            <!-- Added Home link at the top -->
-            <li><a class="full-width" href="/">HOME</a></li>
-            <li><a class="full-width" href="/#solution">OUR APPROACH</a></li>
-            <li><a class="full-width" href="/#partners">OUR PARTNERS</a></li>
-            <li><a class="full-width" href="/#services">SERVICES</a></li>
-            <li><a class="full-width" href="/#properties">PROPERTIES</a></li>
-            <li><a class="full-width" href="/#contact">CONTACT US</a></li>
+            <li><a class="full-width" href="../">HOME</a></li>
+            <li><a class="full-width" href="../#solution">OUR APPROACH</a></li>
+            <li><a class="full-width" href="../#partners">OUR PARTNERS</a></li>
+            <li><a class="full-width" href="../#services">SERVICES</a></li>
+            <li><a class="full-width" href="../#properties">PROPERTIES</a></li>
+            <li><a class="full-width" href="../#contact">CONTACT US</a></li>
           </ul>
         </div>
       </nav>
     </header>
-
     <!-- Main Content -->
-    <main class="privacy-main">
-      <div class="container">
-        <div class="privacy-content">
-          <h1 class="privacy-title">Privacy Policy</h1>
+    <main>
+      <div class="legal-content-section">
+        <div class="legal-content">
+          <h1>Privacy Policy</h1>
+          <p class="last-updated">Last updated: May 15, 2023</p>
 
-          <section class="privacy-section">
-            <h2 class="privacy-heading">Who We Are</h2>
+          <!-- Table of Contents -->
+          <div class="toc">
+            <div class="toc-item"><a href="#who-we-are">Who We Are</a></div>
+            <div class="toc-item">
+              <a href="#collection">Collection of Personal Data</a>
+            </div>
+            <div class="toc-item">
+              <a href="#processing">Processing of Personal Data</a>
+            </div>
+            <div class="toc-item"><a href="#data-storage">Data Storage</a></div>
+            <div class="toc-item">
+              <a href="#sharing">Sharing of Personal Data</a>
+            </div>
+            <div class="toc-item"><a href="#your-rights">Your Rights</a></div>
+            <div class="toc-item"><a href="#cookies">Cookie Policy</a></div>
+            <div class="toc-item">
+              <a href="#children">Children Under the Age of 16</a>
+            </div>
+            <div class="toc-item">
+              <a href="#changes">Changes to Our Privacy Policy</a>
+            </div>
+            <div class="toc-item"><a href="#contact-us">Contact Us</a></div>
+          </div>
+          <section id="who-we-are">
+            <h2>Who We Are</h2>
             <p>
               Ashton Gray LLC respects your privacy and is committed to
               protecting the Personal Data that you share with us on our
@@ -131,9 +345,8 @@
               please check this notice periodically for updates.
             </p>
           </section>
-
-          <section class="privacy-section">
-            <h2 class="privacy-heading">Collection of Personal Data</h2>
+          <section id="collection">
+            <h2>Collection of Personal Data</h2>
             <p>
               "Personal Data" means any information relating to an identified or
               identifiable natural person; an identifiable natural person is one
@@ -147,7 +360,7 @@
             <p>
               Ashton Gray LLC will only collect contact and other Personal Data:
             </p>
-            <ul class="privacy-list">
+            <ul>
               <li>when voluntarily submitted by you;</li>
               <li>
                 automatically as you navigate through the Website, such as your
@@ -159,12 +372,11 @@
                 from third parties, you have authorized to share it with us.
               </li>
             </ul>
-
-            <h3 class="privacy-subheading">Information You Provide to Us</h3>
+            <h3>Information You Provide to Us</h3>
             <p>
               The information we collect on or through the Website may include:
             </p>
-            <ul class="privacy-list">
+            <ul>
               <li>
                 the information you provide by filling in forms or making other
                 affirmative choices on the Website, including the information
@@ -175,8 +387,7 @@
                 details of transactions you carry out through the Website.
               </li>
             </ul>
-
-            <h3 class="privacy-subheading">
+            <h3>
               Information We Collect Through Automatic Data Collection
               Technologies (Cookies Policy)
             </h3>
@@ -186,7 +397,7 @@
               information about your equipment, browsing actions, and patterns,
               including:
             </p>
-            <ul class="privacy-list">
+            <ul>
               <li>
                 details of your visits to the Website, such as traffic data,
                 logs, navigation data, and other communication data and the
@@ -204,7 +415,7 @@
               associate it with personal information we collect in other ways or
               receive from third parties. This information helps us to:
             </p>
-            <ul class="privacy-list">
+            <ul>
               <li>understand our user base and usage patterns;</li>
               <li>
                 store information about your preferences, allowing us to
@@ -716,20 +927,18 @@
                 alt="Ashton Gray Logo"
               />
             </div>
-            <p class="footer-tagline">
-              The #1 fastest growing medtail developer in the United States.
-            </p>
+            <p class="footer-tagline">Medical Retail Development Reimagined</p>
           </div>
 
           <!-- Quick Links Column -->
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Quick Links</h4>
             <ul class="footer-links">
-              <li><a href="/#solution">Our Approach</a></li>
-              <li><a href="/#services">Services</a></li>
-              <li><a href="/#properties">Properties</a></li>
-              <li><a href="/#partners">Our Partners</a></li>
-              <li><a href="/#contact">Contact Us</a></li>
+              <li><a href="../">Home</a></li>
+              <li><a href="../#solution">Our Approach</a></li>
+              <li><a href="../#partners">Our Partners</a></li>
+              <li><a href="../#properties">Properties</a></li>
+              <li><a href="../#contact">Contact</a></li>
             </ul>
           </div>
 
@@ -737,21 +946,25 @@
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Services</h4>
             <ul class="footer-links">
-              <li><a href="/#service-leasing">Leasing</a></li>
-              <li><a href="/#service-development">Development</a></li>
-              <li><a href="/#service-construction">Construction</a></li>
-              <li><a href="/#service-site-selection">Site Selection</a></li>
-              <li><a href="/#service-asset-management">Asset Management</a></li>
+              <li><a href="../#services">Development</a></li>
+              <li><a href="../#services">Construction</a></li>
+              <li><a href="../#services">Site Selection</a></li>
+              <li><a href="../#services">Property Management</a></li>
+              <li><a href="../#services">Asset Management</a></li>
             </ul>
           </div>
 
           <!-- Contact Column -->
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Contact</h4>
-            <address class="footer-address">
-              600 N. Robinson Ave, Suite 1000<br />
-              Oklahoma City, OK 73102
-            </address>
+            <div class="footer-locations">
+              <address class="footer-address">
+                <div class="address-line">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>12360 Market Drive<br />Oklahoma City, OK 73114</span>
+                </div>
+              </address>
+            </div>
             <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
 
             <div class="footer-social">
@@ -797,13 +1010,37 @@
             rights reserved.
           </p>
           <div class="footer-legal">
-            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="./">Privacy Policy</a>
             <span class="separator">|</span>
-            <a href="#">Terms of Use</a>
+            <a href="../terms-of-use/" target="_blank">Terms of Use</a>
           </div>
         </div>
       </div>
     </footer>
+
+    <script src="../js/footer.js" defer></script>
+    <script>
+      // Handle anchor links to prevent hash in URL
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 100, // Adjust for fixed header
+                behavior: 'smooth',
+              });
+            }
+          });
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent =
+          new Date().getFullYear();
+      });
+    </script>
 
     <!-- Scripts -->
     <script src="../js/header.js"></script>
