@@ -139,7 +139,9 @@
 
 /* Styling for when in fullscreen mode */
 .carousel-container.fullscreen-active {
-  will-change: transform, opacity;
+  will-change: transform, opacity, border-radius;
+  transform-origin: center center !important;
+  overflow: hidden !important;
 }
 
 /* Adjustments for fullscreen controls */
