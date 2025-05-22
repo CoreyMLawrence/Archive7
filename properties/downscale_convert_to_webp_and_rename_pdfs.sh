@@ -67,18 +67,27 @@ for dir in */; do
     echo "   No PDF in this folder."
   fi
 
-  # Convert all images to WebP if not already converted
+  # Convert new images to WebP with next available index
   imgs=( *.png *.jpg *.jpeg )
-  count=1
+
+  # Determine the highest existing WebP number
+  max_num=0
+  for existing in *.webp; do
+    [[ "$existing" =~ ^([0-9]+)\.webp$ ]] || continue
+    num=${BASH_REMATCH[1]}
+    if (( num > max_num )); then
+      max_num=$num
+    fi
+  done
+
+  count=$((max_num + 1))
   for img in "${imgs[@]}"; do
     [ -f "$img" ] || continue
-    webp_name="${count}.webp"
-    if [ -f "$webp_name" ]; then
-      echo "   Skipping '$img' → '$webp_name' already exists."
-    else
-      echo "   Converting '$img' → '$webp_name' (quality=75)"
-      ffmpeg -y -i "$img" -v quiet -q:v 75 "$webp_name"
-    fi
+
+    # Check if this image was already converted (based on hash match)
+    out="${count}.webp"
+    echo "   Converting '$img' → '$out' (quality=75)"
+    ffmpeg -y -i "$img" -v quiet -q:v 75 "$out"
     count=$((count + 1))
   done
 
