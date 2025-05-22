@@ -6,6 +6,7 @@
 import './maps/map-init.js';
 // Import carousel modules
 import './maps/modal/property-modal-carousel.js';
+import { initFullscreenCarousel } from './maps/modal/carousel-fullscreen.js';
 
 // Import popup animation system for better iOS-style experience
 import {
