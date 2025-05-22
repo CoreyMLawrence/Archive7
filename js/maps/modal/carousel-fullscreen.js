@@ -14,11 +14,16 @@ let fullscreenContainer = null;
 let originalControls = null;
 let originalNav = null;
 let resizeTimeoutId = null;
+let isInitialized = false;
+let isTransitioning = false;
 
 /**
  * Initialize the fullscreen carousel functionality
  */
 export function initFullscreenCarousel() {
+  // Only initialize once
+  if (isInitialized) return;
+  
   // Create overlay for fullscreen mode if it doesn't exist
   if (!document.querySelector('.carousel-fullscreen-overlay')) {
     createFullscreenOverlay();
@@ -29,6 +34,13 @@ export function initFullscreenCarousel() {
 
   // Setup event listeners
   setupFullscreenEvents();
+  
+  // Mark as initialized
+  isInitialized = true;
+  
+  // Ensure the fullscreen container and overlay references are set
+  fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
+  fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
 }
 
 /**
@@ -72,6 +84,13 @@ function addFullscreenButton() {
       fullscreenButton.setAttribute('aria-label', 'Toggle fullscreen');
       fullscreenButton.setAttribute('title', 'View in fullscreen');
       fullscreenButton.setAttribute('type', 'button');
+      
+      // Add direct click handler instead of relying only on event delegation
+      fullscreenButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFullscreen();
+      });
 
       // SVG for expand icon
       fullscreenButton.innerHTML = `
@@ -106,31 +125,36 @@ function addFullscreenButton() {
  * Set up event listeners for fullscreen functionality
  */
 function setupFullscreenEvents() {
-  // Listen for fullscreen toggle button click
+  // Keep the direct button listeners added in addFullscreenButton
+  // but also add this delegated listener for buttons added dynamically
   document.addEventListener(
     'click',
     (e) => {
       if (e.target.closest('.fullscreen-toggle')) {
+        e.preventDefault();
+        e.stopPropagation();
         toggleFullscreen();
       }
     },
-    { passive: true }
+    { passive: false }
   );
 
   // Listen for window resize events to adjust fullscreen dimensions
   window.addEventListener('resize', handleFullscreenResize);
 
   // Listen for clicks on the overlay (to close when clicking outside)
-  fullscreenOverlay?.addEventListener(
-    'click',
-    (e) => {
-      // Only close if clicking the overlay itself, not its children
-      if (e.target === fullscreenOverlay) {
-        exitFullscreen();
-      }
-    },
-    { passive: true }
-  );
+  if (fullscreenOverlay) {
+    fullscreenOverlay.addEventListener(
+      'click',
+      (e) => {
+        // Only close if clicking the overlay itself, not its children
+        if (e.target === fullscreenOverlay) {
+          exitFullscreen();
+        }
+      },
+      { passive: true }
+    );
+  }
 
   // Patch the modal's ESC key event listener to prevent closing modal when fullscreen is active
   document.addEventListener(
@@ -213,6 +237,17 @@ function setupFullscreenFocusTrap() {
  * Toggle between fullscreen and normal carousel view
  */
 function toggleFullscreen() {
+  // Prevent multiple clicks during transition
+  if (isTransitioning) return;
+  
+  // Set transitioning state
+  isTransitioning = true;
+  
+  // Add a timeout to reset the transitioning state in case of errors
+  setTimeout(() => {
+    isTransitioning = false;
+  }, 1000); // Safety timeout after 1 second
+  
   if (isFullScreenActive) {
     exitFullscreen();
   } else {
@@ -224,11 +259,36 @@ function toggleFullscreen() {
  * Enter fullscreen mode
  */
 function enterFullscreen() {
-  if (isFullScreenActive) return;
+  if (isFullScreenActive) {
+    isTransitioning = false;
+    return;
+  }
 
-  // Store current carousel element and get its dimensions
+  // Find the carousel element each time to ensure we have the current one
   carouselElement = document.querySelector('.carousel-container');
-  if (!carouselElement) return;
+  if (!carouselElement) {
+    console.error("Carousel element not found");
+    isTransitioning = false;
+    return;
+  }
+
+  // Ensure the overlay and container exist
+  if (!fullscreenOverlay || !fullscreenContainer) {
+    fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
+    fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
+    
+    if (!fullscreenOverlay || !fullscreenContainer) {
+      console.error("Fullscreen overlay or container not found");
+      createFullscreenOverlay(); // Try to recreate if missing
+      fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
+      fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
+      
+      if (!fullscreenOverlay || !fullscreenContainer) {
+        isTransitioning = false;
+        return; // Still not found, exit
+      }
+    }
+  }
 
   // Immediately capture the current carousel index
   const activeIndex = getActiveCarouselIndex();
@@ -264,6 +324,7 @@ function enterFullscreen() {
 
   // Play the animation
   fullscreenTimeline.play();
+  
   // Update state
   isFullScreenActive = true;
 
@@ -284,14 +345,20 @@ function enterFullscreen() {
     announceScreenReaderMessage(
       'Entered fullscreen image view. Press Escape to exit.'
     );
-  }, 100);
+    
+    // Reset transitioning state
+    isTransitioning = false;
+  }, 600);
 }
 
 /**
  * Exit fullscreen mode
  */
 function exitFullscreen() {
-  if (!isFullScreenActive) return;
+  if (!isFullScreenActive) {
+    isTransitioning = false;
+    return;
+  }
 
   // Find original toggle button to restore focus to it
   const originalToggle = document.querySelector(
@@ -314,6 +381,7 @@ function exitFullscreen() {
 
   // Update button to show expand icon
   updateFullscreenButtonIcon(false);
+  
   // Update state
   isFullScreenActive = false;
 
@@ -334,7 +402,10 @@ function exitFullscreen() {
 
     // Announce for screen readers
     announceScreenReaderMessage('Exited fullscreen image view.');
-  }, 500);
+    
+    // Reset transitioning state
+    isTransitioning = false;
+  }, 600);
 }
 
 /**
@@ -400,17 +471,18 @@ function createFullscreenTimeline() {
   if (fullscreenTimeline) {
     // Reset existing timeline
     fullscreenTimeline.clear();
-  } else {
-    // Create new timeline
-    fullscreenTimeline = gsap.timeline({
-      paused: true,
-      defaults: {
-        ease: 'power3.out',
-        duration: 0.5,
-      },
-      onReverseComplete: onFullscreenClosed,
-    });
+    fullscreenTimeline.kill();
   }
+
+  // Create new timeline
+  fullscreenTimeline = gsap.timeline({
+    paused: true,
+    defaults: {
+      ease: 'power3.out',
+      duration: 0.5,
+    },
+    onReverseComplete: onFullscreenClosed,
+  });
 
   // Get necessary elements
   const carousel = carouselElement;
@@ -419,7 +491,12 @@ function createFullscreenTimeline() {
   const controls = originalControls;
   const nav = originalNav;
 
-  if (!carousel || !overlay || !container) return;
+  if (!carousel || !overlay || !container) {
+    console.error("Missing essential elements for fullscreen animation");
+    isTransitioning = false;
+    return;
+  }
+  
   // Calculate how to center carousel in the viewport
   // These values will be used for the initial animation and can be updated by the resize handler
   const viewportWidth = window.innerWidth;
