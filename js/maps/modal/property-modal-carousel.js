@@ -3,6 +3,9 @@
  * Contains all carousel-related logic including navigation, rendering, and event handling
  */
 
+// Import the fullscreen functionality
+import { initFullscreenCarousel } from './carousel-fullscreen.js';
+
 // Module-level state variables
 let activeCarouselIndex = 0;
 
@@ -300,6 +303,9 @@ export function setupCarouselEvents({ navigatePrev, navigateNext } = {}) {
       }
     });
   }
+
+  // Initialize fullscreen functionality
+  initFullscreenCarousel();
 }
 
 /**
@@ -318,3 +324,15 @@ export function resetCarousel() {
   isButtonNavigation = false;
   showCarouselSlide(0);
 }
+
+/**
+ * Make carousel functions accessible to other modules
+ */
+// Make carousel functions available globally
+window.propertyCarouselModule = {
+  getActiveCarouselIndex,
+  showCarouselSlide,
+  navigateCarousel,
+  updateActiveCarouselDot,
+  setupCarouselEvents,
+};

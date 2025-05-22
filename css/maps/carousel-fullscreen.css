@@ -1,0 +1,177 @@
+/* 
+ * Fullscreen Carousel Mode CSS
+ * Implements an immersive full-screen image viewing experience
+ */
+
+.carousel-fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: opacity, visibility;
+}
+
+.carousel-fullscreen-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Container for the fullscreen carousel */
+.carousel-fullscreen-container {
+  position: relative;
+  width: 90vw;
+  height: 90vh;
+  max-width: 1600px;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.carousel-fullscreen-overlay.active .carousel-fullscreen-container {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Fullscreen toggle button styling */
+.fullscreen-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  transition: background 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.fullscreen-toggle:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.fullscreen-toggle:active {
+  transform: scale(0.95);
+}
+
+.fullscreen-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Screen reader only class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Styling for when in fullscreen mode */
+.carousel-container.fullscreen-active {
+  /* Will be handled by GSAP animations */
+  will-change: transform, opacity;
+}
+
+/* Adjustments for fullscreen controls */
+.carousel-fullscreen-overlay .carousel-controls,
+.carousel-fullscreen-container .carousel-controls {
+  padding: 0 2rem;
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.carousel-fullscreen-overlay .carousel-button,
+.carousel-fullscreen-container .carousel-button {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.carousel-fullscreen-overlay .carousel-button svg,
+.carousel-fullscreen-container .carousel-button svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.carousel-fullscreen-overlay .carousel-nav,
+.carousel-fullscreen-container .carousel-nav {
+  bottom: 2rem;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.carousel-fullscreen-overlay .carousel-nav::before,
+.carousel-fullscreen-container .carousel-nav::before {
+  height: 2rem;
+}
+
+.carousel-fullscreen-overlay .carousel-dot,
+.carousel-fullscreen-container .carousel-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  pointer-events: auto;
+}
+
+.carousel-fullscreen-overlay .carousel-dot.active,
+.carousel-fullscreen-container .carousel-dot.active {
+  width: 1.5rem;
+}

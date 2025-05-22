@@ -4,6 +4,8 @@
 
 // Import the map initialization module
 import './maps/map-init.js';
+// Import carousel modules
+import './maps/modal/property-modal-carousel.js';
 
 // Import popup animation system for better iOS-style experience
 import {
@@ -20,8 +22,10 @@ window.animatePopupExit = animatePopupExit;
 window.bouncePopup = bouncePopup;
 window.animateCloseButton = animateCloseButton;
 
-// Initialize popup animations when the page loads
+// Initialize popup animations and fullscreen functionality when the page loads
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize animation system
   initPopupAnimations();
+  // Initialize fullscreen functionality
+  initFullscreenCarousel();
 });
