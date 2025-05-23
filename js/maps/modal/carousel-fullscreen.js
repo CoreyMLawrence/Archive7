@@ -23,7 +23,7 @@ let isTransitioning = false;
 export function initFullscreenCarousel() {
   // Only initialize once
   if (isInitialized) return;
-  
+
   // Create overlay for fullscreen mode if it doesn't exist
   if (!document.querySelector('.carousel-fullscreen-overlay')) {
     createFullscreenOverlay();
@@ -34,13 +34,15 @@ export function initFullscreenCarousel() {
 
   // Setup event listeners
   setupFullscreenEvents();
-  
+
   // Mark as initialized
   isInitialized = true;
-  
+
   // Ensure the fullscreen container and overlay references are set
   fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
-  fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
+  fullscreenContainer = document.querySelector(
+    '.carousel-fullscreen-container'
+  );
 }
 
 /**
@@ -84,9 +86,9 @@ function addFullscreenButton() {
       fullscreenButton.setAttribute('aria-label', 'Toggle fullscreen');
       fullscreenButton.setAttribute('title', 'View in fullscreen');
       fullscreenButton.setAttribute('type', 'button');
-      
+
       // Add direct click handler instead of relying only on event delegation
-      fullscreenButton.addEventListener('click', function(e) {
+      fullscreenButton.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
         toggleFullscreen();
@@ -239,15 +241,15 @@ function setupFullscreenFocusTrap() {
 function toggleFullscreen() {
   // Prevent multiple clicks during transition
   if (isTransitioning) return;
-  
+
   // Set transitioning state
   isTransitioning = true;
-  
+
   // Add a timeout to reset the transitioning state in case of errors
   setTimeout(() => {
     isTransitioning = false;
   }, 1000); // Safety timeout after 1 second
-  
+
   if (isFullScreenActive) {
     exitFullscreen();
   } else {
@@ -267,7 +269,7 @@ function enterFullscreen() {
   // Find the carousel element each time to ensure we have the current one
   carouselElement = document.querySelector('.carousel-container');
   if (!carouselElement) {
-    console.error("Carousel element not found");
+    console.error('Carousel element not found');
     isTransitioning = false;
     return;
   }
@@ -275,14 +277,20 @@ function enterFullscreen() {
   // Ensure the overlay and container exist
   if (!fullscreenOverlay || !fullscreenContainer) {
     fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
-    fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
-    
+    fullscreenContainer = document.querySelector(
+      '.carousel-fullscreen-container'
+    );
+
     if (!fullscreenOverlay || !fullscreenContainer) {
-      console.error("Fullscreen overlay or container not found");
+      console.error('Fullscreen overlay or container not found');
       createFullscreenOverlay(); // Try to recreate if missing
-      fullscreenOverlay = document.querySelector('.carousel-fullscreen-overlay');
-      fullscreenContainer = document.querySelector('.carousel-fullscreen-container');
-      
+      fullscreenOverlay = document.querySelector(
+        '.carousel-fullscreen-overlay'
+      );
+      fullscreenContainer = document.querySelector(
+        '.carousel-fullscreen-container'
+      );
+
       if (!fullscreenOverlay || !fullscreenContainer) {
         isTransitioning = false;
         return; // Still not found, exit
@@ -324,7 +332,7 @@ function enterFullscreen() {
 
   // Play the animation
   fullscreenTimeline.play();
-  
+
   // Update state
   isFullScreenActive = true;
 
@@ -345,7 +353,7 @@ function enterFullscreen() {
     announceScreenReaderMessage(
       'Entered fullscreen image view. Press Escape to exit.'
     );
-    
+
     // Reset transitioning state
     isTransitioning = false;
   }, 600);
@@ -381,7 +389,7 @@ function exitFullscreen() {
 
   // Update button to show expand icon
   updateFullscreenButtonIcon(false);
-  
+
   // Update state
   isFullScreenActive = false;
 
@@ -402,7 +410,7 @@ function exitFullscreen() {
 
     // Announce for screen readers
     announceScreenReaderMessage('Exited fullscreen image view.');
-    
+
     // Reset transitioning state
     isTransitioning = false;
   }, 600);
@@ -492,11 +500,11 @@ function createFullscreenTimeline() {
   const nav = originalNav;
 
   if (!carousel || !overlay || !container) {
-    console.error("Missing essential elements for fullscreen animation");
+    console.error('Missing essential elements for fullscreen animation');
     isTransitioning = false;
     return;
   }
-  
+
   // Calculate how to center carousel in the viewport
   // These values will be used for the initial animation and can be updated by the resize handler
   const viewportWidth = window.innerWidth;
@@ -740,18 +748,24 @@ function createFullscreenTimeline() {
           // Make sure any carousel slides maintain border radius for images
           const slides = carousel.querySelectorAll('.carousel-slide');
           slides.forEach((slide) => {
-            // Apply overflow hidden to slides to ensure images respect border radius
+            // Apply styling for fullscreen mode
             slide.style.overflow = 'hidden';
             slide.style.flexShrink = '0';
             slide.style.flexBasis = '100%';
             slide.style.scrollSnapAlign = 'start';
+            slide.style.borderRadius = '12px'; // Consistent border radius
+            slide.style.display = 'flex';
+            slide.style.alignItems = 'center';
+            slide.style.justifyContent = 'center';
 
-            // Make sure images are properly centered
+            // Make sure images display with their natural aspect ratio
             const img = slide.querySelector('img');
             if (img) {
-              img.style.objectFit = 'cover';
               img.style.width = '100%';
-              img.style.height = '100%';
+              img.style.height = 'auto';
+              img.style.objectFit = 'contain';
+              img.style.maxHeight = '100%';
+              img.style.borderRadius = '12px'; // Apply same border radius to image
             }
           });
 
@@ -881,13 +895,19 @@ function onFullscreenClosed() {
     slides.forEach((slide) => {
       // Restore original styling by clearing inline styles
       slide.style.overflow = '';
+      slide.style.display = '';
+      slide.style.alignItems = '';
+      slide.style.justifyContent = '';
+      slide.style.borderRadius = '';
 
       const img = slide.querySelector('img');
       if (img) {
-        // Restore original image styling while keeping it well-positioned
+        // Restore original image styling for non-fullscreen view
         img.style.width = '100%';
-        img.style.height = 'auto';
-        img.style.objectFit = '';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.maxHeight = '';
+        img.style.borderRadius = '';
       }
     });
   }, 100);

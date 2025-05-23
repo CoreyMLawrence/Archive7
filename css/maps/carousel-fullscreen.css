@@ -19,7 +19,7 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-              visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: opacity, visibility;
 }
 
@@ -31,23 +31,28 @@
 /* Container for the fullscreen carousel */
 .carousel-fullscreen-container {
   position: relative;
-  width: 90vw;
-  height: 90vh;
-  max-width: 1600px;
+  display: inline-block; /* Allow container to shrink to its content */
+  max-width: 90vw;
   max-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   transform: scale(0.95);
   opacity: 0;
   transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-              opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-              width 0.3s ease-out,
-              height 0.3s ease-out;
-  will-change: transform, opacity, width, height;
+    opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+  -webkit-mask-image: -webkit-radial-gradient(
+    white,
+    black
+  ); /* Safari fix for border-radius */
+}
+
+/* Ensure consistent border radius handling for fullscreen images */
+.carousel-fullscreen-container .carousel-container,
+.carousel-fullscreen-container .carousel-slide,
+.carousel-fullscreen-container .carousel-slide img {
+  border-radius: 12px !important;
 }
 
 .carousel-fullscreen-overlay.active .carousel-fullscreen-container {
