@@ -87,8 +87,7 @@ export function setupAudienceTabs(elements) {
                 // Remove all audience-specific classes first
                 targetButton.classList.remove(
                   'providers-submit',
-                  'investors-submit',
-                  'tenant-reps-submit'
+                  'investors-submit'
                 );
 
                 // Add the appropriate class based on audience type

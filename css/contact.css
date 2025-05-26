@@ -30,7 +30,7 @@
   height: 70%;
   background: radial-gradient(
     circle,
-    rgba(17, 196, 212, 0.08) 0%,
+    rgba(66, 133, 244, 0.08) 0%,
     rgba(0, 0, 0, 0) 70%
   );
   border-radius: 50%;
@@ -203,7 +203,7 @@
 
 /* Active states with audience-specific colors */
 .audience-tab.active[data-audience='realestate'] {
-  color: var(--cyan); /* Blue treatment */
+  color: var(--gradient-blue); /* Blue treatment */
 }
 
 .audience-tab.active[data-audience='investors'] {
@@ -217,9 +217,9 @@
   position: absolute;
   height: calc(100% - 0.6rem);
   border-radius: 100px;
-  background: rgba(17, 196, 212, 0.15);
-  box-shadow: 0 0 15px rgba(17, 196, 212, 0.15);
-  border: 1px solid rgba(17, 196, 212, 0.4);
+  background: rgba(66, 133, 244, 0.15);
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.15);
+  border: 1px solid rgba(66, 133, 244, 0.4);
   top: 0.3rem;
   left: 0.2rem;
   z-index: 1;
@@ -228,9 +228,9 @@
 }
 
 .audience-indicator[data-audience='realestate'] {
-  background: rgba(17, 196, 212, 0.1);
-  box-shadow: 0 0 15px rgba(17, 196, 212, 0.1);
-  border: 1px solid rgba(17, 196, 212, 0.3);
+  background: rgba(66, 133, 244, 0.1);
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
 }
 
 .audience-indicator[data-audience='investors'] {
@@ -331,8 +331,8 @@
 }
 
 .investors-tag {
-  background-color: rgba(17, 196, 212, 0.1);
-  color: var(--cyan);
+  background-color: rgba(66, 133, 244, 0.1);
+  color: var(--gradient-blue);
 }
 
 .tenant-reps-tag {
@@ -472,7 +472,7 @@ textarea.form-input:-webkit-autofill:active {
   position: absolute;
   right: 1rem;
   top: calc(50% + 6px); /* Center precisely with the input */
-  color: var(--cyan); /* Default color for success indicators */
+  color: var(--gradient-blue); /* Default color for success indicators */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -537,7 +537,7 @@ textarea.form-input:-webkit-autofill:active {
 }
 
 [data-audience='investors'] .success-indicator {
-  color: var(--cyan);
+  color: var(--gradient-blue);
 }
 
 [data-audience='tenant-reps'] .success-indicator {
@@ -546,7 +546,7 @@ textarea.form-input:-webkit-autofill:active {
 
 /* Audience-specific validation colors - fixed to match their respective accent colors */
 [data-audience='realestate'] .success-indicator {
-  color: var(--cyan); /* Cyan for Real Estate section */
+  color: var(--gradient-blue); /* Cyan for Real Estate section */
 }
 
 [data-audience='investors'] .success-indicator {
@@ -678,10 +678,10 @@ select.form-input option {
 }
 
 .investors-submit {
-  background-color: rgba(17, 196, 212, 0.1) !important;
-  box-shadow: 0 4px 12px rgba(17, 196, 212, 0.1) !important;
-  color: var(--cyan) !important;
-  border: 1px solid rgba(17, 196, 212, 0.3) !important;
+  background-color: rgba(66, 133, 244, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.1) !important;
+  color: var(--gradient-blue) !important;
+  border: 1px solid rgba(66, 133, 244, 0.3) !important;
 }
 
 .tenant-reps-submit {
@@ -700,8 +700,8 @@ select.form-input option {
 
 .investors-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(17, 196, 212, 0.2) !important;
-  background-color: rgba(17, 196, 212, 0.15) !important;
+  box-shadow: 0 6px 16px rgba(66, 133, 244, 0.2) !important;
+  background-color: rgba(66, 133, 244, 0.15) !important;
 }
 
 .tenant-reps-submit:hover {
@@ -768,7 +768,7 @@ select.form-input option {
 }
 
 [data-audience='investors'] .alt-method i {
-  color: var(--cyan);
+  color: var(--gradient-blue);
 }
 
 [data-audience='tenant-reps'] .alt-method i {
@@ -777,7 +777,7 @@ select.form-input option {
 
 /* Audience-specific alternative method button icons - updated colors */
 [data-audience='realestate'] .alt-method i {
-  color: rgba(17, 196, 212, 0.8); /* Semi-transparent cyan for Real Estate */
+  color: rgba(66, 133, 244, 0.8); /* Semi-transparent gradient blue for Real Estate */
 }
 
 [data-audience='investors'] .alt-method i {
@@ -791,8 +791,8 @@ select.form-input option {
 
 /* Adding audience-specific hover effects for alternative methods */
 [data-audience='realestate'] .alt-method:hover {
-  background-color: rgba(17, 196, 212, 0.1);
-  box-shadow: 0 4px 12px rgba(17, 196, 212, 0.1);
+  background-color: rgba(66, 133, 244, 0.1);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.1);
 }
 
 [data-audience='investors'] .alt-method:hover {
@@ -839,7 +839,7 @@ select.form-input option {
 }
 
 [data-audience='investors'] .thank-you-icon {
-  color: var(--cyan);
+  color: var(--gradient-blue);
 }
 
 [data-audience='tenant-reps'] .thank-you-icon {
@@ -848,7 +848,7 @@ select.form-input option {
 
 /* Audience-specific success colors for the thank you checkmark */
 [data-audience='realestate'] .thank-you-icon {
-  color: var(--cyan); /* Cyan for Real Estate section */
+  color: var(--gradient-blue); /* Gradient blue for Real Estate section */
 }
 
 [data-audience='investors'] .thank-you-icon {

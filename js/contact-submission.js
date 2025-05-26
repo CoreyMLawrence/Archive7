@@ -139,7 +139,7 @@ export function handleFormSubmit(e) {
   // Determine button animation based on audience type
   let loadingColor;
   if (audienceType === 'realestate') {
-    loadingColor = 'rgba(17, 196, 212, 0.7)'; // Blue treatment for Real Estate
+    loadingColor = 'rgba(66, 133, 244, 0.7)'; // Changed from rgba(17, 196, 212, 0.7) - Blue treatment for Real Estate
   } else if (audienceType === 'investors') {
     loadingColor = 'rgba(80, 200, 120, 0.7)'; // Green treatment for Investors
   }
