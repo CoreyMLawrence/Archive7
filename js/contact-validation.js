@@ -270,7 +270,7 @@ export function showSuccessIndicator(input) {
   removeSuccessIndicator(input);
 
   // Create new success indicator and position it within the input's parent container
-  const formRow = input.closest('.form-row');
+  const formRow = input.closest('.form-row') || input.closest('.form-field-group') || input.closest('.name-field');
   if (!formRow) return;
 
   // Create the indicator element
@@ -294,12 +294,12 @@ export function showSuccessIndicator(input) {
  * Remove success indicator with improved cleanup
  */
 export function removeSuccessIndicator(input) {
-  // Find any success indicators that might be siblings of the input
-  const parent = input.parentNode;
-  if (!parent) return;
+  // Find any success indicators that might be related to this input
+  const formRow = input.closest('.form-row') || input.closest('.form-field-group') || input.closest('.name-field');
+  if (!formRow) return;
 
-  // Remove any existing indicators
-  const indicators = parent.querySelectorAll('.success-indicator');
+  // Remove any existing indicators in this container
+  const indicators = formRow.querySelectorAll('.success-indicator');
   indicators.forEach((indicator) => {
     indicator.remove();
   });
@@ -341,6 +341,8 @@ export function updateFormValidity(form) {
     if (!field.value.trim()) {
       isValid = false;
     } else if (field.type === 'email' && !validateEmail(field.value)) {
+      isValid = false;
+    } else if (field.getAttribute('data-type') === 'phone' && !validatePhone(field.value)) {
       isValid = false;
     }
   });

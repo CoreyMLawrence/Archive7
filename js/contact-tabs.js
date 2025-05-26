@@ -52,6 +52,21 @@ export function setupAudienceTabs(elements) {
       // Get audience type
       const audienceType = tab.getAttribute('data-audience');
 
+      // Save current form values before switching tabs
+      const currentFormValues = {};
+      const currentForm = document.querySelector('.audience-specific.active form');
+
+      if (currentForm) {
+        // Store common field values from the currently active form
+        const fieldTypes = ['first-name', 'last-name', 'email', 'phone', 'state'];
+        fieldTypes.forEach((fieldType) => {
+          const field = currentForm.querySelector(`[data-type="${fieldType}"]`);
+          if (field && field.value) {
+            currentFormValues[fieldType] = field.value;
+          }
+        });
+      }
+
       // Update active states
       audienceTabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
@@ -96,6 +111,27 @@ export function setupAudienceTabs(elements) {
                 } else if (audienceType === 'investors') {
                   targetButton.classList.add('providers-submit'); // Green treatment
                 }
+              }
+
+              // Transfer stored form values to the newly visible form
+              const newForm = audienceContents[index].querySelector('form');
+              if (newForm) {
+                // Populate common fields with saved values
+                Object.keys(currentFormValues).forEach((fieldType) => {
+                  const field = newForm.querySelector(`[data-type="${fieldType}"]`);
+                  if (field) {
+                    field.value = currentFormValues[fieldType];
+
+                    // Trigger blur event to validate and show success indicators
+                    if (field.value) {
+                      // Use setTimeout to ensure DOM is updated
+                      setTimeout(() => {
+                        const event = new Event('blur');
+                        field.dispatchEvent(event);
+                      }, 50);
+                    }
+                  }
+                });
               }
 
               gsap.fromTo(

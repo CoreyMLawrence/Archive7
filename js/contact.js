@@ -4,60 +4,42 @@
  * Created for Ashton Gray Development - 2025
  */
 
-import { ensureButtonsVisible } from './contact-visibility.js';
-import { initContactAnimations } from './contact-animations.js';
-import { setupAudienceTabs } from './contact-tabs.js';
 import { setupFormValidation } from './contact-validation.js';
+import { setupAudienceTabs } from './contact-tabs.js';
+import { initContactAnimations } from './contact-animations.js';
 import { setupAltContactMethods } from './contact-methods.js';
-import { handleFormSubmit } from './contact-submission.js'; // Explicit import to ensure availability
-import { setupFormSync } from './form-sync.js'; // Import form synchronization module
+import { ensureButtonsVisible } from './contact-visibility.js';
 
-// Make handleFormSubmit globally available as a fallback
-window.handleFormSubmit = handleFormSubmit;
-
+// Main init function for contact functionality
 document.addEventListener('DOMContentLoaded', function () {
-  // Initialize GSAP plugins
-  gsap.registerPlugin(ScrollTrigger);
-
-  // DOM elements
-  const contactSection = document.querySelector('.contact-section');
-  if (!contactSection) return;
-
-  // Shared DOM elements that will be used across modules
-  const sharedElements = {
-    contactSection: contactSection,
+  // DOM elements used across modules
+  const elements = {
+    contactSection: document.querySelector('.contact-section'),
+    contactForms: document.querySelectorAll('.contact-form-element'),
     audienceTabs: document.querySelectorAll('.audience-tab'),
     audienceIndicator: document.querySelector('.audience-indicator'),
     audienceContents: document.querySelectorAll('.audience-specific'),
-    contactForms: document.querySelectorAll('.contact-form-element'),
-    scheduleButtons: document.querySelectorAll('.schedule-btn'),
+    scheduleButtons: document.querySelectorAll('.schedule-meeting'),
+    formStatusMessages: document.querySelectorAll('.form-status')
   };
 
-  // Initialize all modules with shared elements
-  ensureButtonsVisible(sharedElements);
-  initContactAnimations(sharedElements);
-  setupAudienceTabs(sharedElements);
-  setupFormValidation(sharedElements);
-  setupAltContactMethods(sharedElements);
-  setupFormSync(); // Initialize form synchronization
-
-  // Ensure all buttons are visible on page load
+  // Initialize modules
+  setupFormValidation(elements);
+  setupAudienceTabs(elements);
+  initContactAnimations(elements);
+  setupAltContactMethods(elements);
+  
+  // Ensure buttons are visible after everything is initialized
+  setTimeout(() => ensureButtonsVisible(elements), 1000);
+  
+  // Fix for success indicators not showing on first load
   setTimeout(() => {
-    document.querySelectorAll('.form-submit').forEach((btn) => {
-      btn.style.visibility = 'visible';
-      btn.style.display = 'inline-flex';
-    });
-  }, 500); // Small delay to ensure DOM is ready
-
-  // Global resize handler
-  window.addEventListener('resize', () => {
-    // Update audience tab indicator
-    const activeTab = document.querySelector('.audience-tab.active');
-    if (activeTab && sharedElements.audienceIndicator) {
-      // Access updateIndicator from the window object where it was exported
-      if (window.updateIndicator) {
-        window.updateIndicator(activeTab);
+    document.querySelectorAll('.form-input').forEach(input => {
+      if (input.value && input.value.trim().length > 0) {
+        // Force validation on pre-filled fields
+        const event = new Event('blur');
+        input.dispatchEvent(event);
       }
-    }
-  });
+    });
+  }, 1500);
 });
