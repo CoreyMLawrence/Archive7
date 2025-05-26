@@ -4,7 +4,7 @@
  * Created for Ashton Gray Development - 2025
  */
 
-import { setupFormValidation } from './contact-validation.js';
+import { setupFormValidation, showSuccessIndicator } from './contact-validation.js';
 import { setupAudienceTabs } from './contact-tabs.js';
 import { initContactAnimations } from './contact-animations.js';
 import { setupAltContactMethods } from './contact-methods.js';
@@ -32,14 +32,30 @@ document.addEventListener('DOMContentLoaded', function () {
   // Ensure buttons are visible after everything is initialized
   setTimeout(() => ensureButtonsVisible(elements), 1000);
   
-  // Fix for success indicators not showing on first load
+  // Check all input fields and show success indicators for filled fields
   setTimeout(() => {
     document.querySelectorAll('.form-input').forEach(input => {
-      if (input.value && input.value.trim().length > 0) {
-        // Force validation on pre-filled fields
-        const event = new Event('blur');
-        input.dispatchEvent(event);
+      if (input.value && input.value.trim().length > 0 && input.tagName.toLowerCase() !== 'textarea') {
+        // Show success indicator for pre-filled fields
+        showSuccessIndicator(input);
       }
     });
   }, 1500);
+  
+  // Add additional checks when switching forms or when fields get focus/blur
+  document.querySelectorAll('.audience-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // After tab change animation completes, check all fields in the new form
+      setTimeout(() => {
+        const activeForm = document.querySelector('.audience-specific.active form');
+        if (activeForm) {
+          activeForm.querySelectorAll('.form-input').forEach(input => {
+            if (input.value && input.value.trim().length > 0 && input.tagName.toLowerCase() !== 'textarea') {
+              showSuccessIndicator(input);
+            }
+          });
+        }
+      }, 800); // Delay to let the tab change animation complete
+    });
+  });
 });

@@ -194,18 +194,31 @@ export function setupFormValidation(elements) {
     // Remove success indicator and validate on input change
     input.addEventListener('input', () => {
       // Remove any existing success indicators when field changes
-      const formRow = input.closest('.form-row');
-      if (formRow) {
-        const indicator = formRow.querySelector('.success-indicator');
-        if (indicator) {
-          indicator.remove();
-        }
-      }
+      removeSuccessIndicator(input);
 
       // If field is empty, remove error state
       if (!input.value.trim()) {
         clearFieldError(input);
         input.classList.remove('error');
+      } else if (input.tagName.toLowerCase() !== 'textarea') {
+        // Show success indicator if field has content and passes basic validation
+        let isValid = true;
+
+        // Basic validation while typing
+        if (input.type === 'email') {
+          isValid = input.value.includes('@');
+        } else if (input.getAttribute('data-type') === 'phone') {
+          isValid = /^[0-9\+\-\(\) ]+$/.test(input.value);
+        } else if (
+          input.getAttribute('data-type') === 'first-name' ||
+          input.getAttribute('data-type') === 'last-name'
+        ) {
+          isValid = !/[0-9]/.test(input.value);
+        }
+
+        if (isValid) {
+          showSuccessIndicator(input);
+        }
       }
     });
   });
@@ -269,9 +282,14 @@ export function showSuccessIndicator(input) {
   // Remove any existing indicator first
   removeSuccessIndicator(input);
 
-  // Create new success indicator and position it within the input's parent container
-  const formRow = input.closest('.form-row') || input.closest('.form-field-group') || input.closest('.name-field');
-  if (!formRow) return;
+  // Get the immediate parent of the input to properly position the indicator
+  const inputParent = input.parentNode;
+  if (!inputParent) return;
+  
+  // Make sure the parent has position relative for absolute positioning to work
+  if (window.getComputedStyle(inputParent).position !== 'relative') {
+    inputParent.style.position = 'relative';
+  }
 
   // Create the indicator element
   const indicator = document.createElement('span');
@@ -279,8 +297,8 @@ export function showSuccessIndicator(input) {
   indicator.innerHTML =
     '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" fill="currentColor"/></svg>';
 
-  // Insert the indicator into the form row
-  formRow.appendChild(indicator);
+  // Position the indicator directly within the input's parent
+  inputParent.appendChild(indicator);
 
   // Animate in the success indicator
   gsap.fromTo(
@@ -294,27 +312,26 @@ export function showSuccessIndicator(input) {
  * Remove success indicator with improved cleanup
  */
 export function removeSuccessIndicator(input) {
-  // Find any success indicators that might be related to this input
-  const formRow = input.closest('.form-row') || input.closest('.form-field-group') || input.closest('.name-field');
-  if (!formRow) return;
+  // Look for success indicators in the input's parent
+  const parent = input.parentNode;
+  if (!parent) return;
 
-  // Remove any existing indicators in this container
-  const indicators = formRow.querySelectorAll('.success-indicator');
+  // Remove any success indicators in this parent
+  const indicators = parent.querySelectorAll('.success-indicator');
   indicators.forEach((indicator) => {
     indicator.remove();
   });
 
   // If the input is inside a positioning wrapper, unwrap it
+  const grandparent = parent.parentNode;
   if (
+    grandparent &&
     parent.style &&
     parent.style.position === 'relative' &&
     parent.childNodes.length === 1
   ) {
-    const grandparent = parent.parentNode;
-    if (grandparent) {
-      grandparent.insertBefore(input, parent);
-      grandparent.removeChild(parent);
-    }
+    grandparent.insertBefore(input, parent);
+    grandparent.removeChild(parent);
   }
 }
 
@@ -344,6 +361,13 @@ export function updateFormValidity(form) {
       isValid = false;
     } else if (field.getAttribute('data-type') === 'phone' && !validatePhone(field.value)) {
       isValid = false;
+    } else if ((field.getAttribute('data-type') === 'first-name' || 
+               field.getAttribute('data-type') === 'last-name') && 
+               /[0-9]/.test(field.value)) {
+      isValid = false;
+    } else if (field.tagName.toLowerCase() !== 'textarea') {
+      // Valid field - show success indicator for non-textarea fields with values
+      showSuccessIndicator(field);
     }
   });
 
