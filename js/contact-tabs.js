@@ -13,6 +13,30 @@ export function setupAudienceTabs(elements) {
 
   if (!audienceIndicator || audienceTabs.length === 0) return;
 
+  // Default content for each audience type
+  const defaultMessages = {
+    realestate:
+      "I'm interested one of your properties online and want to learn more.",
+    investors:
+      'I am a qualified investor able to discuss potential investment opportunities.',
+  };
+
+  // Initialize textareas with default content if they're empty
+  document.addEventListener('DOMContentLoaded', () => {
+    document
+      .querySelectorAll('textarea[data-type="message"]')
+      .forEach((textarea) => {
+        const audienceContainer = textarea.closest('[data-audience]');
+        if (audienceContainer) {
+          const audienceType = audienceContainer.getAttribute('data-audience');
+          // Only set default if empty
+          if (!textarea.value.trim() && defaultMessages[audienceType]) {
+            textarea.value = defaultMessages[audienceType];
+          }
+        }
+      });
+  });
+
   // Set initial position for indicator based on first active tab
   const initialActiveTab =
     document.querySelector('.audience-tab.active') || audienceTabs[0];
@@ -54,15 +78,37 @@ export function setupAudienceTabs(elements) {
 
       // Save current form values before switching tabs
       const currentFormValues = {};
-      const currentForm = document.querySelector('.audience-specific.active form');
+      const currentForm = document.querySelector(
+        '.audience-specific.active form'
+      );
 
       if (currentForm) {
         // Store common field values from the currently active form
-        const fieldTypes = ['first-name', 'last-name', 'email', 'phone', 'state'];
+        const fieldTypes = [
+          'first-name',
+          'last-name',
+          'email',
+          'phone',
+          'state',
+          'message',
+        ];
         fieldTypes.forEach((fieldType) => {
           const field = currentForm.querySelector(`[data-type="${fieldType}"]`);
           if (field && field.value) {
-            currentFormValues[fieldType] = field.value;
+            // For textarea/message, only store if it's different from default placeholder
+            if (fieldType === 'message') {
+              const currentAudienceType = currentForm
+                .closest('[data-audience]')
+                .getAttribute('data-audience');
+              const defaultMessage = defaultMessages[currentAudienceType] || '';
+
+              // Only save message if it's different from the default
+              if (field.value !== defaultMessage) {
+                currentFormValues[fieldType] = field.value;
+              }
+            } else {
+              currentFormValues[fieldType] = field.value;
+            }
           }
         });
       }
@@ -118,12 +164,28 @@ export function setupAudienceTabs(elements) {
               if (newForm) {
                 // Populate common fields with saved values
                 Object.keys(currentFormValues).forEach((fieldType) => {
-                  const field = newForm.querySelector(`[data-type="${fieldType}"]`);
+                  const field = newForm.querySelector(
+                    `[data-type="${fieldType}"]`
+                  );
                   if (field) {
-                    field.value = currentFormValues[fieldType];
+                    // For message/textarea fields, handle specially
+                    if (fieldType === 'message') {
+                      // Only set message if we have a saved value (modified by user)
+                      if (currentFormValues[fieldType]) {
+                        field.value = currentFormValues[fieldType];
+                      }
+                      // Otherwise, leave default text for this audience (already filled in HTML)
+                    } else {
+                      field.value = currentFormValues[fieldType];
+                    }
 
                     // Trigger blur event to validate and show success indicators
-                    if (field.value) {
+                    if (
+                      field.value &&
+                      // For textareas, only trigger validation if content differs from default
+                      (field.tagName.toLowerCase() !== 'textarea' ||
+                        field.value !== defaultMessages[audienceType])
+                    ) {
                       // Use setTimeout to ensure DOM is updated
                       setTimeout(() => {
                         const event = new Event('blur');

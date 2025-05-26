@@ -274,9 +274,30 @@ export function clearFieldError(input) {
  * Show success indicator for valid inputs with simplified positioning
  */
 export function showSuccessIndicator(input) {
-  // Skip success indicators for textareas - they don't make sense for message boxes
+  // Skip success indicators for textareas unless they've been modified from default
   if (input.tagName.toLowerCase() === 'textarea') {
-    return;
+    // Default content for each audience type
+    const defaultMessages = {
+      realestate:
+        "I'm interested one of your properties online and want to learn more.",
+      investors:
+        'I am a qualified investor able to discuss potential investment opportunities.',
+    };
+
+    // Get the audience type from the closest container
+    const audienceContainer = input.closest('[data-audience]');
+    if (audienceContainer) {
+      const audienceType = audienceContainer.getAttribute('data-audience');
+      const defaultMessage = defaultMessages[audienceType] || '';
+
+      // Skip if content is the default message
+      if (input.value === defaultMessage) {
+        return;
+      }
+    } else {
+      // If we can't determine the audience type, skip textareas
+      return;
+    }
   }
 
   // Remove any existing indicator first
@@ -285,7 +306,7 @@ export function showSuccessIndicator(input) {
   // Get the immediate parent of the input to properly position the indicator
   const inputParent = input.parentNode;
   if (!inputParent) return;
-  
+
   // Make sure the parent has position relative for absolute positioning to work
   if (window.getComputedStyle(inputParent).position !== 'relative') {
     inputParent.style.position = 'relative';
@@ -359,14 +380,22 @@ export function updateFormValidity(form) {
       isValid = false;
     } else if (field.type === 'email' && !validateEmail(field.value)) {
       isValid = false;
-    } else if (field.getAttribute('data-type') === 'phone' && !validatePhone(field.value)) {
+    } else if (
+      field.getAttribute('data-type') === 'phone' &&
+      !validatePhone(field.value)
+    ) {
       isValid = false;
-    } else if ((field.getAttribute('data-type') === 'first-name' || 
-               field.getAttribute('data-type') === 'last-name') && 
-               /[0-9]/.test(field.value)) {
+    } else if (
+      (field.getAttribute('data-type') === 'first-name' ||
+        field.getAttribute('data-type') === 'last-name') &&
+      /[0-9]/.test(field.value)
+    ) {
       isValid = false;
-    } else if (field.tagName.toLowerCase() !== 'textarea') {
-      // Valid field - show success indicator for non-textarea fields with values
+    } else if (
+      field.tagName.toLowerCase() !== 'textarea' ||
+      isTextareaModified(field)
+    ) {
+      // Only show success indicator for non-textarea fields or modified textareas
       showSuccessIndicator(field);
     }
   });
@@ -420,4 +449,30 @@ export function debounce(func, wait) {
     clearTimeout(timeout);
     timeout = setTimeout(() => func.apply(context, args), wait);
   };
+}
+
+/**
+ * Check if textarea content has been modified from default content
+ */
+function isTextareaModified(textarea) {
+  // Default content for each audience type
+  const defaultMessages = {
+    realestate:
+      "I'm interested one of your properties online and want to learn more.",
+    investors:
+      'I am a qualified investor able to discuss potential investment opportunities.',
+  };
+
+  // Get the audience type from the closest container
+  const audienceContainer = textarea.closest('[data-audience]');
+  if (audienceContainer) {
+    const audienceType = audienceContainer.getAttribute('data-audience');
+    const defaultMessage = defaultMessages[audienceType] || '';
+
+    // Return true if content differs from default
+    return textarea.value !== defaultMessage;
+  }
+
+  // If we can't determine audience type, assume it's modified
+  return true;
 }
