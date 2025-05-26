@@ -177,16 +177,25 @@ export function handleFormSubmit(e) {
 
     // Map of field IDs to human-readable field names for Formspree
     const fieldNameMap = {
-      'realestate-name': 'Name',
+      // Updated field mapping without the single name field
+      'realestate-first-name': 'First Name',
+      'realestate-last-name': 'Last Name',
       'realestate-email': 'Email',
       'realestate-phone': 'Phone',
-      'realestate-company': 'State',
+      'realestate-state': 'State',
       'realestate-message': 'Message',
-      'investor-name': 'Name',
+      'investor-first-name': 'First Name',
+      'investor-last-name': 'Last Name',
       'investor-email': 'Email',
       'investor-phone': 'Phone',
-      'investor-company': 'State',
+      'investor-state': 'State',
       'investor-message': 'Message',
+      'rep-first-name': 'First Name',
+      'rep-last-name': 'Last Name',
+      'rep-email': 'Email',
+      'rep-phone': 'Phone',
+      'rep-company': 'Company',
+      'tenant-rep-message': 'Message',
     };
 
     if (fieldId && fieldNameMap[fieldId]) {
@@ -196,7 +205,7 @@ export function handleFormSubmit(e) {
       // Fallback to extracting from ID
       const parts = fieldId.split('-');
       if (parts.length > 1) {
-        fieldName = parts[parts.length - 1]; // Get last part (e.g., "name", "email", etc.)
+        fieldName = parts.slice(1).join(' '); // Get all parts after the first one
       } else {
         fieldName = fieldId; // Use the whole ID if no dash
       }
@@ -212,6 +221,13 @@ export function handleFormSubmit(e) {
       formData.append(fieldName, field.value);
     }
   });
+
+  // Add a combined full name field for compatibility with existing systems
+  const firstName = form.querySelector('[data-type="first-name"]')?.value || '';
+  const lastName = form.querySelector('[data-type="last-name"]')?.value || '';
+  if (firstName || lastName) {
+    formData.append('Name', `${firstName} ${lastName}`.trim());
+  }
 
   // Log form data being sent (for debugging)
   // console.log('Submitting form data to Formspree:');

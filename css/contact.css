@@ -372,6 +372,65 @@
   position: relative;
 }
 
+.contact-form-row {
+  display: flex;
+  gap: 16px; /* Space between fields */
+  align-items: flex-start;
+  width: 100%; /* Ensure the row spans the full width */
+}
+
+.contact-form-row .form-field-group {
+  flex: 1; /* Default width for email and phone fields */
+}
+
+.contact-form-row .state-field {
+  flex: 0.48; /* State field is half the width of email and phone fields */
+}
+
+.contact-form-row .phone-field {
+  flex: 0.48;
+}
+.name-field {
+  flex: 1;
+  position: relative;
+}
+
+.name-row-container {
+  display: flex;
+  gap: 16px; /* Space between first name and last name fields */
+  flex-direction: row; /* Align fields in a row */
+}
+
+.name-row-container.stacked {
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row.stacked {
+  margin-bottom: 0;
+}
+
+/* Error message positioning for name fields */
+.name-field .form-error {
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  font-size: 12px;
+  color: rgba(255, 60, 60, 0.9);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.name-field .form-error.visible {
+  opacity: 1;
+}
+
+/* Optional compact state field */
+.compact-field {
+  width: 80px;
+  text-transform: uppercase;
+}
+
 .form-label {
   display: block;
   margin-bottom: 0.5rem;
@@ -592,13 +651,16 @@ textarea.form-input:-webkit-autofill:active {
   }
 }
 
-/* State dropdown styling to match form inputs */
+/* Enhanced state dropdown styling */
 select.form-input {
   cursor: pointer;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
   background-repeat: no-repeat;
   background-position: calc(100% - 1rem) center;
   padding-right: 2.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
 }
 
 select.form-input::-ms-expand {
@@ -607,22 +669,24 @@ select.form-input::-ms-expand {
 
 /* Custom scrollbar for state dropdown */
 select.form-input::-webkit-scrollbar {
-  width: 0.75rem; /* 4px */
+  width: 0.75rem;
 }
 
 select.form-input::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0.75rem;
 }
 
 select.form-input::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 1.25rem; /* 20px */
+  border-radius: 0.75rem;
 }
 
 /* Ensure dropdown options have appropriate styling */
 select.form-input option {
   background-color: rgb(30, 30, 30);
   color: var(--white);
+  padding: 0.5rem;
 }
 
 /* ======================================
@@ -777,7 +841,12 @@ select.form-input option {
 
 /* Audience-specific alternative method button icons - updated colors */
 [data-audience='realestate'] .alt-method i {
-  color: rgba(66, 133, 244, 0.8); /* Semi-transparent gradient blue for Real Estate */
+  color: rgba(
+    66,
+    133,
+    244,
+    0.8
+  ); /* Semi-transparent gradient blue for Real Estate */
 }
 
 [data-audience='investors'] .alt-method i {
@@ -953,6 +1022,28 @@ select.form-input option {
     padding: 0.75rem 1.5rem;
     font-size: 0.95rem;
   }
+  .contact-form-row {
+    display: flex;
+    flex-direction: column; /* Stack fields vertically */
+    gap: 16px; /* Consistent spacing between fields */
+    width: 100%; /* Ensure fields span the full width */
+  }
+
+  .contact-form-row .form-field-group,
+  .contact-form-row .state-field,
+  .contact-form-row .phone-field {
+    flex: 1; /* All fields take up equal width */
+    width: 100%; /* Ensure fields span the full width */
+  }
+
+  .name-row-container {
+    flex-direction: column; /* Stack name fields vertically */
+    gap: 16px; /* Consistent spacing between name fields */
+  }
+  /* Ensure name fields stack properly on tablets */
+  .name-row-container {
+    gap: 12px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1004,6 +1095,17 @@ select.form-input option {
     width: auto;
     max-width: 150px;
   }
+
+  /* Stack name fields on mobile */
+  .name-row-container {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Add more space below the first name field when stacked */
+  .name-field:first-child {
+    margin-bottom: 8px;
+  }
 }
 
 @media (max-width: 576px) {
@@ -1039,6 +1141,12 @@ select.form-input option {
   /* Fix for placeholder text which can also trigger zoom */
   .form-input::placeholder {
     font-size: 16px;
+  }
+
+  /* Ensure name field error messages are visible on small screens */
+  .name-field .form-error {
+    bottom: -20px;
+    font-size: 11px;
   }
 }
 

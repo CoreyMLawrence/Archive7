@@ -114,9 +114,10 @@ export function setupFormValidation(elements) {
           errorMessage = 'Please enter a valid phone number';
         }
 
-        // Name validation (optional)
+        // Name validation (updated for first and last name)
         if (
-          input.getAttribute('data-type') === 'name' &&
+          (input.getAttribute('data-type') === 'first-name' ||
+            input.getAttribute('data-type') === 'last-name') &&
           /[0-9]/.test(input.value)
         ) {
           isValid = false;

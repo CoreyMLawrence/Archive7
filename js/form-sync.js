@@ -10,181 +10,114 @@ import {
 } from './contact-validation.js';
 
 /**
- * Set up form data synchronization between audience tabs
- * This ensures users don't have to re-enter information when switching tabs
+ * Form Sync Module
+ * Handles synchronization between form fields and maintains balanced layout
+ */
+
+/**
+ * Set up form field synchronization and layout management
  */
 export function setupFormSync() {
-  // Store default messages for comparison
-  const defaultMessages = {
-    'realestate-message':
-      "I'm interested in learning about medical space opportunities and real estate solutions.",
-    'investor-message':
-      'I am interested in healthcare real estate investment opportunities.',
-    'tenant-rep-message':
-      'I am seeking information about healthcare properties for my tenants.',
-  };
+  // Handle responsive layout for the name fields
+  updateNameFieldsLayout();
 
-  // Get all form inputs across all audience tabs
-  const allInputs = document.querySelectorAll('.form-input');
+  // Update on window resize
+  window.addEventListener('resize', updateNameFieldsLayout);
 
-  // Create storage object for form values
-  const formData = {
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    messages: {},
-  };
+  // Initialize focus/blur events for name fields
+  initNameFieldEvents();
+}
 
-  // Map field IDs to common data categories
-  const fieldMappings = {
-    // Name fields
-    'realestate-name': 'name',
-    'investor-name': 'name',
-    'rep-name': 'name',
+/**
+ * Update the layout of the name fields based on screen size
+ */
+function updateNameFieldsLayout() {
+  const nameRowContainers = document.querySelectorAll('.name-row-container');
 
-    // Email fields
-    'realestate-email': 'email',
-    'investor-email': 'email',
-    'rep-email': 'email',
+  nameRowContainers.forEach((container) => {
+    const formRow = container.closest('.form-row');
+    const windowWidth = window.innerWidth;
 
-    // Phone fields
-    'realestate-phone': 'phone',
-    'investor-phone': 'phone',
-    'rep-phone': 'phone',
-
-    // Company/State fields
-    'realestate-company': 'company',
-    'investor-company': 'company',
-    'rep-company': 'company',
-
-    // Message fields handled separately with their original IDs
-    'realestate-message': 'realestate-message',
-    'investor-message': 'investor-message',
-    'tenant-rep-message': 'tenant-rep-message',
-  };
-
-  // Listen for tab switching events
-  const audienceTabs = document.querySelectorAll('.audience-tab');
-  audienceTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      // Short delay to allow tab switching animation to complete
-      setTimeout(() => {
-        syncFormData();
-        revalidateForms();
-      }, 300);
-    });
+    // For smaller screens, stack the fields vertically
+    if (windowWidth < 768) {
+      container.classList.add('stacked');
+      formRow?.classList.add('stacked');
+    } else {
+      container.classList.remove('stacked');
+      formRow?.classList.remove('stacked');
+    }
   });
+}
 
-  // Add input listeners to all form fields
-  allInputs.forEach((input) => {
-    const id = input.id;
-    const isMessageField = input.tagName.toLowerCase() === 'textarea';
+/**
+ * Initialize events for the name fields to maintain consistent behavior
+ */
+function initNameFieldEvents() {
+  // Handle tab navigation between first and last name fields
+  const firstNameFields = document.querySelectorAll('[data-type="first-name"]');
 
-    // Add change and input listeners
-    input.addEventListener('input', () => {
-      // Handle regular fields
-      if (!isMessageField && fieldMappings[id]) {
-        formData[fieldMappings[id]] = input.value;
-      }
-      // Handle message fields - only store if changed from default
-      else if (isMessageField) {
-        // Store message values keyed by their ID
-        const value = input.value.trim();
-        const defaultValue = defaultMessages[id] || '';
+  firstNameFields.forEach((field) => {
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && !e.shiftKey) {
+        const lastNameField = field
+          .closest('.name-row-container')
+          ?.querySelector('[data-type="last-name"]');
 
-        // Only save non-default messages
-        if (value !== defaultValue) {
-          formData.messages[id] = value;
+        if (lastNameField) {
+          e.preventDefault();
+          lastNameField.focus();
         }
-      }
-    });
-
-    // Also capture blur events
-    input.addEventListener('blur', () => {
-      // For non-message fields
-      if (!isMessageField && fieldMappings[id]) {
-        formData[fieldMappings[id]] = input.value;
       }
     });
   });
 
-  /**
-   * Synchronize form data between different audience tabs
-   * Takes data from formData object and populates all corresponding fields
-   */
-  function syncFormData() {
-    allInputs.forEach((input) => {
-      const id = input.id;
-      const isMessageField = input.tagName.toLowerCase() === 'textarea';
+  // Set proper tab indexes for form flow
+  document.querySelectorAll('.name-row-container').forEach((container) => {
+    const firstNameField = container.querySelector('[data-type="first-name"]');
+    const lastNameField = container.querySelector('[data-type="last-name"]');
 
-      // Handle regular fields - always sync these
-      if (!isMessageField && fieldMappings[id]) {
-        const dataKey = fieldMappings[id];
-        if (formData[dataKey]) {
-          input.value = formData[dataKey];
-        }
-      }
-      // Handle message fields - only sync if custom message exists
-      else if (isMessageField) {
-        // Check if there's a custom message for any textarea
-        const hasCustomMessage = Object.keys(formData.messages).length > 0;
+    if (firstNameField && lastNameField) {
+      const baseTabIndex = parseInt(
+        firstNameField.getAttribute('tabindex') || '0'
+      );
+      lastNameField.setAttribute('tabindex', (baseTabIndex + 1).toString());
+    }
+  });
 
-        if (hasCustomMessage) {
-          // If this specific field has a custom message, use it
-          if (formData.messages[id]) {
-            input.value = formData.messages[id];
-          }
-          // Otherwise, if we have a custom message for any field, use the first one
-          else {
-            const firstCustomMessage = Object.values(formData.messages)[0];
-            if (firstCustomMessage) {
-              input.value = firstCustomMessage;
-            }
-          }
-        }
-        // Otherwise keep the default message
+  // Pre-select a default state for testing in development (remove in production)
+  if (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+  ) {
+    document.querySelectorAll('select[data-type="state"]').forEach((select) => {
+      if (!select.value) {
+        select.value = 'OK'; // Default to Oklahoma for testing
       }
     });
   }
+}
 
-  /**
-   * Re-run validation on forms after tab switch
-   * This ensures success indicators appear for valid fields
-   */
-  function revalidateForms() {
-    // Find the currently active form
-    const activeAudience = document.querySelector('.audience-specific.active');
-    if (!activeAudience) return;
+/**
+ * Helper function to adjust state field width when used alongside split name fields
+ * This function is no longer called by default as state is a select.
+ * Kept for potential future use with other compact input fields.
+ */
+function adjustStateFieldWidth() {
+  const stateFields = document.querySelectorAll('input[data-type="state"]'); // Changed selector to input
 
-    const activeForm = activeAudience.querySelector('.contact-form-element');
-    if (!activeForm) return;
+  stateFields.forEach((field) => {
+    // Add compact class to state field
+    field.classList.add('compact-field');
 
-    // Update form validity state for button activation
-    updateFormValidity(activeForm);
+    // Set placeholder to show it's for state abbreviation
+    field.setAttribute('placeholder', 'State (TX)');
 
-    // Re-display success indicators for valid fields in the active form
-    const inputs = activeForm.querySelectorAll('.form-input');
-    inputs.forEach((input) => {
-      if (input.tagName.toLowerCase() === 'textarea') {
-        return; // Skip textareas
-      }
+    // Limit input length to 2 characters for state abbreviation
+    field.setAttribute('maxlength', '2');
 
-      // Only show success indicators for non-empty fields
-      if (input.value) {
-        let isValid = true;
-
-        // Validate email fields
-        if (input.type === 'email') {
-          isValid = validateEmail(input.value);
-        }
-
-        // If the field is valid, show the success indicator
-        if (isValid) {
-          // Directly add success indicator
-          showSuccessIndicator(input);
-        }
-      }
+    // Convert input to uppercase
+    field.addEventListener('input', function () {
+      this.value = this.value.toUpperCase();
     });
-  }
+  });
 }
