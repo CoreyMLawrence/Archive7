@@ -168,7 +168,7 @@
 
 /* Active tab colors for updated tabs */
 .audience-tab.active[data-audience='realestate'] {
-  color: var(--gradient-blue); /* Changed from var(--cyan) to var(--gradient-blue) */
+  color: var(--gradient-blue); /* Already updated to var(--gradient-blue) */
 }
 
 .audience-tab.active[data-audience='investors'] {

@@ -160,11 +160,11 @@
 
 /* Active state styling for tab buttons - audience-specific colors */
 .tab-button.active[data-type='realestate'] {
-  color: #50c878 !important; /* Match providers color */
+  color: #50c878 !important; /* Green for Real Estate */
 }
 
 .tab-button.active[data-type='investors'] {
-  color: var(--cyan) !important; /* Match investors color */
+  color: #4285f4 !important; /* Updated from var(--cyan) to #4285f4 for Investors */
 }
 
 /* Glass-style indicator */
@@ -187,9 +187,9 @@
 
 /* Type-specific indicator styles */
 .tab-indicator[data-active-tab='investors'] {
-  background: rgba(17, 196, 212, 0.1);
-  box-shadow: 0 0 15px rgba(17, 196, 212, 0.1);
-  border: 1px solid rgba(17, 196, 212, 0.3);
+  background: rgba(66, 133, 244, 0.1); /* Updated from rgba(17, 196, 212, 0.1) */
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.1); /* Updated from rgba(17, 196, 212, 0.1) */
+  border: 1px solid rgba(66, 133, 244, 0.3); /* Updated from rgba(17, 196, 212, 0.3) */
 }
 
 .tab-indicator[data-active-tab='realestate'] {
@@ -462,7 +462,7 @@
   background-image: linear-gradient(
     to right,
     var(--gradient-blue),
-    var(--cyan)
+    #4285f4
   );
 }
 
