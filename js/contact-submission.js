@@ -164,8 +164,8 @@ export function handleFormSubmit(e) {
   // Create FormData object manually to ensure all fields are properly named
   const formData = new FormData();
 
-  // Add audience type as additional data
-  formData.append('audience_type', audienceType);
+  // Add audience type as additional data with proper capitalization
+  formData.append('Audience Type', audienceType);
 
   // Process all input fields with proper naming
   form.querySelectorAll('input, textarea, select').forEach((field) => {
@@ -221,13 +221,6 @@ export function handleFormSubmit(e) {
       formData.append(fieldName, field.value);
     }
   });
-
-  // Add a combined full name field for compatibility with existing systems
-  const firstName = form.querySelector('[data-type="first-name"]')?.value || '';
-  const lastName = form.querySelector('[data-type="last-name"]')?.value || '';
-  if (firstName || lastName) {
-    formData.append('Name', `${firstName} ${lastName}`.trim());
-  }
 
   // Log form data being sent (for debugging)
   // console.log('Submitting form data to Formspree:');

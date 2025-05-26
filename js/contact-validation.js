@@ -3,8 +3,11 @@
  * Handles form input validation and visual feedback
  */
 
-// Export form validation functions and helpers
-export { handleFormSubmit } from './contact-submission.js';
+// Import handleFormSubmit directly
+import { handleFormSubmit } from './contact-submission.js';
+
+// Export for use in other modules
+export { handleFormSubmit };
 
 /**
  * Set up form validation and visual feedback
