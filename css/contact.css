@@ -442,20 +442,51 @@
 /* ======================================
    8. FORM INPUT STYLING
    ====================================== */
+/* Enhanced input styling to prevent browser default styles */
 .form-input {
   width: 100%;
   background-color: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   border-radius: 12px;
   padding: 1rem 1.25rem;
-  color: var(--white);
-  font-size: 16px; /* Ensure font size is at least 16px to prevent zoom on mobile */
+  color: var(--white) !important;
+  font-size: 16px;
   transition: all 0.3s ease;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
+  box-shadow: none !important;
 }
 
+/* Force consistent styling for all input states */
+.form-input:focus,
+.form-input:hover,
+.form-input:active,
+.form-input:not(:placeholder-shown),
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus,
+.form-input:-webkit-autofill:active {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  -webkit-text-fill-color: var(--white) !important;
+  -webkit-box-shadow: 0 0 0 1000px rgba(20, 20, 20, 0.8) inset !important;
+  box-shadow: 0 0 0 1000px rgba(20, 20, 20, 0.8) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Additional protection against browser styles */
+input:-webkit-autofill::first-line {
+  color: var(--white) !important;
+}
+
+/* Override any browser-specific background colors */
+input,
+select,
+textarea {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
 .form-input:focus {
   outline: none;
   background-color: rgba(30, 30, 30, 0.8) !important;
