@@ -579,7 +579,8 @@
                 <!-- Metrics for second investor accordion item -->
                 <div class="metric-group" data-tab="1">
                   <div class="metric">
-                    <div class="metric-value gradient-green-1-r oversized-metric"
+                    <div
+                      class="metric-value gradient-green-1-r oversized-metric"
                     >
                       $400M+
                     </div>
@@ -1044,8 +1045,11 @@
                       </div>
                       <div class="form-field-group phone-field">
                         <label class="form-label" for="realestate-phone"
-                          >Phone</label
-                        >
+                          >Phone
+                          <span style="font-size: 0.75em; color: #aaa"
+                            >(optional)</span
+                          >
+                        </label>
                         <input
                           type="tel"
                           class="form-input"
@@ -1059,7 +1063,10 @@
                       </div>
                       <div class="form-field-group state-field">
                         <label class="form-label" for="realestate-state"
-                          >State</label
+                          >State
+                          <span style="font-size: 0.75em; color: #aaa"
+                            >(optional)</span
+                          ></label
                         >
                         <select
                           class="form-input"
@@ -1128,7 +1135,10 @@
                     <!-- Row 3: Message -->
                     <div class="form-row form-grid-full">
                       <label class="form-label" for="realestate-message"
-                        >Message</label
+                        >Message
+                        <span style="font-size: 0.75em; color: #aaa"
+                          >(optional)</span
+                        ></label
                       >
                       <textarea
                         class="form-input form-textarea"
@@ -1269,7 +1279,10 @@ I'm interested one of your properties online and want to learn more.</textarea
                       </div>
                       <div class="form-field-group phone-field">
                         <label class="form-label" for="investor-phone"
-                          >Phone</label
+                          >Phone
+                          <span style="font-size: 0.75em; color: #aaa"
+                            >(optional)</span
+                          ></label
                         >
                         <input
                           type="tel"
@@ -1284,7 +1297,10 @@ I'm interested one of your properties online and want to learn more.</textarea
                       </div>
                       <div class="form-field-group state-field">
                         <label class="form-label" for="investor-state"
-                          >State</label
+                          >State
+                          <span style="font-size: 0.75em; color: #aaa"
+                            >(optional)</span
+                          ></label
                         >
                         <select
                           class="form-input"
@@ -1353,7 +1369,10 @@ I'm interested one of your properties online and want to learn more.</textarea
                     <!-- Row 3: Message -->
                     <div class="form-row form-grid-full">
                       <label class="form-label" for="investor-message"
-                        >Message</label
+                        >Message
+                        <span style="font-size: 0.75em; color: #aaa"
+                          >(optional)</span
+                        ></label
                       >
                       <textarea
                         class="form-input form-textarea"
@@ -1715,7 +1734,9 @@ I am a qualified investor able to discuss potential investment opportunities.</t
         // Simple dynamic header/mobile menu switcher
         (function () {
           const mobileMenu = document.getElementById('mobile-menu');
-          const regularHeader = document.querySelector('header:not(#mobile-menu)');
+          const regularHeader = document.querySelector(
+            'header:not(#mobile-menu)'
+          );
 
           function toggleMenus() {
             if (!mobileMenu || !regularHeader) return;
