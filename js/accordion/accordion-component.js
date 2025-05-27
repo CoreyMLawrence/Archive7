@@ -34,14 +34,18 @@ function scrollToAccordionItem(element) {
 function initAccordion() {
   const accordionItems = document.querySelectorAll('.accordion-item');
 
-  // Measure and store content heights
+  // Remove contentHeights cache for open/close animation, but keep for initial setup if needed
   accordionItems.forEach((item) => {
     const content = item.querySelector('.accordion-content');
     const inner = content.querySelector('.accordion-content-inner');
-    contentHeights.set(content, inner.offsetHeight);
+    // Set height to 0 initially for all except active
+    if (!item.classList.contains('active')) {
+      content.style.height = '0px';
+    } else {
+      content.style.height = 'auto';
+    }
   });
 
-  // Call the recalculate function during initialization
   recalculateAllContentHeights();
 
   // Add a ScrollTrigger to apply that logic upon scrolling into view:
@@ -138,7 +142,8 @@ function initAccordion() {
       const newContent = parent.querySelector('.accordion-content');
       const newText = parent.querySelector('.accordion-text');
 
-      // Start the animations - make sure to add the active class during animation
+      // --- Accordion Animation Logic ---
+      // 1. Animate chevron open
       tl.to(
         chevron,
         {
@@ -151,7 +156,7 @@ function initAccordion() {
         0
       );
 
-      // 2. If we have an active item, animate it closed
+      // 2. Animate active item closed
       if (activeItem) {
         tl.to(
           activeChevron,
@@ -172,23 +177,36 @@ function initAccordion() {
             ease: 'power2.inOut',
             force3D: true,
             immediateRender: true,
-            onComplete: () => activeItem.classList.remove('active'),
+            onComplete: () => {
+              activeItem.classList.remove('active');
+              activeContent.style.height = '0px';
+            },
           },
           0
         );
       }
 
-      // 3. Animate the new content open
-      tl.add(() => parent.classList.add('active'), 0) // Add class at the start
+      // 3. Animate new content open (measure height live)
+      tl.add(() => {
+        parent.classList.add('active');
+        // Set height to 0 first for animation
+        newContent.style.height = '0px';
+        newContent.style.opacity = '0';
+        newContent.style.overflow = 'hidden';
+      }, 0)
         .to(
           newContent,
           {
-            height: contentHeights.get(newContent),
+            height: newContent.querySelector('.accordion-content-inner').scrollHeight + 'px',
             opacity: 1,
             duration: 0.5,
             ease: 'power2.inOut',
             force3D: true,
             immediateRender: true,
+            onComplete: () => {
+              newContent.style.height = 'auto'; // Allow for dynamic content
+              newContent.style.overflow = '';
+            },
           },
           0
         )
@@ -200,7 +218,7 @@ function initAccordion() {
             duration: 0.4,
             ease: 'power2.out',
             force3D: true,
-            immediateRender: true, // Force immediate rendering for text elements
+            immediateRender: true,
           },
           0.15
         )
@@ -288,22 +306,20 @@ function initAccordion() {
   // Handle window resize to recalculate heights and reopen the active item with a delay
   let resizeTimeout;
   window.addEventListener('resize', () => {
-    // Clear any existing timeout to debounce the resize events
     clearTimeout(resizeTimeout);
-
-    // Set a new timeout to delay the height recalculation
     resizeTimeout = setTimeout(() => {
-      // First recalculate all content heights to get updated measurements
       recalculateAllContentHeights();
-
-      // Then find and reopen each active accordion item
       accordionItems.forEach((item) => {
         if (item.classList.contains('active')) {
-          // Apply the updated height to active items
-          openAccordionItem(item);
+          // Re-measure and set height to auto for active items
+          const content = item.querySelector('.accordion-content');
+          content.style.height = content.querySelector('.accordion-content-inner').scrollHeight + 'px';
+          setTimeout(() => {
+            content.style.height = 'auto';
+          }, 500); // After animation
         }
       });
-    }, 150); // 150ms delay should be enough for DOM updates
+    }, 150);
   });
 }
 
