@@ -217,6 +217,36 @@ export function setupAudienceTabs(elements) {
       });
     });
   });
+
+  // --- Ensure only the investors tab is visible on load ---
+  const investorsTab = document.querySelector('[data-audience="investors"]');
+  const investorsContent = document.querySelector('.audience-specific[data-audience="investors"]');
+  audienceTabs.forEach((t) => t.classList.remove('active'));
+  if (investorsTab) {
+    investorsTab.classList.add('active');
+  } else {
+    audienceTabs[0].classList.add('active');
+  }
+  audienceContents.forEach((c) => c.classList.remove('active'));
+  if (investorsContent) {
+    investorsContent.classList.add('active');
+  } else {
+    audienceContents[0].classList.add('active');
+  }
+
+  // --- Run the tab switching logic for investors, then realestate, in the background ---
+  setTimeout(() => {
+    const investorsTab = document.querySelector('.audience-tab[data-audience="investors"]');
+    const realEstateTab = document.querySelector('.audience-tab[data-audience="realestate"]');
+    if (investorsTab && realEstateTab) {
+      investorsTab.click();
+      setTimeout(() => {
+        realEstateTab.click();
+      }, 50);
+    } else if (realEstateTab) {
+      realEstateTab.click();
+    }
+  }, 0);
 }
 
 /**
