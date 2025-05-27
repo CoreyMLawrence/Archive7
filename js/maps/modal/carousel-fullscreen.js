@@ -336,9 +336,6 @@ function enterFullscreen() {
   // Update state
   isFullScreenActive = true;
 
-  // Lock body scroll to prevent background content scrolling
-  document.body.style.overflow = 'hidden';
-
   // Initial resize check in case the window dimensions changed since page load
   handleFullscreenResize();
 
@@ -392,9 +389,6 @@ function exitFullscreen() {
 
   // Update state
   isFullScreenActive = false;
-
-  // Restore body scroll
-  document.body.style.overflow = '';
 
   // Clear any pending resize timeout
   if (resizeTimeoutId) {
