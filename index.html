@@ -579,8 +579,7 @@
                 <!-- Metrics for second investor accordion item -->
                 <div class="metric-group" data-tab="1">
                   <div class="metric">
-                    <div
-                      class="metric-value gradient-green-1-r oversized-metric"
+                    <div class="metric-value gradient-green-1-r oversized-metric"
                     >
                       $400M+
                     </div>
@@ -1712,6 +1711,28 @@ I am a qualified investor able to discuss potential investment opportunities.</t
         media="print"
         onload="this.media='all'"
       />
+      <script>
+        // Simple dynamic header/mobile menu switcher
+        (function () {
+          const mobileMenu = document.getElementById('mobile-menu');
+          const regularHeader = document.querySelector('header:not(#mobile-menu)');
+
+          function toggleMenus() {
+            if (!mobileMenu || !regularHeader) return;
+            if (window.innerWidth < 1050) {
+              mobileMenu.style.display = 'block';
+              regularHeader.style.display = 'none';
+            } else {
+              mobileMenu.style.display = 'none';
+              regularHeader.style.display = 'block';
+            }
+          }
+
+          window.addEventListener('resize', toggleMenus);
+          // Run once on load
+          toggleMenus();
+        })();
+      </script>
     </body>
   </html>
 </html>
