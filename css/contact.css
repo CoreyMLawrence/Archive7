@@ -756,6 +756,7 @@ select.form-input option {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   min-width: 100px;
   max-width: 160px;
+  white-space: nowrap;
 }
 
 /* Audience-specific submit buttons - updated to match tagline colors */
