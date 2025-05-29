@@ -19,7 +19,27 @@ function openAccordionItem(item) {
 
   // Create smooth animation sequence
   const tl = gsap.timeline({
-    defaults: { ease: 'power3.out' },
+    defaults: { ease: 'power3.out', force3D: true }, // Added force3D for performance
+    onComplete: () => {
+      // Ensure all parts of the "open" state are set
+      gsap.set(content, { height: contentHeights.get(content), opacity: 1 });
+      if (textElement) {
+        gsap.set(textElement, { opacity: 1, y: 0, visibility: 'visible', display: 'block' });
+      }
+      gsap.set(chevron, { rotation: 180 });
+    },
+    onInterrupt: () => {
+      // If interrupted, force to fully open state
+      gsap.set(content, { height: contentHeights.get(content), opacity: 1 });
+      if (textElement) {
+        gsap.set(textElement, { opacity: 1, y: 0, visibility: 'visible', display: 'block' });
+      }
+      gsap.set(chevron, { rotation: 180 });
+      // Ensure active class is present if somehow missed or animation interrupted before class add logic fully effective
+      if (!item.classList.contains('active')) {
+          item.classList.add('active');
+      }
+    }
   });
 
   // Animate content expansion
@@ -55,14 +75,6 @@ function openAccordionItem(item) {
       },
       '-=0.5'
     );
-
-  // Force text visibility with explicit style and classes
-  if (textElement) {
-    textElement.style.opacity = '1';
-    textElement.style.transform = 'translateY(0)';
-    textElement.style.visibility = 'visible';
-    textElement.style.display = 'block';
-  }
 }
 
 /**
@@ -72,12 +84,25 @@ function openAccordionItem(item) {
 function closeAccordionItem(item) {
   const content = item.querySelector('.accordion-content');
   const textElement = content.querySelector('.accordion-text');
+  const chevron = item.querySelector('.accordion-icon'); // Get chevron for animation
 
   // Create smooth sequence
   const tl = gsap.timeline({
+    defaults: { force3D: true }, // Added force3D for performance
     onComplete: () => {
       item.classList.remove('active');
+      // Ensure final closed state for all animated properties
+      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 }); // y matches animation target
+      gsap.set(content, { opacity: 0, height: 0 });
+      if (chevron) gsap.set(chevron, { rotation: 0 });
     },
+    onInterrupt: () => {
+      // If interrupted, force to fully closed state
+      item.classList.remove('active');
+      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
+      gsap.set(content, { opacity: 0, height: 0 });
+      if (chevron) gsap.set(chevron, { rotation: 0 });
+    }
   });
 
   // Fade out text first, then collapse the container
@@ -104,6 +129,19 @@ function closeAccordionItem(item) {
       },
       '-=0.2'
     );
+
+  // Animate chevron back to 0
+  if (chevron) {
+    tl.to(
+      chevron,
+      {
+        rotation: 0,
+        duration: 0.6,
+        ease: 'back.in(1.7)', // Symmetrical to open animation's 'back.out'
+      },
+      0 // Start at the beginning of the timeline, adjust if needed
+    );
+  }
 }
 
 /**
@@ -139,20 +177,24 @@ function animateMetrics(metricGroup) {
   // Ensure the group itself is visible
   gsap.set(metricGroup, { opacity: 1 });
 
+  const metricValues = metricGroup.querySelectorAll('.metric-value');
+  const metricLabels = metricGroup.querySelectorAll('.metric-label');
+  const metricTagline = metricGroup.querySelector('.metric-tagline');
+
   // Reset metrics
-  gsap.set(metricGroup.querySelectorAll('.metric-value'), {
+  gsap.set(metricValues, {
     opacity: 0,
     y: 30,
     scale: 0.9,
   });
 
-  gsap.set(metricGroup.querySelectorAll('.metric-label'), {
+  gsap.set(metricLabels, {
     opacity: 0,
     y: 20,
   });
 
   // Reduce the initial y-offset for the tagline to minimize bounce effect
-  gsap.set(metricGroup.querySelector('.metric-tagline'), {
+  gsap.set(metricTagline, {
     opacity: 0,
     y: 25, // Reduced from 40 to create a more subtle animation
   });
@@ -162,12 +204,24 @@ function animateMetrics(metricGroup) {
   const tl = gsap.timeline({
     defaults: {
       ease: 'power3.out',
-      force3D: true,
-      immediateRender: true,
+      force3D: true, // Already present, good
+      immediateRender: true, // Already present, good
     },
+    onComplete: () => {
+      // Ensure final states for visibility and position
+      gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(metricLabels, { opacity: 1, y: 0 });
+      gsap.set(metricTagline, { opacity: 1, y: 0 });
+    },
+    onInterrupt: () => {
+      // If interrupted, force to final visible state
+      gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(metricLabels, { opacity: 1, y: 0 });
+      gsap.set(metricTagline, { opacity: 1, y: 0 });
+    }
   });
 
-  tl.to(metricGroup.querySelectorAll('.metric-value'), {
+  tl.to(metricValues, {
     opacity: 1,
     y: 0,
     scale: 1,
@@ -176,7 +230,7 @@ function animateMetrics(metricGroup) {
     ease: 'back.out(1.2)',
   })
     .to(
-      metricGroup.querySelectorAll('.metric-label'),
+      metricLabels,
       {
         opacity: 1,
         y: 0,
@@ -187,7 +241,7 @@ function animateMetrics(metricGroup) {
       '-=0.6'
     )
     .to(
-      metricGroup.querySelector('.metric-tagline'),
+      metricTagline,
       {
         opacity: 1,
         y: 0,
