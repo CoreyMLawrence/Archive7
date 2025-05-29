@@ -6,7 +6,7 @@
 import { validateEmail, showFieldError } from './contact-validation.js';
 
 // Formspree endpoint
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
 
 /**
  * Handle form submission with validation and animations
