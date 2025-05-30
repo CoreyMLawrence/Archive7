@@ -1,0 +1,931 @@
+/* Enhanced Team Page Styles
+   iOS/Apple-inspired, dark theme with vibrant accents 
+*/
+
+/* Base Section Styles */
+.team-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem 0rem;
+  background-color: var(--rich-black);
+  overflow: hidden;
+}
+
+.team-hero-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--rich-black);
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 80%;
+  height: 70%;
+  top: 15%;
+  left: 10%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(66, 133, 244, 0.15) 0%,
+    rgba(161, 66, 244, 0.1) 50%,
+    rgba(0, 0, 0, 0) 80%
+  );
+  filter: blur(60px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.team-hero .container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.team-hero .section-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+.team-subtitle {
+  font-family: var(--font-secondary);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Enhanced Team Carousel Section with improved mobile responsiveness */
+.team-carousel-section {
+  position: relative;
+  padding: 6rem 0 4rem; /* Increased top padding to give more room for the arc */
+  background-color: var(--pure-black);
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15; /* Increased z-index to ensure it's above other sections */
+  overflow: visible;
+}
+
+/* Enhanced Arc Container with native scrolling support */
+.arc-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: 320px; /* Default height - will be adjusted by JS */
+  margin: -3rem 0 1.5rem; /* Negative top margin to pull it up and avoid overlap */
+  perspective: 1200px;
+  z-index: 20; /* Higher z-index for arc container */
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+/* Team carousel wrapper */
+.team-carousel-wrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Enhanced visual arc guide with clearer arc path - updated for narrower circle */
+.arc-visual-guide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  height: 320px; /* Will be adjusted by JS */
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.arc-line {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140%; /* Reduced from 200% for narrower circle */
+  border-radius: 50%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  border-top: 1px solid transparent;
+  box-shadow: 0 0 20px rgba(66, 133, 244, 0.15);
+  animation: arcGlow 4s infinite alternate;
+}
+
+/* Multiple lines for clearer arc path visualization */
+.arc-line:before,
+.arc-line:after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  height: 140%; /* Reduced for narrower circle */
+  border-radius: 50%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  border-top: 1px solid transparent;
+}
+
+.arc-line:after {
+  bottom: -10px; /* Changed from top to bottom */
+  border-bottom-color: rgba(
+    255,
+    255,
+    255,
+    0.07
+  ); /* Changed from border-top-color to border-bottom-color */
+}
+
+@keyframes arcGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(66, 133, 244, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(66, 133, 244, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(161, 66, 244, 0.05);
+  }
+}
+
+/* Arc Gallery Container - improved for stability */
+.arc-gallery-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  /* Stronger snap behavior */
+  scroll-snap-points-x: repeat(100%);
+  scroll-snap-destination: 0% 100%;
+  scroll-snap-stop: always;
+  padding-top: 8rem;
+}
+
+/* Prevent scroll chaining to parent elements */
+.arc-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: 320px; /* Default height - will be adjusted by JS */
+  margin: -3rem 0 1.5rem;
+  perspective: 1200px;
+  z-index: 20;
+  overflow: visible;
+  transform-style: preserve-3d;
+  overscroll-behavior: contain; /* Prevent scroll chaining */
+}
+
+/* Team Member Styles */
+.team-member {
+  position: relative;
+  width: 100px; /* Default - will be adjusted by JS */
+  height: 100px; /* Default - will be adjusted by JS */
+  flex: 0 0 auto;
+  transform-origin: center center; /* Critical for proper rotation */
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.5;
+  z-index: 1;
+  will-change: transform, opacity;
+  cursor: pointer;
+  scroll-snap-align: center; /* Enable native snap scrolling */
+  scroll-snap-stop: always; /* Force stopping at each snap point */
+  transform-style: preserve-3d; /* Enable 3D transforms */
+}
+
+/* Member Photo Container - Preserve perfect circle */
+.member-photo-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: translateZ(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Add this to preserve circle shape even when rotated/transformed */
+  perspective: 1000px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Force circular shape */
+  overflow: hidden;
+}
+
+/* Style for cloned items for infinite scrolling */
+.team-member.cloned {
+  opacity: 0.5;
+}
+
+/* Enhanced trajectory indicator for clearer arc visualization */
+.team-member::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.8),
+    rgba(161, 66, 244, 0.8)
+  );
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.4);
+}
+
+.team-member:hover::after {
+  opacity: 0.5;
+  transform: translateX(-50%) scale(1);
+}
+
+.team-member.active::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.5);
+}
+
+/* Active member styling with enhanced visibility */
+.team-member.active {
+  opacity: 1;
+  z-index: 10;
+  filter: drop-shadow(0 0 15px rgba(66, 133, 244, 0.3));
+}
+
+/* Member Photo Container */
+.member-photo-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: translateZ(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.team-member.active .member-photo-container {
+  transform: scale(1.15);
+}
+
+/* Enhanced member name tag with better visibility */
+.member-name-tag {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(10, 10, 12, 0.7);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+}
+
+.team-member:hover .member-name-tag {
+  opacity: 0.8;
+  transform: translateX(-50%) translateY(0);
+}
+
+.team-member.active .member-name-tag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 12, 0.8),
+    rgba(20, 20, 24, 0.8)
+  );
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.member-photo-glow {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  background: radial-gradient(
+    circle at center,
+    rgba(66, 133, 244, 0.7) 0%,
+    rgba(161, 66, 244, 0.4) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+  transform: translateZ(0) scale(0.9);
+  pointer-events: none;
+}
+
+.team-member.active .member-photo-glow {
+  opacity: 1;
+  transform: translateZ(0) scale(1);
+}
+
+.member-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 30, 0.8),
+    rgba(20, 20, 20, 0.9)
+  );
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Prevent distortion */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Force perfect circular shape regardless of transforms */
+  border-radius: 50% !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Add this to ensure perfect circles */
+  -webkit-transform: translateZ(0);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.team-member.active .member-photo {
+  border-color: rgba(66, 133, 244, 0.5);
+  box-shadow: 0 15px 40px rgba(66, 133, 244, 0.25);
+}
+
+.member-photo i {
+  font-size: 40px;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    rgba(161, 66, 244, 0.8)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.85;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-member.active .member-photo i {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Arc Navigation - Improved styling for better visibility */
+.arc-nav-left,
+.arc-nav-right {
+  display: flex;
+  align-items: center;
+  z-index: 20;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.arc-nav-left {
+  left: 10px;
+}
+
+.arc-nav-right {
+  right: 10px;
+}
+
+.arc-nav-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add glowing effect on hover */
+.arc-nav-button:after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(66, 133, 244, 0.2) 0%,
+    rgba(161, 66, 244, 0.1) 30%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.arc-nav-button:hover {
+  background: rgba(30, 30, 35, 0.5);
+  border-color: rgba(66, 133, 244, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(66, 133, 244, 0.25);
+}
+
+.arc-nav-button:hover:after {
+  opacity: 1;
+}
+
+.arc-nav-button:active {
+  transform: translateY(0);
+}
+
+.arc-nav-button i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.arc-nav-button:hover i {
+  transform: scale(1.1);
+}
+
+/* Enhanced Team Detail Container with stronger visual connection */
+.team-detail-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  opacity: 1;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(10, 10, 12, 0.5);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+/* Visual arc connection with active member */
+.team-detail-container::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.4),
+    rgba(161, 66, 244, 0.2)
+  );
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.8;
+  z-index: -1;
+}
+
+/* Add subtle glow around the container */
+.team-detail-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  z-index: -2;
+  box-shadow: 0 0 60px rgba(66, 133, 244, 0.15) inset;
+  pointer-events: none;
+}
+
+.team-detail-content {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.member-position {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gradient-blue);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.member-name {
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--white) 30%,
+    rgba(255, 255, 255, 0.7)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.member-bio {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2rem;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.member-social {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.8),
+    rgba(161, 66, 244, 0.8)
+  );
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(66, 133, 244, 0.2);
+}
+
+.social-link i {
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 992px) {
+  .team-member {
+    width: 130px; /* Increased from 90px */
+    height: 130px;
+  }
+
+  .member-photo i {
+    font-size: 36px; /* Increased from 32px */
+  }
+
+  .team-detail-container {
+    padding: 1.75rem;
+    max-width: 600px;
+  }
+
+  .member-name {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+
+  .member-bio {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-carousel-section {
+    padding: 2rem 0 3rem;
+  }
+
+  .team-member {
+    width: 110px; /* Increased from 80px */
+    height: 110px;
+  }
+
+  .member-photo i {
+    font-size: 32px; /* Increased from 28px */
+  }
+
+  .team-detail-container {
+    padding: 1.5rem;
+    border-radius: 16px;
+    max-width: 90%;
+  }
+
+  .arc-nav-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .member-name-tag {
+    font-size: 0.7rem;
+    padding: 2px 10px;
+    bottom: -22px;
+  }
+
+  .member-bio {
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .team-carousel-section {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .team-member {
+    width: 90px; /* Increased from 65px */
+    height: 90px;
+  }
+
+  .member-photo i {
+    font-size: 28px; /* Increased from 22px */
+  }
+
+  .team-detail-container {
+    padding: 1.25rem;
+    border-radius: 14px;
+    margin-top: 1rem;
+  }
+
+  /* Adjust navigation buttons for smaller screens */
+  .arc-nav-left {
+    left: 5px;
+  }
+
+  .arc-nav-right {
+    right: 5px;
+  }
+
+  /* Make snap scrolling more precise on mobile */
+  .arc-gallery-container {
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20%;
+  }
+
+  .member-position {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  .member-name {
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .member-bio {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+  }
+
+  .arc-nav-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .arc-nav-button i {
+    font-size: 14px;
+  }
+
+  .member-name-tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    bottom: -20px;
+  }
+}
+
+/* ... Core Values Section CSS from team-enhanced.css ... */
+.core-values-section {
+  padding: 4rem 2rem;
+  background-color: var(--rich-black);
+  text-align: center;
+}
+
+.core-values-section .section-title {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--white);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.value-card {
+  background: rgba(20, 20, 22, 0.7);
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  border-color: rgba(66, 133, 244, 0.3);
+}
+
+.value-icon {
+  font-size: 2.8rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-clip: padding-box; /* Standard property */
+  -webkit-background-clip: padding-box; /* For Safari */
+  border: 3px solid transparent; /* Transparent border for gradient effect */
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.value-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin: -3px; /* Same as border width */
+  border-radius: inherit; /* Inherit from parent */
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple)
+  );
+}
+
+.value-icon i {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.value-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.value-description {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .core-values-section {
+    padding: 3rem 1.5rem;
+  }
+  .values-grid {
+    gap: 2rem;
+  }
+  .value-card {
+    padding: 2rem 1.5rem;
+  }
+  .value-title {
+    font-size: 1.4rem;
+  }
+  .value-description {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .core-values-section {
+    padding: 2.5rem 1rem;
+  }
+  .core-values-section .section-title {
+    margin-bottom: 2rem;
+  }
+  .value-icon {
+    font-size: 2.2rem;
+    width: 70px;
+    height: 70px;
+  }
+  .value-title {
+    font-size: 1.3rem;
+  }
+}
