@@ -37,7 +37,7 @@ function initAudienceTabs() {
   });
   gsap.set([...tabButtons, indicator], { opacity: 0 });
 
-  const expandDur = 0.75;
+  const expandDur = 0.6;
   const gradientDur = expandDur * 0.75;
   const glowDur = gradientDur * 0.5;
 

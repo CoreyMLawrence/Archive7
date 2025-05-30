@@ -86,7 +86,7 @@ function createAnimationTimeline(direction, startProgress = 0) {
       });
     }
 
-    const expansionDuration = 0.85;
+    const expansionDuration = 0.6;
     const gradientFadeDuration = expansionDuration * 0.75;
     const glowFadeDuration = gradientFadeDuration * 0.5;
 

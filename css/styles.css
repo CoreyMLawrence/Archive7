@@ -82,6 +82,11 @@ section {
   overflow-x: hidden;
 }
 
+.services-title {
+  font-size: 4.5rem !important;
+  font-weight: 700 !important;
+}
+
 /**
  * Media Queries
  */
@@ -90,15 +95,13 @@ section {
     font-size: 15px;
   }
   .section-title {
-    font-size: 2.5rem !important;
+    font-size: 3.4rem !important;
+    font-weight: 700 !important;
   }
 }
 
 @media (max-width: 768px) {
   html {
     font-size: 14px;
-  }
-  .section-title {
-    font-size: 3.5rem !important;
   }
 }

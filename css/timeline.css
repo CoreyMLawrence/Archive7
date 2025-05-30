@@ -61,9 +61,13 @@
   color: #50c878;
 }
 
+#services-main-title {
+  font-size: 5rem !important;
+}
+
 /* Headings & Text */
 .service-title {
-  font-size: 3rem;
+  font-size: 3.5rem;
   line-height: 1.1;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -71,7 +75,7 @@
   min-width: calc(100%);
 }
 .service-title-large {
-  font-size: 3.5rem;
+  font-size: 3.4rem !important;
 }
 .service-description {
   font-size: 1.2rem;
@@ -255,8 +259,13 @@
 }
 .service-content-header {
   text-align: center;
-  max-width: 800px;
+  max-width: 950px;
   margin: 0 auto 3rem;
+}
+
+.service-content-header .service-title {
+  font-size: 3.4rem !important;
+  width: 100%;
 }
 .construction-premium-container {
   position: relative;
@@ -484,7 +493,7 @@
 }
 
 .service-grid-item .service-title {
-  font-size: 1.75rem;
+  font-size: 1.75rem !important;
   margin-bottom: 1.25rem;
   max-width: 24rem !important;
   min-width: auto !important;
@@ -508,9 +517,29 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  #services-main-title {
+    font-size: 4.25rem !important;
+    line-height: 5.5rem;
+  }
 }
 
 @media (max-width: 768px) {
+  /* Headings & Text */
+  .service-title {
+    font-size: 3rem !important;
+  }
+  .service-title-large {
+    font-size: 2.75rem !important;
+  }
+
+  .service-content-header .service-title {
+    font-size: 2.75rem !important;
+    width: 100%;
+  }
+
+  #additional-services-title {
+    font-size: 3.4rem !important;
+  }
   #site-selection-video {
     aspect-ratio: 9/7;
     object-position: 75% center;
@@ -688,12 +717,6 @@
   .services-section .section-title {
     font-size: 3.5rem;
     margin-bottom: 6rem;
-  }
-  .service-title {
-    font-size: 2.75rem;
-  }
-  .service-title-large {
-    font-size: 3rem;
   }
   .service-item-card {
     gap: 3rem;

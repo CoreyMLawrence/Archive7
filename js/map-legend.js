@@ -183,7 +183,7 @@ function animateLegendEnter() {
   const activeButton = document.querySelector('.map-legend-button.active');
 
   // Match accordion.css timing exactly but increase by 50%
-  const expansionDuration = 0.85; // Keep this the same
+  const expansionDuration = 0.6; // Keep this the same
   const gradientFadeDuration = expansionDuration * 0.75; // Increased from 0.25 to 0.375 (50% longer)
   const glowFadeDuration = gradientFadeDuration * 0.5; // Still half of gradient fade duration
 
