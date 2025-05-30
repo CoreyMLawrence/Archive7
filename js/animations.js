@@ -194,8 +194,7 @@ document.addEventListener('DOMContentLoaded', function () {
             trigger: heading,
             start: 'top 70%', // Start animation when top of heading reaches 90% of viewport height
             end: 'bottom center',
-            toggleActions: 'play none none none', // Play animation once when entering
-            once: true, // Only animate once
+            toggleActions: 'play none none reverse',
             markers: false, // Set to true for debugging
           },
         }
