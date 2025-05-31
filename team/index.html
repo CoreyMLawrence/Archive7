@@ -96,137 +96,138 @@
 
     <!-- Enhanced Team Carousel Section -->
     <section class="team-carousel-section">
-      <!-- Improved semi-circle arc indicator with multiple guide lines -->
-      <div class="arc-visual-guide">
-        <div class="arc-line"></div>
-      </div>
-
-      <!-- Team carousel wrapper -->
-      <div class="team-carousel-wrapper">
-        <!-- Arc Container -->
+      <!-- Team Arc Display - Always showing 5 members in a wide arc -->
+      <div class="team-arc">
+        <!-- Navigation buttons positioned on either side of active image -->
+        <button class="nav-button prev" aria-label="Previous team member">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        
         <div class="arc-container">
-          <!-- Arc Navigation -->
-          <div class="arc-nav-left">
-            <button
-              class="arc-nav-button prev-team-member"
-              aria-label="Previous team member"
-            >
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-          </div>
-
-          <!-- Arc Gallery - Perfect semicircle layout -->
-          <div class="arc-gallery-container">
-            <div class="arc-track">
-              <!-- Team members will be dynamically positioned via JS -->
-              <div class="team-member" data-member-id="1">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-tie"></i>
-                  </div>
-                  <div class="member-name-tag">John A.</div>
+          <div class="team-members">
+            <!-- Team members will be positioned in an arc via JS -->
+            <div class="team-member" data-member-id="1">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-tie"></i>
                 </div>
               </div>
-              <div class="team-member" data-member-id="2">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-gear"></i>
-                  </div>
-                  <div class="member-name-tag">Sarah M.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="3">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-graduate"></i>
-                  </div>
-                  <div class="member-name-tag">Michael C.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="4">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-pen"></i>
-                  </div>
-                  <div class="member-name-tag">Alex W.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="5">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-group"></i>
-                  </div>
-                  <div class="member-name-tag">David T.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="6">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-plus"></i>
-                  </div>
-                  <div class="member-name-tag">Olivia R.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="7">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-shield"></i>
-                  </div>
-                  <div class="member-name-tag">Robert J.</div>
-                </div>
-              </div>
-              <div class="team-member" data-member-id="8">
-                <div class="member-photo-container">
-                  <div class="member-photo-glow"></div>
-                  <div class="member-photo">
-                    <i class="fa-solid fa-user-check"></i>
-                  </div>
-                  <div class="member-name-tag">Emily N.</div>
-                </div>
+              <div class="member-info">
+                <p class="member-name">John Ashton</p>
+                <p class="member-title">Founder & CEO</p>
               </div>
             </div>
-          </div>
-
-          <!-- Arc Navigation -->
-          <div class="arc-nav-right">
-            <button
-              class="arc-nav-button next-team-member"
-              aria-label="Next team member"
-            >
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
+            <div class="team-member" data-member-id="2">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-gear"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Sarah Martinez</p>
+                <p class="member-title">Chief Operations Officer</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="3">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Michael Chen</p>
+                <p class="member-title">Chief Financial Officer</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="4">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-pen"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Alexandra Wilson</p>
+                <p class="member-title">Director of Development</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="5">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-group"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">David Thompson</p>
+                <p class="member-title">Director of Acquisitions</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="6">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-plus"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Olivia Reynolds</p>
+                <p class="member-title">Director of Marketing</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="7">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Robert Jackson</p>
+                <p class="member-title">Head of Legal Affairs</p>
+              </div>
+            </div>
+            <div class="team-member" data-member-id="8">
+              <div class="member-photo-container">
+                <div class="member-photo-glow"></div>
+                <div class="member-photo">
+                  <i class="fa-solid fa-user-check"></i>
+                </div>
+              </div>
+              <div class="member-info">
+                <p class="member-name">Emily Nakamura</p>
+                <p class="member-title">Director of Client Relations</p>
+              </div>
+            </div>
           </div>
         </div>
+        
+        <button class="nav-button next" aria-label="Next team member">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
 
-        <!-- Enhanced Active Member Connector Line -->
-        <div class="member-connector"></div>
-
-        <!-- Enhanced Team Member Detail -->
-        <div class="team-detail-container">
-          <div class="team-detail-content">
-            <div class="member-position">Founder & CEO</div>
-            <h2 class="member-name">John Ashton</h2>
-            <p class="member-bio">
-              With over 20 years of experience in commercial real estate
-              development, John has overseen the successful completion of
-              projects valued at over $500 million across healthcare, retail,
-              and investment sectors.
-            </p>
-            <div class="member-social">
-              <a href="#" class="social-link" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a href="#" class="social-link" aria-label="Email">
-                <i class="far fa-envelope"></i>
-              </a>
-            </div>
+      <!-- Team Member Detail Section -->
+      <div class="team-detail-container">
+        <div class="team-detail-content">
+          <div class="member-position">Founder & CEO</div>
+          <h2 class="member-name">John Ashton</h2>
+          <p class="member-bio">
+            With over 20 years of experience in commercial real estate
+            development, John has overseen the successful completion of
+            projects valued at over $500 million across healthcare, retail,
+            and investment sectors.
+          </p>
+          <div class="member-social">
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="Email">
+              <i class="far fa-envelope"></i>
+            </a>
           </div>
         </div>
       </div>

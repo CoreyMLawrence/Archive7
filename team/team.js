@@ -1,10 +1,10 @@
 /**
  * Team Page JavaScript
- * Enhanced GSAP-powered animations for iOS/Apple-inspired interactions with native scrolling
+ * Enhanced GSAP-powered circular arc carousel with 5 visible members
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  // Register GSAP plugins for smoother animations and scroll interactions
+  // Register GSAP plugins for smoother animations
   gsap.registerPlugin(ScrollTrigger);
 
   // Team member data - Would typically come from a CMS or API
@@ -98,307 +98,157 @@ document.addEventListener('DOMContentLoaded', function () {
       ],
     },
   ];
-  // Initialize team carousel
-  initTeamCarousel();
+  
+  // Initialize team arc carousel
+  initTeamArc();
 
   /**
-   * Initialize the team member arc carousel with perfect arc, enhanced GSAP animations,
-   * and native smooth scrolling for a more interactive experience
+   * Initialize the wide team arc display with exactly 5 members visible
    */
-  function initTeamCarousel() {
-    // Cache DOM elements for better performance
-    const track = document.querySelector('.arc-track');
+  function initTeamArc() {
     const arcContainer = document.querySelector('.arc-container');
-    const arcGalleryContainer = document.querySelector(
-      '.arc-gallery-container'
-    );
-    const members = document.querySelectorAll('.team-member');
-    const prevButton = document.querySelector('.prev-team-member');
-    const nextButton = document.querySelector('.next-team-member');
+    const membersContainer = document.querySelector('.team-members');
+    const memberElements = document.querySelectorAll('.team-member');
+    const prevButton = document.querySelector('.nav-button.prev');
+    const nextButton = document.querySelector('.nav-button.next');
     const detailContainer = document.querySelector('.team-detail-container');
-    const connector = document.querySelector('.member-connector');
-
-    // Set variables
-    let currentIndex = 0; // This will store the ID of the current member (1-based)
-    const totalMembers = members.length;
-    let clonedMembers = [];
-    let isDragging = false;
-    let startX, startScrollLeft, animationFrameId;
-    let scrollEndTimer;
     
-    // Dynamic arc radius calculation based on screen size
-    // This ensures responsive layout on all devices (mobile-first)
-    const calculateArcConfig = () => {
-      const config = {};
-
-      // Screen width-based calculations
-      if (window.innerWidth < 576) {
-        // Mobile phones
-        config.radius = 180; // Smaller radius for tighter arc
-        config.arcHeight = 0.45; // Increased for more pronounced curve
-        config.containerHeight = 200;
-        config.dimming = 0.7;
-        config.itemWidth = 90;
-        config.itemGap = 25;
-        config.cloneCount = 2;
-      } else if (window.innerWidth < 768) {
-        // Large phones & small tablets
-        config.radius = 200; // Smaller radius for tighter arc
-        config.arcHeight = 0.45; // Increased for more pronounced curve
-        config.containerHeight = 240;
-        config.dimming = 0.6;
-        config.itemWidth = 110;
-        config.itemGap = 30;
-        config.cloneCount = 2;
-      } else if (window.innerWidth < 992) {
-        // Tablets
-        config.radius = 220; // Smaller radius for tighter arc
-        config.arcHeight = 0.42; // Increased for more pronounced curve
-        config.containerHeight = 280;
-        config.dimming = 0.5;
-        config.itemWidth = 130;
-        config.itemGap = 40;
-        config.cloneCount = 2;
-      } else if (window.innerWidth < 1200) {
-        // Small laptops
-        config.radius = 260; // Smaller radius for tighter arc
-        config.arcHeight = 0.40; // Increased for more pronounced curve
-        config.containerHeight = 320;
-        config.dimming = 0.4;
-        config.itemWidth = 150;
-        config.itemGap = 50;
-        config.cloneCount = 3;
-      } else {
-        // Desktops
-        config.radius = 300; // Smaller radius for tighter arc
-        config.arcHeight = 0.40; // Increased for more pronounced curve
-        config.containerHeight = 350;
-        config.dimming = 0.3;
-        config.itemWidth = 170;
-        config.itemGap = 60;
-        config.cloneCount = 3;
-      }
-
-      config.itemFullWidth = config.itemWidth + config.itemGap;
-      config.totalWidth =
-        config.itemFullWidth * (totalMembers + config.cloneCount * 2) - config.itemGap;
-
-      return config;
-    };
-
-    // Initialize config with calculated values
-    let arcConfig = calculateArcConfig();
-
-    // Set the CSS variable for arc height that's used by other elements
-    document.documentElement.style.setProperty(
-      '--arc-height',
-      `${arcConfig.containerHeight}px`
-    );
-    arcContainer.style.height = `${arcConfig.containerHeight}px`;
-
-    /**
-     * Setup the carousel for native scrolling with cloned items for infinite scrolling
-     */
-    function setupNativeScrollCarousel() {
-      // First clean up any existing cloned members
-      if (clonedMembers.length > 0) {
-        clonedMembers.forEach((clone) => clone.remove());
-        clonedMembers = [];
-      }
-
-      // Clone members at the beginning for infinite scrolling
-      for (let i = 0; i < arcConfig.cloneCount; i++) {
-        const originalMemberIndex = (totalMembers - arcConfig.cloneCount + i + totalMembers) % totalMembers;
-        const clone = members[originalMemberIndex].cloneNode(true);
-        clone.classList.add('cloned');
-        clone.setAttribute('data-clone-of', members[originalMemberIndex].getAttribute('data-member-id'));
-        track.insertBefore(clone, track.firstChild);
-        clonedMembers.push(clone);
-      }
+    // Current active member index
+    let activeIndex = 0;
+    const totalMembers = memberElements.length;
+    
+    // Calculate positions for the 5 visible members (-2, -1, 0, 1, 2)
+    function calculateArcPositions() {
+      // Calculate container width to determine spacing
+      const containerWidth = arcContainer.offsetWidth;
+      const arcHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--arc-height'));
+      const memberSize = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--member-size'));
       
-      // Clone members at the end for infinite scrolling
-      for (let i = 0; i < arcConfig.cloneCount; i++) {
-        const originalMemberIndex = i % totalMembers;
-        const clone = members[originalMemberIndex].cloneNode(true);
-        clone.classList.add('cloned');
-        clone.setAttribute('data-clone-of', members[originalMemberIndex].getAttribute('data-member-id'));
-        track.appendChild(clone);
-        clonedMembers.push(clone);
-      }
-      
-      // Calculate total content width for the track
-      const allTrackMembers = track.querySelectorAll('.team-member');
-      track.style.width = `${allTrackMembers.length * arcConfig.itemFullWidth - arcConfig.itemGap}px`;
-
-      // Apply horizontal scrolling to container
-      arcGalleryContainer.style.overflowX = 'auto';
-      arcGalleryContainer.style.overflowY = 'hidden';
-      arcGalleryContainer.style.scrollSnapType = 'x mandatory';
-      arcGalleryContainer.style.scrollBehavior = 'smooth';
-
-      // Make the track a horizontal flex container
-      track.style.display = 'flex';
-      track.style.position = 'relative';
-      
-      // Calculate padding to center the first "real" item initially
-      const galleryWidth = arcGalleryContainer.clientWidth;
-      const initialPadding = (galleryWidth - arcConfig.itemWidth) / 2;
-      track.style.paddingLeft = `${initialPadding}px`;
-      track.style.paddingRight = `${initialPadding}px`;
-
-      // Apply proper spacing and initial arc positioning to all items including clones
-      const allMembers = track.querySelectorAll('.team-member');
-      allMembers.forEach((member, i) => {
-        // Set size and margins
-        member.style.width = `${arcConfig.itemWidth}px`;
-        member.style.height = `${arcConfig.itemWidth}px`;
-        member.style.position = 'relative';
-        member.style.marginRight = `${arcConfig.itemGap}px`;
-        member.style.flexShrink = '0';
-        member.style.scrollSnapAlign = 'center';
-
-        // Get real member ID for cloned elements
-        let memberId = member.getAttribute('data-member-id');
-        if (member.classList.contains('cloned')) {
-          memberId = member.getAttribute('data-clone-of');
+      // Position each member
+      memberElements.forEach((member, i) => {
+        // Calculate relative position to active member (-2, -1, 0, 1, 2)
+        let relativePos = ((i - activeIndex) % totalMembers + totalMembers) % totalMembers;
+        if (relativePos > Math.floor(totalMembers / 2)) {
+          relativePos = relativePos - totalMembers;
         }
-        const memberIndex = teamMembers.findIndex(tm => tm.id.toString() === memberId);
-
-        // Add click event listener
-        member.addEventListener('click', () => {
-          if (memberIndex !== -1) {
-            const memberElementIndex = Array.from(allMembers).indexOf(member);
-            const targetScrollLeft = memberElementIndex * arcConfig.itemFullWidth;
-            arcGalleryContainer.scrollTo({
-                left: targetScrollLeft,
-                behavior: 'smooth',
-            });
-          }
-        });
-      });
-      
-      // Scroll to initial position (first real member)
-      const initialScrollTarget = arcConfig.cloneCount * arcConfig.itemFullWidth;
-      setTimeout(() => {
-        arcGalleryContainer.scrollLeft = initialScrollTarget;
-        updateArcPositions();
-        updateConnector();
-      }, 50);
-    }
-
-    /**
-     * Updates the arc positions of all members based on their horizontal position
-     * Modified to create a downward arc (center at top, sides at bottom)
-     */
-    function updateArcPositions() {
-      const galleryRect = arcGalleryContainer.getBoundingClientRect();
-      const galleryCenterX = galleryRect.left + galleryRect.width / 2;
-      const allMembers = track.querySelectorAll('.team-member');
-
-      let activeMemberFound = false;
-      let newActiveMemberId = currentIndex;
-      
-      // Maximum rotation angle (used for 3D effect)
-      const maxRotationY = 15;
-      
-      // Maximum vertical displacement for perfect circular arc
-      const maxVerticalDisplacement = arcConfig.radius * arcConfig.arcHeight;
-
-      allMembers.forEach((member) => {
-        const memberRect = member.getBoundingClientRect();
-        const memberCenterX = memberRect.left + memberRect.width / 2;
-        const distanceFromGalleryCenter = memberCenterX - galleryCenterX;
         
-        // Normalize distance for arc calculations - using smaller divisor for more circular arc
-        const normalizedDistance = distanceFromGalleryCenter / (galleryRect.width / 3);
+        // Only show 5 members at a time (-2 to +2)
+        const isVisible = relativePos >= -2 && relativePos <= 2;
         
-        // Calculate the proper arc angle
-        const angle = Math.abs(normalizedDistance);
-        
-        // Create a downward arc (parabolic curve for more circular appearance)
-        // When normalizedDistance is 0 (center), yPos will be maximum negative (highest point)
-        // When normalizedDistance is large (sides), yPos will be near 0 (lowest point)
-        const yPos = -maxVerticalDisplacement * (1 - (angle * angle));
-        
-        // Scale slightly based on distance from center
-        const scale = 1 - Math.min(0.15, Math.abs(normalizedDistance) * 0.1);
-        
-        // Apply transform with the new yPos for downward arc
-        member.style.transform = `translateY(${yPos}px) scale(${scale})`;
-        
-        // Apply rotation to container
-        const photoContainer = member.querySelector('.member-photo-container');
-        if (photoContainer) {
-          const rotationY = -normalizedDistance * maxRotationY;
-          photoContainer.style.transform = `rotateY(${rotationY}deg)`;
-        }
-
-        // Adjust opacity based on distance
-        const opacity = Math.max(
-          0.4,
-          1 - Math.min(0.9, Math.abs(normalizedDistance) * arcConfig.dimming)
-        );
-        member.style.opacity = opacity;
-
-        // Set z-index to bring center items forward
-        member.style.zIndex = Math.round(
-          100 - Math.abs(normalizedDistance) * 50
-        );
-        
-        // Add/remove active class based on proximity to center
-        if (Math.abs(distanceFromGalleryCenter) < arcConfig.itemWidth / 2) {
-          member.classList.add('active');
-          activeMemberFound = true;
+        if (isVisible) {
+          member.classList.add('visible');
           
-          // Update current Member ID based on the active item in view
-          let memberIdStr = member.getAttribute('data-member-id');
-          if (member.classList.contains('cloned')) {
-            memberIdStr = member.getAttribute('data-clone-of');
+          // Calculate horizontal position with wider spacing
+          // Outer positions (-2, 2) at 42% from center, middle positions (-1, 1) at 22% from center
+          let xPercent;
+          switch (relativePos) {
+            case -2: // Far left
+              xPercent = -42;
+              break;
+            case -1: // Middle left
+              xPercent = -22;
+              break;
+            case 0:  // Center
+              xPercent = 0;
+              break;
+            case 1:  // Middle right
+              xPercent = 22;
+              break;
+            case 2:  // Far right
+              xPercent = 42;
+              break;
           }
-          newActiveMemberId = parseInt(memberIdStr);
+          
+          // Convert percentage to actual pixels
+          const xPos = (containerWidth * xPercent) / 100;
+          
+          // Calculate vertical position using parabolic equation
+          // Center is highest (negative y), sides are lower
+          const normalizedPos = relativePos / 2;  // Maps -2,-1,0,1,2 to -1,-0.5,0,0.5,1
+          const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
+          
+          // Scale factor based on position (center is largest)
+          const scale = 1 - 0.15 * Math.abs(normalizedPos);
+          
+          // Opacity slightly decreases with distance from center
+          const opacity = 1 - 0.2 * Math.abs(normalizedPos);
+          
+          // Apply position and styles with GSAP for smooth animation
+          gsap.to(member, {
+            x: xPos,
+            y: yPos,
+            scale: scale,
+            opacity: opacity,
+            duration: 0.5,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
+          
+          // Toggle active state
+          member.classList.toggle('active', relativePos === 0);
+          
         } else {
-          member.classList.remove('active');
+          // Hide members that are out of view
+          member.classList.remove('visible', 'active');
+          gsap.to(member, {
+            opacity: 0,
+            duration: 0.3,
+            overwrite: "auto"
+          });
         }
       });
       
-      // If the active member ID has changed, update details
-      if (newActiveMemberId !== currentIndex && newActiveMemberId > 0) {
-        currentIndex = newActiveMemberId;
-        const memberIndexToUpdate = teamMembers.findIndex(tm => tm.id === currentIndex);
-        if (memberIndexToUpdate !== -1) {
-          updateMemberDetails(memberIndexToUpdate);
-        }
-      }
-
-      updateConnector();
-    }
-
-    /**
-     * Update the connector position to the active member
-     */
-    function updateConnector() {
-      const activeMember = track.querySelector('.team-member.active');
-      if (activeMember) {
-        connector.classList.add('visible');
-      } else {
-        connector.classList.remove('visible');
-      }
+      // Update member details
+      updateMemberDetails(teamMembers[activeIndex]);
     }
     
     /**
-     * Update team member details with smooth animations
-     * @param {number} index - The 0-based index of the team member in teamMembers array
+     * Navigate to previous or next team member
+     * @param {number} direction - Direction to navigate (-1 for previous, 1 for next)
      */
-    function updateMemberDetails(index) {
-      if (index < 0 || index >= teamMembers.length) return;
-      const member = teamMembers[index];
+    function navigate(direction) {
+      activeIndex = (activeIndex + direction + totalMembers) % totalMembers;
+      calculateArcPositions();
+    }
+    
+    // Click events for navigation
+    prevButton.addEventListener('click', () => navigate(-1));
+    nextButton.addEventListener('click', () => navigate(1));
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+    
+    // Click on a team member to make it active
+    memberElements.forEach((member, index) => {
+      member.addEventListener('click', () => {
+        if (index !== activeIndex) {
+          // Calculate shortest path to the clicked member
+          let diff = index - activeIndex;
+          if (Math.abs(diff) > totalMembers / 2) {
+            diff = diff > 0 ? diff - totalMembers : diff + totalMembers;
+          }
+          activeIndex = index;
+          calculateArcPositions();
+        }
+      });
+    });
+    
+    /**
+     * Update member details with smooth animations
+     * @param {Object} member - The team member data object
+     */
+    function updateMemberDetails(member) {
+      const positionEl = detailContainer.querySelector('.member-position');
+      const nameEl = detailContainer.querySelector('.member-name');
+      const bioEl = detailContainer.querySelector('.member-bio');
+      const socialEl = detailContainer.querySelector('.member-social');
 
-      const positionEl = document.querySelector('.member-position');
-      const nameEl = document.querySelector('.member-name');
-      const bioEl = document.querySelector('.member-bio');
-      const socialEl = document.querySelector('.member-social');
-
+      // Create animation timeline
       const contentTl = gsap.timeline();
+      
       contentTl.to(
         detailContainer,
         {
@@ -406,13 +256,20 @@ document.addEventListener('DOMContentLoaded', function () {
           duration: 0.6,
           yoyo: true,
           repeat: 1,
-        },0);
+        },
+        0
+      );
+      
       contentTl.to([positionEl, nameEl, bioEl, socialEl], {
-        opacity: 0, y: 15, duration: 0.3, stagger: 0.05,
+        opacity: 0, 
+        y: 15, 
+        duration: 0.3, 
+        stagger: 0.05,
         onComplete: () => {
           positionEl.textContent = member.position;
           nameEl.textContent = member.name;
           bioEl.textContent = member.bio;
+          
           let socialHTML = '';
           member.socialLinks.forEach((link) => {
             socialHTML += `<a href="${link.url}" class="social-link" aria-label="${link.platform}"><i class="${link.icon}"></i></a>`;
@@ -420,194 +277,27 @@ document.addEventListener('DOMContentLoaded', function () {
           socialEl.innerHTML = socialHTML;
         },
       });
+      
       contentTl.to([positionEl, nameEl, bioEl, socialEl], {
-        opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
+        opacity: 1, 
+        y: 0, 
+        duration: 0.5, 
+        stagger: 0.1, 
+        ease: 'power2.out',
       });
-      contentTl.play();
     }
 
-    /**
-     * Find and snap to the closest team member after drag or scroll end.
-     * Improved precision to ensure one item at a time movement
-     */
-    function snapToClosestMember() {
-      // If we're handling infinite scroll, don't snap
-      if (window.isHandlingInfiniteScroll) return;
-      
-      const currentScroll = arcGalleryContainer.scrollLeft;
-      
-      // Calculate the item index based on current scroll position
-      const closestItemIndex = Math.round(currentScroll / arcConfig.itemFullWidth);
-      const targetScrollLeft = closestItemIndex * arcConfig.itemFullWidth;
-      
-      // Only snap if we're not already perfectly aligned
-      if (Math.abs(currentScroll - targetScrollLeft) > 2) {
-        arcGalleryContainer.scrollTo({
-          left: targetScrollLeft,
-          behavior: 'smooth'
-        });
-      }
-    }
-
-    /**
-     * Handle infinite carousel scrolling with improved stability
-     */
-    function handleInfiniteScroll() {
-      // Store current scroll position
-      const currentScroll = arcGalleryContainer.scrollLeft;
-      const totalScrollableWidth = track.scrollWidth - arcGalleryContainer.clientWidth;
-      const actualContentWidth = totalMembers * arcConfig.itemFullWidth;
-      
-      // We're already handling a scroll jump - exit to prevent recursion
-      if (window.isHandlingInfiniteScroll) return;
-      
-      // More precise threshold calculation
-      const beginningThreshold = arcConfig.itemFullWidth * (arcConfig.cloneCount / 2);
-      const endThreshold = totalScrollableWidth - beginningThreshold;
-
-      try {
-        // If scrolled too far to the beginning
-        if (currentScroll < beginningThreshold) {
-          // Set flag to prevent recursion
-          window.isHandlingInfiniteScroll = true;
-          
-          // Disable all scroll-related event listeners temporarily
-          arcGalleryContainer.removeEventListener('scroll', handleScroll);
-          arcGalleryContainer.style.scrollBehavior = 'auto';
-          
-          // Jump to equivalent position near the end (precise calculation)
-          const jumpAmount = actualContentWidth;
-          arcGalleryContainer.scrollLeft = currentScroll + jumpAmount;
-          
-          // Re-enable scroll after jump is complete
-          setTimeout(() => {
-            arcGalleryContainer.style.scrollBehavior = 'smooth';
-            arcGalleryContainer.addEventListener('scroll', handleScroll);
-            window.isHandlingInfiniteScroll = false;
-          }, 50);
-        }
-        // If scrolled too far to the end
-        else if (currentScroll > endThreshold) {
-          // Set flag to prevent recursion
-          window.isHandlingInfiniteScroll = true;
-          
-          // Disable all scroll-related event listeners temporarily
-          arcGalleryContainer.removeEventListener('scroll', handleScroll);
-          arcGalleryContainer.style.scrollBehavior = 'auto';
-          
-          // Jump to equivalent position near the start (precise calculation)
-          const jumpAmount = actualContentWidth;
-          arcGalleryContainer.scrollLeft = currentScroll - jumpAmount;
-          
-          // Re-enable scroll after jump is complete
-          setTimeout(() => {
-            arcGalleryContainer.style.scrollBehavior = 'smooth';
-            arcGalleryContainer.addEventListener('scroll', handleScroll);
-            window.isHandlingInfiniteScroll = false;
-          }, 50);
-        }
-      } catch (e) {
-        console.error('Error in handleInfiniteScroll:', e);
-        window.isHandlingInfiniteScroll = false;
-        arcGalleryContainer.addEventListener('scroll', handleScroll);
-      }
-    }
-
-    // Initialize the native scrolling carousel
-    setupNativeScrollCarousel();
-    
-    // Initial detail update for the first member
-    if (teamMembers.length > 0) {
-        currentIndex = teamMembers[0].id;
-        updateMemberDetails(0); 
-    }
-
-    // Add event listeners for native scrolling and dragging
-    let scrollTimeout;
-    arcGalleryContainer.addEventListener('scroll', () => {
-      if (isDragging) return;
-      
-      cancelAnimationFrame(animationFrameId);
-      animationFrameId = requestAnimationFrame(updateArcPositions);
-
-      clearTimeout(scrollTimeout);
-      
-      scrollTimeout = setTimeout(() => {
-        if (!isDragging) {
-          // Handle infinite scrolling first
-          handleInfiniteScroll();
-          
-          // Then snap to closest member if needed
-          const beginningThreshold = arcConfig.itemFullWidth * (arcConfig.cloneCount / 2);
-          const endThreshold = (track.scrollWidth - arcGalleryContainer.clientWidth) - beginningThreshold;
-          
-          // Only snap if we're not in the clone threshold areas
-          if (arcGalleryContainer.scrollLeft >= beginningThreshold && 
-              arcGalleryContainer.scrollLeft <= endThreshold) {
-            snapToClosestMember();
-          }
-        }
-      }, 150); // Reduced timeout for faster response
-    });
-
-    // Mouse/touch drag events
-    arcGalleryContainer.addEventListener('mousedown', handleDragStart);
-    arcGalleryContainer.addEventListener('touchstart', handleDragStart, { passive: true });
-
-    document.addEventListener('mousemove', handleDragging);
-    document.addEventListener('touchmove', handleDragging, { passive: false });
-
-    document.addEventListener('mouseup', handleDragEnd);
-    document.addEventListener('touchend', handleDragEnd);
-
-    // Click event handlers for navigation buttons
-    prevButton.addEventListener('click', navigatePrevious);
-    nextButton.addEventListener('click', navigateNext); 
-    
-
-    // Handle window resize for responsive layout
+    // Handle window resize to recalculate positions
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        arcConfig = calculateArcConfig();
-        document.documentElement.style.setProperty('--arc-height', `${arcConfig.containerHeight}px`);
-        arcContainer.style.height = `${arcConfig.containerHeight}px`;
-        
-        // Store current centered member's original index before rebuilding
-        const activeEl = track.querySelector('.team-member.active');
-        let activeMemberOriginalId = teamMembers[0].id;
-        if (activeEl) {
-            let id = activeEl.getAttribute('data-member-id');
-            if (activeEl.classList.contains('cloned')) {
-                id = activeEl.getAttribute('data-clone-of');
-            }
-            activeMemberOriginalId = parseInt(id);
-        }
-        const activeMemberArrayIndex = teamMembers.findIndex(m => m.id === activeMemberOriginalId);
-        
-        // Ensure activeMemberArrayIndex is valid
-        const validActiveMemberArrayIndex = activeMemberArrayIndex >= 0 ? activeMemberArrayIndex : 0;
-
-        setupNativeScrollCarousel();
-        
-        setTimeout(() => {
-            const targetItemElementIndex = arcConfig.cloneCount + validActiveMemberArrayIndex;
-            const targetScrollLeft = targetItemElementIndex * arcConfig.itemFullWidth;
-            arcGalleryContainer.scrollTo({ left: targetScrollLeft, behavior: 'auto' });
-            updateArcPositions();
-            updateConnector();
-        }, 100);
-
-        // Update arc visual guide
-        const arcVisualGuide = document.querySelector('.arc-visual-guide');
-        if (arcVisualGuide) {
-          arcVisualGuide.style.width = `${Math.min(90, window.innerWidth * 0.9)}%`;
-          arcVisualGuide.style.maxWidth = `${Math.min(800, window.innerWidth * 0.9)}px`;
-          arcVisualGuide.style.height = `${arcConfig.containerHeight}px`;
-        }
-      }, 250); 
+        calculateArcPositions();
+      }, 200);
     });
+
+    // Initialize positions
+    calculateArcPositions();
   }
 
   // Initialize hero section animations
@@ -653,65 +343,3 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
-
-// Remove the document-level event listeners that were added outside the DOMContentLoaded scope
-document.removeEventListener('DOMContentLoaded', function() {
-  document.querySelector('.prev-team-member').addEventListener('click', navigatePrevious);
-  document.querySelector('.next-team-member').addEventListener('click', navigateNext);
-});
-
-// Add correct event listeners for buttons within the proper scope
-document.addEventListener('DOMContentLoaded', function() {
-  const prevButton = document.querySelector('.prev-team-member');
-  const nextButton = document.querySelector('.next-team-member');
-  
-  if (prevButton) prevButton.addEventListener('click', navigatePrevious);
-  if (nextButton) nextButton.addEventListener('click', navigateNext);
-});
-
-/**
- * Navigate to previous team member
- */
-function navigatePrevious() {
-  // Get current scroll position
-  const currentScroll = arcGalleryContainer.scrollLeft;
-  
-  // Calculate current approximate item index
-  const currentItemIndex = Math.round(currentScroll / arcConfig.itemFullWidth);
-  
-  // Target the previous item (ensure it's at least 0)
-  const targetItemIndex = Math.max(0, currentItemIndex - 1);
-  
-  // Calculate exact scroll position
-  const targetScrollLeft = targetItemIndex * arcConfig.itemFullWidth;
-  
-  // Scroll to target position
-  arcGalleryContainer.scrollTo({
-    left: targetScrollLeft,
-    behavior: 'smooth'
-  });
-}
-
-/**
- * Navigate to next team member
- */
-function navigateNext() {
-  // Get current scroll position
-  const currentScroll = arcGalleryContainer.scrollLeft;
-  
-  // Calculate current approximate item index
-  const currentItemIndex = Math.round(currentScroll / arcConfig.itemFullWidth);
-  
-  // Target the next item (ensure it doesn't exceed maximum)
-  const maxIndex = track.children.length - 1;
-  const targetItemIndex = Math.min(maxIndex, currentItemIndex + 1);
-  
-  // Calculate exact scroll position
-  const targetScrollLeft = targetItemIndex * arcConfig.itemFullWidth;
-  
-  // Scroll to target position
-  arcGalleryContainer.scrollTo({
-    left: targetScrollLeft,
-    behavior: 'smooth'
-  });
-}
