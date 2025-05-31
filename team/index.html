@@ -34,9 +34,50 @@
     <link rel="stylesheet" href="team.css" />
   </head>
   <body>
-    <!-- Header will be inserted via JavaScript -->
-    <header id="site-header"></header>
-    <div id="mobile-menu"></div>
+    <!-- Main header -->
+    <header style="background-color: black; height: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.25);">
+      <div class="container">
+        <div class="logo">
+          <a href="/"><img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" /></a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="../#solution">OUR APPROACH</a></li>
+            <li><a href="../#partners">OUR PARTNERS</a></li>
+            <li><a href="../#services">SERVICES</a></li>
+            <li><a href="../#properties">PROPERTIES</a></li>
+            <li><a href="../#contact" class="btn-contact">CONTACT US</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <header id="mobile-menu">
+      <nav>
+        <div id="menu-visible">
+          <div class="logo">
+            <img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+          </div>
+          <div class="menu-actions">
+            <img id="menu-indicator-down" src="../images/icons/down.svg" alt="Menu Toggle" />
+            <div class="email-button-container">
+              <a href="../#contact" class="cta-mobile">CONTACT</a>
+            </div>
+          </div>
+        </div>
+        <div id="menu-hidden">
+          <ul>
+            <li><a class="full-width" href="../">HOME</a></li>
+            <li><a class="full-width" href="../#solution">OUR APPROACH</a></li>
+            <li><a class="full-width" href="../#partners">OUR PARTNERS</a></li>
+            <li><a class="full-width" href="../#services">SERVICES</a></li>
+            <li><a class="full-width" href="../#properties">PROPERTIES</a></li>
+            <li><a class="full-width" href="../#contact">CONTACT US</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
     <!-- Team Hero Section -->
     <section class="team-hero">
@@ -246,8 +287,84 @@
       </div>
     </section>
 
-    <!-- Footer will be inserted via JavaScript -->
-    <footer id="site-footer"></footer>
+    <!-- Footer Section -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- Company Column -->
+          <div class="footer-column" data-animation="fade-up">
+            <div class="footer-logo">
+              <img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+            </div>
+            <p class="footer-tagline">Medical Retail Development Reimagined</p>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../">Home</a></li>
+              <li><a href="../#solution">Our Approach</a></li>
+              <li><a href="../#partners">Our Partners</a></li>
+              <li><a href="../#properties">Properties</a></li>
+              <li><a href="../#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services Column -->
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Services</h4>
+            <ul class="footer-links">
+              <li><a href="../#services">Development</a></li>
+              <li><a href="../#services">Construction</a></li>
+              <li><a href="../#services">Site Selection</a></li>
+              <li><a href="../#services">Property Management</a></li>
+              <li><a href="../#services">Asset Management</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Column -->
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-locations">
+              <address class="footer-address">
+                <div class="address-line">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>12360 Market Drive<br />Oklahoma City, OK 73114</span>
+                </div>
+              </address>
+            </div>
+            <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
+
+            <div class="footer-social">
+              <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom" data-animation="fade-up">
+          <p class="copyright">
+            &copy; <span id="current-year"></span> Ashton Gray Development. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="../privacy-policy/">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="../terms-of-use/" target="_blank">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <!-- Core JavaScript -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
@@ -258,5 +375,27 @@
 
     <!-- Team JavaScript -->
     <script src="team.js"></script>
+
+    <script>
+      // Handle anchor links to prevent hash in URL
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 100, // Adjust for fixed header
+                behavior: 'smooth',
+              });
+            }
+          });
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+      });
+    </script>
   </body>
 </html>

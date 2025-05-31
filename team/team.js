@@ -134,8 +134,8 @@ document.addEventListener('DOMContentLoaded', function () {
       // Screen width-based calculations
       if (window.innerWidth < 576) {
         // Mobile phones
-        config.radius = 200; // Smaller radius for tighter arc
-        config.arcHeight = 0.3; // Increased for more pronounced curve
+        config.radius = 180; // Smaller radius for tighter arc
+        config.arcHeight = 0.45; // Increased for more pronounced curve
         config.containerHeight = 200;
         config.dimming = 0.7;
         config.itemWidth = 90;
@@ -143,8 +143,8 @@ document.addEventListener('DOMContentLoaded', function () {
         config.cloneCount = 2;
       } else if (window.innerWidth < 768) {
         // Large phones & small tablets
-        config.radius = 240; // Smaller radius for tighter arc
-        config.arcHeight = 0.3; // Increased for more pronounced curve
+        config.radius = 200; // Smaller radius for tighter arc
+        config.arcHeight = 0.45; // Increased for more pronounced curve
         config.containerHeight = 240;
         config.dimming = 0.6;
         config.itemWidth = 110;
@@ -152,8 +152,8 @@ document.addEventListener('DOMContentLoaded', function () {
         config.cloneCount = 2;
       } else if (window.innerWidth < 992) {
         // Tablets
-        config.radius = 280; // Smaller radius for tighter arc
-        config.arcHeight = 0.28; // Increased for more pronounced curve
+        config.radius = 220; // Smaller radius for tighter arc
+        config.arcHeight = 0.42; // Increased for more pronounced curve
         config.containerHeight = 280;
         config.dimming = 0.5;
         config.itemWidth = 130;
@@ -161,8 +161,8 @@ document.addEventListener('DOMContentLoaded', function () {
         config.cloneCount = 2;
       } else if (window.innerWidth < 1200) {
         // Small laptops
-        config.radius = 320; // Smaller radius for tighter arc
-        config.arcHeight = 0.25; // Increased for more pronounced curve
+        config.radius = 260; // Smaller radius for tighter arc
+        config.arcHeight = 0.40; // Increased for more pronounced curve
         config.containerHeight = 320;
         config.dimming = 0.4;
         config.itemWidth = 150;
@@ -170,8 +170,8 @@ document.addEventListener('DOMContentLoaded', function () {
         config.cloneCount = 3;
       } else {
         // Desktops
-        config.radius = 400; // Smaller radius for tighter arc
-        config.arcHeight = 0.25; // Increased for more pronounced curve
+        config.radius = 300; // Smaller radius for tighter arc
+        config.arcHeight = 0.40; // Increased for more pronounced curve
         config.containerHeight = 350;
         config.dimming = 0.3;
         config.itemWidth = 170;
@@ -288,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /**
      * Updates the arc positions of all members based on their horizontal position
+     * Modified to create a downward arc (center at top, sides at bottom)
      */
     function updateArcPositions() {
       const galleryRect = arcGalleryContainer.getBoundingClientRect();
@@ -298,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let newActiveMemberId = currentIndex;
       
       // Maximum rotation angle (used for 3D effect)
-      const maxRotationY = 25; // Reduced to minimize distortion
+      const maxRotationY = 15;
       
       // Maximum vertical displacement for perfect circular arc
       const maxVerticalDisplacement = arcConfig.radius * arcConfig.arcHeight;
@@ -308,22 +309,28 @@ document.addEventListener('DOMContentLoaded', function () {
         const memberCenterX = memberRect.left + memberRect.width / 2;
         const distanceFromGalleryCenter = memberCenterX - galleryCenterX;
         
-        // Normalize distance for arc calculations - use smaller divisor for narrower arc
-        const normalizedDistance = distanceFromGalleryCenter / (galleryRect.width / 3); // Changed from 2 to 3 for narrower arc
+        // Normalize distance for arc calculations - using smaller divisor for more circular arc
+        const normalizedDistance = distanceFromGalleryCenter / (galleryRect.width / 3);
         
-        // Calculate Y position for a more circular arc
-        // Use a tighter angle calculation for more pronounced curve
-        const angle = normalizedDistance * (Math.PI / 2); // Changed from 3 to 2 for tighter curve
+        // Calculate the proper arc angle
+        const angle = Math.abs(normalizedDistance);
         
-        // Calculate the Y position for upward arc
-        const yPos = maxVerticalDisplacement * Math.cos(angle);
+        // Create a downward arc (parabolic curve for more circular appearance)
+        // When normalizedDistance is 0 (center), yPos will be maximum negative (highest point)
+        // When normalizedDistance is large (sides), yPos will be near 0 (lowest point)
+        const yPos = -maxVerticalDisplacement * (1 - (angle * angle));
         
-        // Apply transform
-        member.style.transform = `translateY(${-yPos}px) scale(${1 - Math.min(0.2, Math.abs(normalizedDistance) * 0.15)})`;
+        // Scale slightly based on distance from center
+        const scale = 1 - Math.min(0.15, Math.abs(normalizedDistance) * 0.1);
         
-        // Apply rotation separately to maintain circular shape
-        if (window.innerWidth > 768) { // Only apply rotation on larger screens
-          member.style.transform += ` rotateY(${-normalizedDistance * maxRotationY}deg)`;
+        // Apply transform with the new yPos for downward arc
+        member.style.transform = `translateY(${yPos}px) scale(${scale})`;
+        
+        // Apply rotation to container
+        const photoContainer = member.querySelector('.member-photo-container');
+        if (photoContainer) {
+          const rotationY = -normalizedDistance * maxRotationY;
+          photoContainer.style.transform = `rotateY(${rotationY}deg)`;
         }
 
         // Adjust opacity based on distance
@@ -557,6 +564,7 @@ document.addEventListener('DOMContentLoaded', function () {
     prevButton.addEventListener('click', navigatePrevious);
     nextButton.addEventListener('click', navigateNext); 
     
+
     // Handle window resize for responsive layout
     let resizeTimer;
     window.addEventListener('resize', () => {
@@ -645,3 +653,65 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+// Remove the document-level event listeners that were added outside the DOMContentLoaded scope
+document.removeEventListener('DOMContentLoaded', function() {
+  document.querySelector('.prev-team-member').addEventListener('click', navigatePrevious);
+  document.querySelector('.next-team-member').addEventListener('click', navigateNext);
+});
+
+// Add correct event listeners for buttons within the proper scope
+document.addEventListener('DOMContentLoaded', function() {
+  const prevButton = document.querySelector('.prev-team-member');
+  const nextButton = document.querySelector('.next-team-member');
+  
+  if (prevButton) prevButton.addEventListener('click', navigatePrevious);
+  if (nextButton) nextButton.addEventListener('click', navigateNext);
+});
+
+/**
+ * Navigate to previous team member
+ */
+function navigatePrevious() {
+  // Get current scroll position
+  const currentScroll = arcGalleryContainer.scrollLeft;
+  
+  // Calculate current approximate item index
+  const currentItemIndex = Math.round(currentScroll / arcConfig.itemFullWidth);
+  
+  // Target the previous item (ensure it's at least 0)
+  const targetItemIndex = Math.max(0, currentItemIndex - 1);
+  
+  // Calculate exact scroll position
+  const targetScrollLeft = targetItemIndex * arcConfig.itemFullWidth;
+  
+  // Scroll to target position
+  arcGalleryContainer.scrollTo({
+    left: targetScrollLeft,
+    behavior: 'smooth'
+  });
+}
+
+/**
+ * Navigate to next team member
+ */
+function navigateNext() {
+  // Get current scroll position
+  const currentScroll = arcGalleryContainer.scrollLeft;
+  
+  // Calculate current approximate item index
+  const currentItemIndex = Math.round(currentScroll / arcConfig.itemFullWidth);
+  
+  // Target the next item (ensure it doesn't exceed maximum)
+  const maxIndex = track.children.length - 1;
+  const targetItemIndex = Math.min(maxIndex, currentItemIndex + 1);
+  
+  // Calculate exact scroll position
+  const targetScrollLeft = targetItemIndex * arcConfig.itemFullWidth;
+  
+  // Scroll to target position
+  arcGalleryContainer.scrollTo({
+    left: targetScrollLeft,
+    behavior: 'smooth'
+  });
+}

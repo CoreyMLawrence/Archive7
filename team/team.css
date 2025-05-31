@@ -95,12 +95,13 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  height: 320px; /* Default height - will be adjusted by JS */
-  margin: -3rem 0 1.5rem; /* Negative top margin to pull it up and avoid overlap */
+  height: 500px; /* Increased height for more pronounced circular arc */
+  margin: -3rem 0 1.5rem;
   perspective: 1200px;
   z-index: 20; /* Higher z-index for arc container */
   overflow: visible;
   transform-style: preserve-3d;
+  overscroll-behavior: contain; /* Prevent scroll chaining */
 }
 
 /* Team carousel wrapper */
@@ -112,15 +113,15 @@
   align-items: center;
 }
 
-/* Enhanced visual arc guide with clearer arc path - updated for narrower circle */
+/* Enhanced visual arc guide showing a downward arc (top to bottom) */
 .arc-visual-guide {
   position: absolute;
-  top: 0;
+  bottom: 0; /* Changed from top:0 to bottom:0 */
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
   max-width: 800px;
-  height: 320px; /* Will be adjusted by JS */
+  height: 320px;
   overflow: hidden;
   pointer-events: none;
   z-index: 5;
@@ -128,13 +129,12 @@
 
 .arc-line {
   position: absolute;
-  top: auto;
-  bottom: 0;
+  bottom: 0; /* Changed from top:0 to bottom:0 */
   left: 0;
   width: 100%;
-  height: 140%; /* Reduced from 200% for narrower circle */
+  height: 150%; /* Increased from 140% for more circular appearance */
   border-radius: 50%;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Changed back to border-bottom */
   border-left: 1px solid transparent;
   border-right: 1px solid transparent;
   border-top: 1px solid transparent;
@@ -147,71 +147,42 @@
 .arc-line:after {
   content: '';
   position: absolute;
-  bottom: 10px;
+  bottom: 10px; /* Changed from top to bottom */
   left: 0;
   width: 100%;
-  height: 140%; /* Reduced for narrower circle */
+  height: 150%; /* Increased from 140% for more circular appearance */
   border-radius: 50%;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* Changed back to border-bottom */
   border-left: 1px solid transparent;
   border-right: 1px solid transparent;
   border-top: 1px solid transparent;
 }
 
 .arc-line:after {
-  bottom: -10px; /* Changed from top to bottom */
-  border-bottom-color: rgba(
-    255,
-    255,
-    255,
-    0.07
-  ); /* Changed from border-top-color to border-bottom-color */
+  bottom: -10px;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
 }
 
-@keyframes arcGlow {
-  0% {
-    box-shadow: 0 0 10px rgba(66, 133, 244, 0.05);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(66, 133, 244, 0.15);
-  }
-  100% {
-    box-shadow: 0 0 10px rgba(161, 66, 244, 0.05);
-  }
-}
-
-/* Arc Gallery Container - improved for stability */
-.arc-gallery-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  /* Stronger snap behavior */
-  scroll-snap-points-x: repeat(100%);
-  scroll-snap-destination: 0% 100%;
-  scroll-snap-stop: always;
-  padding-top: 8rem;
-}
-
-/* Prevent scroll chaining to parent elements */
-.arc-container {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  height: 320px; /* Default height - will be adjusted by JS */
-  margin: -3rem 0 1.5rem;
-  perspective: 1200px;
-  z-index: 20;
-  overflow: visible;
-  transform-style: preserve-3d;
-  overscroll-behavior: contain; /* Prevent scroll chaining */
+/* Enhanced member connector for downward arc */
+.member-connector {
+  position: absolute;
+  top: calc(var(--arc-height, 320px) / 5); /* Changed back to top */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(
+    to bottom, /* Changed back to bottom */
+    rgba(66, 133, 244, 0.9),
+    rgba(161, 66, 244, 0.5),
+    rgba(66, 133, 244, 0)
+  );
+  z-index: 15;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.4);
+  animation: connectorPulse 2s infinite alternate;
+  pointer-events: none;
 }
 
 /* Team Member Styles */
@@ -232,28 +203,100 @@
   transform-style: preserve-3d; /* Enable 3D transforms */
 }
 
-/* Member Photo Container - Preserve perfect circle */
+/* Force perfect circles for member photos with additional transforms */
+.member-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important;
+  /* Force circular shape regardless of parent transforms */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  -webkit-mask-image: -webkit-radial-gradient(circle, white 100%, black 100%);
+  mask-image: radial-gradient(circle, white 100%, black 100%);
+  overflow: hidden;
+  /* Ensure consistent proportions */
+  aspect-ratio: 1 / 1;
+}
+
+/* Apply a hard transform override for circle preservation */
+.member-photo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border: 2px solid transparent; /* Invisible border to maintain circle shape */
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Photo container - separate transforms from the photo itself */
 .member-photo-container {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  transform: translateZ(0);
+  transform: translateZ(0); /* Initial transform */
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  /* Add this to preserve circle shape even when rotated/transformed */
+  justify-content: center;
   perspective: 1000px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  /* Force circular shape */
-  overflow: hidden;
+  transform-style: preserve-3d;
+  aspect-ratio: 1 / 1;
 }
 
-/* Style for cloned items for infinite scrolling */
-.team-member.cloned {
-  opacity: 0.5;
+/* Fix for icons inside the photos to ensure they remain centered */
+.member-photo i {
+  /* ...existing code... */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Fix for the arc container to ensure proper height and circular arc */
+.arc-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: 500px; /* Increased height for more pronounced circular arc */
+  margin: -3rem 0 1.5rem;
+  perspective: 1200px;
+  z-index: 20;
+  overflow: visible;
+  transform-style: preserve-3d;
+  overscroll-behavior: contain;
+}
+
+/* Enhanced member connector position for top arc */
+.member-connector {
+  position: absolute;
+  top: calc(var(--arc-height, 320px) / 5); /* Changed back to top */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(
+    to bottom, /* Changed back to bottom */
+    rgba(66, 133, 244, 0.9),
+    rgba(161, 66, 244, 0.5),
+    rgba(66, 133, 244, 0)
+  );
+  z-index: 15;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.4);
+  animation: connectorPulse 2s infinite alternate;
+  pointer-events: none;
 }
 
 /* Enhanced trajectory indicator for clearer arc visualization */
@@ -449,30 +492,31 @@
 }
 
 .arc-nav-left {
-  left: 10px;
+  left: 15px; /* Moved slightly out for better visibility */
 }
 
 .arc-nav-right {
-  right: 10px;
+  right: 15px; /* Moved slightly out for better visibility */
 }
 
 .arc-nav-button {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(66, 133, 244, 0.15); /* More visible background */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* More visible border */
   color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   position: relative;
   overflow: hidden;
+  z-index: 100; /* Significantly increased to ensure clickability */
 }
 
 /* Add glowing effect on hover */
@@ -495,10 +539,10 @@
 }
 
 .arc-nav-button:hover {
-  background: rgba(30, 30, 35, 0.5);
-  border-color: rgba(66, 133, 244, 0.4);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(66, 133, 244, 0.25);
+  background: rgba(66, 133, 244, 0.2); /* More visible hover state */
+  border-color: rgba(66, 133, 244, 0.6);
+  transform: translateY(-2px) scale(1.05); /* Slightly larger on hover */
+  box-shadow: 0 8px 24px rgba(66, 133, 244, 0.3);
 }
 
 .arc-nav-button:hover:after {
