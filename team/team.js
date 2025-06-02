@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 6,
       name: 'Jenna Adkins',
       position: 'Vice President, Real Estate Operations',
-      bio: 'Jenna Adkins has over 10 years of experience in land brokerage and development. Prior to joining Ashton Gray, she worked for a top land brokerage in Las Vegas and Southern California securing land for some of the country\'s largest home builders, private investors, and family offices.',
+      bio: "Jenna Adkins has over 10 years of experience in land brokerage and development. Prior to joining Ashton Gray, she worked for a top land brokerage in Las Vegas and Southern California securing land for some of the country's largest home builders, private investors, and family offices.",
       photo: '<i class="fa-solid fa-user-plus"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Get the dynamically created elements
     const memberElements = document.querySelectorAll('.team-member');
-    
+
     // Current active member index
     let activeIndex = 0;
     const totalMembers = memberElements.length;
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const memberElement = document.createElement('div');
         memberElement.className = 'team-member';
         memberElement.setAttribute('data-member-id', member.id);
-        
+
         memberElement.innerHTML = `
           <div class="member-photo-container">
             <div class="member-photo-glow"></div>
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
         `;
-        
+
         membersContainer.appendChild(memberElement);
       });
     }
@@ -500,44 +500,48 @@ document.addEventListener('DOMContentLoaded', function () {
     const scrollThreshold = 50; // Minimum scroll delta to trigger navigation
     const scrollCooldown = 300; // Minimum time between scroll navigations (ms)
 
-    arcContainer.addEventListener('wheel', (e) => {
-      const currentTime = Date.now();
-      const timeSinceLastScroll = currentTime - lastScrollTime;
-      
-      // Only process horizontal scroll
-      const horizontalScroll = Math.abs(e.deltaX);
-      const verticalScroll = Math.abs(e.deltaY);
-      
-      // If this is primarily a vertical scroll, let it behave normally
-      if (verticalScroll > horizontalScroll) {
-        return; // Don't prevent default, allow normal page scroll
-      }
-      
-      // This is primarily horizontal scroll - handle it for navigation
-      e.preventDefault(); // Prevent default horizontal scroll
-      
-      // Only process scroll if cooldown period has passed and scroll is significant enough
-      if (timeSinceLastScroll < scrollCooldown || isAnimating) {
-        return;
-      }
-      
-      // Only trigger navigation if horizontal scroll delta exceeds threshold
-      if (horizontalScroll > scrollThreshold) {
-        lastScrollTime = currentTime;
-        
-        // Clear any existing timeout
-        clearTimeout(scrollTimeout);
-        
-        // Add a small delay to make scrolling feel more controlled
-        scrollTimeout = setTimeout(() => {
-          if (e.deltaX > 0) {
-            navigate(-1); // Scroll right = next member
-          } else {
-            navigate(1); // Scroll left = previous member
-          }
-        }, 50);
-      }
-    }, { passive: false });
+    arcContainer.addEventListener(
+      'wheel',
+      (e) => {
+        const currentTime = Date.now();
+        const timeSinceLastScroll = currentTime - lastScrollTime;
+
+        // Only process horizontal scroll
+        const horizontalScroll = Math.abs(e.deltaX);
+        const verticalScroll = Math.abs(e.deltaY);
+
+        // If this is primarily a vertical scroll, let it behave normally
+        if (verticalScroll > horizontalScroll) {
+          return; // Don't prevent default, allow normal page scroll
+        }
+
+        // This is primarily horizontal scroll - handle it for navigation
+        e.preventDefault(); // Prevent default horizontal scroll
+
+        // Only process scroll if cooldown period has passed and scroll is significant enough
+        if (timeSinceLastScroll < scrollCooldown || isAnimating) {
+          return;
+        }
+
+        // Only trigger navigation if horizontal scroll delta exceeds threshold
+        if (horizontalScroll > scrollThreshold) {
+          lastScrollTime = currentTime;
+
+          // Clear any existing timeout
+          clearTimeout(scrollTimeout);
+
+          // Add a small delay to make scrolling feel more controlled
+          scrollTimeout = setTimeout(() => {
+            if (e.deltaX > 0) {
+              navigate(-1); // Scroll right = next member
+            } else {
+              navigate(1); // Scroll left = previous member
+            }
+          }, 50);
+        }
+      },
+      { passive: false }
+    );
 
     // Click on a team member to make it active
     memberElements.forEach((member, index) => {
@@ -589,44 +593,50 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       // Staggered fade in with subtle scale and movement for premium feel
-      contentTl.fromTo(positionEl, 
+      contentTl.fromTo(
+        positionEl,
         { opacity: 0, y: 15, scale: 0.95 },
         { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.2)' }
       );
 
-      contentTl.fromTo(nameEl,
+      contentTl.fromTo(
+        nameEl,
         { opacity: 0, y: 20, scale: 0.98 },
         { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.1)' },
         '-=0.15'
       );
 
-      contentTl.fromTo(bioEl,
+      contentTl.fromTo(
+        bioEl,
         { opacity: 0, y: 15 },
         { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
         '-=0.2'
       );
 
-      contentTl.fromTo(socialEl,
+      contentTl.fromTo(
+        socialEl,
         { opacity: 0, y: 10, scale: 0.9 },
         { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.3)' },
         '-=0.15'
       );
 
       // Add a subtle glow pulse to the container
-      contentTl.to(detailContainer,
-        { 
-          boxShadow: '0 20px 50px rgba(66, 133, 244, 0.2)', 
+      contentTl.to(
+        detailContainer,
+        {
+          boxShadow: '0 20px 50px rgba(66, 133, 244, 0.2)',
           duration: 0.3,
-          ease: 'power2.out'
+          ease: 'power2.out',
         },
         '-=0.4'
       );
 
-      contentTl.to(detailContainer,
-        { 
-          boxShadow: '0 15px 40px rgba(0, 0, 0, 0.3)', 
+      contentTl.to(
+        detailContainer,
+        {
+          boxShadow: '0 15px 40px rgba(0, 0, 0, 0.3)',
           duration: 0.4,
-          ease: 'power2.out'
+          ease: 'power2.out',
         },
         '-=0.1'
       );
