@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 1,
       name: 'Denver Green',
       position: 'CEO',
-      bio: 'Denver Green has over 20 years of experience in the real estate development, construction, and energy industry. He has started, built, and sold several companies in the construction and energy space. Ashton Gray was founded in 2018 by Denver and his partner, Jason Nowell. Together they built and stabilized a medical-centric real estate portfolio in excess of $210M. Denver is a member of the Young Presidents Organization (YPO), currently enrolled in the executive M.B.A. program at Harvard Business School, a board member of Family I.D., and leads the legacy team at the OKC campus of Life Church.',
+      bio: 'With 20+ years in real estate and construction, Denver co-founded Ashton Gray in 2018, building a $210M+ medical portfolio. A Harvard Business School executive MBA student and YPO member, he leads with vision and serves on Family I.D. board while heading legacy initiatives at Life Church OKC.',
       photo: '<i class="fa-solid fa-user-tie"></i>', // Placeholder - replace with img tag for real photos
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 2,
       name: 'Jason Nowell',
       position: 'President',
-      bio: 'Jason Nowell has over 25 years of experience in the construction, real estate development and energy industry. An entrepreneur at his core he has started, built, and sold several companies in the construction and energy sector. Starting from scratch at Ashton Gray, Jason, acting again in a President C.O.O. role, built and established a real estate development portfolio in excess of $210M. Jason holds a general contractor license in 17 states and serves as the chairman of the board for Family I.D.',
+      bio: 'A serial entrepreneur with 25+ years in construction and energy, Jason built Ashton Gray from the ground up, establishing a $210M+ real estate portfolio. Licensed as a general contractor in 17 states, he chairs Family I.D. board and brings operational excellence to every venture.',
       photo: '<i class="fa-solid fa-user-gear"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 3,
       name: 'John Kilgallon',
       position: 'Chief Financial Officer',
-      bio: 'John Kilgallon has more than 25 years of corporate finance, accounting and investment experience across various company sizes, industries and investment structures. John has an extensive track record in corporate expansions, private and public equity and debt capital financings, restructuring and financial reporting. John earned an MBA from Oklahoma City University and a BS in Finance from Oklahoma State University. John currently serves on the President Council for OSU – OKC',
+      bio: 'John brings 25+ years of corporate finance expertise across diverse industries and investment structures. With deep experience in capital financing, restructuring, and financial reporting, he holds an MBA from OCU and BS from OSU, serving on the OSU-OKC President Council.',
       photo: '<i class="fa-solid fa-user-graduate"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 4,
       name: 'Brandon Cheney',
       position: 'Vice President of Construction',
-      bio: 'Brandon Cheney has deep roots in the construction industry. He is the third generation in his family to choose construction as a career. Brandon began his career in 1997 as a laborer and recently celebrated 25 years in the industry. Brandon holds a degree from Oklahoma State University in Construction Management. He is a recipient of the American Society for Healthcare Engineering Construction Certificate Program. Brandon was a member of the City of Jones Small Business Group from 2017 – 2018. Brandon has three daughters who keep him busy with softball, gymnastics and enjoy all things outdoors especially rock crawling in their family Jeep.',
+      bio: 'A third-generation construction professional with 25+ years of experience, Brandon started as a laborer in 1997 and earned his OSU Construction Management degree. Certified in healthcare engineering, he balances industry leadership with family time, enjoying outdoor adventures with his three daughters.',
       photo: '<i class="fa-solid fa-user-pen"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 5,
       name: 'Ben Davis',
       position: 'Executive Vice President, Real Estate Development',
-      bio: 'Prior to joining Ashton Gray, Ben spent the past decade as an attorney and partner with Hartzog Conger Cason, LLP, and Crowe & Dunlevy, PC. He is licensed in both Oklahoma and Texas. His extensive experience includes representing both private businesses and institutional lenders in all areas of real estate acquisition, finance, development, leasing, and sale of commercial properties, ranging from single-tenant projects up to multistate portfolios in excess of $500M. His experience also includes serving as transaction counsel to certain private equity firms in various mergers and acquisitions and the secured financing related thereto.',
+      bio: 'Former attorney and partner at top law firms, Ben is licensed in Oklahoma and Texas with extensive experience in commercial real estate transactions. He has guided deals from single-tenant projects to $500M+ multistate portfolios, specializing in private equity and institutional lending.',
       photo: '<i class="fa-solid fa-user-group"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 6,
       name: 'Jenna Adkins',
       position: 'Vice President, Real Estate Operations',
-      bio: "Jenna Adkins has over 10 years of experience in land brokerage and development. Prior to joining Ashton Gray, she worked for a top land brokerage in Las Vegas and Southern California securing land for some of the country's largest home builders, private investors, and family offices.",
+      bio: 'With 10+ years in land brokerage and development, Jenna brings West Coast expertise to Ashton Gray. Her experience with top Las Vegas and Southern California brokerages includes securing prime land for major home builders, private investors, and family offices nationwide.',
       photo: '<i class="fa-solid fa-user-plus"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 7,
       name: 'Cassidy Hedrick, CPA',
       position: 'Director of Real Estate Accounting and Operations',
-      bio: 'Cassidy Hedrick brings several years of experience working in assurance services at a top-rated accounting firm focused on healthcare. She has experience in both for-profit and governmental healthcare facilities around the nation. She has been a CPA since 2016 and is an active member in OSCPA, AICPA, and CFMA to stay involved and up-to-date in our ever-changing environment.',
+      bio: 'A dedicated CPA since 2016, Cassidy specializes in healthcare assurance services with experience across for-profit and governmental facilities nationwide. Active in OSCPA, AICPA, and CFMA, she stays at the forefront of industry changes while ensuring operational excellence.',
       photo: '<i class="fa-solid fa-user-shield"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -624,7 +624,6 @@ document.addEventListener('DOMContentLoaded', function () {
       contentTl.to(
         detailContainer,
         {
-          boxShadow: '0 20px 50px rgba(66, 133, 244, 0.2)',
           duration: 0.3,
           ease: 'power2.out',
         },
