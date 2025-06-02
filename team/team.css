@@ -205,7 +205,7 @@
   width: var(--member-size, 120px);
   height: var(--member-size, 120px);
   /* Remove CSS transitions - all animation handled by GSAP */
-  opacity: 0;
+  opacity: 0; /* Start hidden */
   pointer-events: none;
   will-change: transform, opacity;
   top: 50%;
@@ -216,6 +216,7 @@
 .team-member.visible {
   opacity: 1;
   pointer-events: auto;
+  /* Visibility controlled by GSAP */
 }
 
 .team-member.active {
@@ -688,7 +689,7 @@
   }
 }
 
-/* Initial hidden states to prevent FOUC */
+/* Initial hidden states to prevent FOUC - more selective */
 .team-hero .section-title,
 .team-subtitle,
 .hero-glow,
@@ -705,13 +706,22 @@
   visibility: hidden;
 }
 
-/* Team member initial hidden state */
+/* Team member styles - allow visibility to be controlled by JavaScript */
 .team-member {
-  opacity: 0;
-  visibility: hidden;
+  /* ...existing code... */
+  opacity: 0; /* Start hidden */
+  /* DO NOT set visibility: hidden here - let GSAP control it */
 }
 
-/* ... Core Values Section CSS from team-enhanced.css ... */
+.team-member.visible {
+  opacity: 1;
+  pointer-events: auto;
+  /* Visibility controlled by GSAP */
+}
+
+/* ...existing code... */
+
+/* Core Values Section CSS from team-enhanced.css */
 /* Completely refactored Core Values Section - removing animation dependencies */
 .core-values-section {
   padding: 8rem 2rem 10rem;
@@ -1146,7 +1156,7 @@
     2.5rem,
     7vw,
     4rem
-  ); /* Increased from 2.2rem to match other sections */
+  ); /* Increased from 2.5rem to match other sections */
   font-weight: 700;
   margin-bottom: 3rem;
   color: var(--white);

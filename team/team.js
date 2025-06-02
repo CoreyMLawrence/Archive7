@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isVisible) {
           member.classList.add('visible');
           
-          // First set visibility, then animate properties
+          // Explicitly set visibility to visible
           gsap.set(member, { visibility: 'visible' });
           
           // Calculate horizontal position with wider spacing
@@ -211,10 +211,10 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
           // Hide members that are out of view
           member.classList.remove('visible', 'active');
-          gsap.to(member, {
+          // Set opacity to 0 but keep visibility for GSAP
+          gsap.set(member, { 
             opacity: 0,
-            duration: 0.3,
-            overwrite: 'auto',
+            visibility: 'visible' // Keep visible for animation purposes
           });
         }
       });
@@ -316,9 +316,10 @@ document.addEventListener('DOMContentLoaded', function () {
           const offsetNormalized = newRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Set initial position and add to animations array
+          // Make sure to set visibility BEFORE starting animation
           member.classList.add('visible');
           gsap.set(member, {
+            visibility: 'visible', // Explicitly set visibility
             x: offsetX,
             y: offsetY,
             scale: 0.7,
@@ -365,6 +366,9 @@ document.addEventListener('DOMContentLoaded', function () {
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
 
+          // Ensure visibility is maintained
+          gsap.set(member, { visibility: 'visible' });
+          
           // Add to animations array
           allAnimations.push(
             gsap.to(member, {
@@ -397,6 +401,9 @@ document.addEventListener('DOMContentLoaded', function () {
           const offsetNormalized = oldRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
+          // Keep element visible during exit animation
+          gsap.set(member, { visibility: 'visible' });
+          
           // Add to animations array - animate to exit position
           allAnimations.push(
             gsap.to(member, {
@@ -407,12 +414,13 @@ document.addEventListener('DOMContentLoaded', function () {
               duration: 0.5,
               ease: 'power2.out',
               onComplete: () => {
-                // Instantly move to waiting position on opposite side
+                // Only hide visibility AFTER animation completes
                 gsap.set(member, {
                   x: nextOffsetX,
                   y: nextOffsetY,
                   scale: 0.7,
                   opacity: 0,
+                  visibility: 'visible' // Keep visible but opacity 0
                 });
               }
             })
