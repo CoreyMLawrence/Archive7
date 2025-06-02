@@ -442,13 +442,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Click events for navigation
-    prevButton.addEventListener('click', () => navigate(1));
-    nextButton.addEventListener('click', () => navigate(-1));
+    prevButton.addEventListener('click', () => navigate(-1)); // Changed from 1 to -1
+    nextButton.addEventListener('click', () => navigate(1)); // Changed from -1 to 1
 
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') navigate(1);
-      if (e.key === 'ArrowRight') navigate(-1);
+      if (e.key === 'ArrowLeft') navigate(-1); // Changed from 1 to -1
+      if (e.key === 'ArrowRight') navigate(1); // Changed from -1 to 1
     });
 
     // Smooth scroll wheel navigation with rate limiting - horizontal only
@@ -490,9 +490,9 @@ document.addEventListener('DOMContentLoaded', function () {
           // Add a small delay to make scrolling feel more controlled
           scrollTimeout = setTimeout(() => {
             if (e.deltaX > 0) {
-              navigate(1); // Scroll right = previous member (reversed)
+              navigate(-1); // Scroll right = next member (reversed direction)
             } else {
-              navigate(-1); // Scroll left = next member (reversed)
+              navigate(1); // Scroll left = previous member (reversed direction)
             }
           }, 25); // Reduced from 50ms for faster response
         }
@@ -511,7 +511,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
 
           // Navigate in the appropriate direction
-          navigate(diff > 0 ? 1 : -1);
+          navigate(diff > 0 ? -1 : 1); // Reversed direction (was 1 : -1)
         }
       });
     });
