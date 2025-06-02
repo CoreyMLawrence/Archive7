@@ -236,14 +236,8 @@ document.addEventListener('DOMContentLoaded', function () {
         )
       );
 
-      // Begin all animations simultaneously by creating a timeline
-      const mainTimeline = gsap.timeline({
-        onComplete: () => {
-          // Setup off-screen elements for next navigation
-          prepareOffscreenElements();
-          isAnimating = false;
-        }
-      });
+      // Create arrays to hold all animations
+      const allAnimations = [];
 
       // For each member element, calculate and apply its new position
       memberElements.forEach((member, i) => {
@@ -285,7 +279,6 @@ document.addEventListener('DOMContentLoaded', function () {
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
 
           // Determine entry side based on which side of the carousel this element will appear
-          // Always enter from the corresponding edge (left elements from left, right from right)
           const entryOffsetX = newRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * entryOffsetX) / 100;
           
@@ -293,26 +286,24 @@ document.addEventListener('DOMContentLoaded', function () {
           const offsetNormalized = newRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Add to timeline - Set initial position off-screen but on the arc pattern
+          // Set initial position and add to animations array
           member.classList.add('visible');
-          mainTimeline.fromTo(
-            member,
-            {
-              x: offsetX,
-              y: offsetY,
-              scale: 0.7,
-              opacity: 0
-            },
-            {
+          gsap.set(member, {
+            x: offsetX,
+            y: offsetY,
+            scale: 0.7,
+            opacity: 0
+          });
+          
+          allAnimations.push(
+            gsap.to(member, {
               x: xPos,
               y: yPos,
               scale: scale,
               opacity: opacity,
               duration: 0.5,
-              ease: 'power2.out',
-              overwrite: 'auto'
-            },
-            0 // Start at the same time as other animations
+              ease: 'power2.out'
+            })
           );
         }
         // For elements remaining visible but changing position
@@ -334,24 +325,24 @@ document.addEventListener('DOMContentLoaded', function () {
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
 
-          // Add to timeline - Animate to new position
-          mainTimeline.to(member, {
-            x: xPos,
-            y: yPos,
-            scale: scale,
-            opacity: opacity,
-            duration: 0.5,
-            ease: 'power2.out',
-            overwrite: 'auto'
-          }, 0); // Start at the same time
+          // Add to animations array
+          allAnimations.push(
+            gsap.to(member, {
+              x: xPos,
+              y: yPos,
+              scale: scale,
+              opacity: opacity,
+              duration: 0.5,
+              ease: 'power2.out'
+            })
+          );
 
           // Toggle active state
           member.classList.toggle('active', newRelativePos === 0);
         }
         // For elements exiting the visible area
         else if (wasVisible && !willBeVisible) {
-          // Determine exit side based on current position (not future position)
-          // Elements on the left exit to the left, elements on the right exit to the right
+          // Determine exit side based on current position
           const exitOffsetX = oldRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * exitOffsetX) / 100;
           
@@ -359,20 +350,38 @@ document.addEventListener('DOMContentLoaded', function () {
           const offsetNormalized = oldRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Add to timeline - Animate to off-screen following the arc pattern
-          mainTimeline.to(member, {
-            x: offsetX,
-            y: offsetY,
-            scale: 0.7,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.in',
-            onComplete: () => {
-              member.classList.remove('visible', 'active');
-            }
-          }, 0); // Start at the same time
+          // Add to animations array - this will start at the same time as others
+          allAnimations.push(
+            gsap.to(member, {
+              x: offsetX,
+              y: offsetY,
+              scale: 0.7,
+              opacity: 0,
+              duration: 0.5,
+              ease: 'power2.in',
+              onComplete: () => {
+                member.classList.remove('visible', 'active');
+              }
+            })
+          );
         }
       });
+
+      // Start all animations simultaneously and handle completion
+      if (allAnimations.length > 0) {
+        // Set up completion callback when the first animation completes
+        // (they all have the same duration so they'll complete together)
+        allAnimations[0].eventCallback('onComplete', () => {
+          prepareOffscreenElements();
+          isAnimating = false;
+        });
+      } else {
+        // No animations needed, just reset the flag
+        setTimeout(() => {
+          prepareOffscreenElements();
+          isAnimating = false;
+        }, 50);
+      }
 
       // Update member details immediately
       updateMemberDetails(teamMembers[activeIndex]);
@@ -433,13 +442,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Click events for navigation
-    prevButton.addEventListener('click', () => navigate(-1));
-    nextButton.addEventListener('click', () => navigate(1));
+    prevButton.addEventListener('click', () => navigate(1));
+    nextButton.addEventListener('click', () => navigate(-1));
 
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') navigate(-1);
-      if (e.key === 'ArrowRight') navigate(1);
+      if (e.key === 'ArrowLeft') navigate(1);
+      if (e.key === 'ArrowRight') navigate(-1);
     });
 
     // Click on a team member to make it active
