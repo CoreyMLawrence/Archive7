@@ -15,10 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'CEO',
       bio: 'With 20+ years in real estate and construction, Denver co-founded Ashton Gray in 2018, building a $210M+ medical portfolio. A Harvard Business School executive MBA student and YPO member, he leads with vision and serves on Family I.D. board while heading legacy initiatives at Life Church OKC.',
       photo: '<i class="fa-solid fa-user-tie"></i>', // Placeholder - replace with img tag for real photos
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 2,
@@ -26,10 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'President',
       bio: 'A serial entrepreneur with 25+ years in construction and energy, Jason built Ashton Gray from the ground up, establishing a $210M+ real estate portfolio. Licensed as a general contractor in 17 states, he chairs Family I.D. board and brings operational excellence to every venture.',
       photo: '<i class="fa-solid fa-user-gear"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 3,
@@ -37,10 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'Chief Financial Officer',
       bio: 'John brings 25+ years of corporate finance expertise across diverse industries and investment structures. With deep experience in capital financing, restructuring, and financial reporting, he holds an MBA from OCU and BS from OSU, serving on the OSU-OKC President Council.',
       photo: '<i class="fa-solid fa-user-graduate"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 4,
@@ -48,10 +36,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'Vice President of Construction',
       bio: 'A third-generation construction professional with 25+ years of experience, Brandon started as a laborer in 1997 and earned his OSU Construction Management degree. Certified in healthcare engineering, he balances industry leadership with family time, enjoying outdoor adventures with his three daughters.',
       photo: '<i class="fa-solid fa-user-pen"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 5,
@@ -59,10 +43,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'Executive Vice President, Real Estate Development',
       bio: 'Former attorney and partner at top law firms, Ben is licensed in Oklahoma and Texas with extensive experience in commercial real estate transactions. He has guided deals from single-tenant projects to $500M+ multistate portfolios, specializing in private equity and institutional lending.',
       photo: '<i class="fa-solid fa-user-group"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 6,
@@ -70,10 +50,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'Vice President, Real Estate Operations',
       bio: 'With 10+ years in land brokerage and development, Jenna brings West Coast expertise to Ashton Gray. Her experience with top Las Vegas and Southern California brokerages includes securing prime land for major home builders, private investors, and family offices nationwide.',
       photo: '<i class="fa-solid fa-user-plus"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
     {
       id: 7,
@@ -81,10 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
       position: 'Director of Real Estate Accounting and Operations',
       bio: 'A dedicated CPA since 2016, Cassidy specializes in healthcare assurance services with experience across for-profit and governmental facilities nationwide. Active in OSCPA, AICPA, and CFMA, she stays at the forefront of industry changes while ensuring operational excellence.',
       photo: '<i class="fa-solid fa-user-shield"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
     },
   ];
 
@@ -567,13 +539,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const positionEl = detailContainer.querySelector('.member-position');
       const nameEl = detailContainer.querySelector('.member-name');
       const bioEl = detailContainer.querySelector('.member-bio');
-      const socialEl = detailContainer.querySelector('.member-social');
 
       // Much faster, more responsive animation with subtle premium effects
       const contentTl = gsap.timeline();
 
       // Quick fade out with subtle movement
-      contentTl.to([positionEl, nameEl, bioEl, socialEl], {
+      contentTl.to([positionEl, nameEl, bioEl], {
         opacity: 0,
         y: 10, // Subtle upward movement
         duration: 0.15,
@@ -583,12 +554,6 @@ document.addEventListener('DOMContentLoaded', function () {
           positionEl.textContent = member.position;
           nameEl.textContent = member.name;
           bioEl.textContent = member.bio;
-
-          let socialHTML = '';
-          member.socialLinks.forEach((link) => {
-            socialHTML += `<a href="${link.url}" class="social-link" aria-label="${link.platform}"><i class="${link.icon}"></i></a>`;
-          });
-          socialEl.innerHTML = socialHTML;
         },
       });
 
@@ -611,13 +576,6 @@ document.addEventListener('DOMContentLoaded', function () {
         { opacity: 0, y: 15 },
         { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
         '-=0.2'
-      );
-
-      contentTl.fromTo(
-        socialEl,
-        { opacity: 0, y: 10, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.3)' },
-        '-=0.15'
       );
 
       // Add a subtle glow pulse to the container
