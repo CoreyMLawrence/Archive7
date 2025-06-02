@@ -236,6 +236,15 @@ document.addEventListener('DOMContentLoaded', function () {
         )
       );
 
+      // Begin all animations simultaneously by creating a timeline
+      const mainTimeline = gsap.timeline({
+        onComplete: () => {
+          // Setup off-screen elements for next navigation
+          prepareOffscreenElements();
+          isAnimating = false;
+        }
+      });
+
       // For each member element, calculate and apply its new position
       memberElements.forEach((member, i) => {
         // Calculate relative position to old active index
@@ -275,17 +284,18 @@ document.addEventListener('DOMContentLoaded', function () {
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
 
-          // Position for "one step beyond" where the element is appearing
-          const entryOffsetX = newRelativePos <= 0 ? -65 : 65; // Off-screen position
+          // Determine entry side based on which side of the carousel this element will appear
+          // Always enter from the corresponding edge (left elements from left, right from right)
+          const entryOffsetX = newRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * entryOffsetX) / 100;
           
           // Calculate vertical position for the entry point (following arc pattern)
-          const offsetNormalized = newRelativePos <= 0 ? -1.5 : 1.5; // More extreme value to follow arc
+          const offsetNormalized = newRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Set initial position off-screen but on the arc pattern
+          // Add to timeline - Set initial position off-screen but on the arc pattern
           member.classList.add('visible');
-          gsap.fromTo(
+          mainTimeline.fromTo(
             member,
             {
               x: offsetX,
@@ -301,11 +311,12 @@ document.addEventListener('DOMContentLoaded', function () {
               duration: 0.5,
               ease: 'power2.out',
               overwrite: 'auto'
-            }
+            },
+            0 // Start at the same time as other animations
           );
         }
         // For elements remaining visible but changing position
-        else if (willBeVisible) {
+        else if (wasVisible && willBeVisible) {
           // Standard positioning for visible elements
           const normalizedPos = newRelativePos / 2;
           const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
@@ -323,8 +334,8 @@ document.addEventListener('DOMContentLoaded', function () {
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
 
-          // Animate to new position
-          gsap.to(member, {
+          // Add to timeline - Animate to new position
+          mainTimeline.to(member, {
             x: xPos,
             y: yPos,
             scale: scale,
@@ -332,27 +343,24 @@ document.addEventListener('DOMContentLoaded', function () {
             duration: 0.5,
             ease: 'power2.out',
             overwrite: 'auto'
-          });
+          }, 0); // Start at the same time
 
           // Toggle active state
           member.classList.toggle('active', newRelativePos === 0);
         }
         // For elements exiting the visible area
         else if (wasVisible && !willBeVisible) {
-          // Calculate last visible position data
-          const normalizedPos = oldRelativePos / 2;
-          const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
-          
-          // Determine position for the exit point, continuing the arc pattern
-          const exitOffsetX = oldRelativePos <= 0 ? -65 : 65; // Direction to exit
+          // Determine exit side based on current position (not future position)
+          // Elements on the left exit to the left, elements on the right exit to the right
+          const exitOffsetX = oldRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * exitOffsetX) / 100;
           
           // Calculate vertical position for the exit point (following arc pattern)
-          const offsetNormalized = oldRelativePos <= 0 ? -1.5 : 1.5;
+          const offsetNormalized = oldRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Animate to off-screen following the arc pattern
-          gsap.to(member, {
+          // Add to timeline - Animate to off-screen following the arc pattern
+          mainTimeline.to(member, {
             x: offsetX,
             y: offsetY,
             scale: 0.7,
@@ -362,17 +370,66 @@ document.addEventListener('DOMContentLoaded', function () {
             onComplete: () => {
               member.classList.remove('visible', 'active');
             }
-          });
+          }, 0); // Start at the same time
         }
       });
 
       // Update member details immediately
       updateMemberDetails(teamMembers[activeIndex]);
-
-      // Release animation lock after a reasonable delay
-      setTimeout(() => {
-        isAnimating = false;
-      }, 600);
+      
+      /**
+       * Prepare off-screen elements for the next navigation
+       * This ensures elements are properly positioned for round-robin scrolling
+       */
+      function prepareOffscreenElements() {
+        // Loop through all elements to find ones that will be needed next
+        memberElements.forEach((member, i) => {
+          // Calculate relative position to active index
+          let relativePos =
+            (((i - activeIndex) % totalMembers) + totalMembers) % totalMembers;
+          if (relativePos > Math.floor(totalMembers / 2)) {
+            relativePos = relativePos - totalMembers;
+          }
+          
+          // Check if element is visible
+          const isVisible = relativePos >= -2 && relativePos <= 2;
+          
+          // We only need to prepare elements that are just outside the visible range
+          if (!isVisible) {
+            // Only prepare elements that are one step outside the visible range
+            if (relativePos === -3 || relativePos === 3) {
+              // Hide but keep ready for animation
+              member.classList.remove('visible', 'active');
+              
+              // Calculate position using the SAME formula as visible elements
+              // Calculate horizontal position exactly like the visible ones
+              let xPercent;
+              switch (relativePos) {
+                case -3: xPercent = -62; break; // One step beyond far left (-42)
+                case 3:  xPercent = 62; break;  // One step beyond far right (42)
+              }
+              
+              // Convert percentage to actual pixels
+              const xPos = (containerWidth * xPercent) / 100;
+              
+              // Calculate vertical position using the same parabolic equation
+              const normalizedPos = relativePos / 2; // Maps -3, 3 to -1.5, 1.5
+              const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
+              
+              // Scale factor - same formula as visible elements
+              const scale = 1 - 0.15 * Math.abs(normalizedPos);
+              
+              // Position them off-screen, ready for next animation
+              gsap.set(member, {
+                x: xPos,
+                y: yPos,
+                scale: scale,
+                opacity: 0
+              });
+            }
+          }
+        });
+      }
     }
 
     // Click events for navigation
