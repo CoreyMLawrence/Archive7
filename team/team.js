@@ -494,6 +494,51 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.key === 'ArrowRight') navigate(-1);
     });
 
+    // Smooth scroll wheel navigation with rate limiting - horizontal only
+    let scrollTimeout;
+    let lastScrollTime = 0;
+    const scrollThreshold = 50; // Minimum scroll delta to trigger navigation
+    const scrollCooldown = 300; // Minimum time between scroll navigations (ms)
+
+    arcContainer.addEventListener('wheel', (e) => {
+      const currentTime = Date.now();
+      const timeSinceLastScroll = currentTime - lastScrollTime;
+      
+      // Only process horizontal scroll
+      const horizontalScroll = Math.abs(e.deltaX);
+      const verticalScroll = Math.abs(e.deltaY);
+      
+      // If this is primarily a vertical scroll, let it behave normally
+      if (verticalScroll > horizontalScroll) {
+        return; // Don't prevent default, allow normal page scroll
+      }
+      
+      // This is primarily horizontal scroll - handle it for navigation
+      e.preventDefault(); // Prevent default horizontal scroll
+      
+      // Only process scroll if cooldown period has passed and scroll is significant enough
+      if (timeSinceLastScroll < scrollCooldown || isAnimating) {
+        return;
+      }
+      
+      // Only trigger navigation if horizontal scroll delta exceeds threshold
+      if (horizontalScroll > scrollThreshold) {
+        lastScrollTime = currentTime;
+        
+        // Clear any existing timeout
+        clearTimeout(scrollTimeout);
+        
+        // Add a small delay to make scrolling feel more controlled
+        scrollTimeout = setTimeout(() => {
+          if (e.deltaX > 0) {
+            navigate(-1); // Scroll right = next member
+          } else {
+            navigate(1); // Scroll left = previous member
+          }
+        }, 50);
+      }
+    }, { passive: false });
+
     // Click on a team member to make it active
     memberElements.forEach((member, index) => {
       member.addEventListener('click', () => {
