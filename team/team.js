@@ -108,14 +108,44 @@ document.addEventListener('DOMContentLoaded', function () {
   function initTeamArc() {
     const arcContainer = document.querySelector('.arc-container');
     const membersContainer = document.querySelector('.team-members');
-    const memberElements = document.querySelectorAll('.team-member');
     const prevButton = document.querySelector('.nav-button.prev');
     const nextButton = document.querySelector('.nav-button.next');
     const detailContainer = document.querySelector('.team-detail-container');
 
+    // Dynamically create team member elements based on teamMembers array
+    createTeamMemberElements();
+
+    // Get the dynamically created elements
+    const memberElements = document.querySelectorAll('.team-member');
+    
     // Current active member index
     let activeIndex = 0;
     const totalMembers = memberElements.length;
+
+    /**
+     * Dynamically create team member HTML elements
+     */
+    function createTeamMemberElements() {
+      const membersContainer = document.querySelector('.team-members');
+      membersContainer.innerHTML = ''; // Clear any existing content
+
+      teamMembers.forEach((member, index) => {
+        const memberElement = document.createElement('div');
+        memberElement.className = 'team-member';
+        memberElement.setAttribute('data-member-id', member.id);
+        
+        memberElement.innerHTML = `
+          <div class="member-photo-container">
+            <div class="member-photo-glow"></div>
+            <div class="member-photo">
+              ${member.photo}
+            </div>
+          </div>
+        `;
+        
+        membersContainer.appendChild(memberElement);
+      });
+    }
 
     // Calculate positions for the 5 visible members (-2, -1, 0, 1, 2)
     function calculateArcPositions() {
