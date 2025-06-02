@@ -1,6 +1,6 @@
 /**
  * Team Page JavaScript
- * Enhanced GSAP-powered circular arc carousel with 5 visible members
+ * Enhanced GSAP-powered circular arc carousel
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ],
     },
   ];
-  
+
   // Initialize team arc carousel
   initTeamArc();
 
@@ -112,32 +112,41 @@ document.addEventListener('DOMContentLoaded', function () {
     const prevButton = document.querySelector('.nav-button.prev');
     const nextButton = document.querySelector('.nav-button.next');
     const detailContainer = document.querySelector('.team-detail-container');
-    
+
     // Current active member index
     let activeIndex = 0;
     const totalMembers = memberElements.length;
-    
+
     // Calculate positions for the 5 visible members (-2, -1, 0, 1, 2)
     function calculateArcPositions() {
       // Calculate container width to determine spacing
       const containerWidth = arcContainer.offsetWidth;
-      const arcHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--arc-height'));
-      const memberSize = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--member-size'));
-      
+      const arcHeight = parseInt(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--arc-height'
+        )
+      );
+      const memberSize = parseInt(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--member-size'
+        )
+      );
+
       // Position each member
       memberElements.forEach((member, i) => {
         // Calculate relative position to active member (-2, -1, 0, 1, 2)
-        let relativePos = ((i - activeIndex) % totalMembers + totalMembers) % totalMembers;
+        let relativePos =
+          (((i - activeIndex) % totalMembers) + totalMembers) % totalMembers;
         if (relativePos > Math.floor(totalMembers / 2)) {
           relativePos = relativePos - totalMembers;
         }
-        
+
         // Only show 5 members at a time (-2 to +2)
         const isVisible = relativePos >= -2 && relativePos <= 2;
-        
+
         if (isVisible) {
           member.classList.add('visible');
-          
+
           // Calculate horizontal position with wider spacing
           // Outer positions (-2, 2) at 42% from center, middle positions (-1, 1) at 22% from center
           let xPercent;
@@ -148,31 +157,31 @@ document.addEventListener('DOMContentLoaded', function () {
             case -1: // Middle left
               xPercent = -22;
               break;
-            case 0:  // Center
+            case 0: // Center
               xPercent = 0;
               break;
-            case 1:  // Middle right
+            case 1: // Middle right
               xPercent = 22;
               break;
-            case 2:  // Far right
+            case 2: // Far right
               xPercent = 42;
               break;
           }
-          
+
           // Convert percentage to actual pixels
           const xPos = (containerWidth * xPercent) / 100;
-          
+
           // Calculate vertical position using parabolic equation
           // Center is highest (negative y), sides are lower
-          const normalizedPos = relativePos / 2;  // Maps -2,-1,0,1,2 to -1,-0.5,0,0.5,1
+          const normalizedPos = relativePos / 2; // Maps -2,-1,0,1,2 to -1,-0.5,0,0.5,1
           const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
-          
+
           // Scale factor based on position (center is largest)
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
-          
+
           // Opacity slightly decreases with distance from center
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
-          
+
           // Apply position and styles with GSAP for smooth animation
           gsap.to(member, {
             x: xPos,
@@ -180,180 +189,202 @@ document.addEventListener('DOMContentLoaded', function () {
             scale: scale,
             opacity: opacity,
             duration: 0.5,
-            ease: "power2.out",
-            overwrite: "auto"
+            ease: 'power2.out',
+            overwrite: 'auto',
           });
-          
+
           // Toggle active state
           member.classList.toggle('active', relativePos === 0);
-          
         } else {
           // Hide members that are out of view
           member.classList.remove('visible', 'active');
           gsap.to(member, {
             opacity: 0,
             duration: 0.3,
-            overwrite: "auto"
+            overwrite: 'auto',
           });
         }
       });
-      
+
       // Update member details
       updateMemberDetails(teamMembers[activeIndex]);
     }
-    
+
+    // Track animation state to prevent overlapping animations
+    let isAnimating = false;
+
     /**
      * Navigate to previous or next team member
      * @param {number} direction - Direction to navigate (-1 for previous, 1 for next)
      */
     function navigate(direction) {
+      // Prevent overlapping animations
+      if (isAnimating) return;
+      isAnimating = true;
+
       // Store old active index for animation reference
       const oldIndex = activeIndex;
-      
+
       // Update the active index with proper wrap-around
       activeIndex = (activeIndex + direction + totalMembers) % totalMembers;
-      
-      // Calculate container dimensions and arc parameters
+
+      // Calculate container dimensions for positioning
       const containerWidth = arcContainer.offsetWidth;
-      const arcHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--arc-height'));
-      
-      if (direction === 1) { // Moving forward/right
-        // Get the element exiting on the left (position -2)
-        const exitingIdx = (oldIndex - 2 + totalMembers) % totalMembers;
-        const exitingElement = memberElements[exitingIdx];
-        
-        // Get position data for -2 position (far left)
-        const normalizedExitPos = -1; // -2 position normalized to -1
-        const exitYBase = -arcHeight * (1 - Math.pow(normalizedExitPos, 2)); // Original y position
-        const exitXBase = -(containerWidth * 0.42) / 100; // Original x position (42% left)
-        
-        // First make sure element is visible and at correct starting position
-        exitingElement.classList.add('visible');
-        gsap.set(exitingElement, {
-          x: exitXBase,
-          y: exitYBase,
-          opacity: 0.6,
-          scale: 0.85
-        });
-        
-        // Animate exit - down and to the left off screen
-        gsap.to(exitingElement, {
-          x: exitXBase * 1.5, // Further left than starting position
-          y: exitYBase * -1, // Down (negative since our y axis is inverted with negative = up)
-          opacity: 0,
-          scale: 0.7,
-          duration: 0.5,
-          ease: "power2.in",
-          onComplete: () => {
-            exitingElement.classList.remove('visible');
+      const arcHeight = parseInt(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--arc-height'
+        )
+      );
+
+      // For each member element, calculate and apply its new position
+      memberElements.forEach((member, i) => {
+        // Calculate relative position to old active index
+        let oldRelativePos =
+          (((i - oldIndex) % totalMembers) + totalMembers) % totalMembers;
+        if (oldRelativePos > Math.floor(totalMembers / 2)) {
+          oldRelativePos = oldRelativePos - totalMembers;
+        }
+
+        // Calculate relative position to new active index
+        let newRelativePos =
+          (((i - activeIndex) % totalMembers) + totalMembers) % totalMembers;
+        if (newRelativePos > Math.floor(totalMembers / 2)) {
+          newRelativePos = newRelativePos - totalMembers;
+        }
+
+        // Check if element was visible before and/or will be visible after
+        const wasVisible = oldRelativePos >= -2 && oldRelativePos <= 2;
+        const willBeVisible = newRelativePos >= -2 && newRelativePos <= 2;
+
+        // For elements entering the visible area (new appearance)
+        if (!wasVisible && willBeVisible) {
+          // Calculate position data for this element's new position
+          const normalizedPos = newRelativePos / 2;
+          const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
+
+          // Determine x position
+          let xPercent;
+          switch (newRelativePos) {
+            case -2: xPercent = -42; break;
+            case -1: xPercent = -22; break;
+            case 0:  xPercent = 0;   break;
+            case 1:  xPercent = 22;  break;
+            case 2:  xPercent = 42;  break;
           }
-        });
-        
-        // Get the element entering on the right (position +2)
-        const enteringIdx = (activeIndex + 2) % totalMembers;
-        const enteringElement = memberElements[enteringIdx];
-        
-        // Get position data for +2 position (far right)
-        const normalizedEnterPos = 1; // +2 position normalized to +1
-        const enterYBase = -arcHeight * (1 - Math.pow(normalizedEnterPos, 2)); // Final y position
-        const enterXBase = (containerWidth * 0.42) / 100; // Final x position (42% right)
-        
-        // Position entering element off-screen right
-        enteringElement.classList.add('visible');
-        gsap.set(enteringElement, {
-          x: containerWidth * 0.5, // Start off-screen to the right
-          y: enterYBase * -1, // Start lower (negative = up, so -1 = down)
-          opacity: 0,
-          scale: 0.7
-        });
-        
-        // Animate entrance - from right and moving up into position
-        gsap.to(enteringElement, {
-          x: enterXBase,
-          y: enterYBase,
-          opacity: 0.6,
-          scale: 0.85,
-          duration: 0.5,
-          ease: "power2.out"
-        });
-      } 
-      else { // Moving backward/left
-        // Get the element exiting on the right (position +2)
-        const exitingIdx = (oldIndex + 2) % totalMembers;
-        const exitingElement = memberElements[exitingIdx];
-        
-        // Get position data for +2 position (far right)
-        const normalizedExitPos = 1; // +2 position normalized to +1
-        const exitYBase = -arcHeight * (1 - Math.pow(normalizedExitPos, 2)); // Original y position
-        const exitXBase = (containerWidth * 0.42) / 100; // Original x position (42% right)
-        
-        // First make sure element is visible and at correct starting position
-        exitingElement.classList.add('visible');
-        gsap.set(exitingElement, {
-          x: exitXBase,
-          y: exitYBase,
-          opacity: 0.6,
-          scale: 0.85
-        });
-        
-        // Animate exit - down and to the right off screen
-        gsap.to(exitingElement, {
-          x: exitXBase * 1.5, // Further right than starting position
-          y: exitYBase * -1, // Down (negative since our y axis is inverted with negative = up)
-          opacity: 0,
-          scale: 0.7,
-          duration: 0.5,
-          ease: "power2.in",
-          onComplete: () => {
-            exitingElement.classList.remove('visible');
+          const xPos = (containerWidth * xPercent) / 100;
+          const scale = 1 - 0.15 * Math.abs(normalizedPos);
+          const opacity = 1 - 0.2 * Math.abs(normalizedPos);
+
+          // Position for "one step beyond" where the element is appearing
+          const entryOffsetX = newRelativePos <= 0 ? -65 : 65; // Off-screen position
+          const offsetX = (containerWidth * entryOffsetX) / 100;
+          
+          // Calculate vertical position for the entry point (following arc pattern)
+          const offsetNormalized = newRelativePos <= 0 ? -1.5 : 1.5; // More extreme value to follow arc
+          const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
+
+          // Set initial position off-screen but on the arc pattern
+          member.classList.add('visible');
+          gsap.fromTo(
+            member,
+            {
+              x: offsetX,
+              y: offsetY,
+              scale: 0.7,
+              opacity: 0
+            },
+            {
+              x: xPos,
+              y: yPos,
+              scale: scale,
+              opacity: opacity,
+              duration: 0.5,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            }
+          );
+        }
+        // For elements remaining visible but changing position
+        else if (willBeVisible) {
+          // Standard positioning for visible elements
+          const normalizedPos = newRelativePos / 2;
+          const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
+          
+          let xPercent;
+          switch (newRelativePos) {
+            case -2: xPercent = -42; break;
+            case -1: xPercent = -22; break;
+            case 0:  xPercent = 0;   break;
+            case 1:  xPercent = 22;  break;
+            case 2:  xPercent = 42;  break;
           }
-        });
-        
-        // Get the element entering on the left (position -2)
-        const enteringIdx = (activeIndex - 2 + totalMembers) % totalMembers;
-        const enteringElement = memberElements[enteringIdx];
-        
-        // Get position data for -2 position (far left)
-        const normalizedEnterPos = -1; // -2 position normalized to -1
-        const enterYBase = -arcHeight * (1 - Math.pow(normalizedEnterPos, 2)); // Final y position
-        const enterXBase = -(containerWidth * 0.42) / 100; // Final x position (42% left)
-        
-        // Position entering element off-screen left
-        enteringElement.classList.add('visible');
-        gsap.set(enteringElement, {
-          x: -containerWidth * 0.5, // Start off-screen to the left
-          y: enterYBase * -1, // Start lower (negative = up, so -1 = down)
-          opacity: 0,
-          scale: 0.7
-        });
-        
-        // Animate entrance - from left and moving up into position
-        gsap.to(enteringElement, {
-          x: enterXBase,
-          y: enterYBase,
-          opacity: 0.6,
-          scale: 0.85,
-          duration: 0.5,
-          ease: "power2.out"
-        });
-      }
-      
-      // Slight delay before updating all positions to ensure smooth transitions
+          
+          const xPos = (containerWidth * xPercent) / 100;
+          const scale = 1 - 0.15 * Math.abs(normalizedPos);
+          const opacity = 1 - 0.2 * Math.abs(normalizedPos);
+
+          // Animate to new position
+          gsap.to(member, {
+            x: xPos,
+            y: yPos,
+            scale: scale,
+            opacity: opacity,
+            duration: 0.5,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+
+          // Toggle active state
+          member.classList.toggle('active', newRelativePos === 0);
+        }
+        // For elements exiting the visible area
+        else if (wasVisible && !willBeVisible) {
+          // Calculate last visible position data
+          const normalizedPos = oldRelativePos / 2;
+          const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
+          
+          // Determine position for the exit point, continuing the arc pattern
+          const exitOffsetX = oldRelativePos <= 0 ? -65 : 65; // Direction to exit
+          const offsetX = (containerWidth * exitOffsetX) / 100;
+          
+          // Calculate vertical position for the exit point (following arc pattern)
+          const offsetNormalized = oldRelativePos <= 0 ? -1.5 : 1.5;
+          const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
+
+          // Animate to off-screen following the arc pattern
+          gsap.to(member, {
+            x: offsetX,
+            y: offsetY,
+            scale: 0.7,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.in',
+            onComplete: () => {
+              member.classList.remove('visible', 'active');
+            }
+          });
+        }
+      });
+
+      // Update member details immediately
+      updateMemberDetails(teamMembers[activeIndex]);
+
+      // Release animation lock after a reasonable delay
       setTimeout(() => {
-        calculateArcPositions();
-      }, 50);
+        isAnimating = false;
+      }, 600);
     }
-    
+
     // Click events for navigation
     prevButton.addEventListener('click', () => navigate(-1));
     nextButton.addEventListener('click', () => navigate(1));
-    
+
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') navigate(-1);
       if (e.key === 'ArrowRight') navigate(1);
     });
-    
+
     // Click on a team member to make it active
     memberElements.forEach((member, index) => {
       member.addEventListener('click', () => {
@@ -363,13 +394,13 @@ document.addEventListener('DOMContentLoaded', function () {
           if (Math.abs(diff) > totalMembers / 2) {
             diff = diff > 0 ? diff - totalMembers : diff + totalMembers;
           }
-          
+
           // Navigate in the appropriate direction
           navigate(diff > 0 ? 1 : -1);
         }
       });
     });
-    
+
     /**
      * Update member details with smooth animations
      * @param {Object} member - The team member data object
@@ -382,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Create animation timeline
       const contentTl = gsap.timeline();
-      
+
       contentTl.to(
         detailContainer,
         {
@@ -393,17 +424,17 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         0
       );
-      
+
       contentTl.to([positionEl, nameEl, bioEl, socialEl], {
-        opacity: 0, 
-        y: 15, 
-        duration: 0.3, 
+        opacity: 0,
+        y: 15,
+        duration: 0.3,
         stagger: 0.05,
         onComplete: () => {
           positionEl.textContent = member.position;
           nameEl.textContent = member.name;
           bioEl.textContent = member.bio;
-          
+
           let socialHTML = '';
           member.socialLinks.forEach((link) => {
             socialHTML += `<a href="${link.url}" class="social-link" aria-label="${link.platform}"><i class="${link.icon}"></i></a>`;
@@ -411,12 +442,12 @@ document.addEventListener('DOMContentLoaded', function () {
           socialEl.innerHTML = socialHTML;
         },
       });
-      
+
       contentTl.to([positionEl, nameEl, bioEl, socialEl], {
-        opacity: 1, 
-        y: 0, 
-        duration: 0.5, 
-        stagger: 0.1, 
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
         ease: 'power2.out',
       });
     }
@@ -445,11 +476,27 @@ document.addEventListener('DOMContentLoaded', function () {
     const heroTl = gsap.timeline({
       delay: 0.5, // Wait for page load
     });
-    gsap.set(['.team-hero .section-title', '.team-subtitle', '.hero-glow'], { autoAlpha: 0 });
+    gsap.set(['.team-hero .section-title', '.team-subtitle', '.hero-glow'], {
+      autoAlpha: 0,
+    });
     heroTl
-      .fromTo('.team-hero .section-title', { y: 50 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' })
-      .fromTo('.team-subtitle', { y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
-      .fromTo('.hero-glow', { scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 1.5, ease: 'power2.out' }, '-=1.2');
+      .fromTo(
+        '.team-hero .section-title',
+        { y: 50 },
+        { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }
+      )
+      .fromTo(
+        '.team-subtitle',
+        { y: 30 },
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+        '-=0.6'
+      )
+      .fromTo(
+        '.hero-glow',
+        { scale: 0.8 },
+        { autoAlpha: 1, scale: 1, duration: 1.5, ease: 'power2.out' },
+        '-=1.2'
+      );
   }
 
   // Initialize core values animations
@@ -461,19 +508,41 @@ document.addEventListener('DOMContentLoaded', function () {
    */
   function initCoreValuesAnimations() {
     gsap.from('.core-values-section .section-title', {
-      opacity: 0, y: 50, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: '.core-values-section', start: 'top 70%', end: 'top 40%', toggleActions: 'play none none reverse' },
+      opacity: 0,
+      y: 50,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.core-values-section',
+        start: 'top 70%',
+        end: 'top 40%',
+        toggleActions: 'play none none reverse',
+      },
     });
     gsap.from('.value-card', {
-      opacity: 0, y: 70, scale: 0.95, duration: 0.8, stagger: 0.15, ease: 'power3.out',
-      scrollTrigger: { trigger: '.values-grid', start: 'top 80%', end: 'top 30%', toggleActions: 'play none none reverse' },
+      opacity: 0,
+      y: 70,
+      scale: 0.95,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.values-grid',
+        start: 'top 80%',
+        end: 'top 30%',
+        toggleActions: 'play none none reverse',
+      },
     });
 
     const valueCards = document.querySelectorAll('.value-card');
     valueCards.forEach((card) => {
       const icon = card.querySelector('.value-icon');
-      card.addEventListener('mouseenter', () => gsap.to(icon, { y: -8, scale: 1.1, duration: 0.4, ease: 'power2.out' }));
-      card.addEventListener('mouseleave', () => gsap.to(icon, { y: 0, scale: 1, duration: 0.4, ease: 'power2.out' }));
+      card.addEventListener('mouseenter', () =>
+        gsap.to(icon, { y: -8, scale: 1.1, duration: 0.4, ease: 'power2.out' })
+      );
+      card.addEventListener('mouseleave', () =>
+        gsap.to(icon, { y: 0, scale: 1, duration: 0.4, ease: 'power2.out' })
+      );
     });
   }
 });
