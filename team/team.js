@@ -490,9 +490,9 @@ document.addEventListener('DOMContentLoaded', function () {
           // Add a small delay to make scrolling feel more controlled
           scrollTimeout = setTimeout(() => {
             if (e.deltaX > 0) {
-              navigate(-1); // Scroll right = next member (reversed direction)
+              navigate(1); // Scroll right = previous member (reversed from current direction)
             } else {
-              navigate(1); // Scroll left = previous member (reversed direction)
+              navigate(-1); // Scroll left = next member (reversed from current direction)
             }
           }, 25); // Reduced from 50ms for faster response
         }
