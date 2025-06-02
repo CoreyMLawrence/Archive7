@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const teamMembers = [
     {
       id: 1,
-      name: 'John Ashton',
-      position: 'Founder & CEO',
-      bio: 'With over 20 years of experience in commercial real estate development, John has overseen the successful completion of projects valued at over $500 million across healthcare, retail, and investment sectors.',
+      name: 'Denver Green',
+      position: 'CEO',
+      bio: 'Denver Green has over 20 years of experience in the real estate development, construction, and energy industry. He has started, built, and sold several companies in the construction and energy space. Ashton Gray was founded in 2018 by Denver and his partner, Jason Nowell. Together they built and stabilized a medical-centric real estate portfolio in excess of $210M. Denver is a member of the Young Presidents Organization (YPO), currently enrolled in the executive M.B.A. program at Harvard Business School, a board member of Family I.D., and leads the legacy team at the OKC campus of Life Church.',
       photo: '<i class="fa-solid fa-user-tie"></i>', // Placeholder - replace with img tag for real photos
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -22,9 +22,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 2,
-      name: 'Sarah Martinez',
-      position: 'Chief Operations Officer',
-      bio: 'Sarah brings 15 years of operational leadership to Ashton Gray Development, with expertise in streamlining processes and maximizing efficiency across all aspects of real estate development and management.',
+      name: 'Jason Nowell',
+      position: 'President',
+      bio: 'Jason Nowell has over 25 years of experience in the construction, real estate development and energy industry. An entrepreneur at his core he has started, built, and sold several companies in the construction and energy sector. Starting from scratch at Ashton Gray, Jason, acting again in a President C.O.O. role, built and established a real estate development portfolio in excess of $210M. Jason holds a general contractor license in 17 states and serves as the chairman of the board for Family I.D.',
       photo: '<i class="fa-solid fa-user-gear"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -33,9 +33,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 3,
-      name: 'Michael Chen',
+      name: 'John Kilgallon',
       position: 'Chief Financial Officer',
-      bio: "Michael oversees all financial operations at Ashton Gray Development, bringing his background in investment banking and real estate finance to optimize the company's capital strategy and investment portfolio.",
+      bio: 'John Kilgallon has more than 25 years of corporate finance, accounting and investment experience across various company sizes, industries and investment structures. John has an extensive track record in corporate expansions, private and public equity and debt capital financings, restructuring and financial reporting. John earned an MBA from Oklahoma City University and a BS in Finance from Oklahoma State University. John currently serves on the President Council for OSU – OKC',
       photo: '<i class="fa-solid fa-user-graduate"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -44,9 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 4,
-      name: 'Alexandra Wilson',
-      position: 'Director of Development',
-      bio: 'Alexandra leads our development team with a focus on healthcare properties. With her architectural background and 12 years in commercial development, she delivers innovative solutions for complex projects.',
+      name: 'Brandon Cheney',
+      position: 'Vice President of Construction',
+      bio: 'Brandon Cheney has deep roots in the construction industry. He is the third generation in his family to choose construction as a career. Brandon began his career in 1997 as a laborer and recently celebrated 25 years in the industry. Brandon holds a degree from Oklahoma State University in Construction Management. He is a recipient of the American Society for Healthcare Engineering Construction Certificate Program. Brandon was a member of the City of Jones Small Business Group from 2017 – 2018. Brandon has three daughters who keep him busy with softball, gymnastics and enjoy all things outdoors especially rock crawling in their family Jeep.',
       photo: '<i class="fa-solid fa-user-pen"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -55,9 +55,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 5,
-      name: 'David Thompson',
-      position: 'Director of Acquisitions',
-      bio: 'David leads our strategic property acquisitions with expert market analysis and relationship building. His approach has secured prime locations that form the foundation of our most successful developments.',
+      name: 'Ben Davis',
+      position: 'Executive Vice President, Real Estate Development',
+      bio: 'Prior to joining Ashton Gray, Ben spent the past decade as an attorney and partner with Hartzog Conger Cason, LLP, and Crowe & Dunlevy, PC. He is licensed in both Oklahoma and Texas. His extensive experience includes representing both private businesses and institutional lenders in all areas of real estate acquisition, finance, development, leasing, and sale of commercial properties, ranging from single-tenant projects up to multistate portfolios in excess of $500M. His experience also includes serving as transaction counsel to certain private equity firms in various mergers and acquisitions and the secured financing related thereto.',
       photo: '<i class="fa-solid fa-user-group"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -66,9 +66,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 6,
-      name: 'Olivia Reynolds',
-      position: 'Director of Marketing',
-      bio: 'Olivia crafts our brand story and oversees all marketing and communications initiatives. Her innovative strategies have established Ashton Gray as a recognized leader in commercial real estate development.',
+      name: 'Jenna Adkins',
+      position: 'Vice President, Real Estate Operations',
+      bio: 'Jenna Adkins has over 10 years of experience in land brokerage and development. Prior to joining Ashton Gray, she worked for a top land brokerage in Las Vegas and Southern California securing land for some of the country\'s largest home builders, private investors, and family offices.',
       photo: '<i class="fa-solid fa-user-plus"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
@@ -77,21 +77,10 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 7,
-      name: 'Robert Jackson',
-      position: 'Head of Legal Affairs',
-      bio: 'Robert brings 18 years of real estate law experience to our team. His expertise in contracts, zoning regulations, and compliance issues ensures our projects proceed smoothly through all legal requirements.',
+      name: 'Cassidy Hedrick, CPA',
+      position: 'Director of Real Estate Accounting and Operations',
+      bio: 'Cassidy Hedrick brings several years of experience working in assurance services at a top-rated accounting firm focused on healthcare. She has experience in both for-profit and governmental healthcare facilities around the nation. She has been a CPA since 2016 and is an active member in OSCPA, AICPA, and CFMA to stay involved and up-to-date in our ever-changing environment.',
       photo: '<i class="fa-solid fa-user-shield"></i>',
-      socialLinks: [
-        { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
-        { platform: 'email', url: '#', icon: 'far fa-envelope' },
-      ],
-    },
-    {
-      id: 8,
-      name: 'Emily Nakamura',
-      position: 'Director of Client Relations',
-      bio: 'Emily leads our client experience initiatives with a focus on building lasting partnerships. Her background in hospitality and real estate ensures our clients receive exceptional service throughout their journey with us.',
-      photo: '<i class="fa-solid fa-user-check"></i>',
       socialLinks: [
         { platform: 'linkedin', url: '#', icon: 'fab fa-linkedin-in' },
         { platform: 'email', url: '#', icon: 'far fa-envelope' },
