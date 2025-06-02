@@ -700,26 +700,52 @@ document.addEventListener('DOMContentLoaded', function () {
     const ctaButton = ctaSection?.querySelector('.cta-button');
 
     if (ctaSection && ctaTitle && ctaSubtitle && ctaButton) {
-      // Set visibility first, then animate
-      gsap.set([ctaTitle, ctaSubtitle, ctaButton], { visibility: 'visible' });
-      
-      gsap.fromTo(
-        ctaTitle,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.2 }
-      );
+      // First set visibility to visible before animating
+      gsap.set([ctaTitle, ctaSubtitle, ctaButton], { 
+        visibility: 'visible' 
+      });
 
-      gsap.fromTo(
-        ctaSubtitle,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.4 }
-      );
+      // Create a timeline for staggered animation
+      const ctaTl = gsap.timeline({
+        delay: 0.2,
+        scrollTrigger: {
+          trigger: ctaSection,
+          start: "top 80%", // Starts animation when top of section is 80% from top of viewport
+          once: true // Only trigger once
+        }
+      });
 
-      gsap.fromTo(
-        ctaButton,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.2)', delay: 0.6 }
-      );
+      // Staggered animations for CTA section
+      ctaTl
+        .fromTo(
+          ctaTitle,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }
+        )
+        .fromTo(
+          ctaSubtitle,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+          '-=0.5'
+        )
+        .fromTo(
+          ctaButton,
+          { opacity: 0, y: 20, scale: 0.95 },
+          { 
+            opacity: 1, 
+            y: 0, 
+            scale: 1,
+            duration: 0.6, 
+            ease: 'back.out(1.2)'
+          },
+          '-=0.4'
+        );
     }
   }
+
+  // Initialize core values section animations
+  initCoreValuesAnimations();
+
+  // Initialize CTA section animations
+  initCTAAnimations();
 });

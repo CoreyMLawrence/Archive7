@@ -708,8 +708,15 @@
 
 /* Team member styles - allow visibility to be controlled by JavaScript */
 .team-member {
-  /* ...existing code... */
+  position: absolute;
+  width: var(--member-size, 120px);
+  height: var(--member-size, 120px);
   opacity: 0; /* Start hidden */
+  pointer-events: none;
+  will-change: transform, opacity;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   /* DO NOT set visibility: hidden here - let GSAP control it */
 }
 
@@ -719,352 +726,7 @@
   /* Visibility controlled by GSAP */
 }
 
-/* ...existing code... */
-
-/* Core Values Section CSS from team-enhanced.css */
-/* Completely refactored Core Values Section - removing animation dependencies */
-.core-values-section {
-  padding: 8rem 2rem 10rem;
-  background-color: var(--rich-black);
-  text-align: center;
-  position: relative;
-  z-index: 20; /* Increased z-index to ensure visibility */
-  margin-top: 6rem; /* Increased space after team section */
-  overflow: visible;
-  visibility: visible !important; /* Force visibility */
-  opacity: 1 !important; /* Force opacity */
-}
-
-/* Remove any animation-dependent styles */
-.core-values-section .section-title,
-.values-grid,
-.value-card {
-  visibility: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2.5rem;
-  max-width: 1200px;
-  margin: 2rem auto 0;
-  padding: 1rem;
-}
-
-.value-card {
-  background: rgba(20, 20, 22, 0.7);
-  padding: 2.5rem 2rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.value-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
-  border-color: rgba(66, 133, 244, 0.3);
-}
-
-.value-icon {
-  font-size: 2.8rem;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--gradient-blue),
-    var(--gradient-purple)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  padding: 0.5rem;
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-clip: padding-box; /* Standard property */
-  -webkit-background-clip: padding-box; /* For Safari */
-  border: 3px solid transparent; /* Transparent border for gradient effect */
-  position: relative;
-  transition: transform 0.3s ease;
-}
-
-.value-icon::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  margin: -3px; /* Same as border width */
-  border-radius: inherit; /* Inherit from parent */
-  background: linear-gradient(
-    135deg,
-    var(--gradient-blue),
-    var(--gradient-purple)
-  );
-}
-
-.value-icon i {
-  background: linear-gradient(
-    135deg,
-    var(--gradient-blue),
-    var(--gradient-purple)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.value-title {
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--white);
-  margin-bottom: 1rem;
-}
-
-.value-description {
-  font-family: var(--font-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-@media (max-width: 768px) {
-  .core-values-section {
-    padding: 3rem 1.5rem;
-  }
-  .values-grid {
-    gap: 2rem;
-  }
-  .value-card {
-    padding: 2rem 1.5rem;
-  }
-  .value-title {
-    font-size: 1.4rem;
-  }
-  .value-description {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .core-values-section {
-    padding: 2.5rem 1rem;
-  }
-  .core-values-section .section-title {
-    margin-bottom: 2rem;
-  }
-  .value-icon {
-    font-size: 2.2rem;
-    width: 70px;
-    height: 70px;
-  }
-  .value-title {
-    font-size: 1.3rem;
-  }
-}
-
-/* Team Arc Styles - Mobile First Approach */
-.team-arc {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  position: relative;
-  margin: 0 auto;
-  max-width: 90vw;
-  padding: 20px 0;
-}
-
-/* Navigation buttons */
-.nav {
-  background: rgba(66, 133, 244, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 100;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.nav:hover {
-  background: rgba(66, 133, 244, 0.2);
-  border-color: rgba(66, 133, 244, 0.6);
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(66, 133, 244, 0.3);
-}
-
-/* Track styling */
-.arc-gallery {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox */
-  width: 100%;
-}
-
-.arc-gallery::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Edge */
-}
-
-.arc-track {
-  display: flex;
-  padding: 32px 0 48px;
-  list-style: none;
-  margin: 0;
-  width: max-content;
-}
-
-/* Member cards */
-.member {
-  flex: 0 0 var(--size, 120px);
-  margin: 0 var(--gap, 24px);
-  text-align: center;
-  scroll-snap-align: center;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  position: relative;
-}
-
-.member-photo-container {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.member-photo {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    rgba(30, 30, 30, 0.8),
-    rgba(20, 20, 20, 0.9)
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  /* Keep only the border and box-shadow transitions - remove transform transitions */
-  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.member-photo i {
-  font-size: 40px;
-  background: linear-gradient(
-    135deg,
-    var(--gradient-blue),
-    rgba(161, 66, 244, 0.8)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0.85;
-}
-
-.member .name {
-  font-weight: 600;
-  margin-top: 0.75rem;
-  margin-bottom: 0.25rem;
-  color: var(--white);
-  font-size: 1rem;
-}
-
-.member .title {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-/* Arc effect */
-.member[data-pos='-2'],
-.member[data-pos='2'] {
-  transform: translateY(-35%) scale(0.8);
-  opacity: 0.5;
-}
-
-.member[data-pos='-1'],
-.member[data-pos='1'] {
-  transform: translateY(-15%) scale(0.9);
-  opacity: 0.8;
-}
-
-.member.active {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-.member.active .member-photo {
-  border-color: rgba(66, 133, 244, 0.5);
-  box-shadow: 0 15px 40px rgba(66, 133, 244, 0.25);
-}
-
-.member.active .member-photo i {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-/* Breakpoints */
-@media (min-width: 768px) {
-  :root {
-    --size: 140px;
-    --gap: 32px;
-  }
-
-  .nav {
-    width: 48px;
-    height: 48px;
-    font-size: 1.4rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  :root {
-    --size: 160px;
-    --gap: 40px;
-  }
-}
-
-/* Adjust team carousel section to work with new arc */
-.team-carousel-section {
-  position: relative;
-  padding: 0;
-  background-color: var(--pure-black);
-  min-height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  z-index: 15;
-  overflow: visible;
-}
-
-/* CTA Section between team and core values */
+/* CTA Section between team and core values - ensure proper animation */
 .team-cta-section {
   padding: 8rem 2rem;
   background: linear-gradient(
@@ -1077,6 +739,14 @@
   z-index: 10;
   margin: 4rem 0;
   overflow: hidden;
+}
+
+/* Ensure CTA section elements can be properly animated */
+.cta-title,
+.cta-subtitle,
+.cta-button {
+  /* Let GSAP handle visibility and opacity */
+  transition: none;
 }
 
 .team-cta-section::before {
