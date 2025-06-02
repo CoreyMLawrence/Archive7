@@ -268,11 +268,21 @@ document.addEventListener('DOMContentLoaded', function () {
           // Determine x position
           let xPercent;
           switch (newRelativePos) {
-            case -2: xPercent = -42; break;
-            case -1: xPercent = -22; break;
-            case 0:  xPercent = 0;   break;
-            case 1:  xPercent = 22;  break;
-            case 2:  xPercent = 42;  break;
+            case -2:
+              xPercent = -42;
+              break;
+            case -1:
+              xPercent = -22;
+              break;
+            case 0:
+              xPercent = 0;
+              break;
+            case 1:
+              xPercent = 22;
+              break;
+            case 2:
+              xPercent = 42;
+              break;
           }
           const xPos = (containerWidth * xPercent) / 100;
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
@@ -281,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
           // Determine entry side based on which side of the carousel this element will appear
           const entryOffsetX = newRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * entryOffsetX) / 100;
-          
+
           // Calculate vertical position for the entry point (following arc pattern)
           const offsetNormalized = newRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
@@ -292,9 +302,9 @@ document.addEventListener('DOMContentLoaded', function () {
             x: offsetX,
             y: offsetY,
             scale: 0.7,
-            opacity: 0
+            opacity: 0,
           });
-          
+
           allAnimations.push(
             gsap.to(member, {
               x: xPos,
@@ -302,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
               scale: scale,
               opacity: opacity,
               duration: 0.5,
-              ease: 'power2.out'
+              ease: 'power2.out',
             })
           );
         }
@@ -311,16 +321,26 @@ document.addEventListener('DOMContentLoaded', function () {
           // Standard positioning for visible elements
           const normalizedPos = newRelativePos / 2;
           const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
-          
+
           let xPercent;
           switch (newRelativePos) {
-            case -2: xPercent = -42; break;
-            case -1: xPercent = -22; break;
-            case 0:  xPercent = 0;   break;
-            case 1:  xPercent = 22;  break;
-            case 2:  xPercent = 42;  break;
+            case -2:
+              xPercent = -42;
+              break;
+            case -1:
+              xPercent = -22;
+              break;
+            case 0:
+              xPercent = 0;
+              break;
+            case 1:
+              xPercent = 22;
+              break;
+            case 2:
+              xPercent = 42;
+              break;
           }
-          
+
           const xPos = (containerWidth * xPercent) / 100;
           const scale = 1 - 0.15 * Math.abs(normalizedPos);
           const opacity = 1 - 0.2 * Math.abs(normalizedPos);
@@ -333,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
               scale: scale,
               opacity: opacity,
               duration: 0.5,
-              ease: 'power2.out'
+              ease: 'power2.out',
             })
           );
 
@@ -345,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function () {
           // Determine exit side based on current position
           const exitOffsetX = oldRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * exitOffsetX) / 100;
-          
+
           // Calculate vertical position for the exit point (following arc pattern)
           const offsetNormalized = oldRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
@@ -361,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function () {
               ease: 'power2.in',
               onComplete: () => {
                 member.classList.remove('visible', 'active');
-              }
+              },
             })
           );
         }
@@ -385,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Update member details immediately
       updateMemberDetails(teamMembers[activeIndex]);
-      
+
       /**
        * Prepare off-screen elements for the next navigation
        * This ensures elements are properly positioned for round-robin scrolling
@@ -399,41 +419,45 @@ document.addEventListener('DOMContentLoaded', function () {
           if (relativePos > Math.floor(totalMembers / 2)) {
             relativePos = relativePos - totalMembers;
           }
-          
+
           // Check if element is visible
           const isVisible = relativePos >= -2 && relativePos <= 2;
-          
+
           // We only need to prepare elements that are just outside the visible range
           if (!isVisible) {
             // Only prepare elements that are one step outside the visible range
             if (relativePos === -3 || relativePos === 3) {
               // Hide but keep ready for animation
               member.classList.remove('visible', 'active');
-              
+
               // Calculate position using the SAME formula as visible elements
               // Calculate horizontal position exactly like the visible ones
               let xPercent;
               switch (relativePos) {
-                case -3: xPercent = -62; break; // One step beyond far left (-42)
-                case 3:  xPercent = 62; break;  // One step beyond far right (42)
+                case -3:
+                  xPercent = -62;
+                  break; // One step beyond far left (-42)
+                case 3:
+                  xPercent = 62;
+                  break; // One step beyond far right (42)
               }
-              
+
               // Convert percentage to actual pixels
               const xPos = (containerWidth * xPercent) / 100;
-              
+
               // Calculate vertical position using the same parabolic equation
               const normalizedPos = relativePos / 2; // Maps -3, 3 to -1.5, 1.5
               const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
-              
+
               // Scale factor - same formula as visible elements
               const scale = 1 - 0.15 * Math.abs(normalizedPos);
-              
+
               // Position them off-screen, ready for next animation
               gsap.set(member, {
                 x: xPos,
                 y: yPos,
                 scale: scale,
-                opacity: 0
+                opacity: 0,
               });
             }
           }
