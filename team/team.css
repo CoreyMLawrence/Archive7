@@ -327,6 +327,16 @@
   pointer-events: auto;
 }
 
+.nav-button.prev {
+  /* Positioned at the left edge of the active image */
+  left: calc(50% - (var(--member-size, 120px) / 2) - 5px);
+}
+
+.nav-button.next {
+  /* Positioned at the right edge of the active image */
+  right: calc(50% - (var(--member-size, 120px) / 2) - 5px);
+}
+
 .nav-button i {
   font-size: 30px;
   transition: transform 0.3s ease;
