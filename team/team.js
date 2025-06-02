@@ -7,6 +7,25 @@ document.addEventListener('DOMContentLoaded', function () {
   // Register GSAP plugins for smoother animations
   gsap.registerPlugin(ScrollTrigger);
 
+  // Set initial states immediately to prevent FOUC
+  gsap.set([
+    '.team-hero .section-title', 
+    '.team-subtitle', 
+    '.hero-glow',
+    '.team-detail-container',
+    '.team-detail-container .member-position',
+    '.team-detail-container .member-name',
+    '.team-detail-container .member-bio',
+    '.core-values-section .section-title',
+    '.value-card',
+    '.team-cta-section .cta-title',
+    '.team-cta-section .cta-subtitle',
+    '.team-cta-section .cta-button'
+  ], {
+    opacity: 0,
+    visibility: 'hidden'
+  });
+
   // Team member data - Would typically come from a CMS or API
   const teamMembers = [
     {
@@ -137,7 +156,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (isVisible) {
           member.classList.add('visible');
-
+          
+          // First set visibility, then animate properties
+          gsap.set(member, { visibility: 'visible' });
+          
           // Calculate horizontal position with wider spacing
           // Outer positions (-2, 2) at 42% from center, middle positions (-1, 1) at 22% from center
           let xPercent;
@@ -197,6 +219,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
+      // Make detail container visible first
+      gsap.set(detailContainer, { visibility: 'visible' });
+      gsap.to(detailContainer, { opacity: 1, duration: 0.5 });
+      
       // Update member details
       updateMemberDetails(teamMembers[activeIndex]);
     }
@@ -491,6 +517,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const nameEl = detailContainer.querySelector('.member-name');
       const bioEl = detailContainer.querySelector('.member-bio');
 
+      // Ensure elements are visible before animating
+      gsap.set([positionEl, nameEl, bioEl], { visibility: 'visible' });
+
       // Much faster, more responsive animation with subtle premium effects
       const contentTl = gsap.timeline();
 
@@ -572,53 +601,44 @@ document.addEventListener('DOMContentLoaded', function () {
    */
   function initHeroAnimations() {
     const heroTl = gsap.timeline({
-      delay: 0.5, // Wait for page load
+      delay: 0.2, // Reduced delay for faster load
     });
-    gsap.set(['.team-hero .section-title', '.team-subtitle', '.hero-glow'], {
-      autoAlpha: 0,
-    });
+    
+    // First set visibility, then animate opacity and position
     heroTl
+      .set(['.team-hero .section-title', '.team-subtitle', '.hero-glow'], {
+        visibility: 'visible'
+      })
       .fromTo(
         '.team-hero .section-title',
-        { y: 50 },
-        { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }
+        { y: 50, opacity: 0 },
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }
       )
       .fromTo(
         '.team-subtitle',
-        { y: 30 },
-        { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+        { y: 30, opacity: 0 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
         '-=0.6'
       )
       .fromTo(
         '.hero-glow',
-        { scale: 0.8 },
-        { autoAlpha: 1, scale: 1, duration: 1.5, ease: 'power2.out' },
-        '-=1.2'
+        { scale: 0.8, opacity: 0 },
+        { opacity: 1, scale: 1, duration: 1.3, ease: 'power2.out' },
+        '-=1.0'
       );
   }
 
-  // Initialize core values animations
-  initCoreValuesAnimations();
-
   /**
    * Initialize core values section animations
-   * Using GSAP ScrollTrigger for scroll-based reveals
    */
   function initCoreValuesAnimations() {
-    // Remove ScrollTrigger dependency for core values
     const coreValuesSection = document.querySelector('.core-values-section');
-    const sectionTitle = coreValuesSection.querySelector('.section-title');
-    const valueCards = coreValuesSection.querySelectorAll('.value-card');
+    const sectionTitle = coreValuesSection?.querySelector('.section-title');
+    const valueCards = coreValuesSection?.querySelectorAll('.value-card');
 
-    // Make core values section fully visible by default
-    gsap.set(coreValuesSection, {
-      visibility: 'visible',
-      opacity: 1,
-      clearProps: 'all', // Clear any GSAP properties that might interfere
-    });
-
-    // Simple fade-in animation for title when element exists in DOM
     if (sectionTitle) {
+      // Set visibility first, then animate
+      gsap.set(sectionTitle, { visibility: 'visible' });
       gsap.fromTo(
         sectionTitle,
         { opacity: 0, y: 30 },
@@ -626,8 +646,9 @@ document.addEventListener('DOMContentLoaded', function () {
       );
     }
 
-    // Simple staggered animation for cards when they exist
-    if (valueCards.length > 0) {
+    if (valueCards?.length > 0) {
+      // Set visibility first, then animate
+      gsap.set(valueCards, { visibility: 'visible' });
       gsap.fromTo(
         valueCards,
         { opacity: 0, y: 40 },
@@ -637,38 +658,33 @@ document.addEventListener('DOMContentLoaded', function () {
           duration: 0.6,
           stagger: 0.15,
           ease: 'back.out(1.2)',
-          delay: 0.4,
-          onComplete: () => {
-            // Ensure cards are visible after animation
-            valueCards.forEach((card) => {
-              card.style.opacity = 1;
-              card.style.transform = 'translateY(0)';
-            });
-          },
+          delay: 0.4
         }
       );
-    }
 
-    // Add simple hover effects without ScrollTrigger
-    valueCards.forEach((card) => {
-      const icon = card.querySelector('.value-icon');
-      if (icon) {
-        card.addEventListener('mouseenter', () => {
-          gsap.to(icon, {
-            y: -8,
-            scale: 1.1,
-            duration: 0.3,
-            ease: 'power2.out',
+      // Add simple hover effects without ScrollTrigger
+      valueCards.forEach((card) => {
+        const icon = card.querySelector('.value-icon');
+        if (icon) {
+          card.addEventListener('mouseenter', () => {
+            gsap.to(icon, {
+              y: -8,
+              scale: 1.1,
+              duration: 0.3,
+              ease: 'power2.out',
+            });
           });
-        });
-        card.addEventListener('mouseleave', () => {
-          gsap.to(icon, { y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
-        });
-      }
-    });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(icon, { y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
+          });
+        }
+      });
+    }
   }
 
-  // Add CTA section animation
+  /**
+   * Initialize CTA section animations
+   */
   function initCTAAnimations() {
     const ctaSection = document.querySelector('.team-cta-section');
     const ctaTitle = ctaSection?.querySelector('.cta-title');
@@ -676,7 +692,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const ctaButton = ctaSection?.querySelector('.cta-button');
 
     if (ctaSection && ctaTitle && ctaSubtitle && ctaButton) {
-      // Simple entrance animations
+      // Set visibility first, then animate
+      gsap.set([ctaTitle, ctaSubtitle, ctaButton], { visibility: 'visible' });
+      
       gsap.fromTo(
         ctaTitle,
         { opacity: 0, y: 30 },
@@ -696,7 +714,4 @@ document.addEventListener('DOMContentLoaded', function () {
       );
     }
   }
-
-  // Initialize CTA section animations
-  initCTAAnimations();
 });

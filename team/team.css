@@ -688,6 +688,29 @@
   }
 }
 
+/* Initial hidden states to prevent FOUC */
+.team-hero .section-title,
+.team-subtitle,
+.hero-glow,
+.team-detail-container,
+.team-detail-container .member-position,
+.team-detail-container .member-name,
+.team-detail-container .member-bio,
+.core-values-section .section-title,
+.value-card,
+.team-cta-section .cta-title,
+.team-cta-section .cta-subtitle,
+.team-cta-section .cta-button {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Team member initial hidden state */
+.team-member {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* ... Core Values Section CSS from team-enhanced.css ... */
 /* Completely refactored Core Values Section - removing animation dependencies */
 .core-values-section {
