@@ -80,7 +80,7 @@
 .team-carousel-section {
   position: relative;
   padding: 0;
-  margin: 0;
+  margin: 0 0 7.5rem;
   background-color: var(--pure-black);
   overflow: visible;
 }
@@ -687,17 +687,26 @@
 }
 
 /* ... Core Values Section CSS from team-enhanced.css ... */
+/* Completely refactored Core Values Section - removing animation dependencies */
 .core-values-section {
-  padding: 4rem 2rem;
+  padding: 8rem 2rem 10rem;
   background-color: var(--rich-black);
   text-align: center;
+  position: relative;
+  z-index: 20; /* Increased z-index to ensure visibility */
+  margin-top: 6rem; /* Increased space after team section */
+  overflow: visible;
+  visibility: visible !important; /* Force visibility */
+  opacity: 1 !important; /* Force opacity */
 }
 
-.core-values-section .section-title {
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  font-weight: 700;
-  margin-bottom: 3rem;
-  color: var(--white);
+/* Remove any animation-dependent styles */
+.core-values-section .section-title,
+.values-grid,
+.value-card {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .values-grid {
@@ -705,7 +714,8 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2.5rem;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 2rem auto 0;
+  padding: 1rem;
 }
 
 .value-card {
@@ -1015,4 +1025,107 @@
   align-items: center;
   z-index: 15;
   overflow: visible;
+}
+
+/* CTA Section between team and core values */
+.team-cta-section {
+  padding: 8rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.1),
+    rgba(161, 66, 244, 0.05)
+  );
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  margin: 4rem 0;
+  overflow: hidden;
+}
+
+.team-cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(66, 133, 244, 0.08) 0%,
+    rgba(161, 66, 244, 0.04) 50%,
+    rgba(0, 0, 0, 0) 80%
+  );
+  filter: blur(40px);
+  z-index: -1;
+}
+
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-title {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.cta-subtitle {
+  font-family: var(--font-secondary);
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple)
+  );
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(66, 133, 244, 0.4);
+  filter: brightness(1.1);
+}
+
+.cta-button i {
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover i {
+  transform: translateX(3px);
+}
+
+/* Fix core values section title size for better hierarchy */
+.core-values-section .section-title {
+  font-size: clamp(
+    2.5rem,
+    7vw,
+    4rem
+  ); /* Increased from 2.2rem to match other sections */
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--white);
+  line-height: 1.1;
 }

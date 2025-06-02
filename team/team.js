@@ -654,42 +654,98 @@ document.addEventListener('DOMContentLoaded', function () {
    * Using GSAP ScrollTrigger for scroll-based reveals
    */
   function initCoreValuesAnimations() {
-    gsap.from('.core-values-section .section-title', {
-      opacity: 0,
-      y: 50,
-      duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.core-values-section',
-        start: 'top 70%',
-        end: 'top 40%',
-        toggleActions: 'play none none reverse',
-      },
-    });
-    gsap.from('.value-card', {
-      opacity: 0,
-      y: 70,
-      scale: 0.95,
-      duration: 0.8,
-      stagger: 0.15,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.values-grid',
-        start: 'top 80%',
-        end: 'top 30%',
-        toggleActions: 'play none none reverse',
-      },
+    // Remove ScrollTrigger dependency for core values
+    const coreValuesSection = document.querySelector('.core-values-section');
+    const sectionTitle = coreValuesSection.querySelector('.section-title');
+    const valueCards = coreValuesSection.querySelectorAll('.value-card');
+
+    // Make core values section fully visible by default
+    gsap.set(coreValuesSection, {
+      visibility: 'visible',
+      opacity: 1,
+      clearProps: 'all', // Clear any GSAP properties that might interfere
     });
 
-    const valueCards = document.querySelectorAll('.value-card');
+    // Simple fade-in animation for title when element exists in DOM
+    if (sectionTitle) {
+      gsap.fromTo(
+        sectionTitle,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.2 }
+      );
+    }
+
+    // Simple staggered animation for cards when they exist
+    if (valueCards.length > 0) {
+      gsap.fromTo(
+        valueCards,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: 'back.out(1.2)',
+          delay: 0.4,
+          onComplete: () => {
+            // Ensure cards are visible after animation
+            valueCards.forEach((card) => {
+              card.style.opacity = 1;
+              card.style.transform = 'translateY(0)';
+            });
+          },
+        }
+      );
+    }
+
+    // Add simple hover effects without ScrollTrigger
     valueCards.forEach((card) => {
       const icon = card.querySelector('.value-icon');
-      card.addEventListener('mouseenter', () =>
-        gsap.to(icon, { y: -8, scale: 1.1, duration: 0.4, ease: 'power2.out' })
-      );
-      card.addEventListener('mouseleave', () =>
-        gsap.to(icon, { y: 0, scale: 1, duration: 0.4, ease: 'power2.out' })
-      );
+      if (icon) {
+        card.addEventListener('mouseenter', () => {
+          gsap.to(icon, {
+            y: -8,
+            scale: 1.1,
+            duration: 0.3,
+            ease: 'power2.out',
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(icon, { y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
+        });
+      }
     });
   }
+
+  // Add CTA section animation
+  function initCTAAnimations() {
+    const ctaSection = document.querySelector('.team-cta-section');
+    const ctaTitle = ctaSection?.querySelector('.cta-title');
+    const ctaSubtitle = ctaSection?.querySelector('.cta-subtitle');
+    const ctaButton = ctaSection?.querySelector('.cta-button');
+
+    if (ctaSection && ctaTitle && ctaSubtitle && ctaButton) {
+      // Simple entrance animations
+      gsap.fromTo(
+        ctaTitle,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.2 }
+      );
+
+      gsap.fromTo(
+        ctaSubtitle,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.4 }
+      );
+
+      gsap.fromTo(
+        ctaButton,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.2)', delay: 0.6 }
+      );
+    }
+  }
+
+  // Initialize CTA section animations
+  initCTAAnimations();
 });
