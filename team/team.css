@@ -327,7 +327,7 @@
   transition: all 0.3s ease;
   z-index: 100;
   /* Position at the exact height of the active image in the arc */
-  top: calc(48% - var(--arc-height, 120px));
+  top: calc(45% - var(--arc-height, 120px));
   transform: translateY(0);
   pointer-events: auto;
 }
