@@ -35,10 +35,20 @@
   </head>
   <body>
     <!-- Main header -->
-    <header style="background-color: black; height: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.25);">
+    <header
+      style="
+        background-color: black;
+        height: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      "
+    >
       <div class="container">
         <div class="logo">
-          <a href="/"><img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" /></a>
+          <a href="/"
+            ><img
+              src="../images/AG-Horizontal-Logo-White.png"
+              alt="Ashton Gray Logo"
+          /></a>
         </div>
         <nav>
           <ul>
@@ -57,10 +67,17 @@
       <nav>
         <div id="menu-visible">
           <div class="logo">
-            <img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+            <img
+              src="../images/AG-Horizontal-Logo-White.png"
+              alt="Ashton Gray Logo"
+            />
           </div>
           <div class="menu-actions">
-            <img id="menu-indicator-down" src="../images/icons/down.svg" alt="Menu Toggle" />
+            <img
+              id="menu-indicator-down"
+              src="../images/icons/down.svg"
+              alt="Menu Toggle"
+            />
             <div class="email-button-container">
               <a href="../#contact" class="cta-mobile">CONTACT</a>
             </div>
@@ -87,10 +104,6 @@
         <h1 class="section-title">
           Meet Our <span class="gradient-text">Team</span>
         </h1>
-        <p class="team-subtitle">
-          Industry experts with decades of experience in healthcare, retail, and
-          investment real estate.
-        </p>
       </div>
     </section>
 
@@ -102,7 +115,7 @@
           <div class="team-members">
             <!-- Team members will be dynamically created by JavaScript -->
           </div>
-          
+
           <!-- Navigation buttons in their own container for proper positioning -->
           <div class="nav-buttons-container">
             <button class="nav-button prev" aria-label="Previous team member">
@@ -124,7 +137,16 @@
           <div class="member-position">CEO</div>
           <h2 class="member-name">Denver Green</h2>
           <p class="member-bio">
-            Denver Green has over 20 years of experience in the real estate development, construction, and energy industry. He has started, built, and sold several companies in the construction and energy space. Ashton Gray was founded in 2018 by Denver and his partner, Jason Nowell. Together they built and stabilized a medical-centric real estate portfolio in excess of $210M. Denver is a member of the Young Presidents Organization (YPO), currently enrolled in the executive M.B.A. program at Harvard Business School, a board member of Family I.D., and leads the legacy team at the OKC campus of Life Church.
+            Denver Green has over 20 years of experience in the real estate
+            development, construction, and energy industry. He has started,
+            built, and sold several companies in the construction and energy
+            space. Ashton Gray was founded in 2018 by Denver and his partner,
+            Jason Nowell. Together they built and stabilized a medical-centric
+            real estate portfolio in excess of $210M. Denver is a member of the
+            Young Presidents Organization (YPO), currently enrolled in the
+            executive M.B.A. program at Harvard Business School, a board member
+            of Family I.D., and leads the legacy team at the OKC campus of Life
+            Church.
           </p>
           <div class="member-social">
             <a href="#" class="social-link" aria-label="LinkedIn">
@@ -200,7 +222,10 @@
           <!-- Company Column -->
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
-              <img src="../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+              <img
+                src="../images/AG-Horizontal-Logo-White.png"
+                alt="Ashton Gray Logo"
+              />
             </div>
             <p class="footer-tagline">Medical Retail Development Reimagined</p>
           </div>
@@ -243,16 +268,36 @@
             <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
 
             <div class="footer-social">
-              <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link">
+              <a
+                href="https://www.facebook.com/Ashton-Gray-429080484298518/"
+                target="_blank"
+                aria-label="Facebook"
+                class="social-link"
+              >
                 <i class="fab fa-facebook-f"></i>
               </a>
-              <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link">
+              <a
+                href="https://www.linkedin.com/company/ashton-gray/"
+                target="_blank"
+                aria-label="LinkedIn"
+                class="social-link"
+              >
                 <i class="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link">
+              <a
+                href="https://www.instagram.com/ashtongray_ok/"
+                target="_blank"
+                aria-label="Instagram"
+                class="social-link"
+              >
                 <i class="fab fa-instagram"></i>
               </a>
-              <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link">
+              <a
+                href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw"
+                target="_blank"
+                aria-label="YouTube"
+                class="social-link"
+              >
                 <i class="fab fa-youtube"></i>
               </a>
             </div>
@@ -261,7 +306,8 @@
 
         <div class="footer-bottom" data-animation="fade-up">
           <p class="copyright">
-            &copy; <span id="current-year"></span> Ashton Gray Development. All rights reserved.
+            &copy; <span id="current-year"></span> Ashton Gray Development. All
+            rights reserved.
           </p>
           <div class="footer-legal">
             <a href="../privacy-policy/">Privacy Policy</a>
@@ -300,7 +346,8 @@
         });
 
         // Set current year in footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+        document.getElementById('current-year').textContent =
+          new Date().getFullYear();
       });
     </script>
   </body>
