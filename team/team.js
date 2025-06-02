@@ -207,8 +207,141 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param {number} direction - Direction to navigate (-1 for previous, 1 for next)
      */
     function navigate(direction) {
+      // Store old active index for animation reference
+      const oldIndex = activeIndex;
+      
+      // Update the active index with proper wrap-around
       activeIndex = (activeIndex + direction + totalMembers) % totalMembers;
-      calculateArcPositions();
+      
+      // Calculate container dimensions and arc parameters
+      const containerWidth = arcContainer.offsetWidth;
+      const arcHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--arc-height'));
+      
+      if (direction === 1) { // Moving forward/right
+        // Get the element exiting on the left (position -2)
+        const exitingIdx = (oldIndex - 2 + totalMembers) % totalMembers;
+        const exitingElement = memberElements[exitingIdx];
+        
+        // Get position data for -2 position (far left)
+        const normalizedExitPos = -1; // -2 position normalized to -1
+        const exitYBase = -arcHeight * (1 - Math.pow(normalizedExitPos, 2)); // Original y position
+        const exitXBase = -(containerWidth * 0.42) / 100; // Original x position (42% left)
+        
+        // First make sure element is visible and at correct starting position
+        exitingElement.classList.add('visible');
+        gsap.set(exitingElement, {
+          x: exitXBase,
+          y: exitYBase,
+          opacity: 0.6,
+          scale: 0.85
+        });
+        
+        // Animate exit - down and to the left off screen
+        gsap.to(exitingElement, {
+          x: exitXBase * 1.5, // Further left than starting position
+          y: exitYBase * -1, // Down (negative since our y axis is inverted with negative = up)
+          opacity: 0,
+          scale: 0.7,
+          duration: 0.5,
+          ease: "power2.in",
+          onComplete: () => {
+            exitingElement.classList.remove('visible');
+          }
+        });
+        
+        // Get the element entering on the right (position +2)
+        const enteringIdx = (activeIndex + 2) % totalMembers;
+        const enteringElement = memberElements[enteringIdx];
+        
+        // Get position data for +2 position (far right)
+        const normalizedEnterPos = 1; // +2 position normalized to +1
+        const enterYBase = -arcHeight * (1 - Math.pow(normalizedEnterPos, 2)); // Final y position
+        const enterXBase = (containerWidth * 0.42) / 100; // Final x position (42% right)
+        
+        // Position entering element off-screen right
+        enteringElement.classList.add('visible');
+        gsap.set(enteringElement, {
+          x: containerWidth * 0.5, // Start off-screen to the right
+          y: enterYBase * -1, // Start lower (negative = up, so -1 = down)
+          opacity: 0,
+          scale: 0.7
+        });
+        
+        // Animate entrance - from right and moving up into position
+        gsap.to(enteringElement, {
+          x: enterXBase,
+          y: enterYBase,
+          opacity: 0.6,
+          scale: 0.85,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      } 
+      else { // Moving backward/left
+        // Get the element exiting on the right (position +2)
+        const exitingIdx = (oldIndex + 2) % totalMembers;
+        const exitingElement = memberElements[exitingIdx];
+        
+        // Get position data for +2 position (far right)
+        const normalizedExitPos = 1; // +2 position normalized to +1
+        const exitYBase = -arcHeight * (1 - Math.pow(normalizedExitPos, 2)); // Original y position
+        const exitXBase = (containerWidth * 0.42) / 100; // Original x position (42% right)
+        
+        // First make sure element is visible and at correct starting position
+        exitingElement.classList.add('visible');
+        gsap.set(exitingElement, {
+          x: exitXBase,
+          y: exitYBase,
+          opacity: 0.6,
+          scale: 0.85
+        });
+        
+        // Animate exit - down and to the right off screen
+        gsap.to(exitingElement, {
+          x: exitXBase * 1.5, // Further right than starting position
+          y: exitYBase * -1, // Down (negative since our y axis is inverted with negative = up)
+          opacity: 0,
+          scale: 0.7,
+          duration: 0.5,
+          ease: "power2.in",
+          onComplete: () => {
+            exitingElement.classList.remove('visible');
+          }
+        });
+        
+        // Get the element entering on the left (position -2)
+        const enteringIdx = (activeIndex - 2 + totalMembers) % totalMembers;
+        const enteringElement = memberElements[enteringIdx];
+        
+        // Get position data for -2 position (far left)
+        const normalizedEnterPos = -1; // -2 position normalized to -1
+        const enterYBase = -arcHeight * (1 - Math.pow(normalizedEnterPos, 2)); // Final y position
+        const enterXBase = -(containerWidth * 0.42) / 100; // Final x position (42% left)
+        
+        // Position entering element off-screen left
+        enteringElement.classList.add('visible');
+        gsap.set(enteringElement, {
+          x: -containerWidth * 0.5, // Start off-screen to the left
+          y: enterYBase * -1, // Start lower (negative = up, so -1 = down)
+          opacity: 0,
+          scale: 0.7
+        });
+        
+        // Animate entrance - from left and moving up into position
+        gsap.to(enteringElement, {
+          x: enterXBase,
+          y: enterYBase,
+          opacity: 0.6,
+          scale: 0.85,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      }
+      
+      // Slight delay before updating all positions to ensure smooth transitions
+      setTimeout(() => {
+        calculateArcPositions();
+      }, 50);
     }
     
     // Click events for navigation
@@ -230,8 +363,9 @@ document.addEventListener('DOMContentLoaded', function () {
           if (Math.abs(diff) > totalMembers / 2) {
             diff = diff > 0 ? diff - totalMembers : diff + totalMembers;
           }
-          activeIndex = index;
-          calculateArcPositions();
+          
+          // Navigate in the appropriate direction
+          navigate(diff > 0 ? 1 : -1);
         }
       });
     });
