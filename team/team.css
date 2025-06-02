@@ -180,7 +180,7 @@
 /* Enhanced member connector for downward arc */
 .member-connector {
   position: absolute;
-  top: calc(var(--arc-height, 320px) / 5); /* Changed back to top */
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 2px;
@@ -432,7 +432,7 @@
   position: relative;
   width: 3px;
   height: 40px;
-  margin-top: -18rem;
+  margin-top: -19rem;
   margin-bottom: 2rem; /* Negative margin to move even closer */
 
   background: linear-gradient(

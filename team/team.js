@@ -497,8 +497,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // Smooth scroll wheel navigation with rate limiting - horizontal only
     let scrollTimeout;
     let lastScrollTime = 0;
-    const scrollThreshold = 50; // Minimum scroll delta to trigger navigation
-    const scrollCooldown = 300; // Minimum time between scroll navigations (ms)
+    const scrollThreshold = 25; // Reduced from 50 - more sensitive
+    const scrollCooldown = 150; // Reduced from 300ms - more responsive
 
     arcContainer.addEventListener(
       'wheel',
@@ -533,11 +533,11 @@ document.addEventListener('DOMContentLoaded', function () {
           // Add a small delay to make scrolling feel more controlled
           scrollTimeout = setTimeout(() => {
             if (e.deltaX > 0) {
-              navigate(-1); // Scroll right = next member
+              navigate(1); // Scroll right = previous member (reversed)
             } else {
-              navigate(1); // Scroll left = previous member
+              navigate(-1); // Scroll left = next member (reversed)
             }
-          }, 50);
+          }, 25); // Reduced from 50ms for faster response
         }
       },
       { passive: false }
