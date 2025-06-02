@@ -247,6 +247,9 @@ document.addEventListener('DOMContentLoaded', function () {
       // Update the active index with proper wrap-around
       activeIndex = (activeIndex + direction + totalMembers) % totalMembers;
 
+      // Update member details IMMEDIATELY - before any image animations
+      updateMemberDetails(teamMembers[activeIndex]);
+
       // Calculate container dimensions for positioning
       const containerWidth = arcContainer.offsetWidth;
       const arcHeight = parseInt(
@@ -422,9 +425,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 50);
       }
 
-      // Update member details immediately
-      updateMemberDetails(teamMembers[activeIndex]);
-
       /**
        * Prepare off-screen elements for the next navigation
        * This ensures elements are properly positioned for round-robin scrolling
@@ -511,7 +511,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     /**
-     * Update member details with smooth animations
+     * Update member details with much faster, more responsive animations
      * @param {Object} member - The team member data object
      */
     function updateMemberDetails(member) {
@@ -520,26 +520,17 @@ document.addEventListener('DOMContentLoaded', function () {
       const bioEl = detailContainer.querySelector('.member-bio');
       const socialEl = detailContainer.querySelector('.member-social');
 
-      // Create animation timeline
+      // Much faster, more responsive animation with subtle premium effects
       const contentTl = gsap.timeline();
 
-      contentTl.to(
-        detailContainer,
-        {
-          boxShadow: '0 15px 40px rgba(66, 133, 244, 0.25)',
-          duration: 0.6,
-          yoyo: true,
-          repeat: 1,
-        },
-        0
-      );
-
+      // Quick fade out with subtle movement
       contentTl.to([positionEl, nameEl, bioEl, socialEl], {
         opacity: 0,
-        y: 15,
-        duration: 0.3,
-        stagger: 0.05,
+        y: 10, // Subtle upward movement
+        duration: 0.15,
+        ease: 'power2.out',
         onComplete: () => {
+          // Update content immediately
           positionEl.textContent = member.position;
           nameEl.textContent = member.name;
           bioEl.textContent = member.bio;
@@ -552,13 +543,48 @@ document.addEventListener('DOMContentLoaded', function () {
         },
       });
 
-      contentTl.to([positionEl, nameEl, bioEl, socialEl], {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: 'power2.out',
-      });
+      // Staggered fade in with subtle scale and movement for premium feel
+      contentTl.fromTo(positionEl, 
+        { opacity: 0, y: 15, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.2)' }
+      );
+
+      contentTl.fromTo(nameEl,
+        { opacity: 0, y: 20, scale: 0.98 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.1)' },
+        '-=0.15'
+      );
+
+      contentTl.fromTo(bioEl,
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+        '-=0.2'
+      );
+
+      contentTl.fromTo(socialEl,
+        { opacity: 0, y: 10, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.3)' },
+        '-=0.15'
+      );
+
+      // Add a subtle glow pulse to the container
+      contentTl.to(detailContainer,
+        { 
+          boxShadow: '0 20px 50px rgba(66, 133, 244, 0.2)', 
+          duration: 0.3,
+          ease: 'power2.out'
+        },
+        '-=0.4'
+      );
+
+      contentTl.to(detailContainer,
+        { 
+          boxShadow: '0 15px 40px rgba(0, 0, 0, 0.3)', 
+          duration: 0.4,
+          ease: 'power2.out'
+        },
+        '-=0.1'
+      );
     }
 
     // Handle window resize to recalculate positions
