@@ -322,7 +322,7 @@
   transition: all 0.3s ease;
   z-index: 100;
   /* Position at the exact height of the active image in the arc */
-  top: calc(50% - var(--arc-height, 120px));
+  top: calc(48% - var(--arc-height, 120px));
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -330,16 +330,6 @@
 .nav-button i {
   font-size: 30px;
   transition: transform 0.3s ease;
-}
-
-.nav-button.prev {
-  /* Position to the immediate left of active image */
-  left: calc(50% - var(--member-size, 120px) - 15px);
-}
-
-.nav-button.next {
-  /* Position to the immediate right of active image */
-  right: calc(50% - var(--member-size, 120px) - 15px);
 }
 
 /* Adjust media queries for responsive button positioning */
