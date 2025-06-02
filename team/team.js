@@ -356,15 +356,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         // For elements exiting the visible area
         else if (wasVisible && !willBeVisible) {
-          // Determine exit side based on current position
+          // Remove classes immediately to prevent visual issues
+          member.classList.remove('visible', 'active');
+          
+          // Immediately position element on the opposite side for next entry while animating out
+          const nextEntryOffsetX = direction > 0 ? -65 : 65; // Opposite side based on navigation direction
+          const nextOffsetX = (containerWidth * nextEntryOffsetX) / 100;
+          const nextOffsetNormalized = direction > 0 ? -1.5 : 1.5;
+          const nextOffsetY = -arcHeight * (1 - Math.pow(nextOffsetNormalized, 2));
+          
+          // Determine current exit side for animation
           const exitOffsetX = oldRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * exitOffsetX) / 100;
-
-          // Calculate vertical position for the exit point (following arc pattern)
           const offsetNormalized = oldRelativePos < 0 ? -1.5 : 1.5;
           const offsetY = -arcHeight * (1 - Math.pow(offsetNormalized, 2));
 
-          // Add to animations array - this will start at the same time as others
+          // Add to animations array - animate to exit position
           allAnimations.push(
             gsap.to(member, {
               x: offsetX,
@@ -372,10 +379,16 @@ document.addEventListener('DOMContentLoaded', function () {
               scale: 0.7,
               opacity: 0,
               duration: 0.5,
-              ease: 'power2.in',
+              ease: 'power2.out',
               onComplete: () => {
-                member.classList.remove('visible', 'active');
-              },
+                // Instantly move to waiting position on opposite side
+                gsap.set(member, {
+                  x: nextOffsetX,
+                  y: nextOffsetY,
+                  scale: 0.7,
+                  opacity: 0,
+                });
+              }
             })
           );
         }
@@ -386,73 +399,11 @@ document.addEventListener('DOMContentLoaded', function () {
         // Set up completion callback when the first animation completes
         // (they all have the same duration so they'll complete together)
         allAnimations[0].eventCallback('onComplete', () => {
-          prepareOffscreenElements();
           isAnimating = false;
         });
       } else {
         // No animations needed, just reset the flag
-        setTimeout(() => {
-          prepareOffscreenElements();
-          isAnimating = false;
-        }, 50);
-      }
-
-      /**
-       * Prepare off-screen elements for the next navigation
-       * This ensures elements are properly positioned for round-robin scrolling
-       */
-      function prepareOffscreenElements() {
-        // Loop through all elements to find ones that will be needed next
-        memberElements.forEach((member, i) => {
-          // Calculate relative position to active index
-          let relativePos =
-            (((i - activeIndex) % totalMembers) + totalMembers) % totalMembers;
-          if (relativePos > Math.floor(totalMembers / 2)) {
-            relativePos = relativePos - totalMembers;
-          }
-
-          // Check if element is visible
-          const isVisible = relativePos >= -2 && relativePos <= 2;
-
-          // We only need to prepare elements that are just outside the visible range
-          if (!isVisible) {
-            // Only prepare elements that are one step outside the visible range
-            if (relativePos === -3 || relativePos === 3) {
-              // Hide but keep ready for animation
-              member.classList.remove('visible', 'active');
-
-              // Calculate position using the SAME formula as visible elements
-              // Calculate horizontal position exactly like the visible ones
-              let xPercent;
-              switch (relativePos) {
-                case -3:
-                  xPercent = -62;
-                  break; // One step beyond far left (-42)
-                case 3:
-                  xPercent = 62;
-                  break; // One step beyond far right (42)
-              }
-
-              // Convert percentage to actual pixels
-              const xPos = (containerWidth * xPercent) / 100;
-
-              // Calculate vertical position using the same parabolic equation
-              const normalizedPos = relativePos / 2; // Maps -3, 3 to -1.5, 1.5
-              const yPos = -arcHeight * (1 - Math.pow(normalizedPos, 2));
-
-              // Scale factor - same formula as visible elements
-              const scale = 1 - 0.15 * Math.abs(normalizedPos);
-
-              // Position them off-screen, ready for next animation
-              gsap.set(member, {
-                x: xPos,
-                y: yPos,
-                scale: scale,
-                opacity: 0,
-              });
-            }
-          }
-        });
+        isAnimating = false;
       }
     }
 
