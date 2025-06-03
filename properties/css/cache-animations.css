@@ -6,6 +6,15 @@
   transition-delay: 0s !important;
 }
 
+/* Simple override for copy buttons */
+.no-animations .copy-link-btn.copy-animations-enabled,
+.no-animations .copy-link-btn.copy-animations-enabled * {
+  animation-duration: revert !important;
+  animation-delay: revert !important;
+  transition-duration: revert !important;
+  transition-delay: revert !important;
+}
+
 .no-animations {
   --animation-duration: 0s;
   --transition-duration: 0s;
