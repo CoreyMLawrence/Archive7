@@ -65,7 +65,6 @@ function createPropertyCard(property, index) {
       <img src="${imageSrc}" 
            alt="${property.name}" 
            onerror="this.parentElement.innerHTML='<div class=\'property-card-placeholder\'><i class=\'fas fa-building\'></i></div>'"
-           loading="lazy"
            onload='this.style.opacity="1"'
            style="opacity: 0; transition: opacity 0.3s ease;">
     </div>
@@ -117,11 +116,11 @@ function initializeAnimations() {
 
   // Set initial state for all cards and animate them in
   const cards = document.querySelectorAll('.property-card');
-  
+
   // Set initial state
   gsap.set(cards, {
     opacity: 0,
-    y: 30
+    y: 30,
   });
 
   // Animate cards in
