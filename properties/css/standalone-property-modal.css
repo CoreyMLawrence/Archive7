@@ -9,6 +9,10 @@
   max-width: 95svw;
 }
 
+.property-modal-header {
+  background: transparent !important;
+}
+
 /* Carousel minimum height to prevent layout shift */
 .carousel-container {
   min-height: 400px;
