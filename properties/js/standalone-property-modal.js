@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       modal.style.opacity = '0';
     }
 
+    // Fade in the modal immediately - don't wait for content
+    if (modal) {
+      fadeInModal();
+    }
+
     // Try to import the property service
     let propertyManager, renderStandardProperty, setupCarouselEvents;
 
@@ -169,14 +174,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.location.href = '../../#contact';
           });
         }
-
-        // Fade in the modal after everything is loaded
-        fadeInModal();
       } catch (renderError) {
         console.error('Error rendering property:', renderError);
         renderPropertyManually(property);
         setupBrochureButton(property);
-        fadeInModal();
       }
     } else {
       console.error('No property found to display');
@@ -186,13 +187,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Property Not Found',
         `Could not find property with ID: ${propertyId}`
       );
-      fadeInModal();
     }
   } catch (error) {
     console.error('Error initializing property page:', error);
     document.title = 'Error Loading Property - Ashton Gray Development';
     showErrorMessage('Error Loading Property', error.message);
-    fadeInModal();
   }
 });
 

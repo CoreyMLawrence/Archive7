@@ -13,6 +13,23 @@
   overflow: visible !important;
 }
 
+/* Carousel minimum height to prevent layout shift */
+.carousel-container {
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .carousel-container {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-container {
+    min-height: 250px;
+  }
+}
+
 /* Ensure proper spacing on page */
 main {
   min-height: calc(100vh - 6rem);
