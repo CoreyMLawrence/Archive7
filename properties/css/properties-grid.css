@@ -425,14 +425,16 @@
   }
 
   .copy-link-btn {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3rem;
+    height: 3rem;
     top: 1rem;
     right: 1rem;
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   .copy-link-btn i {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
 
   .search-container {
@@ -464,6 +466,19 @@
 
   .properties-hero {
     padding: 3rem 0 2.5rem;
+  }
+
+  .copy-link-btn {
+    width: 3.25rem;
+    height: 3.25rem;
+    top: 1rem;
+    right: 1rem;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .copy-link-btn i {
+    font-size: 1rem;
   }
 
   .search-input::placeholder {
