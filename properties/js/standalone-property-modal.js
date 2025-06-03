@@ -16,7 +16,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Fade in the modal immediately - don't wait for content
     if (modal) {
-      fadeInModal();
+      // Add 100ms delay before starting fade-in
+      setTimeout(() => {
+        fadeInModal();
+      }, 100);
     }
 
     // Try to import the property service
