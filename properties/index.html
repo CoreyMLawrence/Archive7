@@ -27,7 +27,8 @@
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="stylesheet" href="../css/header.css" />
     <link rel="stylesheet" href="../css/footer.css" />
-    <link rel="stylesheet" href="../css/mobile-menu.css" />    <!-- Properties Grid CSS -->
+    <link rel="stylesheet" href="../css/mobile-menu.css" />
+    <!-- Properties Grid CSS -->
     <link rel="stylesheet" href="css/properties-grid.css" />
     <link rel="stylesheet" href="css/cache-animations.css" />
   </head>
@@ -98,7 +99,8 @@
           </ul>
         </div>
       </nav>
-    </header>    <!-- Hero Section -->
+    </header>
+    <!-- Hero Section -->
     <section class="properties-hero">
       <div class="container">
         <h1>Our Properties</h1>
@@ -106,14 +108,18 @@
         <div class="search-container">
           <div class="search-box">
             <i class="fas fa-search search-icon"></i>
-            <input 
-              type="text" 
-              id="property-search" 
-              placeholder="Search properties by name or location..."
+            <input
+              type="text"
+              id="property-search"
+              placeholder="Search"
               class="search-input"
               autocomplete="off"
+            />
+            <button
+              class="search-clear"
+              id="search-clear"
+              style="display: none"
             >
-            <button class="search-clear" id="search-clear" style="display: none;">
               <i class="fas fa-times"></i>
             </button>
           </div>
@@ -238,16 +244,17 @@
           </div>
         </div>
       </div>
-    </footer>    <!-- Core JavaScript -->
+    </footer>
+    <!-- Core JavaScript -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
     <script src="../js/mobile-menu.js"></script>
-    
+
     <!-- Page Cache (must load first) -->
     <script src="js/page-cache.js"></script>
-    
+
     <!-- Properties Grid JavaScript -->
     <script src="js/properties-grid.js"></script>
     <script src="js/property-search.js"></script>

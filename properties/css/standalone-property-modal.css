@@ -37,12 +37,17 @@ main {
 @media (max-width: 1050px) {
   .property-modal {
     width: 95% !important;
-    margin: 1rem auto !important;
+    margin: 4rem auto !important;
     min-height: auto !important;
     max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .property-modal-content {
     padding-bottom: 2rem !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
