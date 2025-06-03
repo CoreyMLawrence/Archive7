@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     console.log('Starting property page initialization...');
 
+    // Hide modal initially to prevent FOUC
+    const modal = document.querySelector('.property-modal');
+    if (modal) {
+      modal.style.opacity = '0';
+    }
+
     // Try to import the property service
     let propertyManager, renderStandardProperty, setupCarouselEvents;
 
@@ -163,10 +169,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.location.href = '../../#contact';
           });
         }
+
+        // Fade in the modal after everything is loaded
+        fadeInModal();
       } catch (renderError) {
         console.error('Error rendering property:', renderError);
         renderPropertyManually(property);
         setupBrochureButton(property);
+        fadeInModal();
       }
     } else {
       console.error('No property found to display');
@@ -176,11 +186,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         'Property Not Found',
         `Could not find property with ID: ${propertyId}`
       );
+      fadeInModal();
     }
   } catch (error) {
     console.error('Error initializing property page:', error);
     document.title = 'Error Loading Property - Ashton Gray Development';
     showErrorMessage('Error Loading Property', error.message);
+    fadeInModal();
   }
 });
 
@@ -392,6 +404,24 @@ function showErrorMessage(title, message) {
       <p>Please check the browser console for more details.</p>
       <p><a href="../../#properties" style="color: var(--teal);">← Back to Properties</a></p>
     `;
+  }
+}
+
+// Fade in the modal after content is loaded
+function fadeInModal() {
+  const modal = document.querySelector('.property-modal');
+  if (modal) {
+    // Use GSAP if available, otherwise use CSS transition
+    if (typeof gsap !== 'undefined') {
+      gsap.to(modal, {
+        opacity: 1,
+        duration: 0.4,
+        ease: 'power2.out'
+      });
+    } else {
+      modal.style.transition = 'opacity 0.4s ease';
+      modal.style.opacity = '1';
+    }
   }
 }
 

@@ -2,7 +2,7 @@
 .property-modal {
   position: relative !important;
   transform: none !important;
-  opacity: 1 !important;
+  opacity: 0; /* Start hidden to prevent FOUC */
   margin: 2rem auto !important;
   background: transparent !important;
   box-shadow: none !important;
