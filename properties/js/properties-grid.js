@@ -10,6 +10,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentYearElement.textContent = new Date().getFullYear();
     }
 
+    // Clear cache on hard refresh (Ctrl+Shift+R) or if performance navigation type indicates reload
+    const isHardRefresh =
+      performance.navigation.type === performance.navigation.TYPE_RELOAD ||
+      performance.getEntriesByType('navigation')[0]?.type === 'reload';
+
+    if (isHardRefresh) {
+      sessionStorage.removeItem('properties-cache');
+      console.log('Cache cleared due to hard refresh');
+    }
+
     // Check for cached properties first
     const cachedProperties = sessionStorage.getItem('properties-cache');
     let properties = [];
