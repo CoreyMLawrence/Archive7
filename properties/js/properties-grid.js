@@ -10,22 +10,37 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentYearElement.textContent = new Date().getFullYear();
     }
 
-    // Load properties from JSON
-    const response = await fetch('../properties.json');
-    if (!response.ok) {
-      throw new Error('Failed to load properties');
-    }
+    // Check for cached properties first
+    const cachedProperties = sessionStorage.getItem('properties-cache');
+    let properties = [];
+    let isFromCache = false;
 
-    const data = await response.json();
-    const properties = data.properties || [];
+    if (cachedProperties) {
+      console.log('Using cached properties');
+      properties = JSON.parse(cachedProperties);
+      isFromCache = true;
+    } else {
+      console.log('Loading properties from JSON');
+      // Load properties from JSON
+      const response = await fetch('../properties.json');
+      if (!response.ok) {
+        throw new Error('Failed to load properties');
+      }
+
+      const data = await response.json();
+      properties = data.properties || [];
+
+      // Cache the properties
+      sessionStorage.setItem('properties-cache', JSON.stringify(properties));
+    }
 
     console.log('Loaded properties:', properties.length);
 
     // Create property grid
     createPropertyGrid(properties);
 
-    // Initialize GSAP animations
-    initializeAnimations();
+    // Initialize GSAP animations - skip if from cache
+    initializeAnimations(isFromCache);
   } catch (error) {
     console.error('Error loading properties:', error);
     showError('Failed to load properties. Please try again later.');
@@ -97,7 +112,15 @@ function createPropertyCard(property, index) {
   return card;
 }
 
-function initializeAnimations() {
+function initializeAnimations(skipAnimations = false) {
+  if (skipAnimations) {
+    // Set everything to final state immediately
+    gsap.set('.properties-hero h1', { y: 0, opacity: 1 });
+    gsap.set('.properties-hero p', { y: 0, opacity: 1 });
+    gsap.set('.property-card', { opacity: 1, y: 0 });
+    return;
+  }
+
   // Simple hero fade in
   gsap.from('.properties-hero h1', {
     y: 20,

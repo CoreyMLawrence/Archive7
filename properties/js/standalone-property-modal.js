@@ -416,7 +416,7 @@ function fadeInModal() {
       gsap.to(modal, {
         opacity: 1,
         duration: 0.4,
-        ease: 'power2.out'
+        ease: 'power2.out',
       });
     } else {
       modal.style.transition = 'opacity 0.4s ease';
