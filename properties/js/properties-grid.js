@@ -10,47 +10,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentYearElement.textContent = new Date().getFullYear();
     }
 
-    // Clear cache on hard refresh (Ctrl+Shift+R) or if performance navigation type indicates reload
-    const isHardRefresh =
-      performance.navigation.type === performance.navigation.TYPE_RELOAD ||
-      performance.getEntriesByType('navigation')[0]?.type === 'reload';
-
-    if (isHardRefresh) {
-      sessionStorage.removeItem('properties-cache');
-      console.log('Cache cleared due to hard refresh');
+    console.log('Loading properties from JSON');
+    // Load properties from JSON
+    const response = await fetch('../properties.json');
+    if (!response.ok) {
+      throw new Error('Failed to load properties');
     }
 
-    // Check for cached properties first
-    const cachedProperties = sessionStorage.getItem('properties-cache');
-    let properties = [];
-    let isFromCache = false;
-
-    if (cachedProperties) {
-      console.log('Using cached properties');
-      properties = JSON.parse(cachedProperties);
-      isFromCache = true;
-    } else {
-      console.log('Loading properties from JSON');
-      // Load properties from JSON
-      const response = await fetch('../properties.json');
-      if (!response.ok) {
-        throw new Error('Failed to load properties');
-      }
-
-      const data = await response.json();
-      properties = data.properties || [];
-
-      // Cache the properties
-      sessionStorage.setItem('properties-cache', JSON.stringify(properties));
-    }
+    const data = await response.json();
+    const properties = data.properties || [];
 
     console.log('Loaded properties:', properties.length);
 
     // Create property grid
     createPropertyGrid(properties);
 
-    // Initialize GSAP animations - skip if from cache
-    initializeAnimations(isFromCache);
+    // Notify search component that properties are loaded
+    const event = new CustomEvent('propertiesLoaded', {
+      detail: { properties: properties }
+    });
+    document.dispatchEvent(event);
+
+    // Initialize GSAP animations only if not from cache
+    const isFromCache = window.IS_FROM_CACHE || false;
+    if (!isFromCache) {
+      initializeAnimations();
+    } else {
+      console.log('Skipping animations - page loaded from cache');
+    }
   } catch (error) {
     console.error('Error loading properties:', error);
     showError('Failed to load properties. Please try again later.');
@@ -113,6 +100,12 @@ function createPropertyCard(property, index) {
       return;
     }
 
+    // Notify cache system about property navigation
+    const event = new CustomEvent('propertyNavigation', {
+      detail: { propertyId: property.id }
+    });
+    document.dispatchEvent(event);
+
     // Simple click feedback
     card.style.transform = 'scale(0.98)';
     setTimeout(() => {
@@ -123,12 +116,10 @@ function createPropertyCard(property, index) {
   return card;
 }
 
-function initializeAnimations(skipAnimations = false) {
-  if (skipAnimations) {
-    // Set everything to final state immediately
-    gsap.set('.properties-hero h1', { y: 0, opacity: 1 });
-    gsap.set('.properties-hero p', { y: 0, opacity: 1 });
-    gsap.set('.property-card', { opacity: 1, y: 0 });
+function initializeAnimations() {
+  // Skip animations if disabled by cache
+  if (window.DISABLE_ANIMATIONS) {
+    console.log('Animations disabled by cache system');
     return;
   }
 
@@ -140,7 +131,8 @@ function initializeAnimations(skipAnimations = false) {
     ease: 'power2.out',
   });
 
-  gsap.from('.properties-hero p', {
+  // Animate search box
+  gsap.from('.search-container', {
     y: 15,
     opacity: 0,
     duration: 0.6,
@@ -164,7 +156,7 @@ function initializeAnimations(skipAnimations = false) {
     duration: 0.5,
     stagger: 0.08,
     ease: 'power2.out',
-    delay: 0.4,
+    delay: 0.6,
   });
 
   // Remove scroll-triggered animations to prevent conflicts
