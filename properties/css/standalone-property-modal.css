@@ -1,41 +1,19 @@
-/* ==========================================================================
-   Standalone Property Page Modal Overrides
-   ========================================================================== */
-
-/* When used on standalone property pages (not in overlay) */
+/* Override modal styles for standalone page */
 .property-modal {
   position: relative !important;
   transform: none !important;
   opacity: 1 !important;
   margin: 2rem auto !important;
-  background: rgba(18, 18, 18, 0.95) !important;
-  box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.3) !important;
-  max-height: none !important;
-  height: auto !important;
-  width: 95% !important;
-  max-width: 75rem !important;
-}
-
-.property-modal-close {
-  display: none !important;
-}
-
-.property-modal-content {
-  max-height: none !important;
-  overflow: visible !important;
-}
-
-.property-modal-details {
-  max-height: none !important;
-  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  max-width: 95svw;
 }
 
 .property-description {
-  max-height: none !important;
   overflow: visible !important;
 }
 
-/* Ensure proper spacing on standalone pages */
+/* Ensure proper spacing on page */
 main {
   min-height: calc(100vh - 6rem);
   padding: 2rem 0;
@@ -50,7 +28,7 @@ main {
     min-height: auto !important;
     max-height: none !important;
   }
-  
+
   .property-modal-content {
     padding-bottom: 2rem !important;
   }

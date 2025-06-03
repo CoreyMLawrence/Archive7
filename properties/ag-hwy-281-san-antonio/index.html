@@ -120,63 +120,6 @@
       onload="this.media='all'"
     />
 
-    <!-- Add property page specific CSS -->
-    <style>
-      /* Override modal styles for standalone page */
-      .property-modal {
-        position: relative !important;
-        transform: none !important;
-        opacity: 1 !important;
-        margin: 2rem auto !important;
-        background: rgba(18, 18, 18, 0.95) !important;
-        box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.3) !important;
-        max-height: none !important;
-        height: auto !important;
-        width: 95% !important;
-        max-width: 75rem !important;
-      }
-
-      .property-modal-close {
-        display: none !important;
-      }
-
-      .property-modal-content {
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      .property-modal-details {
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      .property-description {
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      /* Ensure proper spacing on page */
-      main {
-        min-height: calc(100vh - 6rem);
-        padding: 2rem 0;
-        background-color: rgba(18, 18, 18, 0.92);
-      }
-
-      /* Mobile adjustments for standalone pages */
-      @media (max-width: 1050px) {
-        .property-modal {
-          width: 95% !important;
-          margin: 1rem auto !important;
-          min-height: auto !important;
-          max-height: none !important;
-        }
-        
-        .property-modal-content {
-          padding-bottom: 2rem !important;
-        }
-      }
-    </style>
-
     <!-- Standalone property page CSS -->
     <link rel="stylesheet" href="../css/standalone-property-modal.css" />
   </head>
@@ -502,10 +445,22 @@
 
     <!-- Property modal modules with correct paths -->
     <script type="module" src="../../js/maps/property-service.js"></script>
-    <script type="module" src="../../js/maps/modal/property-modal-utilities.js"></script>
-    <script type="module" src="../../js/maps/modal/property-modal-carousel.js"></script>
-    <script type="module" src="../../js/maps/modal/carousel-fullscreen.js"></script>
-    <script type="module" src="../../js/maps/modal/property-modal-renderer.js"></script>
+    <script
+      type="module"
+      src="../../js/maps/modal/property-modal-utilities.js"
+    ></script>
+    <script
+      type="module"
+      src="../../js/maps/modal/property-modal-carousel.js"
+    ></script>
+    <script
+      type="module"
+      src="../../js/maps/modal/carousel-fullscreen.js"
+    ></script>
+    <script
+      type="module"
+      src="../../js/maps/modal/property-modal-renderer.js"
+    ></script>
 
     <!-- Property page initialization -->
     <script type="module">
@@ -513,43 +468,51 @@
       document.addEventListener('DOMContentLoaded', async () => {
         try {
           console.log('Starting property page initialization...');
-          
+
           // Try to import the property service
           let propertyManager, renderStandardProperty, setupCarouselEvents;
-          
+
           try {
             const modules = await Promise.all([
               import('../../js/maps/property-service.js'),
               import('../../js/maps/modal/property-modal-renderer.js'),
-              import('../../js/maps/modal/property-modal-carousel.js')
+              import('../../js/maps/modal/property-modal-carousel.js'),
             ]);
-            
+
             propertyManager = modules[0].propertyManager;
             renderStandardProperty = modules[1].renderStandardProperty;
             setupCarouselEvents = modules[2].setupCarouselEvents;
-            
+
             // Initialize property manager
             await propertyManager.initialize();
             console.log('Property manager initialized');
-            console.log('Available properties:', propertyManager.properties?.length || 0);
-            
+            console.log(
+              'Available properties:',
+              propertyManager.properties?.length || 0
+            );
           } catch (importError) {
             console.error('Failed to import modules:', importError);
             // Don't show error immediately, try manual rendering
           }
 
           // Get the property ID from the current folder path
-          const pathParts = window.location.pathname.split('/').filter(part => part);
+          const pathParts = window.location.pathname
+            .split('/')
+            .filter((part) => part);
           const propertyId = 'ag-hwy-281-san-antonio';
-          
+
           console.log('Current path parts:', pathParts);
           console.log('Looking for property with ID:', propertyId);
 
           let property = null;
 
-          if (propertyManager && propertyManager.properties && propertyManager.properties.length > 0) {
+          if (
+            propertyManager &&
+            propertyManager.properties &&
+            propertyManager.properties.length > 0
+          ) {
             console.log('All available properties:');
-            propertyManager.properties.forEach(p => {
+            propertyManager.properties.forEach((p) => {
               console.log(`- ID: "${p.id}", Name: "${p.name}"`);
             });
 
@@ -561,16 +524,21 @@
                 p.name?.toLowerCase().includes('ag highway 281'),
                 p.name?.toLowerCase().includes('san antonio'),
                 p.address?.toLowerCase().includes('san antonio'),
-                p.address?.toLowerCase().includes('281')
+                p.address?.toLowerCase().includes('281'),
               ];
-              
-              console.log(`Checking property "${p.name}" (ID: ${p.id}):`, matches);
-              return matches.some(match => match);
+
+              console.log(
+                `Checking property "${p.name}" (ID: ${p.id}):`,
+                matches
+              );
+              return matches.some((match) => match);
             });
 
             // If still not found, try first property as fallback
             if (!property && propertyManager.properties.length > 0) {
-              console.warn('Specific property not found, using first available property for testing');
+              console.warn(
+                'Specific property not found, using first available property for testing'
+              );
               property = propertyManager.properties[0];
               // Fix paths for this property when using it on standalone page
               if (property) {
@@ -578,17 +546,19 @@
               }
             }
           } else {
-            console.warn('No properties loaded from service, creating fallback property');
+            console.warn(
+              'No properties loaded from service, creating fallback property'
+            );
             // Create a fallback property with basic data
             property = createFallbackProperty();
           }
 
           if (property) {
             console.log('Found/created property:', property);
-            
+
             // Fix property paths for standalone page context
             property = fixPropertyPaths(property);
-            
+
             // Set as active property if service is available
             if (propertyManager && propertyManager.setActiveProperty) {
               propertyManager.setActiveProperty(property);
@@ -625,16 +595,17 @@
 
               // Update page title
               document.title = `${property.name} - Ashton Gray Development`;
-              
             } catch (renderError) {
               console.error('Error rendering property:', renderError);
               renderPropertyManually(property);
               setupBrochureButton(property);
             }
-            
           } else {
             console.error('No property found to display');
-            showErrorMessage('Property Not Found', `Could not find property with ID: ${propertyId}`);
+            showErrorMessage(
+              'Property Not Found',
+              `Could not find property with ID: ${propertyId}`
+            );
           }
         } catch (error) {
           console.error('Error initializing property page:', error);
@@ -646,31 +617,34 @@
       function createFallbackProperty() {
         return {
           id: 'ag-hwy-281-san-antonio',
-          name: 'AG Highway 281 San Antonio',
-          address: '7955 Fredericksburg Rd, San Antonio, TX 78229',
+          name: 'AG Hwy 281 San Antonio',
+          address: '25219 US Hwy 281 N San Antonio, TX 78260',
+          type: 'Medtail Space',
+          availability: 'Available',
           status: 'available',
-          buildingSize: '11,400 SF',
-          availableSpace: '6,000 SF',
-          coTenants: 'Medical Specialists',
-          propertyStatus: 'Available for Lease',
-          description: 'Prime medical retail location on Highway 281 in San Antonio, featuring modern facilities and excellent visibility. This property offers excellent access to major highways and is located in a high-traffic area with strong demographics.',
+          size: '10,000 SF',
+          available_space: '1,300 SF',
+          co_tenants: 'Timberwood Orthodontics, Pieper Smiles',
+          description:
+            '• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281',
           images: [],
-          brochure: './ag-hwy-281-san-antonio.pdf', // Local path
+          brochure: './ag-hwy-281-san-antonio.pdf',
           features: [
-            'High-traffic location on Highway 281',
+            'Just SE of Timberwood Park, a new residential development with 3,263 platted lots',
+            'Median home price = $302K in surrounding area',
+            '$180M expansion recently completed immediately across the site along Hwy 281',
+            'High-traffic location on US Highway 281',
             'Medical-focused retail center',
-            'Ample parking available',
-            'Modern facilities and amenities',
-            'Excellent highway visibility',
-            'Strong demographic area'
-          ]
+            'Excellent highway visibility and access',
+            'Growing demographic area with new residential development',
+          ],
         };
       }
 
       // Fix property paths for standalone page context
       function fixPropertyPaths(property) {
         const fixedProperty = { ...property };
-        
+
         // Fix brochure path - remove duplicate folder paths
         if (fixedProperty.brochure) {
           // If it's already a relative path starting with ./, keep it
@@ -685,10 +659,10 @@
             fixedProperty.brochure = `./${fixedProperty.brochure}`;
           }
         }
-        
+
         // Fix image paths if they exist
         if (fixedProperty.images && Array.isArray(fixedProperty.images)) {
-          fixedProperty.images = fixedProperty.images.map(img => {
+          fixedProperty.images = fixedProperty.images.map((img) => {
             if (typeof img === 'string') {
               // If path contains /properties/, we need to go up to reach the correct path
               if (img.includes('/properties/')) {
@@ -699,7 +673,7 @@
             return img;
           });
         }
-        
+
         return fixedProperty;
       }
 
@@ -711,25 +685,22 @@
             brochureBtn.classList.remove('disabled');
             brochureBtn.addEventListener('click', (e) => {
               e.preventDefault();
-              
-              // Check if brochure file exists before trying to download
+
+              // Check if brochure file exists before trying to open
               fetch(property.brochure, { method: 'HEAD' })
-                .then(response => {
+                .then((response) => {
                   if (response.ok) {
-                    // File exists, trigger download
-                    const link = document.createElement('a');
-                    link.href = property.brochure;
-                    link.download = `${property.name.replace(/\s+/g, '-')}-Brochure.pdf`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                    // File exists, open in new tab
+                    window.open(property.brochure, '_blank');
                   } else {
                     throw new Error('File not found');
                   }
                 })
-                .catch(error => {
+                .catch((error) => {
                   console.error('Brochure not available:', error);
-                  alert('Brochure is not currently available. Please contact us for more information.');
+                  alert(
+                    'Brochure is not currently available. Please contact us for more information.'
+                  );
                 });
             });
           } else {
@@ -737,7 +708,9 @@
             brochureBtn.classList.add('disabled');
             brochureBtn.addEventListener('click', (e) => {
               e.preventDefault();
-              alert('Brochure is not currently available. Please contact us for more information.');
+              alert(
+                'Brochure is not currently available. Please contact us for more information.'
+              );
             });
           }
         }
@@ -746,24 +719,30 @@
       // Manual property rendering function
       function renderPropertyManually(property) {
         console.log('Rendering property manually');
-        
+
         // Update title
         const titleElement = document.querySelector('.property-modal-title h2');
         if (titleElement) {
           titleElement.textContent = property.name;
         }
-        
+
         // Update address
-        const addressElement = document.querySelector('#property-modal-address');
+        const addressElement = document.querySelector(
+          '#property-modal-address'
+        );
         if (addressElement) {
           addressElement.textContent = property.address;
         }
-        
+
         // Update description
-        const descriptionElement = document.querySelector('.property-description');
+        const descriptionElement = document.querySelector(
+          '.property-description'
+        );
         if (descriptionElement) {
           if (property.features && property.features.length > 0) {
-            const featuresHTML = property.features.map(feature => `<li>${feature}</li>`).join('');
+            const featuresHTML = property.features
+              .map((feature) => `<li>${feature}</li>`)
+              .join('');
             descriptionElement.innerHTML = `
               <p>${property.description}</p>
               <h4 style="color: var(--white); margin-top: 1.5rem; margin-bottom: 1rem;">Key Features:</h4>
@@ -775,46 +754,61 @@
             descriptionElement.textContent = property.description;
           }
         }
-        
+
         // Update details
-        const buildingSizeElement = document.querySelector('#property-building-size');
+        const buildingSizeElement = document.querySelector(
+          '#property-building-size'
+        );
         if (buildingSizeElement) {
           buildingSizeElement.textContent = property.buildingSize || 'TBD';
         }
-        
-        const availableSpaceElement = document.querySelector('#property-available-space');
+
+        const availableSpaceElement = document.querySelector(
+          '#property-available-space'
+        );
         if (availableSpaceElement) {
           availableSpaceElement.textContent = property.availableSpace || 'TBD';
         }
-        
+
         const coTenantsElement = document.querySelector('#property-co-tenants');
         if (coTenantsElement) {
           coTenantsElement.textContent = property.coTenants || 'TBD';
         }
-        
+
         const statusElement = document.querySelector('#property-status');
         if (statusElement) {
-          statusElement.textContent = property.propertyStatus || property.status || 'TBD';
+          statusElement.textContent =
+            property.propertyStatus || property.status || 'TBD';
         }
-        
+
         // Update carousel with placeholder if no images
         const carouselContainer = document.querySelector('.carousel-container');
         if (carouselContainer) {
           if (property.images && property.images.length > 0) {
             // Render actual images
-            const slidesHTML = property.images.map(img => `
+            const slidesHTML = property.images
+              .map(
+                (img) => `
               <div class="carousel-slide">
                 <img src="${img}" alt="${property.name}" loading="lazy" />
               </div>
-            `).join('');
+            `
+              )
+              .join('');
             carouselContainer.innerHTML = slidesHTML;
-            
+
             // Add navigation dots
             const navContainer = document.querySelector('.carousel-nav');
             if (navContainer && property.images.length > 1) {
-              const dotsHTML = property.images.map((_, index) => `
-                <div class="carousel-dot ${index === 0 ? 'active' : ''}" data-slide="${index}"></div>
-              `).join('');
+              const dotsHTML = property.images
+                .map(
+                  (_, index) => `
+                <div class="carousel-dot ${
+                  index === 0 ? 'active' : ''
+                }" data-slide="${index}"></div>
+              `
+                )
+                .join('');
               navContainer.innerHTML = dotsHTML;
             }
           } else {
@@ -838,17 +832,21 @@
       // Helper function to show error messages
       function showErrorMessage(title, message) {
         const titleElement = document.querySelector('.property-modal-title h2');
-        const descriptionElement = document.querySelector('.property-description');
-        const addressElement = document.querySelector('#property-modal-address');
-        
+        const descriptionElement = document.querySelector(
+          '.property-description'
+        );
+        const addressElement = document.querySelector(
+          '#property-modal-address'
+        );
+
         if (titleElement) {
           titleElement.textContent = title;
         }
-        
+
         if (addressElement) {
           addressElement.textContent = 'Error';
         }
-        
+
         if (descriptionElement) {
           descriptionElement.innerHTML = `
             <p><strong>Error:</strong> ${message}</p>
