@@ -15,6 +15,7 @@ import {
   getPropertyBrochureUrl,
   handleResponsiveTitlePosition,
   setupResponsiveTitleHandling,
+  fixPropertyPaths,
 } from './property-modal-utilities.js';
 
 /**
@@ -22,6 +23,9 @@ import {
  * @param {Object} property - The property data
  */
 export async function renderStandardProperty(property) {
+  // Fix property paths for current page context
+  const fixedProperty = fixPropertyPaths(property);
+
   const propertyModal = document.querySelector('.property-modal');
 
   // Remove any property-specific attributes
@@ -44,19 +48,22 @@ export async function renderStandardProperty(property) {
   const downloadBtn = document.querySelector('.modal-btn-secondary');
 
   // 1. Update header elements with explicit assignments
-  if (modalTitle) modalTitle.textContent = property.name || 'Property Name';
+  if (modalTitle)
+    modalTitle.textContent = fixedProperty.name || 'Property Name';
 
   if (modalBadge) {
     // Convert 'leased' to 'completed' in the status class
     let statusClass =
-      property.status || property.availability?.toLowerCase() || 'available';
+      fixedProperty.status ||
+      fixedProperty.availability?.toLowerCase() ||
+      'available';
     if (statusClass === 'leased') statusClass = 'completed';
     modalBadge.className = 'property-modal-badge ' + statusClass;
 
     // Convert 'LEASED' to 'COMPLETED' in the status text
     let statusText = (
-      property.status ||
-      property.availability ||
+      fixedProperty.status ||
+      fixedProperty.availability ||
       'AVAILABLE'
     ).toUpperCase();
     if (statusText === 'LEASED') statusText = 'COMPLETED';
@@ -64,27 +71,34 @@ export async function renderStandardProperty(property) {
   }
 
   if (modalLocation)
-    modalLocation.textContent = property.address || 'Address not provided';
+    modalLocation.textContent = fixedProperty.address || 'Address not provided';
 
   // 2. Update each detail field individually with strict type checking
   // Building Size - explicitly use the size field
   if (buildingSizeElement) {
-    buildingSizeElement.textContent = property.size || 'TBD';
+    buildingSizeElement.textContent =
+      fixedProperty.size || fixedProperty.buildingSize || 'TBD';
   }
 
   // Available Space - explicitly use the available_space field
   if (availableSpaceElement) {
-    availableSpaceElement.textContent = property.available_space || 'TBD';
+    availableSpaceElement.textContent =
+      fixedProperty.available_space || fixedProperty.availableSpace || 'TBD';
   }
 
   // Co-Tenants - explicitly use the co_tenants field
   if (coTenantsElement) {
-    coTenantsElement.textContent = property.co_tenants || 'TBD';
+    coTenantsElement.textContent =
+      fixedProperty.co_tenants || fixedProperty.coTenants || 'TBD';
   }
 
   // Property Status - custom formatting for "available"
   if (propertyStatusElement) {
-    const status = property.status || property.availability || '';
+    const status =
+      fixedProperty.status ||
+      fixedProperty.availability ||
+      fixedProperty.propertyStatus ||
+      '';
     if (status.toLowerCase().includes('available')) {
       propertyStatusElement.textContent = 'Immediate Availability';
     } else {
@@ -102,7 +116,6 @@ export async function renderStandardProperty(property) {
     modalDescription.style.maxHeight = '';
     modalDescription.style.flexGrow = '1';
     modalDescription.style.display = '';
-    // Ensure any specific San Antonio list styling is reset if it was applied directly
     modalDescription.style.overflowY = 'auto';
     modalDescription.style.margin = '';
     modalDescription.style.padding = '';
@@ -111,11 +124,13 @@ export async function renderStandardProperty(property) {
 
     // Create description text with fallback
     const descriptionText =
-      property.description ||
-      `${property.name} is a premium commercial property located at ${
-        property.address
-      }. This ${property.size} property is currently ${
-        property.status || property.availability || 'available'
+      fixedProperty.description ||
+      `${fixedProperty.name} is a premium commercial property located at ${
+        fixedProperty.address
+      }. This ${
+        fixedProperty.size || fixedProperty.buildingSize
+      } property is currently ${
+        fixedProperty.status || fixedProperty.availability || 'available'
       }.`;
 
     // Use formatPropertyDescription to properly render the description as a bulleted list
@@ -130,12 +145,29 @@ export async function renderStandardProperty(property) {
 
     newBtn.onclick = function (e) {
       e.preventDefault();
-      // Use getPropertyBrochureUrl to get the correct brochure path from the property's folder
-      const brochureUrl = getPropertyBrochureUrl(property);
+      // Use getPropertyBrochureUrl to get the correct brochure path
+      const brochureUrl = getPropertyBrochureUrl(fixedProperty);
       if (brochureUrl) {
-        window.open(brochureUrl, '_blank');
+        // Check if file exists before opening
+        fetch(brochureUrl, { method: 'HEAD' })
+          .then((response) => {
+            if (response.ok) {
+              window.open(brochureUrl, '_blank');
+            } else {
+              throw new Error('File not found');
+            }
+          })
+          .catch((error) => {
+            console.warn('Brochure not available:', error);
+            alert(
+              'Brochure is not currently available. Please contact us for more information.'
+            );
+          });
       } else {
-        console.log('No brochure available for:', property.name);
+        console.log('No brochure available for:', fixedProperty.name);
+        alert(
+          'Brochure is not currently available. Please contact us for more information.'
+        );
       }
     };
   }
@@ -148,8 +180,8 @@ export async function renderStandardProperty(property) {
 
   // 6. Attempt to load property images
   try {
-    // Fetch property images asynchronously
-    const propertyImages = await fetchPropertyImages(property);
+    // Fetch property images asynchronously using path-aware function
+    const propertyImages = await fetchPropertyImages(fixedProperty);
 
     // Calculate how long the spinner has been visible
     const spinnerDuration = Date.now() - spinnerStartTime;
@@ -165,7 +197,7 @@ export async function renderStandardProperty(property) {
     if (
       propertyImages &&
       propertyImages.length > 0 &&
-      propertyImages[0] !== '/images/placeholder.jpg'
+      !propertyImages[0].includes('placeholder.jpg')
     ) {
       // For single images, we'll still use the image array but navigation will be hidden
       renderCarouselContent(propertyImages, true);

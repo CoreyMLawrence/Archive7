@@ -203,86 +203,55 @@ export function formatPropertyDescription(description) {
 }
 
 /**
- * Gets the brochure URL for a property
+ * Gets the brochure URL for a property with dynamic path calculation
  * @param {Object} property - The property data
  * @returns {string} URL to the property's brochure PDF
  */
 export function getPropertyBrochureUrl(property) {
   if (!property || !property.id) return null;
 
-  const brochureUrl = `./properties/${property.id}/${property.id}.pdf`;
+  // Calculate the relative path to the root directory
+  const rootPath = getRootPath();
+  const brochureUrl = `${rootPath}properties/${property.id}/${property.id}.pdf`;
   return brochureUrl;
 }
 
 /**
- * Sets up a resize observer for responsive adjustments
- * @param {Function} callback - Function to call on resize
+ * Calculates the relative path to the root directory from current page
+ * @returns {string} Relative path to root (e.g., '../../' or './')
  */
-export function setupResizeObserver(callback = adjustDetailValueFontSizes) {
-  // Clean up existing observer
-  if (window._modalResizeObserver) {
-    window._modalResizeObserver.disconnect();
+function getRootPath() {
+  const currentPath = window.location.pathname;
+  const pathParts = currentPath.split('/').filter((part) => part); // Remove empty parts
+
+  // Remove the filename if it exists (ends with .html or similar)
+  if (pathParts.length > 0 && pathParts[pathParts.length - 1].includes('.')) {
+    pathParts.pop();
   }
 
-  // Create observer for the modal
-  const modalContent = document.querySelector('.property-modal');
-  if (!modalContent) return;
+  // Calculate how many levels deep we are
+  const depth = pathParts.length;
 
-  // Use ResizeObserver if available
-  if (typeof ResizeObserver !== 'undefined') {
-    window._modalResizeObserver = new ResizeObserver(
-      debounce(() => {
-        callback();
-      }, 100)
-    );
-
-    // Observe the modal for size changes
-    window._modalResizeObserver.observe(modalContent);
-  } else {
-    // Fallback for browsers without ResizeObserver
-    window._modalIsOpen = true;
-    setTimeout(callback, 50);
+  if (depth === 0) {
+    return './'; // We're at root
   }
+
+  return '../'.repeat(depth);
 }
 
 /**
- * Simple debounce function
- * @param {Function} func - Function to debounce
- * @param {number} wait - Milliseconds to wait
- * @returns {Function} Debounced function
- */
-export function debounce(func, wait) {
-  let timeout;
-  return function () {
-    const context = this,
-      args = arguments;
-    clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(context, args), wait);
-  };
-}
-
-/**
- * Replacement for existing hideModal references
- * @param {boolean} updateHistory - Whether to update history state
- */
-export function hideModal(updateHistory = true) {
-  if (typeof window.closePropertyModal === 'function') {
-    window.closePropertyModal(updateHistory);
-  }
-}
-
-/**
- * Dynamically fetches images from property directory
+ * Dynamically fetches images from property directory with path awareness
  * @param {Object} property - The property data
  * @returns {Promise<Array<string>>} Array of image URLs
  */
 export async function fetchPropertyImages(property) {
   if (!property || !property.id) {
-    return ['/images/placeholder.jpg'];
+    return [getRootPath() + 'images/placeholder.jpg'];
   }
 
-  // Set the correct image directory based on property ID
-  const imageDirectory = `./properties/${property.id}`;
+  // Set the correct image directory based on property ID and current page location
+  const rootPath = getRootPath();
+  const imageDirectory = `${rootPath}properties/${property.id}`;
 
   try {
     // Use a Set to eliminate duplicate URLs
@@ -313,11 +282,11 @@ export async function fetchPropertyImages(property) {
     };
 
     // Check for sequential numbered images (1.webp, 2.webp, etc.)
-    const extensions = ['webp'];
+    const extensions = ['webp', 'jpg', 'jpeg', 'png'];
     const imageTasks = [];
 
     // Try numbered files (based on the directory structure)
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 10; i++) {
       for (const ext of extensions) {
         imageTasks.push(checkImageSilently(`${imageDirectory}/${i}.${ext}`));
       }
@@ -349,10 +318,144 @@ export async function fetchPropertyImages(property) {
     }
 
     // No images found, use placeholder
-    return ['/images/placeholder.jpg'];
+    return [getRootPath() + 'images/placeholder.jpg'];
   } catch (error) {
     console.warn('Error fetching property images:', error);
     // Silent fail with placeholder
-    return ['/images/placeholder.jpg'];
+    return [getRootPath() + 'images/placeholder.jpg'];
+  }
+}
+
+/**
+ * Fixes property paths for the current page context
+ * @param {Object} property - The property data
+ * @returns {Object} Property with corrected paths
+ */
+export function fixPropertyPaths(property) {
+  if (!property) return property;
+
+  const fixedProperty = { ...property };
+  const rootPath = getRootPath();
+
+  // Fix brochure path
+  if (fixedProperty.brochure) {
+    // If it's a relative path to the property folder, make it absolute from current location
+    if (fixedProperty.brochure.startsWith('./')) {
+      // Already relative to current directory, keep as is
+    } else if (fixedProperty.brochure.includes('/properties/')) {
+      // Extract just the filename and make it relative to property folder
+      const filename = fixedProperty.brochure.split('/').pop();
+      const propertyPath = `${rootPath}properties/${property.id}/${filename}`;
+      fixedProperty.brochure = propertyPath;
+    } else if (!fixedProperty.brochure.startsWith('http')) {
+      // Make it relative to property directory
+      fixedProperty.brochure = `${rootPath}properties/${property.id}/${fixedProperty.brochure}`;
+    }
+  }
+
+  // Fix image paths if they exist
+  if (fixedProperty.images && Array.isArray(fixedProperty.images)) {
+    fixedProperty.images = fixedProperty.images.map((img) => {
+      if (typeof img === 'string' && !img.startsWith('http')) {
+        // If image path is relative or needs fixing
+        if (img.startsWith('./')) {
+          return img; // Already relative to current directory
+        } else if (img.includes('/properties/')) {
+          // Make relative to current page
+          return img.replace('/properties/', `${rootPath}properties/`);
+        } else {
+          // Assume it's in the property directory
+          return `${rootPath}properties/${property.id}/${img}`;
+        }
+      }
+      return img;
+    });
+  }
+
+  return fixedProperty;
+}
+
+/**
+ * Simple debounce function
+ * @param {Function} func - Function to debounce
+ * @param {number} wait - Milliseconds to wait
+ * @returns {Function} Debounced function
+ */
+export function debounce(func, wait) {
+  let timeout;
+  return function () {
+    const context = this,
+      args = arguments;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func.apply(context, args), wait);
+  };
+}
+
+/**
+ * Replacement for existing hideModal references
+ * @param {boolean} updateHistory - Whether to update history state
+ */
+export function hideModal(updateHistory = true) {
+  if (typeof window.closePropertyModal === 'function') {
+    window.closePropertyModal(updateHistory);
+  }
+}
+
+/**
+ * Sets up a ResizeObserver to handle responsive adjustments
+ * This function is imported by the main property modal system
+ */
+export function setupResizeObserver() {
+  // Check if ResizeObserver is supported
+  if (typeof ResizeObserver === 'undefined') {
+    console.warn(
+      'ResizeObserver not supported, falling back to window resize events'
+    );
+    window.addEventListener('resize', handleResponsiveTitlePosition);
+    return;
+  }
+
+  const propertyModal = document.querySelector('.property-modal');
+  if (!propertyModal) return;
+
+  const resizeObserver = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      // Debounce the resize handling
+      clearTimeout(window.resizeDebounceTimer);
+      window.resizeDebounceTimer = setTimeout(() => {
+        handleResponsiveTitlePosition();
+        adjustDetailValueFontSizes();
+      }, 100);
+    }
+  });
+
+  resizeObserver.observe(propertyModal);
+
+  // Also observe the modal content for internal layout changes
+  const modalContent = document.querySelector('.property-modal-content');
+  if (modalContent) {
+    resizeObserver.observe(modalContent);
+  }
+
+  // Store the observer to clean up later if needed
+  if (!window.propertyModalObservers) {
+    window.propertyModalObservers = [];
+  }
+  window.propertyModalObservers.push(resizeObserver);
+}
+
+/**
+ * Cleans up ResizeObserver instances
+ */
+export function cleanupResizeObserver() {
+  if (window.propertyModalObservers) {
+    window.propertyModalObservers.forEach((observer) => {
+      observer.disconnect();
+    });
+    window.propertyModalObservers = [];
+  }
+
+  if (window.resizeDebounceTimer) {
+    clearTimeout(window.resizeDebounceTimer);
   }
 }
