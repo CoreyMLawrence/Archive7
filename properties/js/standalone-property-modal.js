@@ -240,32 +240,8 @@ function setupBrochureButton(property) {
       brochureBtn.classList.remove('disabled');
       brochureBtn.addEventListener('click', (e) => {
         e.preventDefault();
-
-        // Check if brochure file exists before trying to open
-        fetch(property.brochure, { method: 'HEAD' })
-          .then((response) => {
-            if (response.ok) {
-              // File exists, open in new tab
-              window.open(property.brochure, '_blank');
-            } else {
-              throw new Error('File not found');
-            }
-          })
-          .catch((error) => {
-            console.error('Brochure not available:', error);
-            alert(
-              'Brochure is not currently available. Please contact us for more information.'
-            );
-          });
-      });
-    } else {
-      // No brochure available
-      brochureBtn.classList.add('disabled');
-      brochureBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert(
-          'Brochure is not currently available. Please contact us for more information.'
-        );
+        // Direct download without checking if file exists
+        window.open(property.brochure, '_blank');
       });
     }
   }
