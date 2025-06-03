@@ -95,6 +95,7 @@ function createPropertyCard(property, index) {
     </div>
     <div class="property-card-content">
       <h3 class="property-card-title">${property.name}</h3>
+      <p class="property-card-address">${property.address}</p>
     </div>
     <button class="copy-link-btn" onclick="copyPropertyLink(event, '${property.id}')" aria-label="Copy link">
       <i class="fas fa-link"></i>
