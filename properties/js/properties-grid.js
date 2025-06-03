@@ -87,10 +87,6 @@ function createPropertyCard(property, index) {
     <button class="copy-link-btn" onclick="copyPropertyLink(event, '${property.id}')" aria-label="Copy link">
       <i class="fas fa-link"></i>
     </button>
-    <div class="copy-feedback" id="copy-feedback-${property.id}">
-      <i class="fas fa-check"></i>
-      <span>Link copied!</span>
-    </div>
   `;
 
   // Add click handler for navigation
@@ -169,22 +165,68 @@ async function copyPropertyLink(event, propertyId) {
   const button = event.currentTarget;
   const icon = button.querySelector('i');
   const propertyUrl = `${window.location.origin}${window.location.pathname}${propertyId}/`;
-  const feedback = document.getElementById(`copy-feedback-${propertyId}`);
+
+  // Subtle press feedback like iOS
+  gsap.to(button, {
+    scale: 0.92,
+    duration: 0.08,
+    ease: 'power2.out',
+    onComplete: () => {
+      gsap.to(button, {
+        scale: 1,
+        duration: 0.12,
+        ease: 'power2.out'
+      });
+    }
+  });
 
   try {
     await navigator.clipboard.writeText(propertyUrl);
 
-    // Visual feedback on button
-    icon.className = 'fas fa-check';
-    button.classList.add('copied');
-
-    // Show card-specific notification
-    showCopyFeedback(feedback);
+    // Clean iOS-style icon transition
+    gsap.to(icon, {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.15,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        icon.className = 'fas fa-check';
+        button.classList.add('copied');
+        
+        gsap.fromTo(icon, 
+          { scale: 1.2, opacity: 0 },
+          { 
+            scale: 1, 
+            opacity: 1,
+            duration: 0.2,
+            ease: 'power2.out'
+          }
+        );
+      }
+    });
 
     // Reset button after delay
     setTimeout(() => {
-      icon.className = 'fas fa-link';
-      button.classList.remove('copied');
+      gsap.to(icon, {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.15,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          icon.className = 'fas fa-link';
+          button.classList.remove('copied');
+          
+          gsap.fromTo(icon,
+            { scale: 1.2, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.2,
+              ease: 'power2.out'
+            }
+          );
+        }
+      });
     }, 2000);
   } catch (err) {
     console.error('Failed to copy link:', err);
@@ -197,37 +239,51 @@ async function copyPropertyLink(event, propertyId) {
     document.execCommand('copy');
     document.body.removeChild(textArea);
 
-    showCopyFeedback(feedback);
-  }
-}
-
-function showCopyFeedback(feedbackElement) {
-  // Show with GSAP animation
-  gsap.set(feedbackElement, {
-    scale: 0.8,
-    opacity: 0,
-    display: 'flex',
-  });
-
-  gsap.to(feedbackElement, {
-    scale: 1,
-    opacity: 1,
-    duration: 0.3,
-    ease: 'back.out(1.7)',
-  });
-
-  // Hide after delay
-  setTimeout(() => {
-    gsap.to(feedbackElement, {
+    // Same clean transition for fallback
+    gsap.to(icon, {
       scale: 0.8,
       opacity: 0,
-      duration: 0.2,
-      ease: 'power2.in',
+      duration: 0.15,
+      ease: 'power2.inOut',
       onComplete: () => {
-        feedbackElement.style.display = 'none';
-      },
+        icon.className = 'fas fa-check';
+        button.classList.add('copied');
+        
+        gsap.fromTo(icon, 
+          { scale: 1.2, opacity: 0 },
+          { 
+            scale: 1, 
+            opacity: 1,
+            duration: 0.2,
+            ease: 'power2.out'
+          }
+        );
+      }
     });
-  }, 2000);
+
+    setTimeout(() => {
+      gsap.to(icon, {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.15,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          icon.className = 'fas fa-link';
+          button.classList.remove('copied');
+          
+          gsap.fromTo(icon,
+            { scale: 1.2, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.2,
+              ease: 'power2.out'
+            }
+          );
+        }
+      });
+    }, 2000);
+  }
 }
 
 function showError(message) {
