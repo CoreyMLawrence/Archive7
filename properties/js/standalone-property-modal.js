@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.log('Using property:', property);
 
       // Update page title immediately with property name
-      document.title = `${property.name} - Ashton Gray Development`;
+      document.title = `${property.name} - Ashton Gray`;
       console.log('Updated page title to:', document.title);
 
       // Also update the meta description if possible
