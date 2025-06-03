@@ -139,12 +139,26 @@ export async function renderStandardProperty(property) {
 
   // 4. Setup download button with proper event handling
   if (downloadBtn) {
-    // Remove any existing event listeners to prevent duplicates
-    const newBtn = downloadBtn.cloneNode(true);
-    downloadBtn.parentNode.replaceChild(newBtn, downloadBtn);
+    // Remove any existing event listeners properly
+    const events = ['click', 'touchend', 'touchstart'];
+    events.forEach((event) => {
+      downloadBtn.removeEventListener(event, downloadBtn._propertyHandler);
+    });
 
-    newBtn.onclick = function (e) {
+    // Create new handler function
+    const downloadHandler = function (e) {
       e.preventDefault();
+      e.stopPropagation();
+
+      // Prevent double-clicks/taps
+      if (this.disabled) return;
+      this.disabled = true;
+
+      // Re-enable after 1 second
+      setTimeout(() => {
+        this.disabled = false;
+      }, 1000);
+
       // Use getPropertyBrochureUrl to get the correct brochure path
       const brochureUrl = getPropertyBrochureUrl(fixedProperty);
       if (brochureUrl) {
@@ -152,7 +166,27 @@ export async function renderStandardProperty(property) {
         fetch(brochureUrl, { method: 'HEAD' })
           .then((response) => {
             if (response.ok) {
-              window.open(brochureUrl, '_blank');
+              // Detect if mobile device
+              const isMobile =
+                /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+                  navigator.userAgent
+                ) || window.innerWidth < 768;
+
+              if (isMobile) {
+                // Mobile: Use download method
+                const link = document.createElement('a');
+                link.href = brochureUrl;
+                link.target = '_blank';
+                link.download = `${
+                  fixedProperty.name || 'property'
+                }-brochure.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              } else {
+                // Desktop: Open in new tab (original behavior)
+                window.open(brochureUrl, '_blank');
+              }
             } else {
               throw new Error('File not found');
             }
@@ -170,6 +204,17 @@ export async function renderStandardProperty(property) {
         );
       }
     };
+
+    // Store handler reference for cleanup
+    downloadBtn._propertyHandler = downloadHandler;
+
+    // Add event listeners for both desktop and mobile
+    downloadBtn.addEventListener('click', downloadHandler);
+    downloadBtn.addEventListener('touchend', downloadHandler);
+
+    // Ensure button is focusable and has proper touch handling
+    downloadBtn.style.touchAction = 'manipulation';
+    downloadBtn.style.cursor = 'pointer';
   }
 
   // 5. First show loading spinner while we check for images

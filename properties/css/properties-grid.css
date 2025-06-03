@@ -31,7 +31,7 @@
 .property-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 2rem;
+  border-radius: 1.25rem;
   overflow: hidden;
   cursor: pointer;
   position: relative;
@@ -417,11 +417,11 @@
   }
 
   .property-card-title {
-    font-size: 1rem;
+    font-size: 1.8rem;
   }
 
   .property-card-address {
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
 
   .copy-link-btn {

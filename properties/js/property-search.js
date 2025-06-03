@@ -39,6 +39,60 @@ class PropertySearch {  constructor() {
       'denver': ['denver', 'mile high city']
     };
     
+    // Complete mapping of states to their abbreviations
+    this.stateMap = {
+      'alabama': 'AL',
+      'alaska': 'AK',
+      'arizona': 'AZ',
+      'arkansas': 'AR',
+      'california': 'CA',
+      'colorado': 'CO',
+      'connecticut': 'CT',
+      'delaware': 'DE',
+      'florida': 'FL',
+      'georgia': 'GA',
+      'hawaii': 'HI',
+      'idaho': 'ID',
+      'illinois': 'IL',
+      'indiana': 'IN',
+      'iowa': 'IA',
+      'kansas': 'KS',
+      'kentucky': 'KY',
+      'louisiana': 'LA',
+      'maine': 'ME',
+      'maryland': 'MD',
+      'massachusetts': 'MA',
+      'michigan': 'MI',
+      'minnesota': 'MN',
+      'mississippi': 'MS',
+      'missouri': 'MO',
+      'montana': 'MT',
+      'nebraska': 'NE',
+      'nevada': 'NV',
+      'new hampshire': 'NH',
+      'new jersey': 'NJ',
+      'new mexico': 'NM',
+      'new york': 'NY',
+      'north carolina': 'NC',
+      'north dakota': 'ND',
+      'ohio': 'OH',
+      'oklahoma': 'OK',
+      'oregon': 'OR',
+      'pennsylvania': 'PA',
+      'rhode island': 'RI',
+      'south carolina': 'SC',
+      'south dakota': 'SD',
+      'tennessee': 'TN',
+      'texas': 'TX',
+      'utah': 'UT',
+      'vermont': 'VT',
+      'virginia': 'VA',
+      'washington': 'WA',
+      'west virginia': 'WV',
+      'wisconsin': 'WI',
+      'wyoming': 'WY'
+    };
+    
     this.init();
   }
   
@@ -137,12 +191,12 @@ class PropertySearch {  constructor() {
       this.matchesProperty(property, trimmedQuery)
     );
       // Only update UI if this search is still current
-    if (token === this.searchToken) {
-      this.updateResults();
-      this.showResultsCount(this.filteredProperties.length, trimmedQuery);
-      // Only show "no results" if this search is current
-      this.toggleNoResults(this.filteredProperties.length === 0 && trimmedQuery.length > 0);
-    }
+      if (token === this.searchToken) {
+        this.updateResults();
+        this.showResultsCount(this.filteredProperties.length, trimmedQuery);
+        // Only show "no results" if this search is current
+        this.toggleNoResults(this.filteredProperties.length === 0 && trimmedQuery.length > 0);
+      }
   }
   
   matchesProperty(property, query) {
@@ -195,7 +249,16 @@ class PropertySearch {  constructor() {
       return true;
     }
     
-    // State abbreviation matching
+    // Smart state matching - check if term could be a state abbreviation or partial name
+    const stateMatch = this.isStateMatch(term);
+    if (stateMatch) {
+      // Check if the searchable text contains either the state name or abbreviation
+      if (searchableText.includes(stateMatch.name) || searchableText.includes(stateMatch.abbr.toLowerCase())) {
+        return true;
+      }
+    }
+    
+    // State alias matching (for nicknames like "Lone Star State")
     for (const [stateName, aliases] of Object.entries(this.stateAliases)) {
       if (aliases.includes(term) && aliases.some(alias => searchableText.includes(alias))) {
         return true;
@@ -209,23 +272,56 @@ class PropertySearch {  constructor() {
       }
     }
     
-    // Fuzzy matching for typos (Levenshtein distance)
     const words = searchableText.split(/\s+/);
+    
+    // Word boundary matching - prioritize matches at word beginnings
+    for (const word of words) {
+      if (word.startsWith(term)) {
+        return true;
+      }
+    }
+    
+    // Fuzzy matching with dynamic threshold based on word length
     for (const word of words) {
       if (word.length >= 3 && term.length >= 3) {
         const distance = this.levenshteinDistance(word, term);
-        const threshold = Math.floor(Math.max(word.length, term.length) * 0.25);
+        // More strict threshold for longer words
+        const maxLength = Math.max(word.length, term.length);
+        const thresholdPercentage = maxLength <= 4 ? 0.25 : 
+                                    maxLength <= 6 ? 0.2 : 
+                                    maxLength <= 8 ? 0.15 : 0.1;
+        const threshold = Math.floor(maxLength * thresholdPercentage);
+        
         if (distance <= threshold) {
           return true;
         }
       }
     }
     
-    // Partial matching for longer terms
-    if (term.length >= 4) {
+    // Smart partial matching based on term length
+    if (term.length < 4) {
+      // For short search terms, be more lenient to show more results
       for (const word of words) {
-        if (word.includes(term) || term.includes(word)) {
+        if (word.startsWith(term)) {
           return true;
+        }
+      }
+    } else {
+      // For longer terms, require more precise matches
+      // Only match words that contain the term as a substantial part
+      for (const word of words) {
+        // Only match if the word contains the term, not if term contains the word
+        if (word.includes(term)) {
+          return true;
+        }
+        
+        // For longer words, allow partial match if term is mostly contained at beginning
+        if (word.length >= 5 && term.length >= 5) {
+          // Match first 70% of the search term against word beginnings
+          const termPrefix = term.substring(0, Math.ceil(term.length * 0.7));
+          if (word.startsWith(termPrefix)) {
+            return true;
+          }
         }
       }
     }
@@ -543,6 +639,53 @@ class PropertySearch {  constructor() {
       detail: searchData
     });
     document.dispatchEvent(event);
+  }
+  
+  // New method to check if a term matches a state name or abbreviation
+  isStateMatch(term) {
+    term = term.toLowerCase();
+    
+    // Check for exact state name or abbreviation match
+    for (const [stateName, stateAbbr] of Object.entries(this.stateMap)) {
+      // Exact match with state name or abbreviation
+      if (stateName === term || stateAbbr.toLowerCase() === term) {
+        return { name: stateName, abbr: stateAbbr };
+      }
+      
+      // Check if term is a sequential substring of state name (like "flor" in "florida")
+      if (this.isSequentialSubstring(stateName, term)) {
+        return { name: stateName, abbr: stateAbbr };
+      }
+    }
+    
+    return null;
+  }
+  
+  // Helper method to check if a string contains a sequence of characters in order
+  isSequentialSubstring(source, query) {
+    if (query.length === 0) return false;
+    if (query.length > source.length) return false;
+    
+    // Special case: if term is just 1-2 characters, it must be the beginning of the state name
+    // or match the state abbreviation to avoid too many false positives
+    if (query.length <= 2) {
+      return source.startsWith(query) || 
+             this.stateMap[source]?.toLowerCase().startsWith(query);
+    }
+    
+    let sourceIndex = 0;
+    let queryIndex = 0;
+    
+    // Check if query characters appear in sequence in source
+    while (sourceIndex < source.length && queryIndex < query.length) {
+      if (source[sourceIndex] === query[queryIndex]) {
+        queryIndex++;
+      }
+      sourceIndex++;
+    }
+    
+    // If we matched all characters in the query, it's a match
+    return queryIndex === query.length;
   }
 }
 
