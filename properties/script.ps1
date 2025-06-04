@@ -6,11 +6,6 @@ $subDirs = Get-ChildItem -Directory
 
 foreach ($dir in $subDirs) {
     $targetFile = Join-Path $dir.FullName "index.html"
-    
-    if (-Not (Test-Path $targetFile)) {
-        Copy-Item -Path $sourceFile -Destination $targetFile
-        Write-Host "Copied to $targetFile"
-    } else {
-        Write-Host "Skipped $targetFile (already exists)"
-    }
+    Copy-Item -Path $sourceFile -Destination $targetFile -Force
+    Write-Host "Copied to $targetFile"
 }
