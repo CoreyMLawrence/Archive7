@@ -272,36 +272,23 @@
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  /* Keep only the border and box-shadow transitions - remove transform transitions */
   transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
 }
 
+/* Updated styles for actual images instead of icons */
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Remove the icon styles since we're using images */
 .member-photo i {
-  font-size: 36px;
-  background: linear-gradient(
-    135deg,
-    var(--gradient-blue),
-    rgba(161, 66, 244, 0.8)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0.85;
-}
-
-/* Remove member-info, member-name, and member-title styles */
-
-.team-member.active .member-photo {
-  border-color: rgba(66, 133, 244, 0.5);
-  box-shadow: 0 15px 40px rgba(66, 133, 244, 0.25);
-  transform: scale(1.1);
-}
-
-.team-member.active .member-photo i {
-  opacity: 1;
-  transform: scale(1.1);
+  display: none;
 }
 
 /* Navigation buttons container and improved positioning */
@@ -337,12 +324,12 @@
 
 .nav-button.prev {
   /* Positioned at the left edge of the active image */
-  left: calc(50% - (var(--member-size, 120px) / 2) - 5px);
+  left: 37% !important;
 }
 
 .nav-button.next {
   /* Positioned at the right edge of the active image */
-  right: calc(50% - (var(--member-size, 120px) / 2) - 5px);
+  right: 37% !important;
 }
 
 .nav-button i {
@@ -391,42 +378,42 @@
   }
 }
 
-/* Responsive Sizes */
+/* Responsive Sizes - Increased for larger team member images */
 :root {
-  --member-size: 90px;
-  --arc-height: 80px;
+  --member-size: 110px; /* Increased from 90px */
+  --arc-height: 90px; /* Adjusted proportionally */
 }
 
 @media (min-width: 768px) {
   :root {
-    --member-size: 110px;
-    --arc-height: 100px;
+    --member-size: 130px; /* Increased from 110px */
+    --arc-height: 115px; /* Adjusted proportionally */
   }
 
   .team-arc {
-    height: 450px;
+    height: 480px; /* Increased from 450px to accommodate larger images */
   }
 }
 
 @media (min-width: 992px) {
   :root {
-    --member-size: 130px;
-    --arc-height: 120px;
+    --member-size: 160px; /* Increased from 130px */
+    --arc-height: 140px; /* Adjusted proportionally */
   }
 
   .team-arc {
-    height: 500px;
+    height: 550px; /* Increased from 500px */
   }
 }
 
 @media (min-width: 1200px) {
   :root {
-    --member-size: 150px;
-    --arc-height: 130px;
+    --member-size: 180px; /* Increased from 150px */
+    --arc-height: 155px; /* Adjusted proportionally */
   }
 
   .team-arc {
-    height: 550px;
+    height: 600px; /* Increased from 550px */
   }
 }
 

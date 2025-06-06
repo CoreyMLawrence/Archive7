@@ -8,37 +8,41 @@ document.addEventListener('DOMContentLoaded', function () {
   gsap.registerPlugin(ScrollTrigger);
 
   // Set initial states immediately to prevent FOUC
-  gsap.set([
-    '.team-hero .section-title', 
-    '.team-subtitle', 
-    '.hero-glow',
-    '.team-detail-container',
-    '.team-detail-container .member-position',
-    '.team-detail-container .member-name',
-    '.team-detail-container .member-bio',
-    '.core-values-section .section-title',
-    '.value-card',
-    '.team-cta-section .cta-title',
-    '.team-cta-section .cta-subtitle',
-    '.team-cta-section .cta-button'
-  ], {
-    opacity: 0,
-    visibility: 'hidden'
-  });
+  gsap.set(
+    [
+      '.team-hero .section-title',
+      '.team-subtitle',
+      '.hero-glow',
+      '.team-detail-container',
+      '.team-detail-container .member-position',
+      '.team-detail-container .member-name',
+      '.team-detail-container .member-bio',
+      '.core-values-section .section-title',
+      '.value-card',
+      '.team-cta-section .cta-title',
+      '.team-cta-section .cta-subtitle',
+      '.team-cta-section .cta-button',
+    ],
+    {
+      opacity: 0,
+      visibility: 'hidden',
+    }
+  );
 
-  // Team member data - Would typically come from a CMS or API
+  // Team members data with proper image paths
   const teamMembers = [
     {
       id: 1,
       name: 'Denver Green',
       position: 'CEO',
+      image: './images/denver-green.webp',
       bio: 'With 20+ years in real estate and construction, Denver co-founded Ashton Gray in 2018, building a $210M+ medical portfolio. A Harvard Business School executive MBA student and YPO member, he leads with vision and serves on Family I.D. board while heading legacy initiatives at Life Church OKC.',
       photo: '<i class="fa-solid fa-user-tie"></i>', // Placeholder - replace with img tag for real photos
     },
     {
-      id: 2,
       name: 'Jason Nowell',
       position: 'President',
+      image: './images/jason-nowell.webp',
       bio: 'A serial entrepreneur with 25+ years in construction and energy, Jason built Ashton Gray from the ground up, establishing a $210M+ real estate portfolio. Licensed as a general contractor in 17 states, he chairs Family I.D. board and brings operational excellence to every venture.',
       photo: '<i class="fa-solid fa-user-gear"></i>',
     },
@@ -46,13 +50,14 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 3,
       name: 'John Kilgallon',
       position: 'Chief Financial Officer',
+      image: './images/john-kilgallon.webp',
       bio: 'John brings 25+ years of corporate finance expertise across diverse industries and investment structures. With deep experience in capital financing, restructuring, and financial reporting, he holds an MBA from OCU and BS from OSU, serving on the OSU-OKC President Council.',
       photo: '<i class="fa-solid fa-user-graduate"></i>',
     },
     {
-      id: 4,
       name: 'Brandon Cheney',
       position: 'Vice President of Construction',
+      image: './images/brandon-cheney.webp',
       bio: 'A third-generation construction professional with 25+ years of experience, Brandon started as a laborer in 1997 and earned his OSU Construction Management degree. Certified in healthcare engineering, he balances industry leadership with family time, enjoying outdoor adventures with his three daughters.',
       photo: '<i class="fa-solid fa-user-pen"></i>',
     },
@@ -60,13 +65,14 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 5,
       name: 'Ben Davis',
       position: 'Executive Vice President, Real Estate Development',
+      image: './images/ben-davis.webp',
       bio: 'Former attorney and partner at top law firms, Ben is licensed in Oklahoma and Texas with extensive experience in commercial real estate transactions. He has guided deals from single-tenant projects to $500M+ multistate portfolios, specializing in private equity and institutional lending.',
       photo: '<i class="fa-solid fa-user-group"></i>',
     },
     {
-      id: 6,
       name: 'Jenna Adkins',
       position: 'Vice President, Real Estate Operations',
+      image: './images/jenna-adkins.webp',
       bio: 'With 10+ years in land brokerage and development, Jenna brings West Coast expertise to Ashton Gray. Her experience with top Las Vegas and Southern California brokerages includes securing prime land for major home builders, private investors, and family offices nationwide.',
       photo: '<i class="fa-solid fa-user-plus"></i>',
     },
@@ -74,6 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 7,
       name: 'Cassidy Hedrick, CPA',
       position: 'Director of Real Estate Accounting and Operations',
+      image: './images/cassidy-hedrick.webp',
       bio: 'A dedicated CPA since 2016, Cassidy specializes in healthcare assurance services with experience across for-profit and governmental facilities nationwide. Active in OSCPA, AICPA, and CFMA, she stays at the forefront of industry changes while ensuring operational excellence.',
       photo: '<i class="fa-solid fa-user-shield"></i>',
     },
@@ -118,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="member-photo-container">
             <div class="member-photo-glow"></div>
             <div class="member-photo">
-              ${member.photo}
+              <img src="${member.image}" alt="${member.name}">
             </div>
           </div>
         `;
@@ -156,10 +163,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (isVisible) {
           member.classList.add('visible');
-          
+
           // Explicitly set visibility to visible
           gsap.set(member, { visibility: 'visible' });
-          
+
           // Calculate horizontal position with wider spacing
           // Outer positions (-2, 2) at 42% from center, middle positions (-1, 1) at 22% from center
           let xPercent;
@@ -212,9 +219,9 @@ document.addEventListener('DOMContentLoaded', function () {
           // Hide members that are out of view
           member.classList.remove('visible', 'active');
           // Set opacity to 0 but keep visibility for GSAP
-          gsap.set(member, { 
+          gsap.set(member, {
             opacity: 0,
-            visibility: 'visible' // Keep visible for animation purposes
+            visibility: 'visible', // Keep visible for animation purposes
           });
         }
       });
@@ -222,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // Make detail container visible first
       gsap.set(detailContainer, { visibility: 'visible' });
       gsap.to(detailContainer, { opacity: 1, duration: 0.5 });
-      
+
       // Update member details
       updateMemberDetails(teamMembers[activeIndex]);
     }
@@ -368,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           // Ensure visibility is maintained
           gsap.set(member, { visibility: 'visible' });
-          
+
           // Add to animations array
           allAnimations.push(
             gsap.to(member, {
@@ -388,13 +395,14 @@ document.addEventListener('DOMContentLoaded', function () {
         else if (wasVisible && !willBeVisible) {
           // Remove classes immediately to prevent visual issues
           member.classList.remove('visible', 'active');
-          
+
           // Immediately position element on the opposite side for next entry while animating out
           const nextEntryOffsetX = direction > 0 ? -65 : 65; // Opposite side based on navigation direction
           const nextOffsetX = (containerWidth * nextEntryOffsetX) / 100;
           const nextOffsetNormalized = direction > 0 ? -1.5 : 1.5;
-          const nextOffsetY = -arcHeight * (1 - Math.pow(nextOffsetNormalized, 2));
-          
+          const nextOffsetY =
+            -arcHeight * (1 - Math.pow(nextOffsetNormalized, 2));
+
           // Determine current exit side for animation
           const exitOffsetX = oldRelativePos < 0 ? -65 : 65;
           const offsetX = (containerWidth * exitOffsetX) / 100;
@@ -403,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           // Keep element visible during exit animation
           gsap.set(member, { visibility: 'visible' });
-          
+
           // Add to animations array - animate to exit position
           allAnimations.push(
             gsap.to(member, {
@@ -420,9 +428,9 @@ document.addEventListener('DOMContentLoaded', function () {
                   y: nextOffsetY,
                   scale: 0.7,
                   opacity: 0,
-                  visibility: 'visible' // Keep visible but opacity 0
+                  visibility: 'visible', // Keep visible but opacity 0
                 });
-              }
+              },
             })
           );
         }
@@ -611,11 +619,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const heroTl = gsap.timeline({
       delay: 0.2, // Reduced delay for faster load
     });
-    
+
     // First set visibility, then animate opacity and position
     heroTl
       .set(['.team-hero .section-title', '.team-subtitle', '.hero-glow'], {
-        visibility: 'visible'
+        visibility: 'visible',
       })
       .fromTo(
         '.team-hero .section-title',
@@ -666,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function () {
           duration: 0.6,
           stagger: 0.15,
           ease: 'back.out(1.2)',
-          delay: 0.4
+          delay: 0.4,
         }
       );
 
@@ -683,7 +691,12 @@ document.addEventListener('DOMContentLoaded', function () {
             });
           });
           card.addEventListener('mouseleave', () => {
-            gsap.to(icon, { y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
+            gsap.to(icon, {
+              y: 0,
+              scale: 1,
+              duration: 0.3,
+              ease: 'power2.out',
+            });
           });
         }
       });
@@ -701,8 +714,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (ctaSection && ctaTitle && ctaSubtitle && ctaButton) {
       // First set visibility to visible before animating
-      gsap.set([ctaTitle, ctaSubtitle, ctaButton], { 
-        visibility: 'visible' 
+      gsap.set([ctaTitle, ctaSubtitle, ctaButton], {
+        visibility: 'visible',
       });
 
       // Create a timeline for staggered animation
@@ -710,9 +723,9 @@ document.addEventListener('DOMContentLoaded', function () {
         delay: 0.2,
         scrollTrigger: {
           trigger: ctaSection,
-          start: "top 80%", // Starts animation when top of section is 80% from top of viewport
-          once: true // Only trigger once
-        }
+          start: 'top 80%', // Starts animation when top of section is 80% from top of viewport
+          once: true, // Only trigger once
+        },
       });
 
       // Staggered animations for CTA section
@@ -731,12 +744,12 @@ document.addEventListener('DOMContentLoaded', function () {
         .fromTo(
           ctaButton,
           { opacity: 0, y: 20, scale: 0.95 },
-          { 
-            opacity: 1, 
-            y: 0, 
+          {
+            opacity: 1,
+            y: 0,
             scale: 1,
-            duration: 0.6, 
-            ease: 'back.out(1.2)'
+            duration: 0.6,
+            ease: 'back.out(1.2)',
           },
           '-=0.4'
         );
