@@ -1016,6 +1016,31 @@ class PropertySearch {
     this.clearAllHighlighting();
     this.toggleClearButton(false);
   }
+
+  // GSAP animation for focus/blur effects
+  animateFocus(element, isFocusing, isFilter = false) {
+    if (!element || !window.gsap) return;
+
+    if (isFocusing) {
+      // Focus animation: slight scale and lift
+      gsap.to(element, {
+        scale: 1.02,
+        y: -2,
+        duration: 0.3,
+        ease: 'power2.out',
+        overwrite: true
+      });
+    } else {
+      // Blur animation: return to normal
+      gsap.to(element, {
+        scale: 1,
+        y: 0,
+        duration: 0.25,
+        ease: 'power2.out',
+        overwrite: true
+      });
+    }
+  }
 }
 
 // Initialize search when script loads
