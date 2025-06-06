@@ -85,6 +85,33 @@
   overflow: visible;
 }
 
+/* Add stationary glow behind the center position */
+.team-carousel-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle at center,
+    rgba(66, 133, 244, 0.15) 0%,
+    rgba(161, 66, 244, 0.1) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(40px);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  transition: opacity 0.6s ease;
+}
+
+.team-carousel-section.active-glow::before {
+  opacity: 1;
+}
+
 .team-arc {
   position: relative;
   height: 400px;
@@ -232,28 +259,20 @@
 }
 
 .member-photo-glow {
-  position: absolute;
-  top: -15px;
-  left: -15px;
-  right: -15px;
-  bottom: -15px;
-  background: radial-gradient(
-    circle at center,
-    rgba(66, 133, 244, 0.7) 0%,
-    rgba(161, 66, 244, 0.4) 40%,
-    rgba(0, 0, 0, 0) 70%
-  );
-  filter: blur(12px);
-  opacity: 0;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1;
-  transform: scale(0.9);
-  pointer-events: none;
+  display: none;
 }
 
 .team-member.active .member-photo-glow {
-  opacity: 1;
-  transform: scale(1);
+  display: none;
+}
+
+/* Remove additional glow layers */
+.member-photo-container::before {
+  display: none;
+}
+
+.team-member.active .member-photo-container::before {
+  display: none;
 }
 
 .member-photo {
@@ -275,6 +294,12 @@
   transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
+}
+
+.team-member.active .member-photo {
+  border-color: rgba(66, 133, 244, 0.7);
+  box-shadow: 0 20px 50px rgba(66, 133, 244, 0.2);
+  transform: scale(1.1);
 }
 
 /* Updated styles for actual images instead of icons */
@@ -697,13 +722,24 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* DO NOT set visibility: hidden here - let GSAP control it */
+  transition: none; /* Let GSAP handle all transitions */
 }
 
-.team-member.visible {
-  opacity: 1;
-  pointer-events: auto;
-  /* Visibility controlled by GSAP */
+/* Distance-based opacity classes for JavaScript to apply */
+.team-member.distance-0 {
+  /* Active/center position - full opacity handled by GSAP */
+}
+
+.team-member.distance-1 {
+  /* One position away - 70% opacity handled by GSAP */
+}
+
+.team-member.distance-2 {
+  /* Two positions away - 40% opacity handled by GSAP */
+}
+
+.team-member.distance-3 {
+  /* Three positions away - 15% opacity handled by GSAP */
 }
 
 /* CTA Section between team and core values - ensure proper animation */
