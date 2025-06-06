@@ -158,7 +158,15 @@ class PropertySearch {
           true,
           true
         );
-        if (arrow) arrow.classList.add('rotated');
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 180,
+            scale: 1.18,
+            boxShadow: '0 2px 8px rgba(74,144,226,0.10)',
+            duration: 0.44,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
       });
       this.stateFilter.addEventListener('blur', () => {
         this.animateFocus(
@@ -166,7 +174,26 @@ class PropertySearch {
           false,
           true
         );
-        if (arrow) arrow.classList.remove('rotated');
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 0,
+            scale: 1,
+            boxShadow: '0 0px 0px rgba(0,0,0,0)',
+            duration: 0.38,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
+      });
+      this.stateFilter.addEventListener('change', () => {
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 0,
+            scale: 1,
+            boxShadow: '0 0px 0px rgba(0,0,0,0)',
+            duration: 0.38,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
       });
     }
 
@@ -182,7 +209,15 @@ class PropertySearch {
           true,
           true
         );
-        if (arrow) arrow.classList.add('rotated');
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 180,
+            scale: 1.18,
+            boxShadow: '0 2px 8px rgba(74,144,226,0.10)',
+            duration: 0.44,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
       });
       this.statusFilter.addEventListener('blur', () => {
         this.animateFocus(
@@ -190,7 +225,26 @@ class PropertySearch {
           false,
           true
         );
-        if (arrow) arrow.classList.remove('rotated');
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 0,
+            scale: 1,
+            boxShadow: '0 0px 0px rgba(0,0,0,0)',
+            duration: 0.38,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
+      });
+      this.statusFilter.addEventListener('change', () => {
+        if (arrow && window.gsap) {
+          gsap.to(arrow, {
+            rotate: 0,
+            scale: 1,
+            boxShadow: '0 0px 0px rgba(0,0,0,0)',
+            duration: 0.38,
+            ease: 'cubic-bezier(0.55,0.15,0.35,1)',
+          });
+        }
       });
     } // Listen for properties loaded event
     document.addEventListener('propertiesLoaded', (e) => {
@@ -1028,7 +1082,7 @@ class PropertySearch {
         y: -2,
         duration: 0.3,
         ease: 'power2.out',
-        overwrite: true
+        overwrite: true,
       });
     } else {
       // Blur animation: return to normal
@@ -1037,7 +1091,7 @@ class PropertySearch {
         y: 0,
         duration: 0.25,
         ease: 'power2.out',
-        overwrite: true
+        overwrite: true,
       });
     }
   }

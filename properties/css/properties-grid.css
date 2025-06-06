@@ -280,7 +280,7 @@
   /* iOS dark mode active: subtle blue background, no border, soft shadow */
   background: rgba(74, 144, 226, 0.08); /* lighter translucent blue */
   border: none;
-  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.10), 0 2px 6px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 .search-box.restored {
@@ -468,7 +468,7 @@
   background: rgba(74, 144, 226, 0.08); /* lighter translucent blue */
   border: none;
   outline: none;
-  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.10), 0 2px 6px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 .filter-select option {
@@ -485,7 +485,7 @@
   color: rgba(255, 255, 255, 0.6);
   font-size: 0.75rem; /* Smaller arrow */
   pointer-events: none;
-  transition: color 0.25s ease-out, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transform */
+  transition: color 0.25s ease-out; /* Smoother transform */
 }
 
 .filter-dropdown:focus-within .filter-arrow, /* Color change on focus of parent */
@@ -668,14 +668,14 @@
 .search-box.active {
   background: rgba(74, 144, 226, 0.12); /* translucent blue */
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.10), 0 2px 6px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 .filter-dropdown.active .filter-select {
   background: rgba(74, 144, 226, 0.12); /* translucent blue - same as search */
   border: none;
   outline: none;
-  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.10), 0 2px 6px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 /* Improve arrow visibility when filter is active */
@@ -729,31 +729,30 @@ select:focus {
   border: 1.5px solid rgba(255, 255, 255, 0.18); /* subtle white border */
   border-radius: 20rem !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s,
+    transform 0.25s;
 }
 
 /* --- FOCUS STATE (selected, focus-within) --- */
 .search-box:focus-within,
 .filter-dropdown:focus-within .filter-select {
-  border: 1.5px solid rgba(255,255,255,0.22); /* slightly brighter border on focus */
+  border: 1.5px solid rgba(255, 255, 255, 0.22); /* slightly brighter border on focus */
   outline: none;
-  background: rgba(74, 144, 226, 0.20);
-  box-shadow:
-    0 0 0 4px rgba(74, 144, 226, 0.18), /* blue glow */
-    0 6px 18px rgba(0, 0, 0, 0.3);
+  background: rgba(74, 144, 226, 0.2);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.18),
+    /* blue glow */ 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 /* --- ACTIVE/FILLED STATE (has value, .active) --- */
 .search-box.active,
 .filter-dropdown.active .filter-select {
   background: rgba(74, 144, 226, 0.12);
-  border: 1.5px solid rgba(255,255,255,0.18); /* keep white border */
+  border: 1.5px solid rgba(255, 255, 255, 0.18); /* keep white border */
   outline: none;
   /* iOS-like blue glow for contrast, always present when filled */
-  box-shadow:
-    0 0 0 4px rgba(74, 144, 226, 0.18), /* blue glow */
-    0 2px 8px rgba(74, 144, 226, 0.10),
-    0 2px 6px rgba(0,0,0,0.18);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.18),
+    /* blue glow */ 0 2px 8px rgba(74, 144, 226, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
 /* --- Remove outlines everywhere for consistency --- */
