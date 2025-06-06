@@ -626,3 +626,30 @@
     right: 8px;
   }
 }
+
+/* Clearing animation for filters and search */
+.filter-dropdown.clearing {
+  animation: clearingPulse 0.3s ease-out;
+}
+
+.search-box.clearing {
+  animation: clearingPulse 0.3s ease-out;
+}
+
+@keyframes clearingPulse {
+  0% { transform: scale(1); }
+  50% { 
+    transform: scale(1.02);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  }
+  100% { transform: scale(1); }
+}
+
+/* Enhanced visual states for mutually exclusive behavior */
+.filter-dropdown.active {
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+}
+
+.search-box.active {
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+}

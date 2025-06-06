@@ -160,6 +160,11 @@ class PropertySearch {  constructor() {
     // Track if search is becoming active or inactive
     this.isSearchActive = query.trim().length > 0;
     
+    // If search is becoming active, clear filters
+    if (this.isSearchActive && this.hasActiveFilters()) {
+      this.clearFiltersOnly();
+    }
+    
     // Bump token for this keystroke to prevent stale searches
     const currentToken = ++this.searchToken;
     
@@ -584,28 +589,14 @@ class PropertySearch {  constructor() {
       parent.removeChild(highlight);
     });
   }  clearSearch() {
-    if (!this.searchInput) return;
-    
-    // Cancel any pending debounced search immediately
-    if (this.debounceTimeout) {
-      clearTimeout(this.debounceTimeout);
-    }
-    
-    // Mark search as inactive
-    this.isSearchActive = false;
-    
-    // Clear the input
-    this.searchInput.value = '';
-    
-    // Clear all highlighting
-    this.clearAllHighlighting();
-    this.toggleClearButton(false);
+    // This method now only clears search, preserving filters
+    this.clearSearchOnly();
     
     // Apply filters without search to show filtered results
     this.applyAllFilters();
     
     // Focus the input
-    this.searchInput.focus();
+    if (this.searchInput) this.searchInput.focus();
     
     // Notify cache system
     this.notifyFilterStateChange();
@@ -685,6 +676,12 @@ class PropertySearch {  constructor() {
   // Filter handling methods
   handleFilter(filterType, value) {
     this.activeFilters[filterType] = value;
+    
+    // If a filter is becoming active, clear search
+    if (value && this.isSearchActive) {
+      this.clearSearchOnly();
+    }
+    
     this.notifyFilterStateChange();
     this.applyAllFilters();
   }
@@ -693,20 +690,20 @@ class PropertySearch {  constructor() {
     // Start with all properties
     let filtered = [...this.properties];
     
-    // Apply state filter
-    if (this.activeFilters.state) {
-      filtered = filtered.filter(property => this.matchesState(property, this.activeFilters.state));
-    }
-    
-    // Apply status filter
-    if (this.activeFilters.status) {
-      filtered = filtered.filter(property => this.matchesStatus(property, this.activeFilters.status));
-    }
-    
-    // Apply search filter if search is active
+    // Apply search OR filters (mutually exclusive)
     const searchQuery = this.searchInput?.value?.trim() || '';
-    if (searchQuery.length > 0) {
+    if (searchQuery.length > 0 && this.isSearchActive) {
+      // Search is active - apply only search filter
       filtered = filtered.filter(property => this.matchesProperty(property, searchQuery));
+    } else if (this.hasActiveFilters()) {
+      // Filters are active - apply only filter criteria
+      if (this.activeFilters.state) {
+        filtered = filtered.filter(property => this.matchesState(property, this.activeFilters.state));
+      }
+      
+      if (this.activeFilters.status) {
+        filtered = filtered.filter(property => this.matchesStatus(property, this.activeFilters.status));
+      }
     }
     
     this.filteredProperties = filtered;
@@ -780,21 +777,38 @@ class PropertySearch {  constructor() {
   
   getActiveFilterSummary() {
     const filters = [];
-    if (this.activeFilters.state) filters.push(`State: ${this.activeFilters.state}`);
-    if (this.activeFilters.status) filters.push(`Status: ${this.activeFilters.status}`);
-    if (this.searchInput?.value?.trim()) filters.push(`Search: ${this.searchInput.value.trim()}`);
+    
+    // Since search and filters are mutually exclusive, only show the active one
+    if (this.isSearchActive && this.searchInput?.value?.trim()) {
+      filters.push(`Search: ${this.searchInput.value.trim()}`);
+    } else if (this.hasActiveFilters()) {
+      if (this.activeFilters.state) filters.push(`State: ${this.activeFilters.state}`);
+      if (this.activeFilters.status) filters.push(`Status: ${this.activeFilters.status}`);
+    }
+    
     return filters.join(', ');
   }
   
   clearFilters() {
-    this.activeFilters.state = '';
-    this.activeFilters.status = '';
-    
-    if (this.stateFilter) this.stateFilter.value = '';
-    if (this.statusFilter) this.statusFilter.value = '';
+    // This method now only clears filters, preserving search
+    this.clearFiltersOnly();
     
     this.notifyFilterStateChange();
     this.applyAllFilters();
+  }
+  
+  clearAll() {
+    // Clear both search and filters completely
+    this.clearSearchOnly();
+    this.clearFiltersOnly();
+    
+    this.applyAllFilters();
+    
+    // Focus the input
+    if (this.searchInput) this.searchInput.focus();
+    
+    // Notify cache system
+    this.notifyFilterStateChange();
   }
   
   notifyFilterStateChange() {
@@ -808,6 +822,59 @@ class PropertySearch {  constructor() {
     if (window.pageCache) {
       window.pageCache.saveSearch(filterState);
     }
+  }
+  
+  clearFiltersOnly() {
+    // Clear filters without affecting search
+    this.activeFilters.state = '';
+    this.activeFilters.status = '';
+    
+    if (this.stateFilter) {
+      this.stateFilter.value = '';
+      // Add visual feedback
+      const stateDropdown = this.stateFilter.closest('.filter-dropdown');
+      if (stateDropdown) {
+        stateDropdown.classList.add('clearing');
+        setTimeout(() => stateDropdown.classList.remove('clearing'), 300);
+      }
+    }
+    
+    if (this.statusFilter) {
+      this.statusFilter.value = '';
+      // Add visual feedback
+      const statusDropdown = this.statusFilter.closest('.filter-dropdown');
+      if (statusDropdown) {
+        statusDropdown.classList.add('clearing');
+        setTimeout(() => statusDropdown.classList.remove('clearing'), 300);
+      }
+    }
+  }
+  
+  clearSearchOnly() {
+    // Clear search without affecting filters
+    if (!this.searchInput) return;
+    
+    // Cancel any pending debounced search immediately
+    if (this.debounceTimeout) {
+      clearTimeout(this.debounceTimeout);
+    }
+    
+    // Mark search as inactive
+    this.isSearchActive = false;
+    
+    // Clear the input
+    this.searchInput.value = '';
+    
+    // Add visual feedback
+    const searchBox = this.searchInput.closest('.search-box');
+    if (searchBox) {
+      searchBox.classList.add('clearing');
+      setTimeout(() => searchBox.classList.remove('clearing'), 300);
+    }
+    
+    // Clear all highlighting
+    this.clearAllHighlighting();
+    this.toggleClearButton(false);
   }
 }
 
