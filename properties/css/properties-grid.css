@@ -792,3 +792,28 @@ search-box.active,
 .filter-dropdown.active .filter-arrow {
   color: var(--gradient-blue);
 }
+
+@media (max-width: 768px) {
+  .search-box,
+  .filter-dropdown {
+    height: 3.25rem;
+  }
+  .search-input,
+  .filter-select {
+    font-size: 1.1rem;
+    min-height: 3.25rem;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 480px) {
+  .search-box,
+  .filter-dropdown {
+    height: 3rem;
+  }
+  .search-input,
+  .filter-select {
+    font-size: 1.15rem;
+    min-height: 3rem;
+    line-height: 1.5;
+  }
+}
