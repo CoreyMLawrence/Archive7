@@ -500,6 +500,10 @@
 
 /* Mobile responsive filter styles */
 @media (max-width: 768px) {
+  :root {
+    --dropdown-width: 130px;
+    --dropdown-gap: 0.75rem;
+  }
   .properties-hero {
     padding: 4rem 0 3rem;
   }
@@ -542,35 +546,35 @@
     font-size: 0.9rem;
   }
 
-  .search-container {
-    padding: 0 1rem;
-    margin-top: 1.5rem;
+  .filters-and-search {
+    padding: 0rem;
+    box-sizing: border-box;
+    width: calc(100% - 3rem);
+    max-width: 100vw;
   }
 
-  .search-input {
-    font-size: 1rem; /* Prevent zoom on iOS, ensure consistency */
-    padding: 0.75rem 0;
+  .search-container {
+    width: 100%;
+    padding: 0;
+    margin-top: 1.5rem;
+    box-sizing: border-box;
   }
 
   .search-box {
-    padding: 0 1rem;
-    /* border-radius: 1rem; /* Slightly less rounded on mobile if preferred, or keep 20rem */
-    height: 2.75rem; /* Adjust height for mobile if needed */
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    height: 2.75rem;
+    box-sizing: border-box;
   }
 
   .filter-dropdown {
-    height: 2.75rem; /* Match search box height on mobile */
-    min-width: 130px;
-  }
-
-  .filter-select {
-    font-size: 0.9rem; /* Adjust font size for mobile */
-    /* padding: 0 1.75rem 0 0.75rem; /* Adjust padding for mobile */
-  }
-
-  .filter-arrow {
-    right: 0.75rem; /* Adjust arrow position for mobile */
-    font-size: 0.7rem;
+    height: 2.75rem;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .filters-and-search {
@@ -578,13 +582,24 @@
     gap: 1rem;
     width: 100%;
     max-width: 100%;
+    align-items: center;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
   }
-  .search-container {
-    padding: 0 0.5rem;
+  .filters-container {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
   }
 }
 
 @media (max-width: 480px) {
+  :root {
+    --dropdown-width: 110px;
+    --dropdown-gap: 0.5rem;
+  }
   .properties-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -619,9 +634,11 @@
   .search-box {
     padding: 0 0.75rem; /* Further adjust padding if needed */
     height: 2.5rem;
+    width: calc(2 * var(--dropdown-width) + var(--dropdown-gap));
   }
   .filter-dropdown {
     height: 2.5rem;
+    min-width: var(--dropdown-width);
   }
   .search-input {
     padding: 0.5rem 0;
