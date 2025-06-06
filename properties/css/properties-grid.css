@@ -244,31 +244,43 @@
 
 /* Search Container Styles */
 .search-container {
-  max-width: 450px;
+  max-width: none;
+  width: 100%;
   margin: 2rem auto 0;
   padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 20rem !important;
-  padding: 0 20px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: rgba(55, 55, 57, 0.75); /* Darker, slightly more opaque glass */
+  border: 1px solid rgba(255, 255, 255, 0.12); /* Subtle border */
+  border-radius: 20rem !important; /* Pill shape */
+  padding: 0 1rem; /* Horizontal padding for the box */
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Softer shadow */
+  transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out,
+    transform 0.25s ease-out;
+  height: 3rem; /* Define a fixed height for consistency */
 }
 
 .search-box:focus-within {
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(255, 255, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
+  border-color: var(--gradient-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3),
+    /* Blue glow */ 0 6px 18px rgba(0, 0, 0, 0.3); /* Slightly enhanced shadow */
+  /* GSAP handles transform */
+}
+
+.search-box.active {
+  /* When search has text */
+  border-color: var(--gradient-blue);
+  box-shadow: 0 0 0 1.5px rgba(74, 144, 226, 0.25),
+    /* Subtle active blue outline */ 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .search-box.restored {
@@ -279,14 +291,10 @@
 }
 
 .search-icon {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 16px;
-  margin-right: 12px;
-  transition: color 0.3s ease;
-}
-
-.search-box:focus-within .search-icon {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 1); /* Slightly brighter for better visibility */
+  font-size: 1rem; /* Consistent icon size */
+  margin-right: 0.75rem;
+  transition: color 0.25s ease-out;
 }
 
 .search-input {
@@ -295,16 +303,17 @@
   border: none;
   outline: none;
   color: var(--white);
-  font-size: 16px;
+  font-size: 1rem; /* Consistent font size */
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   font-weight: 400;
-  padding: 16px 0;
-  line-height: 1.4;
+  padding: 0.75rem 0; /* Adjusted padding to fit within fixed height */
+  line-height: 1.5; /* Ensure text is vertically centered */
+  height: 100%; /* Make input fill the search-box height */
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.5); /* Slightly brighter placeholder */
   transition: color 0.3s ease;
 }
 
@@ -315,16 +324,16 @@
 .search-clear {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6); /* Slightly brighter */
   cursor: pointer;
-  padding: 8px;
+  padding: 0.5rem; /* Consistent padding */
   border-radius: 50%;
   margin-left: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 2rem; /* Consistent size */
+  height: 2rem; /* Consistent size */
   transition: all 0.2s ease;
   opacity: 0;
   transform: scale(0.8);
@@ -395,12 +404,14 @@
 
 /* Filter Dropdowns Styles */
 .filters-and-search {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  max-width: 800px;
-  margin: 2rem auto 0;
-  padding: 0 1rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  /* Remove margin and padding here to avoid double centering */
 }
 
 .filters-container {
@@ -413,50 +424,77 @@
   position: relative;
   display: flex;
   align-items: center;
+  height: 3rem; /* Same height as search-box */
+  min-width: 150px; /* Ensure dropdowns have a decent minimum width */
 }
 
 .filter-select {
   appearance: none;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  padding: 10px 32px 10px 16px;
+  background: rgba(55, 55, 57, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20rem; /* Pill shape */
+  padding: 0 2rem 0 1rem; /* top/bottom 0, right 2rem for arrow, left 1rem. Height controlled by parent. */
   color: var(--white);
-  font-size: 14px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.9rem; /* Slightly smaller to fit well */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
   font-weight: 400;
-  min-width: 140px;
+  width: 100%; /* Make select fill its container */
+  height: 100%; /* Make select fill its container */
   cursor: pointer;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out,
+    transform 0.25s ease-out;
+  line-height: normal; /* Reset line-height that might be inherited */
+  text-indent: 0.01px; /* Fix for text rendering in Safari */
+  text-overflow: ''; /* Fix for text rendering in Safari */
 }
 
-.filter-select:focus {
-  outline: none;
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+.filter-dropdown:focus-within .filter-select {
+  border-color: var(--gradient-blue);
+  background: linear-gradient(
+    90deg,
+    rgba(74, 144, 226, 0.5),
+    rgba(74, 144, 226, 0.5)
+  );
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3), 0 6px 18px rgba(0, 0, 0, 0.3);
+  /* GSAP handles transform */
+}
+
+.filter-dropdown.active .filter-select {
+  /* When a filter is selected */
+  /* Remove the harsh gradient and use standard background */
+  background: rgba(55, 55, 57, 0.75);
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .filter-select option {
-  background: var(--rich-black);
+  background: var(
+    --rich-black
+  ); /* Or a slightly lighter dark shade like #2c2c2e for iOS feel */
   color: var(--white);
   padding: 8px 12px;
 }
 
 .filter-arrow {
   position: absolute;
-  right: 12px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  right: 1rem; /* Position arrow within the padding */
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem; /* Smaller arrow */
   pointer-events: none;
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: color 0.25s ease-out, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transform */
 }
 
-.filter-dropdown:focus-within .filter-arrow {
-  color: rgba(255, 255, 255, 0.8);
+.filter-dropdown:focus-within .filter-arrow, /* Color change on focus of parent */
+.filter-dropdown.active .filter-arrow {
+  color: var(--gradient-blue);
+}
+
+.filter-arrow.rotated {
+  /* Class to control rotation via JS */
   transform: rotate(180deg);
 }
 
@@ -510,47 +548,39 @@
   }
 
   .search-input {
-    font-size: 16px; /* Prevent zoom on iOS */
-    padding: 14px 0;
+    font-size: 1rem; /* Prevent zoom on iOS, ensure consistency */
+    padding: 0.75rem 0;
   }
 
   .search-box {
-    padding: 0 16px;
-    border-radius: 16px;
+    padding: 0 1rem;
+    /* border-radius: 1rem; /* Slightly less rounded on mobile if preferred, or keep 20rem */
+    height: 2.75rem; /* Adjust height for mobile if needed */
+  }
+
+  .filter-dropdown {
+    height: 2.75rem; /* Match search box height on mobile */
+    min-width: 130px;
   }
 
   .filter-select {
-    padding: 8px 24px 8px 12px;
-    font-size: 14px;
+    font-size: 0.9rem; /* Adjust font size for mobile */
+    /* padding: 0 1.75rem 0 0.75rem; /* Adjust padding for mobile */
   }
 
   .filter-arrow {
-    right: 10px;
-    font-size: 10px;
+    right: 0.75rem; /* Adjust arrow position for mobile */
+    font-size: 0.7rem;
   }
 
   .filters-and-search {
     flex-direction: column;
     gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .filters-container {
     width: 100%;
-    justify-content: center;
-    gap: 0.5rem;
+    max-width: 100%;
   }
-
-  .filter-select {
-    min-width: 120px;
-    font-size: 16px; /* Prevent zoom on iOS */
-    padding: 12px 32px 12px 14px;
-    border-radius: 14px;
-  }
-
-  .search-box {
-    min-width: unset;
-    width: 100%;
+  .search-container {
+    padding: 0 0.5rem;
   }
 }
 
@@ -587,11 +617,14 @@
   }
 
   .search-box {
-    padding: 0 14px;
+    padding: 0 0.75rem; /* Further adjust padding if needed */
+    height: 2.5rem;
   }
-
+  .filter-dropdown {
+    height: 2.5rem;
+  }
   .search-input {
-    padding: 12px 0;
+    padding: 0.5rem 0;
   }
 
   .search-results-count {
@@ -600,30 +633,12 @@
   }
 
   .filter-select {
-    padding: 8px 20px 8px 10px;
-    font-size: 13px;
+    /* padding: 0 1.5rem 0 0.75rem; */
+    font-size: 0.85rem;
   }
 
   .filter-arrow {
-    right: 8px;
-    font-size: 10px;
-  }
-
-  .filters-container {
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-  }
-
-  .filter-select {
-    min-width: unset;
-    width: 100%;
-    padding: 10px 28px 10px 12px;
-    border-radius: 12px;
-  }
-
-  .filter-arrow {
-    right: 8px;
+    right: 0.75rem;
   }
 }
 
@@ -637,19 +652,88 @@
 }
 
 @keyframes clearingPulse {
-  0% { transform: scale(1); }
-  50% { 
+  0% {
+    transform: scale(1);
+  }
+  50% {
     transform: scale(1.02);
     box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
   }
-  100% { transform: scale(1); }
+  100% {
+    transform: scale(1);
+  }
 }
 
-/* Enhanced visual states for mutually exclusive behavior */
-.filter-dropdown.active {
-  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
-}
-
+/* Remove heavy active outline for search and filters */
 .search-box.active {
-  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+  /* Remove the active outline and use a very subtle shadow */
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.filter-dropdown.active .filter-select {
+  /* Remove active outline; keep background and use minimal shadow */
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Improve arrow visibility when filter is active */
+.filter-dropdown.active .filter-arrow {
+  /* Use a white color with text shadow to stand out against the gradient background */
+  color: #ffffff !important;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Optional: Adjust focus state to be subtle without an outline */
+.filter-dropdown:focus-within .filter-select {
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Fix: Remove ALL outline styles for dropdowns - consolidated rules */
+.filter-dropdown.active .filter-select {
+  /* Remove ALL borders and outlines */
+  border: none;
+  outline: none;
+  background: rgba(55, 55, 57, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.filter-dropdown:focus-within .filter-select {
+  /* Remove ALL borders and outlines when focused */
+  border: none;
+  outline: none;
+  background: rgba(74, 144, 226, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Remove default browser outline from all inputs and selects */
+input:focus,
+select:focus {
+  outline: none !important;
+}
+
+/* Ensure search input has no outline when focused */
+.search-input:focus {
+  outline: none !important;
+  border: none !important;
+}
+
+/* Fix filter select outlines */
+.filter-select {
+  /* ...existing code... */
+  outline: none !important; /* Never show outline */
+}
+
+/* Remove all outlines from active and focus states */
+.filter-dropdown.active .filter-select,
+.filter-dropdown:focus-within .filter-select {
+  outline: none !important;
+  border: none !important;
+}
+
+/* Ensure the search box itself also never shows outline */
+.search-box:focus-within,
+.search-box.active {
+  outline: none !important;
 }

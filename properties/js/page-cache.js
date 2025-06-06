@@ -260,7 +260,7 @@ class PageCache {
         query: searchInput.value || '',
         isActive: searchInput.value.trim().length > 0,
         state: stateFilter ? stateFilter.value : '',
-        status: statusFilter ? statusFilter.value : ''
+        status: statusFilter ? statusFilter.value : '',
       },
       visibility: this.getCardVisibilityState(),
       highlighting: this.getHighlightingState(),
@@ -296,9 +296,10 @@ class PageCache {
     if (cachedData) {
       cachedData.search = {
         query: filterState.search || '',
-        isActive: (filterState.search && filterState.search.trim().length > 0) || false,
+        isActive:
+          (filterState.search && filterState.search.trim().length > 0) || false,
         state: filterState.state || '',
-        status: filterState.status || ''
+        status: filterState.status || '',
       };
       cachedData.timestamp = Date.now();
       this.setCachedData(cachedData);
@@ -392,6 +393,15 @@ class PageCache {
 
     if (searchInput && this.cacheData.search) {
       searchInput.value = this.cacheData.search.query || '';
+      const searchBox = searchInput.closest('.search-box');
+
+      if (searchBox) {
+        if (this.cacheData.search.isActive) {
+          searchBox.classList.add('active');
+        } else {
+          searchBox.classList.remove('active');
+        }
+      }
 
       // Show/hide clear button
       if (searchClear) {
@@ -407,10 +417,20 @@ class PageCache {
       // Restore filter states
       if (stateFilter && this.cacheData.search.state) {
         stateFilter.value = this.cacheData.search.state;
+        const stateDropdown = stateFilter.closest('.filter-dropdown');
+        if (stateDropdown) stateDropdown.classList.add('active');
+      } else if (stateFilter) {
+        const stateDropdown = stateFilter.closest('.filter-dropdown');
+        if (stateDropdown) stateDropdown.classList.remove('active');
       }
 
       if (statusFilter && this.cacheData.search.status) {
         statusFilter.value = this.cacheData.search.status;
+        const statusDropdown = statusFilter.closest('.filter-dropdown');
+        if (statusDropdown) statusDropdown.classList.add('active');
+      } else if (statusFilter) {
+        const statusDropdown = statusFilter.closest('.filter-dropdown');
+        if (statusDropdown) statusDropdown.classList.remove('active');
       }
     }
   }
@@ -515,8 +535,10 @@ class PageCache {
 
       // Restore filter states
       if (this.cacheData.search.state || this.cacheData.search.status) {
-        window.propertySearch.activeFilters.state = this.cacheData.search.state || '';
-        window.propertySearch.activeFilters.status = this.cacheData.search.status || '';
+        window.propertySearch.activeFilters.state =
+          this.cacheData.search.state || '';
+        window.propertySearch.activeFilters.status =
+          this.cacheData.search.status || '';
       }
 
       // Don't trigger a new search, just update the filtered properties
