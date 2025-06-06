@@ -31,13 +31,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     document.dispatchEvent(event);
 
-    // Initialize GSAP animations only if not from cache
-    const isFromCache = window.IS_FROM_CACHE || false;
-    if (!isFromCache) {
-      initializeAnimations();
-    } else {
-      console.log('Skipping animations - page loaded from cache');
-    }
+    // Initialize animations regardless of cache status
+    initializeAnimations();
   } catch (error) {
     console.error('Error loading properties:', error);
     showError('Failed to load properties. Please try again later.');
@@ -113,12 +108,8 @@ function createPropertyCard(property, index) {
 }
 
 function initializeAnimations() {
-  // Skip animations if disabled by cache
-  if (window.DISABLE_ANIMATIONS) {
-    console.log('Animations disabled by cache system');
-    return;
-  }
-
+  // Always run page-level animations
+  
   // Simple hero fade in
   gsap.from('.properties-hero h1', {
     y: 20,
@@ -136,24 +127,37 @@ function initializeAnimations() {
     ease: 'power2.out',
   });
 
-  // Set initial state for all cards and animate them in
+  // Get all property cards
   const cards = document.querySelectorAll('.property-card');
+  
+  // Check if page is loaded from cache - only affect property card animations
+  const isFromCache = window.IS_FROM_CACHE || false;
+  
+  if (isFromCache) {
+    console.log('Skipping property card animations - page loaded from cache');
+    // Make cards visible immediately without animation
+    gsap.set(cards, {
+      opacity: 1,
+      y: 0,
+    });
+  } else {
+    // Regular animation flow for fresh page load
+    // Set initial state
+    gsap.set(cards, {
+      opacity: 0,
+      y: 30,
+    });
 
-  // Set initial state
-  gsap.set(cards, {
-    opacity: 0,
-    y: 30,
-  });
-
-  // Animate cards in
-  gsap.to(cards, {
-    opacity: 1,
-    y: 0,
-    duration: 0.5,
-    stagger: 0.08,
-    ease: 'power2.out',
-    delay: 0.6,
-  });
+    // Animate cards in
+    gsap.to(cards, {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      stagger: 0.08,
+      ease: 'power2.out',
+      delay: 0.6,
+    });
+  }
 
   // Remove scroll-triggered animations to prevent conflicts
   // Simple scroll animations can be added back if needed, but without opacity changes

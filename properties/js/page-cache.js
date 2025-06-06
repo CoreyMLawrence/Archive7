@@ -35,11 +35,8 @@ class PageCache {
     if (this.isFromCache) {
       this.cacheData = cachedData;
       console.log('Page loaded from cache, will restore state');
-
-      // Disable animations globally
-      this.disableAnimations();
     } else {
-      console.log('Fresh page load, animations enabled');
+      console.log('Fresh page load');
     }
   }
 
@@ -101,97 +98,6 @@ class PageCache {
     });
   }
 
-  disableAnimations() {
-    // Set global flag to disable GSAP animations
-    window.DISABLE_ANIMATIONS = true;
-
-    // Add CSS class to disable transitions
-    document.documentElement.classList.add('no-animations');
-
-    // Override GSAP functions if already loaded
-    if (window.gsap) {
-      // Store original GSAP functions for whitelisted animations
-      if (!window.ORIGINAL_GSAP) {
-        window.ORIGINAL_GSAP = {
-          to: window.gsap.to,
-          from: window.gsap.from,
-          fromTo: window.gsap.fromTo,
-          set: window.gsap.set,
-          timeline: window.gsap.timeline,
-        };
-      }
-
-      const originalGsap = window.ORIGINAL_GSAP;
-
-      // Create selective GSAP override that allows copy button animations
-      window.gsap = {
-        ...window.gsap,
-        to: (target, vars) => {
-          // Allow copy button animations
-          if (this.isWhitelistedAnimation(target, vars)) {
-            return originalGsap.to(target, vars);
-          }
-          return { kill: () => {} };
-        },
-        from: (target, vars) => {
-          if (this.isWhitelistedAnimation(target, vars)) {
-            return originalGsap.from(target, vars);
-          }
-          return { kill: () => {} };
-        },
-        fromTo: (target, from, to) => {
-          if (
-            this.isWhitelistedAnimation(target, from) ||
-            this.isWhitelistedAnimation(target, to)
-          ) {
-            return originalGsap.fromTo(target, from, to);
-          }
-          return { kill: () => {} };
-        },
-        set: (target, vars) => {
-          if (this.isWhitelistedAnimation(target, vars)) {
-            return originalGsap.set(target, vars);
-          }
-          return { kill: () => {} };
-        },
-        timeline: () => ({
-          to: (target, vars) => {
-            if (this.isWhitelistedAnimation(target, vars)) {
-              const tl = originalGsap.timeline();
-              return tl.to(target, vars);
-            }
-            return { kill: () => {} };
-          },
-          from: (target, vars) => {
-            if (this.isWhitelistedAnimation(target, vars)) {
-              const tl = originalGsap.timeline();
-              return tl.from(target, vars);
-            }
-            return { kill: () => {} };
-          },
-          fromTo: (target, from, to) => {
-            if (
-              this.isWhitelistedAnimation(target, from) ||
-              this.isWhitelistedAnimation(target, to)
-            ) {
-              const tl = originalGsap.timeline();
-              return tl.fromTo(target, from, to);
-            }
-            return { kill: () => {} };
-          },
-          set: (target, vars) => {
-            if (this.isWhitelistedAnimation(target, vars)) {
-              const tl = originalGsap.timeline();
-              return tl.set(target, vars);
-            }
-            return { kill: () => {} };
-          },
-          kill: () => {},
-        }),
-      };
-    }
-  }
-
   isWhitelistedAnimation(target, vars) {
     // Convert target to array if it's not already
     const targets = Array.isArray(target) ? target : [target];
@@ -227,22 +133,6 @@ class PageCache {
     }
 
     return false;
-  }
-
-  enableAnimations() {
-    // Remove global flag
-    window.DISABLE_ANIMATIONS = false;
-
-    // Remove CSS class
-    document.documentElement.classList.remove('no-animations');
-
-    // Restore original GSAP functions
-    if (window.ORIGINAL_GSAP) {
-      window.gsap = {
-        ...window.gsap,
-        ...window.ORIGINAL_GSAP,
-      };
-    }
   }
 
   saveCurrentState() {
@@ -618,5 +508,5 @@ const pageCache = new PageCache();
 // Make it globally available
 window.pageCache = pageCache;
 
-// Expose cache status for other scripts
+// Expose cache status for other scripts but don't use it to disable animations
 window.IS_FROM_CACHE = pageCache.isCacheActive();
