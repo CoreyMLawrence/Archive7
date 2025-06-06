@@ -346,14 +346,25 @@
   transform: translateY(0);
   pointer-events: auto;
   outline: none; /* Remove browser focus outline */
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.nav-button:hover {
+  opacity: 0.9;
+  background: rgba(66, 133, 244, 0.08);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.15);
+}
+
+.nav-button:active {
+  transform: translateY(0) scale(1.01);
+  background: rgba(66, 133, 244, 0.12);
+  box-shadow: 0 1px 3px rgba(66, 133, 244, 0.2);
 }
 
 .nav-button:focus {
   outline: none; /* Ensure focus outline is removed */
-}
-
-.nav-button:active {
-  outline: none; /* Remove outline when button is active/pressed */
 }
 
 .nav-button.prev {
@@ -369,6 +380,15 @@
 .nav-button i {
   font-size: 30px;
   transition: transform 0.3s ease;
+}
+
+.nav-button:hover i {
+  transform: scale(1.05);
+  text-shadow: 0 0 4px rgba(66, 133, 244, 0.3);
+}
+
+.nav-button:active i {
+  transform: scale(1.02);
 }
 
 /* Adjust media queries for responsive button positioning */
