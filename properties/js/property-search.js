@@ -4,10 +4,17 @@ class PropertySearch {  constructor() {
     this.filteredProperties = [];
     this.searchInput = null;
     this.searchClear = null;
-    this.resultsCount = null;    this.debounceTimeout = null;
+    this.resultsCount = null;
+    this.stateFilter = null;
+    this.statusFilter = null;
+    this.debounceTimeout = null;
     this.isSearchActive = false; // Track if search is currently active
     this.searchToken = 0; // Token to prevent stale searches from interfering
     this.noResultsTimeout = null; // Delay "no results" banner to prevent flash
+    this.activeFilters = {
+      state: '',
+      status: ''
+    };
     
     // State and location aliases for smart matching
     this.stateAliases = {
@@ -109,6 +116,8 @@ class PropertySearch {  constructor() {
     this.searchInput = document.getElementById('property-search');
     this.searchClear = document.getElementById('search-clear');
     this.resultsCount = document.getElementById('search-results-count');
+    this.stateFilter = document.getElementById('state-filter');
+    this.statusFilter = document.getElementById('status-filter');
     
     if (!this.searchInput) return;
     
@@ -123,6 +132,15 @@ class PropertySearch {  constructor() {
     // Clear button event
     if (this.searchClear) {
       this.searchClear.addEventListener('click', () => this.clearSearch());
+    }
+    
+    // Filter dropdown events
+    if (this.stateFilter) {
+      this.stateFilter.addEventListener('change', (e) => this.handleFilter('state', e.target.value));
+    }
+    
+    if (this.statusFilter) {
+      this.statusFilter.addEventListener('change', (e) => this.handleFilter('status', e.target.value));
     }    // Listen for properties loaded event
     document.addEventListener('propertiesLoaded', (e) => {
       // Normalize property IDs to strings to prevent type mismatches
@@ -131,6 +149,7 @@ class PropertySearch {  constructor() {
         id: String(p.id)
       }));
       this.filteredProperties = [...this.properties];
+      this.populateStateFilter();
     });
   }  handleSearch(query) {
     // Clear existing timeout
@@ -145,20 +164,17 @@ class PropertySearch {  constructor() {
     const currentToken = ++this.searchToken;
     
     // Notify cache system of search state change
-    this.notifySearchStateChange(query);
+    this.notifyFilterStateChange();
     
     // Debounce search to improve performance with shorter delay
     this.debounceTimeout = setTimeout(() => {
       this.performSearch(query, currentToken);
     }, 100);
-  }performSearch(query, token) {
+  }  performSearch(query, token) {
     // Drop stale searches - this prevents race conditions
     if (token !== this.searchToken) return;
     
     const trimmedQuery = query.trim();
-    
-    // Reset searchable properties on each search to prevent issues
-    this.filteredProperties = [];
     
     // Show/hide clear button
     this.toggleClearButton(trimmedQuery.length > 0);
@@ -166,37 +182,13 @@ class PropertySearch {  constructor() {
     if (trimmedQuery.length === 0) {
       // Search is being cleared - mark as inactive
       this.isSearchActive = false;
-      
-      // Reset to all properties
-      this.filteredProperties = [...this.properties];
-      
-      // Clear all highlighting
-      this.clearAllHighlighting();
-      
-      // Update results and UI - only if this search is still current
-      if (token === this.searchToken) {
-        this.updateResults();
-        this.hideResultsCount();
-        this.toggleNoResults(false);
-      }
-      
-      return;
+    } else {
+      // Mark search as active
+      this.isSearchActive = true;
     }
     
-    // Mark search as active
-    this.isSearchActive = true;
-    
-    // Perform intelligent filtering with fresh property data
-    this.filteredProperties = this.properties.filter(property => 
-      this.matchesProperty(property, trimmedQuery)
-    );
-      // Only update UI if this search is still current
-      if (token === this.searchToken) {
-        this.updateResults();
-        this.showResultsCount(this.filteredProperties.length, trimmedQuery);
-        // Only show "no results" if this search is current
-        this.toggleNoResults(this.filteredProperties.length === 0 && trimmedQuery.length > 0);
-      }
+    // Apply all filters (including search)
+    this.applyAllFilters();
   }
   
   matchesProperty(property, query) {
@@ -605,16 +597,18 @@ class PropertySearch {  constructor() {
     // Clear the input
     this.searchInput.value = '';
     
-    // Show everything right away without going through debounce pipeline
-    this.filteredProperties = [...this.properties];
+    // Clear all highlighting
     this.clearAllHighlighting();
     this.toggleClearButton(false);
-    this.hideResultsCount();
-    this.toggleNoResults(false);
-    this.updateResults();
+    
+    // Apply filters without search to show filtered results
+    this.applyAllFilters();
     
     // Focus the input
     this.searchInput.focus();
+    
+    // Notify cache system
+    this.notifyFilterStateChange();
   }  
   // Public method to set properties (called from main script)
   setProperties(properties) {
@@ -686,6 +680,134 @@ class PropertySearch {  constructor() {
     
     // If we matched all characters in the query, it's a match
     return queryIndex === query.length;
+  }
+  
+  // Filter handling methods
+  handleFilter(filterType, value) {
+    this.activeFilters[filterType] = value;
+    this.notifyFilterStateChange();
+    this.applyAllFilters();
+  }
+  
+  applyAllFilters() {
+    // Start with all properties
+    let filtered = [...this.properties];
+    
+    // Apply state filter
+    if (this.activeFilters.state) {
+      filtered = filtered.filter(property => this.matchesState(property, this.activeFilters.state));
+    }
+    
+    // Apply status filter
+    if (this.activeFilters.status) {
+      filtered = filtered.filter(property => this.matchesStatus(property, this.activeFilters.status));
+    }
+    
+    // Apply search filter if search is active
+    const searchQuery = this.searchInput?.value?.trim() || '';
+    if (searchQuery.length > 0) {
+      filtered = filtered.filter(property => this.matchesProperty(property, searchQuery));
+    }
+    
+    this.filteredProperties = filtered;
+    this.updateResults();
+    
+    // Update results count
+    if (this.isSearchActive || this.hasActiveFilters()) {
+      this.showResultsCount(filtered.length, this.getActiveFilterSummary());
+    } else {
+      this.hideResultsCount();
+    }
+    
+    this.toggleNoResults(filtered.length === 0 && (this.isSearchActive || this.hasActiveFilters()));
+  }
+  
+  matchesState(property, stateFilter) {
+    const address = property.address || '';
+    const stateMatch = address.match(/,\s*([A-Z]{2})\s*\d*$/);
+    const propertyState = stateMatch ? stateMatch[1] : '';
+    return propertyState === stateFilter;
+  }
+  
+  matchesStatus(property, statusFilter) {
+    const availability = property.availability || '';
+    
+    // Map statuses for consistency
+    const normalizedStatus = availability.toLowerCase();
+    
+    switch (statusFilter) {
+      case 'Available':
+        return normalizedStatus === 'available';
+      case 'In Development':
+        return normalizedStatus === 'in development';
+      case 'Completed':
+        return normalizedStatus === 'leased' || normalizedStatus === 'completed';
+      default:
+        return true;
+    }
+  }
+  
+  populateStateFilter() {
+    if (!this.stateFilter || !this.properties.length) return;
+    
+    // Extract unique states from properties
+    const states = new Set();
+    this.properties.forEach(property => {
+      const address = property.address || '';
+      const stateMatch = address.match(/,\s*([A-Z]{2})\s*\d*$/);
+      if (stateMatch) {
+        states.add(stateMatch[1]);
+      }
+    });
+    
+    // Clear existing options except "All States"
+    while (this.stateFilter.children.length > 1) {
+      this.stateFilter.removeChild(this.stateFilter.lastChild);
+    }
+    
+    // Add state options in alphabetical order
+    Array.from(states).sort().forEach(state => {
+      const option = document.createElement('option');
+      option.value = state;
+      option.textContent = state;
+      this.stateFilter.appendChild(option);
+    });
+  }
+  
+  hasActiveFilters() {
+    return this.activeFilters.state || this.activeFilters.status;
+  }
+  
+  getActiveFilterSummary() {
+    const filters = [];
+    if (this.activeFilters.state) filters.push(`State: ${this.activeFilters.state}`);
+    if (this.activeFilters.status) filters.push(`Status: ${this.activeFilters.status}`);
+    if (this.searchInput?.value?.trim()) filters.push(`Search: ${this.searchInput.value.trim()}`);
+    return filters.join(', ');
+  }
+  
+  clearFilters() {
+    this.activeFilters.state = '';
+    this.activeFilters.status = '';
+    
+    if (this.stateFilter) this.stateFilter.value = '';
+    if (this.statusFilter) this.statusFilter.value = '';
+    
+    this.notifyFilterStateChange();
+    this.applyAllFilters();
+  }
+  
+  notifyFilterStateChange() {
+    // Notify cache system of filter state changes
+    const filterState = {
+      search: this.searchInput?.value || '',
+      state: this.activeFilters.state,
+      status: this.activeFilters.status
+    };
+    
+    if (window.pageCache) {
+      window.pageCache.saveSearch(filterState);
+    }
   }
 }
 

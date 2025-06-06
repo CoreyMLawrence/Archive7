@@ -247,6 +247,8 @@ class PageCache {
 
   saveCurrentState() {
     const searchInput = document.getElementById('property-search');
+    const stateFilter = document.getElementById('state-filter');
+    const statusFilter = document.getElementById('status-filter');
     const propertiesGrid = document.getElementById('properties-grid');
 
     if (!searchInput || !propertiesGrid) return;
@@ -257,6 +259,8 @@ class PageCache {
       search: {
         query: searchInput.value || '',
         isActive: searchInput.value.trim().length > 0,
+        state: stateFilter ? stateFilter.value : '',
+        status: statusFilter ? statusFilter.value : ''
       },
       visibility: this.getCardVisibilityState(),
       highlighting: this.getHighlightingState(),
@@ -281,6 +285,21 @@ class PageCache {
     const cachedData = this.getCachedData();
     if (cachedData) {
       cachedData.search = searchData;
+      cachedData.timestamp = Date.now();
+      this.setCachedData(cachedData);
+    }
+  }
+
+  saveSearch(filterState) {
+    // Save search and filter state to cache
+    const cachedData = this.getCachedData();
+    if (cachedData) {
+      cachedData.search = {
+        query: filterState.search || '',
+        isActive: (filterState.search && filterState.search.trim().length > 0) || false,
+        state: filterState.state || '',
+        status: filterState.status || ''
+      };
       cachedData.timestamp = Date.now();
       this.setCachedData(cachedData);
     }
@@ -368,6 +387,8 @@ class PageCache {
   restoreSearchInput() {
     const searchInput = document.getElementById('property-search');
     const searchClear = document.getElementById('search-clear');
+    const stateFilter = document.getElementById('state-filter');
+    const statusFilter = document.getElementById('status-filter');
 
     if (searchInput && this.cacheData.search) {
       searchInput.value = this.cacheData.search.query || '';
@@ -381,6 +402,15 @@ class PageCache {
           searchClear.style.display = 'none';
           searchClear.classList.remove('visible');
         }
+      }
+
+      // Restore filter states
+      if (stateFilter && this.cacheData.search.state) {
+        stateFilter.value = this.cacheData.search.state;
+      }
+
+      if (statusFilter && this.cacheData.search.status) {
+        statusFilter.value = this.cacheData.search.status;
       }
     }
   }
@@ -482,6 +512,12 @@ class PageCache {
     // Update the search component's internal state if it exists
     if (window.propertySearch && this.cacheData.search) {
       window.propertySearch.isSearchActive = this.cacheData.search.isActive;
+
+      // Restore filter states
+      if (this.cacheData.search.state || this.cacheData.search.status) {
+        window.propertySearch.activeFilters.state = this.cacheData.search.state || '';
+        window.propertySearch.activeFilters.status = this.cacheData.search.status || '';
+      }
 
       // Don't trigger a new search, just update the filtered properties
       if (this.cacheData.search.isActive) {

@@ -105,24 +105,46 @@
     <section class="properties-hero">
       <div class="container">
         <h1>Our Properties</h1>
-        <!-- Search Box -->
+        <!-- Search and Filter Container -->
         <div class="search-container">
-          <div class="search-box">
-            <i class="fas fa-search search-icon"></i>
-            <input
-              type="text"
-              id="property-search"
-              placeholder="Search"
-              class="search-input"
-              autocomplete="off"
-            />
-            <button
-              class="search-clear"
-              id="search-clear"
-              style="display: none"
-            >
-              <i class="fas fa-times"></i>
-            </button>
+          <div class="filters-and-search">
+            <!-- Filter Dropdowns -->
+            <div class="filters-container">
+              <div class="filter-dropdown">
+                <select id="state-filter" class="filter-select">
+                  <option value="">All States</option>
+                </select>
+                <i class="fas fa-chevron-down filter-arrow"></i>
+              </div>
+              <div class="filter-dropdown">
+                <select id="status-filter" class="filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="In Development">In Development</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <i class="fas fa-chevron-down filter-arrow"></i>
+              </div>
+            </div>
+            
+            <!-- Search Box -->
+            <div class="search-box">
+              <i class="fas fa-search search-icon"></i>
+              <input
+                type="text"
+                id="property-search"
+                placeholder="Search"
+                class="search-input"
+                autocomplete="off"
+              />
+              <button
+                class="search-clear"
+                id="search-clear"
+                style="display: none"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
           </div>
           <div class="search-results-count" id="search-results-count"></div>
         </div>
