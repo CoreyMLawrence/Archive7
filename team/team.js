@@ -1,11 +1,18 @@
 /**
  * Team Page JavaScript
- * Enhanced GSAP-powered circular arc carousel
+ * Enhanced GSAP-powered circular arc carousel with optimized performance
  */
 
 document.addEventListener('DOMContentLoaded', function () {
   // Register GSAP plugins for smoother animations
   gsap.registerPlugin(ScrollTrigger);
+
+  // Global GSAP performance settings
+  gsap.config({
+    force3D: true, // Force GPU acceleration globally
+    autoSleep: 60, // Optimize CPU usage
+    nullTargetWarn: false, // Reduce console warnings
+  });
 
   // Set initial states immediately to prevent FOUC
   gsap.set(
@@ -606,119 +613,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Initialize positions
     calculateArcPositions();
-
-    // Position team members in an arc with enhanced transparency and glow effects
-    function positionMembersInArc(activeIndex) {
-      const allMembers = document.querySelectorAll('.team-member');
-      const totalMembers = allMembers.length;
-
-      allMembers.forEach((member, index) => {
-        // Calculate relative position from active member
-        const relativeIndex = index - activeIndex;
-
-        // Arc parameters
-        const arcWidth = 180; // Degrees
-        const arcRadius = 200; // Pixels
-        const angleStep = arcWidth / (totalMembers - 1);
-        const startAngle = -arcWidth / 2;
-
-        // Calculate angle and position
-        let angle = startAngle + (index * angleStep);
-
-        // Adjust for active member
-        if (index === activeIndex) {
-          angle = 0;
-        }
-
-        // Convert angle to radians
-        const angleRad = angle * (Math.PI / 180);
-
-        // Calculate position on arc
-        const x = arcRadius * Math.sin(angleRad);
-        const y = -arcRadius * Math.cos(angleRad) + arcRadius;
-
-        // Calculate distance-based properties
-        const distance = Math.abs(relativeIndex);
-        const scale = distance === 0 ? 1 : Math.max(0.6, 1 - distance * 0.2);
-
-        // Progressive opacity based on distance from center
-        let opacity;
-        switch (distance) {
-          case 0:
-            opacity = 1;
-            break; // Active - full opacity
-          case 1:
-            opacity = 0.7;
-            break; // Adjacent - 70% opacity
-          case 2:
-            opacity = 0.4;
-            break; // Two away - 40% opacity
-          case 3:
-            opacity = 0.15;
-            break; // Three away - 15% opacity
-          default:
-            opacity = 0.05;
-            break; // Far away - barely visible
-        }
-
-        // Set visibility
-        if (distance <= 3) {
-          member.classList.add('visible');
-        } else {
-          member.classList.remove('visible');
-        }
-
-        // Remove all distance classes
-        member.classList.remove('distance-0', 'distance-1', 'distance-2', 'distance-3');
-
-        // Add appropriate distance class
-        if (distance <= 3) {
-          member.classList.add(`distance-${distance}`);
-        }
-
-        // Set active state
-        if (index === activeIndex) {
-          member.classList.add('active');
-
-          // Animate glow expansion for active member
-          gsap.to(member.querySelector('.member-photo-glow'), {
-            opacity: 1,
-            scale: 1.2,
-            duration: 0.6,
-            ease: 'back.out(1.7)',
-            delay: 0.3, // Delay to let position animation settle
-          });
-
-          gsap.to(member.querySelector('.member-photo-container::before'), {
-            opacity: 1,
-            scale: 1.3,
-            duration: 0.8,
-            ease: 'back.out(1.7)',
-            delay: 0.2,
-          });
-        } else {
-          member.classList.remove('active');
-
-          // Hide glow for non-active members
-          gsap.to(member.querySelector('.member-photo-glow'), {
-            opacity: 0,
-            scale: 0.8,
-            duration: 0.3,
-            ease: 'power2.out',
-          });
-        }
-
-        // Animate to position with enhanced easing
-        gsap.to(member, {
-          x: x,
-          y: y,
-          scale: scale,
-          opacity: opacity,
-          duration: 0.5,
-          ease: 'power2.out',
-        });
-      });
-    }
   }
 
   // Initialize hero section animations
@@ -841,17 +735,29 @@ document.addEventListener('DOMContentLoaded', function () {
         },
       });
 
-      // Staggered animations for CTA section
+      // Staggered animations for CTA section with GPU acceleration
       ctaTl
         .fromTo(
           ctaTitle,
           { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            force3D: true,
+          }
         )
         .fromTo(
           ctaSubtitle,
           { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            force3D: true,
+          },
           '-=0.5'
         )
         .fromTo(
@@ -863,6 +769,7 @@ document.addEventListener('DOMContentLoaded', function () {
             scale: 1,
             duration: 0.6,
             ease: 'back.out(1.2)',
+            force3D: true,
           },
           '-=0.4'
         );

@@ -76,42 +76,324 @@
   margin: 0 auto;
 }
 
-/* Enhanced Team Carousel Section with improved mobile responsiveness */
+/* Enhanced Team Carousel Section with advanced 3D depth effects */
 .team-carousel-section {
   position: relative;
   padding: 0;
   margin: 0 0 7.5rem;
   background-color: var(--pure-black);
   overflow: visible;
+  perspective: 1200px; /* Enhanced perspective for deeper 3D space */
+  transform-style: preserve-3d;
+  transform: perspective(1200px);
 }
 
-/* Add stationary glow behind the center position */
-.team-carousel-section::before {
-  content: '';
+/* Improved stage floor with more pronounced perspective */
+.stage-floor {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 300px;
-  height: 300px;
+  width: 120%;
+  height: 60%;
+  bottom: -10%;
+  left: -10%;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 30, 0) 0%,
+    rgba(30, 30, 40, 0.15) 50%,
+    rgba(40, 40, 50, 0.3) 100%
+  );
+  transform: rotateX(60deg) scale(2, 1.5);
+  transform-origin: center bottom;
+  z-index: 0;
+  opacity: 0.7;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(66, 133, 244, 0.03) 0px,
+      rgba(66, 133, 244, 0.03) 1px,
+      transparent 1px,
+      transparent 50px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(66, 133, 244, 0.03) 0px,
+      rgba(66, 133, 244, 0.03) 1px,
+      transparent 1px,
+      transparent 50px
+    );
+}
+
+/* Enhanced stage horizon line for depth perception */
+.stage-horizon {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  top: 55%;
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0),
+    rgba(66, 133, 244, 0.2),
+    rgba(161, 66, 244, 0.2),
+    rgba(0, 0, 0, 0)
+  );
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(-100px);
+}
+
+/* Enhanced 3D grid for perspective reference */
+.stage-grid {
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  top: 0;
+  left: -10%;
+  background-image: radial-gradient(
+      circle at center,
+      rgba(66, 133, 244, 0.03) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(161, 66, 244, 0.02) 1px,
+      transparent 1px
+    );
+  background-size: 30px 30px, 60px 60px;
+  opacity: 0.5;
+  transform: rotateX(60deg) translateZ(-50px);
+  transform-origin: center bottom;
+  z-index: 0;
+  pointer-events: none;
+  animation: gridPulse 15s infinite alternate ease-in-out;
+}
+
+@keyframes gridPulse {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* Enhanced stage backdrop with more depth */
+.stage-backdrop {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
   background: radial-gradient(
-    circle at center,
-    rgba(66, 133, 244, 0.15) 0%,
-    rgba(161, 66, 244, 0.1) 40%,
+    ellipse at center,
+    rgba(30, 30, 50, 0.3) 0%,
+    rgba(15, 15, 25, 0.15) 50%,
+    rgba(5, 5, 15, 0) 80%
+  );
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(-200px);
+}
+
+/* Enhanced stage lights with more dramatic effects */
+.stage-light {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(66, 133, 244, 0.08) 0%,
+    rgba(66, 133, 244, 0.04) 30%,
     rgba(0, 0, 0, 0) 70%
   );
-  filter: blur(40px);
-  opacity: 0;
+  filter: blur(50px);
+  opacity: 0.6;
+  z-index: 0;
+  pointer-events: none;
+  animation: lightPulse 10s infinite alternate ease-in-out;
+}
+
+.stage-light-left {
+  left: 0;
+  transform: rotate(-15deg) translateZ(-100px);
+  animation-delay: 0s;
+}
+
+.stage-light-right {
+  right: 0;
+  transform: rotate(15deg) translateZ(-100px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(161, 66, 244, 0.08) 0%,
+    rgba(161, 66, 244, 0.04) 30%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  animation-delay: 3s;
+}
+
+.stage-light-center {
+  width: 70%;
+  height: 70%;
+  left: 15%;
+  top: 15%;
+  transform: translateZ(-50px);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0.01) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  animation-delay: 5s;
+}
+
+@keyframes lightPulse {
+  0% {
+    opacity: 0.4;
+    filter: blur(50px);
+    transform: translateZ(0); /* Add transform to force GPU rendering */
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(60px);
+    transform: translateZ(0);
+  }
+  100% {
+    opacity: 0.4;
+    filter: blur(50px);
+    transform: translateZ(0);
+  }
+}
+
+/* Floating particles for atmosphere and depth */
+.depth-particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
   z-index: 1;
   pointer-events: none;
+  overflow: hidden;
+}
+
+.depth-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  transition: opacity 0.6s ease;
+  background: rgba(255, 255, 255, 0.1);
+  filter: blur(1px);
+  pointer-events: none;
+  animation: particleFloat 20s infinite linear;
 }
 
-.team-carousel-section.active-glow::before {
-  opacity: 1;
+.depth-particle.p1 {
+  top: 20%;
+  left: 30%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 25s;
+  animation-delay: 0s;
+  opacity: 0.15;
+  background: rgba(66, 133, 244, 0.5);
 }
 
+.depth-particle.p2 {
+  top: 65%;
+  left: 70%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 30s;
+  animation-delay: 5s;
+  opacity: 0.1;
+  background: rgba(161, 66, 244, 0.5);
+}
+
+.depth-particle.p3 {
+  top: 80%;
+  left: 25%;
+  width: 2px;
+  height: 2px;
+  animation-duration: 22s;
+  animation-delay: 2s;
+  opacity: 0.2;
+}
+
+.depth-particle.p4 {
+  top: 15%;
+  left: 65%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 28s;
+  animation-delay: 7s;
+  opacity: 0.12;
+  background: rgba(66, 133, 244, 0.5);
+}
+
+.depth-particle.p5 {
+  top: 45%;
+  left: 15%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 32s;
+  animation-delay: 12s;
+  opacity: 0.08;
+}
+
+.depth-particle.p6 {
+  top: 60%;
+  left: 85%;
+  width: 2px;
+  height: 2px;
+  animation-duration: 26s;
+  animation-delay: 8s;
+  opacity: 0.17;
+  background: rgba(161, 66, 244, 0.5);
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(
+      0,
+      0,
+      -100px
+    ); /* Use translate3d instead of multiple transforms */
+  }
+  25% {
+    transform: translate3d(10px, -15px, -50px);
+  }
+  50% {
+    transform: translate3d(-5px, -30px, 0px);
+  }
+  75% {
+    transform: translate3d(-15px, -15px, -75px);
+  }
+  100% {
+    transform: translate3d(0, 0, -100px);
+  }
+}
+
+/* Edge vignette for enhanced depth perception */
+.depth-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+/* Enhanced team arc with subtle 3D transformation */
 .team-arc {
   position: relative;
   height: 400px;
@@ -124,6 +406,8 @@
   width: 90%;
   margin-left: auto;
   margin-right: auto;
+  z-index: 5;
+  transform-style: preserve-3d;
 }
 
 /* Enhanced Arc Container with native scrolling support */
@@ -226,7 +510,7 @@
   pointer-events: none;
 }
 
-/* Team Member Styles */
+/* Optimized Team Member Styles for GPU acceleration */
 .team-member {
   position: absolute;
   width: var(--member-size, 120px);
@@ -234,10 +518,16 @@
   /* Remove CSS transitions - all animation handled by GSAP */
   opacity: 0; /* Start hidden */
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform, opacity; /* Hint browser for optimization */
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(
+    -50%,
+    -50%,
+    0
+  ); /* Use translate3d for GPU acceleration */
+  backface-visibility: hidden; /* Prevent flickering */
+  perspective: 1000; /* Improve 3D rendering */
 }
 
 .team-member.visible {
@@ -250,20 +540,14 @@
   z-index: 10;
 }
 
-/* Photo Container */
+/* Photo Container with GPU acceleration */
 .member-photo-container {
   position: relative;
   width: 100%;
   height: 100%;
-  /* Remove any CSS transitions that might conflict with GSAP */
-}
-
-.member-photo-glow {
-  display: none;
-}
-
-.team-member.active .member-photo-glow {
-  display: none;
+  transform: translateZ(0); /* Force GPU rendering */
+  will-change: transform; /* Optimization hint */
+  backface-visibility: hidden;
 }
 
 /* Remove additional glow layers */
@@ -501,6 +785,26 @@
   -webkit-backdrop-filter: none;
   border-radius: 20px;
   overflow: hidden;
+}
+
+/* Add subtle shadow beneath the team detail container */
+.team-detail-container::before {
+  content: '';
+  position: absolute;
+  width: 90%;
+  height: 30px;
+  bottom: -30px;
+  left: 5%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(15px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+  transform: translateZ(-50px);
 }
 
 /* Reorder team details using flexbox */
