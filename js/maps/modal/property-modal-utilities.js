@@ -189,13 +189,18 @@ export function getActiveProperty() {
 export function formatPropertyDescription(description) {
   if (!description) return '';
 
+  // First, handle bullets that appear in the middle of lines by splitting on them
+  // This regex looks for bullet characters followed by a space or word character
+  const withSplitBullets = description.replace(/([•‣▪▫◦◘◙■□▲►▶★✓✦✧])(\s*[A-Za-z])/g, '\n$1$2');
+
   // Split the description by newlines
-  const items = description.split('\n').filter((item) => item.trim());
+  const items = withSplitBullets.split('\n').filter((item) => item.trim());
 
   // Create list items, removing the bullet character if it exists
   const listItems = items.map((item) => {
-    // Remove common bullet characters (•, -, *, etc.)
-    const cleanItem = item.trim().replace(/^[•\-\*\■\▪\◦\►\·]?\s*/, '');
+    // Enhanced regex to handle more bullet characters and missing spaces
+    // Handles: bullet chars, numbered lists (1. 2. a. b.), lettered lists (a) b)), dashes, asterisks, plus signs
+    const cleanItem = item.trim().replace(/^(?:[•‣▪▫◦◘◙■□▲►▶★✓✦✧\-\*\+\·]|[\da-zA-Z]+[\.\)]|[\da-zA-Z]\))\s*/, '');
     return `<li>${cleanItem}</li>`;
   });
 
