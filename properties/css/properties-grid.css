@@ -817,3 +817,46 @@ search-box.active,
     line-height: 1.5;
   }
 }
+
+/* Property Card Badge Styles */
+.property-card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  padding: 0.35rem 1rem;
+  border-radius: 6.25rem; /* 100px */
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.property-card-badge.available {
+  background-color: var(--teal);
+  color: var(--rich-black);
+}
+
+.property-card-badge.completed {
+  background-color: var(--gradient-orange);
+  color: var(--white);
+}
+
+.property-card-badge.development {
+  background-color: var(--gradient-purple);
+  color: var(--white);
+}
+
+/* Responsive adjustments for badges */
+@media (max-width: 768px) {
+  .property-card-badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.85rem;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+}

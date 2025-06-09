@@ -67,6 +67,23 @@ function createPropertyCard(property, index) {
   // Create image source - try 1.webp first, fallback to placeholder
   const imageSrc = `./${property.id}/1.webp`;
 
+  // Determine badge class based on availability status
+  let badgeClass = '';
+  let availabilityText = property.availability;
+
+  if (property.availability === 'Available') {
+    badgeClass = 'available';
+  } else if (property.availability === 'Completed') {
+    badgeClass = 'completed';
+  } else if (property.availability === 'Leased') {
+    badgeClass = 'completed';
+    availabilityText = 'Completed';
+  } else if (['In Development', 'Coming Soon'].includes(property.availability)) {
+    badgeClass = 'development';
+    // Standardize text for "In Development" and "Coming Soon"
+    availabilityText = 'In Development'; 
+  }
+
   card.innerHTML = `
     <div class="property-card-image">
       <img src="${imageSrc}" 
@@ -74,6 +91,7 @@ function createPropertyCard(property, index) {
            onerror="this.parentElement.innerHTML='<div class=\'property-card-placeholder\'><i class=\'fas fa-building\'></i></div>'"
            onload='this.style.opacity="1"'
            style="opacity: 0; transition: opacity 0.3s ease;">
+      ${badgeClass ? `<div class="property-card-badge ${badgeClass}">${availabilityText}</div>` : ''}
     </div>
     <div class="property-card-content">
       <h3 class="property-card-title">${property.name}</h3>
