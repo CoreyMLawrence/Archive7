@@ -174,15 +174,111 @@ function initializeAnimations() {
       y: 30,
     });
 
-    // Animate cards in
-    gsap.to(cards, {
-      opacity: 1,
-      y: 0,
-      duration: 0.5,
-      stagger: 0.08,
-      ease: 'power2.out',
-      delay: 0.6,
-    });
+    // Calculate grid layout to get row-based animations
+    const gridContainer = document.querySelector('.properties-grid');
+    if (!gridContainer || !cards.length) {
+      // Fallback to traditional animation if no grid or cards
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.05,
+        ease: 'power2.out',
+        delay: 0.6,
+      });
+      return;
+    }
+
+    // Determine cards per row (computed style) - get width of container and first card
+    const containerWidth = gridContainer.getBoundingClientRect().width;
+    const cardStyle = getComputedStyle(cards[0]);
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(gridContainer).columnGap || 
+                getComputedStyle(gridContainer).gridColumnGap || 20); // fallback gap
+    
+    // Calculate how many cards per row (approximately)
+    const cardsPerRow = Math.max(1, Math.floor((containerWidth + gap) / (cardWidth + gap)));
+    console.log(`Cards per row: ${cardsPerRow}, Container width: ${containerWidth}px, Card width: ${cardWidth}px`);
+
+    // Group cards by row
+    const rowGroups = [];
+    for (let i = 0; i < cards.length; i += cardsPerRow) {
+      rowGroups.push(Array.from(cards).slice(i, i + cardsPerRow));
+    }
+
+    // Create decreasing stagger times for each row
+    const initialStagger = 0.06; // initial stagger time (slightly reduced)
+    const minStagger = 0;        // minimum stagger time (immediate for later rows)
+    const maxRows = Math.min(rowGroups.length, 8); // Only animate first 8 rows with staggering
+    
+    // Fast reveal optimization for large property sets
+    const CARD_THRESHOLD = 30; // If more than this many cards, use faster animation
+    
+    if (cards.length > CARD_THRESHOLD) {
+      console.log(`Large property set detected (${cards.length} cards). Using optimized animation.`);
+      
+      // For large sets, only animate the first few rows with stagger
+      const visibleRowCount = 4; // Only animate first 4 rows with stagger
+      const fastRevealDelay = 1.2; // When to reveal all remaining cards
+      
+      // Animate first few rows with stagger
+      for (let i = 0; i < Math.min(visibleRowCount, rowGroups.length); i++) {
+        const row = rowGroups[i];
+        const staggerTime = initialStagger * Math.pow(0.6, i); // Faster decay
+        
+        gsap.to(row, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: staggerTime,
+          ease: 'power2.out',
+          delay: 0.4 + (i * 0.015)
+        });
+      }
+      
+      // Then reveal all remaining rows at once
+      if (rowGroups.length > visibleRowCount) {
+        const remainingCards = [];
+        for (let i = visibleRowCount; i < rowGroups.length; i++) {
+          remainingCards.push(...rowGroups[i]);
+        }
+        
+        gsap.to(remainingCards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          delay: fastRevealDelay
+        });
+      }
+    } else {
+      // Normal animation for smaller sets - animate each row with progressively shorter staggers
+      rowGroups.forEach((row, rowIndex) => {
+        // Exponential decrease in stagger time (faster falloff)
+        let staggerTime = initialStagger;
+        
+        if (rowIndex < maxRows) {
+          const factor = Math.pow(0.7, rowIndex); // Exponential decay factor
+          staggerTime = minStagger + (initialStagger - minStagger) * factor;
+        } else {
+          staggerTime = 0; // No stagger for rows beyond maxRows
+        }
+        
+        // Optimized delay calculation
+        // Shorter base delay and smaller increments for subsequent rows
+        const baseDelay = 0.4; // Reduced from 0.6
+        const rowDelay = baseDelay + (rowIndex * 0.02); // Smaller increment per row
+        
+        gsap.to(row, {
+          opacity: 1,
+          y: 0,
+          duration: Math.max(0.3, 0.5 - (rowIndex * 0.02)), // Slightly reduced duration for later rows
+          stagger: staggerTime,
+          ease: 'power2.out',
+          delay: rowDelay
+        });
+      });
+    }
   }
 
   // Remove scroll-triggered animations to prevent conflicts
