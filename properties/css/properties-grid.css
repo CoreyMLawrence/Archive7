@@ -141,7 +141,7 @@
 
 .copy-link-btn {
   position: absolute;
-  top: 0.75rem;
+  top: 0.5rem;
   right: 0.75rem;
   width: 2.75rem;
   height: 2.75rem;
@@ -617,8 +617,8 @@
   .copy-link-btn {
     width: 3.25rem;
     height: 3.25rem;
-    top: 1rem;
-    right: 1rem;
+    top: 0.5rem;
+    right: 0.75rem;
     opacity: 1;
     transform: translateY(0) scale(1);
   }
@@ -861,8 +861,8 @@ a.property-card {
 /* Responsive adjustments for badges */
 @media (max-width: 768px) {
   .property-card-badge {
-    font-size: 0.7rem;
-    padding: 0.3rem 0.85rem;
+    font-size: 1rem;
+
     top: 0.75rem;
     left: 0.75rem;
   }
