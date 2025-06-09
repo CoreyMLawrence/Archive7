@@ -168,10 +168,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Setup download brochure button with proper path
-        setupBrochureButton(property);
-
-        // Setup contact button
-        const contactBtn = document.querySelector('.modal-btn-primary');
+        setupBrochureButton(property);        // Setup contact button
+        const contactBtn = document.querySelector('.modal-btn-secondary');
         if (contactBtn) {
           contactBtn.addEventListener('click', () => {
             window.location.href = '../../#contact';
@@ -236,7 +234,7 @@ function fixPropertyPaths(property) {
 
 // Setup brochure download button
 function setupBrochureButton(property) {
-  const brochureBtn = document.querySelector('.modal-btn-secondary');
+  const brochureBtn = document.querySelector('.modal-btn-primary');
   if (brochureBtn) {
     if (property.brochure) {
       brochureBtn.classList.remove('disabled');

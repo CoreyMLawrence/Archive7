@@ -45,7 +45,7 @@ export async function renderStandardProperty(property) {
   const propertyStatusElement = document.getElementById('property-status');
 
   const modalDescription = document.querySelector('.property-description');
-  const downloadBtn = document.querySelector('.modal-btn-secondary');
+  const downloadBtn = document.querySelector('.modal-btn-primary');
 
   // 1. Update header elements with explicit assignments
   if (modalTitle)

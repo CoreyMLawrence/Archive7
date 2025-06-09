@@ -85,8 +85,8 @@ export function initializePropertyModal() {
 function setupModalEvents() {
   const modalOverlay = document.querySelector('.property-modal-overlay');
   const modalClose = document.querySelector('.property-modal-close');
-  const contactBtn = document.querySelector('.modal-btn-primary');
-  const downloadBtn = document.querySelector('.modal-btn-secondary');
+  const contactBtn = document.querySelector('.modal-btn-secondary');
+  const downloadBtn = document.querySelector('.modal-btn-primary');
 
   // Close modal when clicking close button - ensure this has priority handling
   modalClose.addEventListener('click', (e) => {
