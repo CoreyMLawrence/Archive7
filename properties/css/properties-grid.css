@@ -836,6 +836,13 @@ search-box.active,
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
+/* Reset styles for anchor property cards */
+a.property-card {
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
 .property-card-badge.available {
   background-color: var(--teal);
   color: var(--rich-black);

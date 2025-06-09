@@ -59,8 +59,9 @@ function createPropertyGrid(properties) {
 }
 
 function createPropertyCard(property, index) {
-  const card = document.createElement('div');
+  const card = document.createElement('a');
   card.className = 'property-card';
+  card.href = `./${property.id}/`;
   // Remove initial inline styles - let GSAP handle them
   card.setAttribute('data-property-id', property.id);
 
@@ -105,15 +106,16 @@ function createPropertyCard(property, index) {
     </div>
     <button class="copy-link-btn" onclick="copyPropertyLink(event, '${
       property.id
-    }')" aria-label="Copy link">
+    }')" aria-label="Copy link" type="button">
       <i class="fas fa-link"></i>
     </button>
   `;
 
-  // Add click handler for navigation
+  // Handle click events
   card.addEventListener('click', (e) => {
     // Don't navigate if copy button was clicked
     if (e.target.closest('.copy-link-btn')) {
+      e.preventDefault();
       return;
     }
 
@@ -123,11 +125,8 @@ function createPropertyCard(property, index) {
     });
     document.dispatchEvent(event);
 
-    // Simple click feedback
+    // Simple click feedback 
     card.style.transform = 'scale(0.98)';
-    setTimeout(() => {
-      window.location.href = `./${property.id}/`;
-    }, 150);
   });
 
   return card;
@@ -287,6 +286,7 @@ function initializeAnimations() {
 
 async function copyPropertyLink(event, propertyId) {
   event.stopPropagation();
+  event.preventDefault();
 
   const button = event.currentTarget;
   const icon = button.querySelector('i');
