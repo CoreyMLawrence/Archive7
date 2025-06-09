@@ -33,9 +33,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initialize animations regardless of cache status
     initializeAnimations();
-
-    // Setup enhanced navigation detection for all navigation types
-    setupNavigationDetection();
   } catch (error) {
     console.error('Error loading properties:', error);
     showError('Failed to load properties. Please try again later.');
@@ -62,10 +59,9 @@ function createPropertyGrid(properties) {
 }
 
 function createPropertyCard(property, index) {
-  const card = document.createElement('a');
+  const card = document.createElement('div');
   card.className = 'property-card';
-  // Set up anchor properties for native touch handling
-  card.href = `./${property.id}/`;
+  // Remove initial inline styles - let GSAP handle them
   card.setAttribute('data-property-id', property.id);
 
   // Create image source - try 1.webp first, fallback to placeholder
@@ -107,127 +103,34 @@ function createPropertyCard(property, index) {
       <h3 class="property-card-title">${property.name}</h3>
       <p class="property-card-address">${property.address}</p>
     </div>
-    <button class="copy-link-btn" data-property-id="${property.id}" aria-label="Copy link">
+    <button class="copy-link-btn" onclick="copyPropertyLink(event, '${
+      property.id
+    }')" aria-label="Copy link">
       <i class="fas fa-link"></i>
     </button>
   `;
 
-  // Add touch-friendly event handlers
+  // Add click handler for navigation
   card.addEventListener('click', (e) => {
     // Don't navigate if copy button was clicked
     if (e.target.closest('.copy-link-btn')) {
-      e.preventDefault();
       return;
     }
 
     // Notify cache system about property navigation
-    notifyPropertyNavigation(property.id);
+    const event = new CustomEvent('propertyNavigation', {
+      detail: { propertyId: property.id },
+    });
+    document.dispatchEvent(event);
 
-    // Simple click feedback with native navigation
+    // Simple click feedback
     card.style.transform = 'scale(0.98)';
-    // Let the browser handle navigation naturally for better touch support
-  });
-
-  // Enhanced touch handling for better mobile experience
-  let touchStartTime = 0;
-  
-  card.addEventListener('touchstart', (e) => {
-    // Don't interfere with copy button touches
-    if (e.target.closest('.copy-link-btn')) {
-      return;
-    }
-    
-    touchStartTime = Date.now();
-    // Subtle touch feedback
-    card.style.transform = 'scale(0.98)';
-    card.style.transition = 'transform 0.1s ease';
-  }, { passive: true });
-
-  card.addEventListener('touchend', (e) => {
-    // Don't interfere with copy button touches
-    if (e.target.closest('.copy-link-btn')) {
-      return;
-    }
-    
-    // Reset transform
     setTimeout(() => {
-      card.style.transform = '';
-      card.style.transition = '';
-    }, 100);
-  }, { passive: true });
-
-  card.addEventListener('touchcancel', (e) => {
-    // Reset transform if touch is cancelled
-    card.style.transform = '';
-    card.style.transition = '';
-  }, { passive: true });
-
-  // Additional event listener specifically for copy button to ensure no navigation
-  const copyButton = card.querySelector('.copy-link-btn');
-  if (copyButton) {
-    // Single unified click handler for copy functionality
-    copyButton.addEventListener('click', async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      
-      // Get property ID from data attribute
-      const propertyId = copyButton.getAttribute('data-property-id');
-      await copyPropertyLink(e, propertyId);
-    }, true); // Use capture phase to catch it early
-    
-    copyButton.addEventListener('touchstart', (e) => {
-      e.stopPropagation();
-    }, { passive: false });
-    
-    copyButton.addEventListener('touchend', (e) => {
-      e.stopPropagation();
-    }, { passive: false });
-  }
+      window.location.href = `./${property.id}/`;
+    }, 150);
+  });
 
   return card;
-}
-
-// Helper function to notify cache system about property navigation
-function notifyPropertyNavigation(propertyId) {
-  const event = new CustomEvent('propertyNavigation', {
-    detail: { propertyId: propertyId },
-  });
-  document.dispatchEvent(event);
-}
-
-// Enhanced navigation detection for all types of navigation (including long press preview)
-function setupNavigationDetection() {
-  // Store navigation intent in sessionStorage for cross-page communication
-  document.addEventListener('click', (e) => {
-    const propertyCard = e.target.closest('a.property-card');
-    if (propertyCard && !e.target.closest('.copy-link-btn')) {
-      const propertyId = propertyCard.getAttribute('data-property-id');
-      if (propertyId) {
-        // Store the navigation intent
-        sessionStorage.setItem('lastPropertyNavigation', propertyId);
-        notifyPropertyNavigation(propertyId);
-      }
-    }
-  });
-
-  // Also catch navigation from long press preview by monitoring page visibility
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      // Page is being hidden, check if we have any property cards that might be navigated to
-      const focusedElement = document.activeElement;
-      if (
-        focusedElement &&
-        focusedElement.classList.contains('property-card')
-      ) {
-        const propertyId = focusedElement.getAttribute('data-property-id');
-        if (propertyId) {
-          sessionStorage.setItem('lastPropertyNavigation', propertyId);
-          notifyPropertyNavigation(propertyId);
-        }
-      }
-    }
-  });
 }
 
 function initializeAnimations() {
@@ -287,10 +190,7 @@ function initializeAnimations() {
 }
 
 async function copyPropertyLink(event, propertyId) {
-  // Prevent any navigation or bubbling (keeping this for safety)
-  event.preventDefault();
   event.stopPropagation();
-  event.stopImmediatePropagation();
 
   const button = event.currentTarget;
   const icon = button.querySelector('i');
