@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Notify search component that properties are loaded
     const event = new CustomEvent('propertiesLoaded', {
-      detail: { properties: properties }
+      detail: { properties: properties },
     });
     document.dispatchEvent(event);
 
@@ -59,9 +59,10 @@ function createPropertyGrid(properties) {
 }
 
 function createPropertyCard(property, index) {
-  const card = document.createElement('div');
+  const card = document.createElement('a');
   card.className = 'property-card';
-  // Remove initial inline styles - let GSAP handle them
+  // Set up anchor properties for native touch handling
+  card.href = `./${property.id}/`;
   card.setAttribute('data-property-id', property.id);
 
   // Create image source - try 1.webp first, fallback to placeholder
@@ -78,10 +79,12 @@ function createPropertyCard(property, index) {
   } else if (property.availability === 'Leased') {
     badgeClass = 'completed';
     availabilityText = 'Completed';
-  } else if (['In Development', 'Coming Soon'].includes(property.availability)) {
+  } else if (
+    ['In Development', 'Coming Soon'].includes(property.availability)
+  ) {
     badgeClass = 'development';
     // Standardize text for "In Development" and "Coming Soon"
-    availabilityText = 'In Development'; 
+    availabilityText = 'In Development';
   }
 
   card.innerHTML = `
@@ -91,43 +94,87 @@ function createPropertyCard(property, index) {
            onerror="this.parentElement.innerHTML='<div class=\'property-card-placeholder\'><i class=\'fas fa-building\'></i></div>'"
            onload='this.style.opacity="1"'
            style="opacity: 0; transition: opacity 0.3s ease;">
-      ${badgeClass ? `<div class="property-card-badge ${badgeClass}">${availabilityText}</div>` : ''}
+      ${
+        badgeClass
+          ? `<div class="property-card-badge ${badgeClass}">${availabilityText}</div>`
+          : ''
+      }
     </div>
     <div class="property-card-content">
       <h3 class="property-card-title">${property.name}</h3>
       <p class="property-card-address">${property.address}</p>
     </div>
-    <button class="copy-link-btn" onclick="copyPropertyLink(event, '${property.id}')" aria-label="Copy link">
+    <button class="copy-link-btn" onclick="copyPropertyLink(event, '${
+      property.id
+    }')" aria-label="Copy link">
       <i class="fas fa-link"></i>
     </button>
   `;
 
-  // Add click handler for navigation
+  // Add click handler for enhanced feedback and copy button prevention
   card.addEventListener('click', (e) => {
     // Don't navigate if copy button was clicked
     if (e.target.closest('.copy-link-btn')) {
+      e.preventDefault();
       return;
     }
 
     // Notify cache system about property navigation
-    const event = new CustomEvent('propertyNavigation', {
-      detail: { propertyId: property.id }
-    });
-    document.dispatchEvent(event);
+    notifyPropertyNavigation(property.id);
 
-    // Simple click feedback
+    // Simple click feedback with native navigation
     card.style.transform = 'scale(0.98)';
-    setTimeout(() => {
-      window.location.href = `./${property.id}/`;
-    }, 150);
+    // Let the browser handle navigation naturally for better touch support
   });
 
   return card;
 }
 
+// Helper function to notify cache system about property navigation
+function notifyPropertyNavigation(propertyId) {
+  const event = new CustomEvent('propertyNavigation', {
+    detail: { propertyId: propertyId },
+  });
+  document.dispatchEvent(event);
+}
+
+// Enhanced navigation detection for all types of navigation (including long press preview)
+function setupNavigationDetection() {
+  // Store navigation intent in sessionStorage for cross-page communication
+  document.addEventListener('click', (e) => {
+    const propertyCard = e.target.closest('a.property-card');
+    if (propertyCard && !e.target.closest('.copy-link-btn')) {
+      const propertyId = propertyCard.getAttribute('data-property-id');
+      if (propertyId) {
+        // Store the navigation intent
+        sessionStorage.setItem('lastPropertyNavigation', propertyId);
+        notifyPropertyNavigation(propertyId);
+      }
+    }
+  });
+
+  // Also catch navigation from long press preview by monitoring page visibility
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      // Page is being hidden, check if we have any property cards that might be navigated to
+      const focusedElement = document.activeElement;
+      if (
+        focusedElement &&
+        focusedElement.classList.contains('property-card')
+      ) {
+        const propertyId = focusedElement.getAttribute('data-property-id');
+        if (propertyId) {
+          sessionStorage.setItem('lastPropertyNavigation', propertyId);
+          notifyPropertyNavigation(propertyId);
+        }
+      }
+    }
+  });
+}
+
 function initializeAnimations() {
   // Always run page-level animations
-  
+
   // Simple hero fade in
   gsap.from('.properties-hero h1', {
     y: 20,
@@ -147,10 +194,10 @@ function initializeAnimations() {
 
   // Get all property cards
   const cards = document.querySelectorAll('.property-card');
-  
+
   // Check if page is loaded from cache - only affect property card animations
   const isFromCache = window.IS_FROM_CACHE || false;
-  
+
   if (isFromCache) {
     console.log('Skipping property card animations - page loaded from cache');
     // Make cards visible immediately without animation
@@ -197,9 +244,9 @@ async function copyPropertyLink(event, propertyId) {
       gsap.to(button, {
         scale: 1,
         duration: 0.12,
-        ease: 'power2.out'
+        ease: 'power2.out',
       });
-    }
+    },
   });
 
   try {
@@ -214,17 +261,18 @@ async function copyPropertyLink(event, propertyId) {
       onComplete: () => {
         icon.className = 'fas fa-check';
         button.classList.add('copied');
-        
-        gsap.fromTo(icon, 
+
+        gsap.fromTo(
+          icon,
           { scale: 1.2, opacity: 0 },
-          { 
-            scale: 1, 
+          {
+            scale: 1,
             opacity: 1,
             duration: 0.2,
-            ease: 'power2.out'
+            ease: 'power2.out',
           }
         );
-      }
+      },
     });
 
     // Reset button after delay
@@ -237,17 +285,18 @@ async function copyPropertyLink(event, propertyId) {
         onComplete: () => {
           icon.className = 'fas fa-link';
           button.classList.remove('copied');
-          
-          gsap.fromTo(icon,
+
+          gsap.fromTo(
+            icon,
             { scale: 1.2, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
               duration: 0.2,
-              ease: 'power2.out'
+              ease: 'power2.out',
             }
           );
-        }
+        },
       });
     }, 2000);
   } catch (err) {
@@ -270,17 +319,18 @@ async function copyPropertyLink(event, propertyId) {
       onComplete: () => {
         icon.className = 'fas fa-check';
         button.classList.add('copied');
-        
-        gsap.fromTo(icon, 
+
+        gsap.fromTo(
+          icon,
           { scale: 1.2, opacity: 0 },
-          { 
-            scale: 1, 
+          {
+            scale: 1,
             opacity: 1,
             duration: 0.2,
-            ease: 'power2.out'
+            ease: 'power2.out',
           }
         );
-      }
+      },
     });
 
     setTimeout(() => {
@@ -292,17 +342,18 @@ async function copyPropertyLink(event, propertyId) {
         onComplete: () => {
           icon.className = 'fas fa-link';
           button.classList.remove('copied');
-          
-          gsap.fromTo(icon,
+
+          gsap.fromTo(
+            icon,
             { scale: 1.2, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
               duration: 0.2,
-              ease: 'power2.out'
+              ease: 'power2.out',
             }
           );
-        }
+        },
       });
     }, 2000);
   }
