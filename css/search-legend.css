@@ -1,16 +1,22 @@
-/* Search Legend Navigation - copied from map-legend.css */
+/* Search Legend Container - maintains height when legend becomes positioned */
+.search-legend-container {
+  height: auto; /* Will be set dynamically by JavaScript */
+  min-height: 0;
+  margin-bottom: 2.5rem;
+  position: relative;
+  width: 100%;
+}
+
+/* Search Legend Navigation - starts in normal flow */
 .search-legend-navigation {
   justify-content: center;
-  margin-bottom: 0; /* Remove margin-bottom to prevent double spacing */
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   width: 100%;
   opacity: 0;
   display: flex;
-  position: absolute; /* Start with absolute positioning to avoid taking document flow space */
-  top: calc(8rem + 20px); /* Position it where it should start */
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative; /* Start in normal flow */
   z-index: 100;
+  padding-top: 3rem;
   /* CSS variables for ultra smooth transitions */
   --tab-bg-gradient: linear-gradient(
     135deg,
@@ -24,10 +30,9 @@
   --tab-glow-opacity: 0;
   --tab-glow-spread: 0px;
   --tab-glow-color: rgba(226, 64, 122, 0.8);
-  padding-top: 0; /* Remove padding-top since we're absolutely positioned */
 }
 
-/* Fixed navigation state */
+/* Fixed navigation state - when docked to top */
 .search-legend-navigation.fixed {
   display: flex;
   position: fixed;
@@ -38,13 +43,14 @@
   padding-top: 0;
 }
 
-/* Absolute positioning state */
+/* Absolute positioning state - when positioned within hero */
 .search-legend-navigation.absolute {
   display: flex;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   margin-bottom: 0;
+  padding-top: 0;
 }
 
 .search-legend-navigation.visible {
@@ -144,15 +150,6 @@
 
 .search-legend-wrapper.circle .filters-and-search {
   opacity: 0;
-}
-
-/* Legend placeholder */
-.search-legend-placeholder {
-  height: calc(3rem + 2.5rem); /* Space for search content + margin */
-  margin-bottom: 0;
-  visibility: visible; /* Always visible to maintain spacing */
-  opacity: 1;
-  transition: height 0.3s ease;
 }
 
 /* Override the focus and active states to prevent size changes */

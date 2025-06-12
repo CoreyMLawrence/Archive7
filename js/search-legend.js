@@ -52,18 +52,26 @@ function initSearchLegend() {
   searchLegendNav = document.querySelector('.search-legend-navigation');
   searchLegendWrapper = document.querySelector('.search-legend-wrapper');
   searchSection = document.querySelector('.properties-hero');
+  const container = document.querySelector('.search-legend-container');
 
-  console.log('Initializing search legend...', { searchLegendNav, searchLegendWrapper, searchSection });
+  console.log('Initializing search legend...', { searchLegendNav, searchLegendWrapper, searchSection, container });
 
-  if (!searchLegendNav || !searchLegendWrapper || !searchSection) {
+  if (!searchLegendNav || !searchLegendWrapper || !searchSection || !container) {
     console.error('Missing required elements for search legend');
     return;
   }
 
   // Set initial states
-  searchLegendNav.style.display = 'flex';
   searchLegendNav.style.opacity = '0';
   searchLegendNav.classList.remove('visible');
+
+  // Measure and lock the container height to prevent layout shift
+  // This measurement includes the navigation's natural height
+  setTimeout(() => {
+    const containerHeight = container.offsetHeight;
+    container.style.height = `${containerHeight}px`;
+    console.log(`Locked container height to ${containerHeight}px`);
+  }, 100);
   // Set up GSAP initial states
   gsap.set(searchLegendWrapper, {
     width: '40px',
@@ -78,9 +86,7 @@ function initSearchLegend() {
     console.log('Skipping search legend animation - page loaded from cache');
     // Make search legend visible immediately without animation
     const targetWidth = getSearchContainerWidth();
-    
-    // Set final state immediately
-    searchLegendNav.style.display = 'flex';
+      // Set final state immediately
     searchLegendNav.style.opacity = '1';
     searchLegendNav.classList.add('visible');
     searchLegendNav.classList.add('animation-complete');
@@ -184,15 +190,22 @@ function updateSearchPosition() {
 function setSearchFixedPosition() {
   searchLegendNav.classList.add('fixed');
   searchLegendNav.classList.remove('absolute');
+  // Standard top docking position
   searchLegendNav.style.top = '20px';
   searchLegendNav.style.bottom = 'auto';
+  searchLegendNav.style.left = '50%';
+  searchLegendNav.style.transform = 'translateX(-50%)';
 }
 
 function setSearchTopPosition() {
+  // When at top, use normal document flow (relative positioning)
   searchLegendNav.classList.remove('fixed');
-  searchLegendNav.classList.add('absolute');
-  searchLegendNav.style.top = 'calc(8rem + 20px)';
+  searchLegendNav.classList.remove('absolute');
+  searchLegendNav.style.position = 'relative';
+  searchLegendNav.style.top = 'auto';
   searchLegendNav.style.bottom = 'auto';
+  searchLegendNav.style.left = 'auto';
+  searchLegendNav.style.transform = 'none';
 }
 
 function setSearchBottomPosition() {
@@ -200,6 +213,8 @@ function setSearchBottomPosition() {
   searchLegendNav.classList.add('absolute');
   searchLegendNav.style.top = 'auto';
   searchLegendNav.style.bottom = '20px';
+  searchLegendNav.style.left = '50%';
+  searchLegendNav.style.transform = 'translateX(-50%)';
 }
 
 function animateSearchEnter() {
@@ -217,9 +232,7 @@ function animateSearchEnter() {
   
   // Add animating class
   searchLegendWrapper.classList.add('animating');
-
-  // 1. First set the display property to make it visible
-  searchLegendNav.style.display = 'flex';
+  // 1. First set the display property and position
   searchLegendNav.style.opacity = '1';
   searchLegendNav.classList.add('visible');
   setSearchTopPosition();
