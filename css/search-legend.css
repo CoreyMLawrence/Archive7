@@ -1,0 +1,140 @@
+/* Search Legend Navigation - copied from map-legend.css */
+.search-legend-navigation {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  opacity: 0;
+  display: flex;
+  position: relative;
+  z-index: 100;
+  /* CSS variables for ultra smooth transitions */
+  --tab-bg-gradient: linear-gradient(
+    135deg,
+    var(--gradient-blue),
+    var(--gradient-purple),
+    var(--gradient-pink),
+    var(--gradient-orange)
+  );
+  --tab-bg-color: rgba(126, 126, 126, 0.25);
+  --tab-bg-opacity: 1;
+  --tab-glow-opacity: 0;
+  --tab-glow-spread: 0px;
+  --tab-glow-color: rgba(226, 64, 122, 0.8);
+  padding-top: 3rem;
+}
+
+/* Fixed navigation state */
+.search-legend-navigation.fixed {
+  display: flex;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+  padding-top: 0;
+}
+
+/* Absolute positioning state */
+.search-legend-navigation.absolute {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+}
+
+.search-legend-navigation.visible {
+  opacity: 1;
+}
+
+/* Legend wrapper */
+.search-legend-wrapper {
+  padding: 0.5rem;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Background transitions - keep the same for the wrapper */
+.search-legend-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-gradient);
+  opacity: var(--tab-bg-opacity);
+  z-index: -2;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-legend-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tab-bg-color);
+  z-index: -1;
+  opacity: calc(1 - var(--tab-bg-opacity));
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Search form elements - keeping the existing structure */
+.search-legend-wrapper .filters-and-search {
+  display: flex !important;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  position: relative;
+  z-index: 2;
+  visibility: visible;
+}
+
+.search-legend-wrapper .filters-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-legend-wrapper .search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-legend-wrapper.circle .filters-and-search {
+  opacity: 0;
+}
+
+/* Legend placeholder */
+.search-legend-placeholder {
+  height: 0px;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.search-legend-placeholder.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .search-legend-navigation.fixed {
+    bottom: 20px;
+    top: auto;
+  }
+}

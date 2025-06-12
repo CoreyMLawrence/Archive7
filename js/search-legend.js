@@ -1,0 +1,260 @@
+// Search Legend Navigation - copied and adapted from map-legend.js
+let searchLegendNav,
+  searchLegendWrapper,
+  searchSection;
+let searchTimeline = null;
+let isSearchAnimating = false;
+
+const SEARCH_TOP_DOCK_OFFSET = 128;
+const SEARCH_BOTTOM_DOCK_OFFSET = 60;
+const SEARCH_BOTTOM_DOCK_TRIGGER = 300;
+
+function initSearchLegend() {
+  searchLegendNav = document.querySelector('.search-legend-navigation');
+  searchLegendWrapper = document.querySelector('.search-legend-wrapper');
+  searchSection = document.querySelector('.properties-hero');
+
+  console.log('Initializing search legend...', { searchLegendNav, searchLegendWrapper, searchSection });
+
+  if (!searchLegendNav || !searchLegendWrapper || !searchSection) {
+    console.error('Missing required elements for search legend');
+    return;
+  }
+
+  // Set initial states
+  searchLegendNav.style.display = 'flex';
+  searchLegendNav.style.opacity = '0';
+  searchLegendNav.classList.remove('visible');
+
+  // Set up GSAP initial states
+  gsap.set(searchLegendWrapper, {
+    width: '40px',
+    height: '40px',
+    borderRadius: '10rem',
+    scale: 0,
+    opacity: 0,
+  });
+
+  // Trigger animation on page load instead of scroll trigger
+  setTimeout(() => {
+    console.log('Starting search animation...');
+    animateSearchEnter();
+  }, 1000);
+  // Create scroll trigger for sticky behavior
+  ScrollTrigger.create({
+    trigger: '.properties-hero',
+    start: 'bottom top',
+    end: 'bottom bottom',
+    onEnter: () => {
+      console.log('ScrollTrigger: onEnter');
+      updateSearchPosition();
+    },
+    onLeave: () => {
+      console.log('ScrollTrigger: onLeave');
+      updateSearchPosition();
+    },
+    onEnterBack: () => {
+      console.log('ScrollTrigger: onEnterBack');
+      updateSearchPosition();
+    },
+    onLeaveBack: () => {
+      console.log('ScrollTrigger: onLeaveBack');
+      updateSearchPosition();
+    },
+    onUpdate: (self) => {
+      if (searchLegendNav.style.display === 'flex') {
+        updateSearchPosition();
+      }
+    },
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (searchLegendNav.style.display === 'flex') {
+        updateSearchPosition();
+      }
+    },
+    { passive: true }
+  );
+}
+
+function updateSearchPosition() {
+  const sectionRect = searchSection.getBoundingClientRect();
+
+  if (sectionRect.bottom <= 0 || sectionRect.top >= window.innerHeight) {
+    return;
+  }
+
+  // Use a percentage of the viewport height for responsiveness
+  const bottomThreshold = window.innerHeight * 0.2;
+  if (sectionRect.top + SEARCH_TOP_DOCK_OFFSET > 0) {
+    setSearchTopPosition();
+  } else if (sectionRect.bottom > bottomThreshold) {
+    setSearchFixedPosition();
+  } else {
+    setSearchBottomPosition();
+  }
+}
+
+function setSearchFixedPosition() {
+  searchLegendNav.classList.add('fixed');
+  searchLegendNav.classList.remove('absolute');
+  searchLegendNav.style.top = '20px';
+  searchLegendNav.style.bottom = 'auto';
+}
+
+function setSearchTopPosition() {
+  searchLegendNav.classList.remove('fixed');
+  searchLegendNav.classList.add('absolute');
+  searchLegendNav.style.top = 'calc(8rem + 20px)';
+  searchLegendNav.style.bottom = 'auto';
+}
+
+function setSearchBottomPosition() {
+  searchLegendNav.classList.remove('fixed');
+  searchLegendNav.classList.add('absolute');
+  searchLegendNav.style.top = 'auto';
+  searchLegendNav.style.bottom = '20px';
+}
+
+function animateSearchEnter() {
+  if (!searchLegendNav || !searchLegendWrapper) {
+    console.error('Missing elements for search animation');
+    return;
+  }
+
+  console.log('Animating search enter...');
+
+  if (searchTimeline) searchTimeline.kill();
+  isSearchAnimating = true;
+
+  // 1. First set the display property to make it visible
+  searchLegendNav.style.display = 'flex';
+  searchLegendNav.style.opacity = '1';
+  searchLegendNav.classList.add('visible');
+  setSearchTopPosition();
+
+  // 2. Reset CSS variables to initial state
+  searchLegendWrapper.classList.remove('gradient-active');
+
+  // Force a browser reflow between display change and setting variables
+  void searchLegendWrapper.offsetWidth;
+
+  // 3. Set the CSS variables directly on the wrapper and navigation elements
+  searchLegendNav.style.setProperty('--tab-bg-opacity', '1');
+  searchLegendNav.style.setProperty('--tab-glow-opacity', '0.8');
+  searchLegendNav.style.setProperty('--tab-glow-spread', '25px');
+  searchLegendNav.style.setProperty('--tab-glow-color', 'rgba(226, 64, 122, 0.8)');
+
+  // 4. Force another browser reflow before starting animation
+  void searchLegendNav.offsetWidth;
+
+  // Match accordion.css timing exactly but increase by 50%
+  const expansionDuration = 0.6;
+  const gradientFadeDuration = expansionDuration * 0.75;
+  const glowFadeDuration = gradientFadeDuration * 0.5;
+  
+  searchTimeline = gsap
+    .timeline({
+      onComplete: () => {
+        isSearchAnimating = false;
+        console.log('Search animation complete');
+        updateSearchPosition();
+      },
+    })
+    .to(searchLegendWrapper, {
+      scale: 1,
+      opacity: 1,
+      duration: 0.4,
+      ease: 'back.out(1.7)',
+      onStart: () => {
+        searchLegendWrapper.classList.add('gradient-active');
+        console.log('Animation started');
+      },
+    })
+    .to({}, { duration: 0.15 })
+    .to(
+      searchLegendWrapper,
+      {
+        width: 'auto',
+        height: 'auto',
+        borderRadius: '3rem',
+        duration: expansionDuration,
+        ease: 'power2.inOut',
+      },
+      'expand'
+    )
+    .to(
+      searchLegendNav,
+      {
+        '--tab-glow-opacity': 0,
+        '--tab-glow-spread': '0px',
+        duration: glowFadeDuration,
+        ease: 'power2.out',
+      },
+      'expand'
+    )
+    .to(
+      searchLegendNav,
+      {
+        '--tab-bg-opacity': 0,
+        duration: gradientFadeDuration,
+        ease: 'power2.out',
+      },
+      'expand'
+    )
+    .addLabel('containerExpanded', '-=0.2');
+
+  // Animate in the search elements
+  searchTimeline.to(
+    '.search-legend-wrapper .filters-and-search',
+    {
+      opacity: 1,
+      duration: 0.5,
+      ease: 'power2.out',
+    },
+    'containerExpanded'
+  );
+}
+
+function animateSearchExit() {
+  if (!searchLegendNav || !searchLegendWrapper) return;
+
+  if (searchTimeline) searchTimeline.kill();
+  isSearchAnimating = true;
+
+  searchTimeline = gsap
+    .timeline({
+      onComplete: () => {
+        searchLegendNav.style.display = 'none';
+        searchLegendNav.classList.remove('visible');
+        isSearchAnimating = false;
+      },
+    })
+    .to(searchLegendWrapper, {
+      scale: 0,
+      opacity: 0,
+      duration: 0.3,
+      ease: 'power2.in',
+    });
+}
+
+// Initialize on DOM content loaded
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded, checking for GSAP...');
+  
+  if (typeof gsap === 'undefined') {
+    console.warn('GSAP is required for search legend animations');
+    return;
+  }
+  
+  // Register ScrollTrigger plugin
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    console.log('ScrollTrigger registered');
+  }
+  
+  console.log('Initializing search legend...');
+  setTimeout(initSearchLegend, 500);
+});
