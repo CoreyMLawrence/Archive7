@@ -64,7 +64,6 @@ function initSearchLegend() {
   searchLegendNav.style.display = 'flex';
   searchLegendNav.style.opacity = '0';
   searchLegendNav.classList.remove('visible');
-
   // Set up GSAP initial states
   gsap.set(searchLegendWrapper, {
     width: '40px',
@@ -73,11 +72,53 @@ function initSearchLegend() {
     scale: 0,
     opacity: 0,
   });
-  // Trigger animation on page load instead of scroll trigger
-  setTimeout(() => {
-    console.log('Starting search animation...');
-    animateSearchEnter();
-  }, 2000); // Increased delay to ensure all elements are ready
+
+  // Check if page is loaded from cache - skip animation if so
+  const isFromCache = window.IS_FROM_CACHE || false;
+  if (isFromCache) {
+    console.log('Skipping search legend animation - page loaded from cache');
+    // Make search legend visible immediately without animation
+    const targetWidth = getSearchContainerWidth();
+    
+    // Set final state immediately
+    searchLegendNav.style.display = 'flex';
+    searchLegendNav.style.opacity = '1';
+    searchLegendNav.classList.add('visible');
+    searchLegendNav.classList.add('animation-complete');
+    
+    // Set final CSS variables to match animation end state
+    searchLegendNav.style.setProperty('--tab-bg-opacity', '0');
+    searchLegendNav.style.setProperty('--tab-glow-opacity', '0');
+    searchLegendNav.style.setProperty('--tab-glow-spread', '0px');
+    searchLegendNav.style.setProperty('--tab-glow-color', 'rgba(226, 64, 122, 0.8)');
+    
+    // Remove gradient active class to ensure clean final state
+    searchLegendWrapper.classList.remove('gradient-active');
+    
+    // Set wrapper to final size
+    gsap.set(searchLegendWrapper, {
+      width: targetWidth,
+      height: 'auto',
+      borderRadius: '3rem',
+      scale: 1,
+      opacity: 1,
+    });
+    
+    // Make search content visible
+    gsap.set('.search-legend-wrapper .filters-and-search', {
+      opacity: 1,
+    });
+    
+    // Set final position
+    setSearchTopPosition();
+    preventSizeChanges();
+  } else {
+    // Trigger animation on page load for fresh loads
+    setTimeout(() => {
+      console.log('Starting search animation...');
+      animateSearchEnter();
+    }, 2000); // Increased delay to ensure all elements are ready
+  }
   // Create scroll trigger for sticky behavior
   ScrollTrigger.create({
     trigger: '.properties-hero',
