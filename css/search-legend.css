@@ -25,7 +25,7 @@
     var(--gradient-pink),
     var(--gradient-orange)
   );
-  --tab-bg-color: rgba(126, 126, 126, 0.25);
+  --tab-bg-color: rgba(126, 126, 126, 0);
   --tab-bg-opacity: 1;
   --tab-glow-opacity: 0;
   --tab-glow-spread: 0px;
@@ -70,9 +70,6 @@
   transform: scale(0);
   opacity: 0;
   border-radius: 50%;
-  box-shadow: 0 0 var(--tab-glow-spread) var(--tab-glow-color);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -134,12 +131,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  background: rgba(55, 55, 57, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20rem !important;
   padding: 0 1rem;
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out,
     transform 0.25s ease-out;
@@ -159,7 +154,7 @@
 .search-legend-wrapper .filter-dropdown.active .filter-select {
   /* Use inset box-shadow or 0 spread to prevent visual size increase */
   box-shadow: inset 0 0 0 2px rgba(74, 144, 226, 0.4),
-              0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    0 4px 12px rgba(0, 0, 0, 0.25) !important;
   /* Prevent any transform scaling */
   transform: none !important;
   /* Ensure consistent border width */
@@ -229,7 +224,8 @@
 .search-legend-wrapper.animation-complete .filter-select {
   /* Lock their dimensions too */
   transform: none !important;
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
 }
 
 /* Responsive styles */

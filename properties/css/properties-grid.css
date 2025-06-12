@@ -283,7 +283,8 @@
 
 .search-box.active {
   /* iOS dark mode active: subtle blue background, no border, soft shadow */
-  background: rgba(74, 144, 226, 0.08); /* lighter translucent blue */
+  background: rgba(74, 144, 226, 0.8); /* lighter translucent blue */
+  backdrop-filter: brightness(0.5) blur(18px) saturate(180%);
   border: none;
   box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
 }
@@ -473,6 +474,8 @@
 .filter-dropdown.active .filter-select {
   /* Match iOS dark mode active: subtle blue background, no border, soft shadow */
   background: rgba(74, 144, 226, 0.08); /* lighter translucent blue */
+  backdrop-filter: brightness(0.5) blur(18px) saturate(180%);
+
   border: none;
   outline: none;
   box-shadow: 0 2px 8px rgba(74, 144, 226, 0.1), 0 2px 6px rgba(0, 0, 0, 0.18);
