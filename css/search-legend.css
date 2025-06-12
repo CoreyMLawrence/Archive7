@@ -5,6 +5,9 @@
   margin-bottom: 2.5rem;
   position: relative;
   width: 100%;
+  /* Prevent layout shifts during initialization */
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 /* Search Legend Navigation - starts in normal flow */

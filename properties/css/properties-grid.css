@@ -2,6 +2,9 @@
 .properties-hero {
   padding: 6rem 0 0;
   text-align: center;
+  /* Prevent size changes after load */
+  min-height: auto;
+  overflow: visible;
 }
 
 .properties-hero h1 {

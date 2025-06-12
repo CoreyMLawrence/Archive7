@@ -65,13 +65,11 @@ function initSearchLegend() {
   searchLegendNav.style.opacity = '0';
   searchLegendNav.classList.remove('visible');
 
-  // Measure and lock the container height to prevent layout shift
-  // This measurement includes the navigation's natural height
-  setTimeout(() => {
-    const containerHeight = container.offsetHeight;
-    container.style.height = `${containerHeight}px`;
-    console.log(`Locked container height to ${containerHeight}px`);
-  }, 100);
+  // IMMEDIATELY lock container height to prevent hero size changes
+  const containerHeight = container.offsetHeight;
+  container.style.height = `${containerHeight}px`;
+  container.style.minHeight = `${containerHeight}px`;
+  console.log(`Immediately locked container height to ${containerHeight}px`);
   // Set up GSAP initial states
   gsap.set(searchLegendWrapper, {
     width: '40px',
@@ -239,8 +237,19 @@ function animateSearchEnter() {
         console.log('Search animation complete');
         // Remove animating class and add completion class
         searchLegendWrapper.classList.remove('animating');
-        searchLegendWrapper.classList.add('animation-complete');        // Lock dimensions to prevent size changes
+        searchLegendWrapper.classList.add('animation-complete');
+        
+        // Lock dimensions to prevent size changes and ensure hero stays stable
         preventSizeChanges();
+        
+        // Re-lock container height to ensure no size changes
+        const container = document.querySelector('.search-legend-container');
+        if (container) {
+          const containerHeight = container.offsetHeight;
+          container.style.height = `${containerHeight}px`;
+          container.style.minHeight = `${containerHeight}px`;
+        }
+        
         updateSearchPosition();
       },
     })
