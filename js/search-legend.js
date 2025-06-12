@@ -9,6 +9,45 @@ const SEARCH_TOP_DOCK_OFFSET = 128;
 const SEARCH_BOTTOM_DOCK_OFFSET = 60;
 const SEARCH_BOTTOM_DOCK_TRIGGER = 300;
 
+function getSearchContainerWidth() {
+  const screenWidth = window.innerWidth;
+  // Mobile: full width minus padding, Desktop: max 600px
+  if (screenWidth <= 768) {
+    return Math.min(screenWidth - 32, 600) + 'px'; // 32px for padding
+  }
+  return '600px';
+}
+
+// Add this function to prevent size changes during interactions
+function preventSizeChanges() {
+  const searchBox = document.querySelector('.search-legend-wrapper .search-box');
+  const filterDropdowns = document.querySelectorAll('.search-legend-wrapper .filter-dropdown');
+  const wrapper = document.querySelector('.search-legend-wrapper');
+  
+  if (wrapper) {
+    // Lock the wrapper dimensions after animation
+    const rect = wrapper.getBoundingClientRect();
+    wrapper.style.width = `${rect.width}px`;
+    wrapper.style.height = `${rect.height}px`;
+  }
+  
+  // Prevent transforms on interactive elements
+  if (searchBox) {
+    searchBox.style.transform = 'none';
+    searchBox.style.transformOrigin = 'center';
+  }
+  
+  filterDropdowns.forEach(dropdown => {
+    dropdown.style.transform = 'none';
+    dropdown.style.transformOrigin = 'center';
+    
+    const select = dropdown.querySelector('.filter-select');
+    if (select) {
+      select.style.transform = 'none';
+    }
+  });
+}
+
 function initSearchLegend() {
   searchLegendNav = document.querySelector('.search-legend-navigation');
   searchLegendWrapper = document.querySelector('.search-legend-wrapper');
@@ -34,12 +73,11 @@ function initSearchLegend() {
     scale: 0,
     opacity: 0,
   });
-
   // Trigger animation on page load instead of scroll trigger
   setTimeout(() => {
     console.log('Starting search animation...');
     animateSearchEnter();
-  }, 1000);
+  }, 2000); // Increased delay to ensure all elements are ready
   // Create scroll trigger for sticky behavior
   ScrollTrigger.create({
     trigger: '.properties-hero',
@@ -67,7 +105,6 @@ function initSearchLegend() {
       }
     },
   });
-
   window.addEventListener(
     'scroll',
     () => {
@@ -77,6 +114,14 @@ function initSearchLegend() {
     },
     { passive: true }
   );
+
+  // Add window resize handler to update width responsively
+  window.addEventListener('resize', () => {
+    if (searchLegendWrapper && !isSearchAnimating) {
+      const newWidth = getSearchContainerWidth();
+      gsap.set(searchLegendWrapper, { width: newWidth });
+    }
+  });
 }
 
 function updateSearchPosition() {
@@ -125,9 +170,14 @@ function animateSearchEnter() {
   }
 
   console.log('Animating search enter...');
-
   if (searchTimeline) searchTimeline.kill();
   isSearchAnimating = true;
+
+  // Get responsive width
+  const targetWidth = getSearchContainerWidth();
+  
+  // Add animating class
+  searchLegendWrapper.classList.add('animating');
 
   // 1. First set the display property to make it visible
   searchLegendNav.style.display = 'flex';
@@ -154,12 +204,16 @@ function animateSearchEnter() {
   const expansionDuration = 0.6;
   const gradientFadeDuration = expansionDuration * 0.75;
   const glowFadeDuration = gradientFadeDuration * 0.5;
-  
-  searchTimeline = gsap
+    searchTimeline = gsap
     .timeline({
       onComplete: () => {
         isSearchAnimating = false;
         console.log('Search animation complete');
+        // Remove animating class and add completion class
+        searchLegendWrapper.classList.remove('animating');
+        searchLegendWrapper.classList.add('animation-complete');
+        // Lock dimensions to prevent size changes
+        preventSizeChanges();
         updateSearchPosition();
       },
     })
@@ -173,11 +227,10 @@ function animateSearchEnter() {
         console.log('Animation started');
       },
     })
-    .to({}, { duration: 0.15 })
-    .to(
+    .to({}, { duration: 0.15 })    .to(
       searchLegendWrapper,
       {
-        width: 'auto',
+        width: targetWidth, // Use responsive width
         height: 'auto',
         borderRadius: '3rem',
         duration: expansionDuration,

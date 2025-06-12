@@ -57,6 +57,7 @@
   overflow: hidden;
   width: 40px;
   height: 40px;
+  max-width: 600px; /* Match original search container max-width */
   transform: scale(0);
   opacity: 0;
   border-radius: 50%;
@@ -93,9 +94,13 @@
 
 /* Search form elements - keeping the existing structure */
 .search-legend-wrapper .filters-and-search {
+  width: 100%;
+  max-width: 600px; /* Match original search container max-width */
+  margin: 0 auto;
   display: flex !important;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 1.5rem; /* Match original gap */
   opacity: 0;
   position: relative;
   z-index: 2;
@@ -105,12 +110,33 @@
 .search-legend-wrapper .filters-container {
   display: flex;
   gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.search-legend-wrapper .filter-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  min-width: 150px;
 }
 
 .search-legend-wrapper .search-box {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  background: rgba(55, 55, 57, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20rem !important;
+  padding: 0 1rem;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out,
+    transform 0.25s ease-out;
+  height: 3rem;
+  flex: 1;
+  min-width: 200px;
 }
 
 .search-legend-wrapper.circle .filters-and-search {
@@ -131,10 +157,118 @@
   opacity: 1;
 }
 
+/* Override the focus and active states to prevent size changes */
+.search-legend-wrapper .search-box:focus-within,
+.search-legend-wrapper .filter-dropdown:focus-within .filter-select,
+.search-legend-wrapper .search-box.active,
+.search-legend-wrapper .filter-dropdown.active .filter-select {
+  /* Use inset box-shadow or 0 spread to prevent visual size increase */
+  box-shadow: inset 0 0 0 2px rgba(74, 144, 226, 0.4),
+              0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  /* Prevent any transform scaling */
+  transform: none !important;
+  /* Ensure consistent border width */
+  border: 1px solid rgba(74, 144, 226, 0.6) !important;
+}
+
+/* Prevent the search legend wrapper from changing size */
+.search-legend-wrapper {
+  /* Add box-sizing to ensure padding doesn't affect total size */
+  box-sizing: border-box !important;
+  /* Prevent any transform scaling during interactions */
+  transform-origin: center !important;
+}
+
+.search-legend-wrapper .filters-and-search {
+  /* Lock the dimensions */
+  box-sizing: border-box !important;
+  /* Prevent size changes */
+  min-height: auto !important;
+  max-height: none !important;
+}
+
+/* Override any transform scaling from the original CSS */
+.search-legend-wrapper .search-box,
+.search-legend-wrapper .filter-dropdown,
+.search-legend-wrapper .filter-select {
+  /* Prevent any scaling transforms */
+  transform: none !important;
+  /* Ensure consistent box-sizing */
+  box-sizing: border-box !important;
+}
+
+/* Force override any scaling or transform issues from properties-grid.css */
+.search-legend-wrapper * {
+  /* Prevent any unexpected transforms */
+  transform: none !important;
+}
+
+/* But allow our specific animation transforms */
+.search-legend-wrapper {
+  /* Only allow transforms on the wrapper itself for our animations */
+  transform: none;
+}
+
+.search-legend-wrapper.animating {
+  /* During animation, allow transforms */
+  transform: initial !important;
+}
+
+.search-legend-wrapper.animating * {
+  /* But still prevent transforms on children during animation */
+  transform: none !important;
+}
+
+/* Lock the final state dimensions */
+.search-legend-wrapper.animation-complete {
+  /* Lock final dimensions */
+  width: 600px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  min-height: auto !important;
+}
+
+/* Ensure all interactive elements maintain consistent sizing */
+.search-legend-wrapper.animation-complete .search-box,
+.search-legend-wrapper.animation-complete .filter-dropdown,
+.search-legend-wrapper.animation-complete .filter-select {
+  /* Lock their dimensions too */
+  transform: none !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
 /* Responsive styles */
 @media (max-width: 768px) {
   .search-legend-navigation.fixed {
     bottom: 20px;
     top: auto;
+    left: 1rem;
+    right: 1rem;
+    transform: none;
+    width: calc(100% - 2rem);
+  }
+
+  .search-legend-wrapper {
+    max-width: calc(100vw - 2rem); /* Account for navigation padding */
+  }
+
+  .search-legend-wrapper .filters-and-search {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .search-legend-wrapper .filters-container {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .search-legend-wrapper .search-box {
+    width: 100%;
+  }
+
+  /* Mobile responsive size locking */
+  .search-legend-wrapper.animation-complete {
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
   }
 }

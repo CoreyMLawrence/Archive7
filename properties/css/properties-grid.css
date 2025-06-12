@@ -431,6 +431,7 @@
   align-items: center;
   height: 3rem; /* Same height as search-box */
   min-width: 150px; /* Ensure dropdowns have a decent minimum width */
+  box-sizing: border-box;
 }
 
 .filter-select {
@@ -455,6 +456,7 @@
   line-height: normal; /* Reset line-height that might be inherited */
   text-indent: 0.01px; /* Fix for text rendering in Safari */
   text-overflow: ''; /* Fix for text rendering in Safari */
+  box-sizing: border-box;
 }
 
 .filter-dropdown:focus-within .filter-select {
