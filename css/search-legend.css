@@ -39,7 +39,7 @@
 .search-legend-navigation.fixed {
   display: flex;
   position: fixed;
-  top: 68px; /* Header height (48px) + 20px padding */
+  top: 58px; /* Header height (48px) + 10px padding (reduced from 20px) */
   left: 50%;
   transform: translateX(-50%);
   margin-bottom: 0;

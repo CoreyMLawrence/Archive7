@@ -167,10 +167,10 @@ function updateSearchPosition() {
   // Calculate where the legend should naturally be positioned
   const naturalTop = containerRect.top;
 
-  // If the natural position would be above our fixed position (68px below header)
-  if (naturalTop < 68) {
+  // If the natural position would be above our fixed position (58px below header)
+  if (naturalTop < 58) {
     // Check if we're still within the hero section bounds
-    if (heroRect.bottom > 120) {
+    if (heroRect.bottom > 110) {
       // Buffer adjusted for new fixed position
       setSearchFixedPosition();
     } else {
@@ -186,9 +186,9 @@ function updateSearchPosition() {
 function setSearchFixedPosition() {
   searchLegendNav.classList.add('fixed');
   searchLegendNav.classList.remove('absolute');
-  // Position below the header (3rem = 48px + some padding)
+  // Position closer to the header (3rem = 48px + reduced padding)
   searchLegendNav.style.position = 'fixed';
-  searchLegendNav.style.top = '68px'; // Header height (48px) + 20px padding
+  searchLegendNav.style.top = '58px'; // Header height (48px) + 10px padding (reduced from 20px)
   searchLegendNav.style.bottom = 'auto';
   searchLegendNav.style.left = '50%';
   searchLegendNav.style.transform = 'translateX(-50%)';
