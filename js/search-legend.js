@@ -1,11 +1,9 @@
 // Search Legend Navigation - copied and adapted from map-legend.js
-let searchLegendNav,
-  searchLegendWrapper,
-  searchSection;
+let searchLegendNav, searchLegendWrapper, searchSection;
 let searchTimeline = null;
 let isSearchAnimating = false;
 
-const SEARCH_TOP_DOCK_OFFSET = 128;
+const SEARCH_TOP_DOCK_OFFSET = 150;
 const SEARCH_BOTTOM_DOCK_OFFSET = 60;
 const SEARCH_BOTTOM_DOCK_TRIGGER = 300;
 
@@ -20,27 +18,31 @@ function getSearchContainerWidth() {
 
 // Add this function to prevent size changes during interactions
 function preventSizeChanges() {
-  const searchBox = document.querySelector('.search-legend-wrapper .search-box');
-  const filterDropdowns = document.querySelectorAll('.search-legend-wrapper .filter-dropdown');
+  const searchBox = document.querySelector(
+    '.search-legend-wrapper .search-box'
+  );
+  const filterDropdowns = document.querySelectorAll(
+    '.search-legend-wrapper .filter-dropdown'
+  );
   const wrapper = document.querySelector('.search-legend-wrapper');
-  
+
   if (wrapper) {
     // Lock the wrapper dimensions after animation
     const rect = wrapper.getBoundingClientRect();
     wrapper.style.width = `${rect.width}px`;
     wrapper.style.height = `${rect.height}px`;
   }
-  
+
   // Prevent transforms on interactive elements
   if (searchBox) {
     searchBox.style.transform = 'none';
     searchBox.style.transformOrigin = 'center';
   }
-  
-  filterDropdowns.forEach(dropdown => {
+
+  filterDropdowns.forEach((dropdown) => {
     dropdown.style.transform = 'none';
     dropdown.style.transformOrigin = 'center';
-    
+
     const select = dropdown.querySelector('.filter-select');
     if (select) {
       select.style.transform = 'none';
@@ -54,9 +56,19 @@ function initSearchLegend() {
   searchSection = document.querySelector('.properties-hero');
   const container = document.querySelector('.search-legend-container');
 
-  console.log('Initializing search legend...', { searchLegendNav, searchLegendWrapper, searchSection, container });
+  console.log('Initializing search legend...', {
+    searchLegendNav,
+    searchLegendWrapper,
+    searchSection,
+    container,
+  });
 
-  if (!searchLegendNav || !searchLegendWrapper || !searchSection || !container) {
+  if (
+    !searchLegendNav ||
+    !searchLegendWrapper ||
+    !searchSection ||
+    !container
+  ) {
     console.error('Missing required elements for search legend');
     return;
   }
@@ -80,24 +92,28 @@ function initSearchLegend() {
   });
 
   // Check if page is loaded from cache - skip animation if so
-  const isFromCache = window.IS_FROM_CACHE || false;  if (isFromCache) {
+  const isFromCache = window.IS_FROM_CACHE || false;
+  if (isFromCache) {
     console.log('Skipping search legend animation - page loaded from cache');
     // Make search legend visible immediately without animation
     const targetWidth = getSearchContainerWidth();
-      // Set final state immediately
+    // Set final state immediately
     searchLegendNav.style.opacity = '1';
     searchLegendNav.classList.add('visible');
     searchLegendNav.classList.add('animation-complete');
-    
+
     // Set final CSS variables to match animation end state
     searchLegendNav.style.setProperty('--tab-bg-opacity', '0');
     searchLegendNav.style.setProperty('--tab-glow-opacity', '0');
     searchLegendNav.style.setProperty('--tab-glow-spread', '0px');
-    searchLegendNav.style.setProperty('--tab-glow-color', 'rgba(226, 64, 122, 0.8)');
-    
+    searchLegendNav.style.setProperty(
+      '--tab-glow-color',
+      'rgba(226, 64, 122, 0.8)'
+    );
+
     // Remove gradient active class to ensure clean final state
     searchLegendWrapper.classList.remove('gradient-active');
-    
+
     // Set wrapper to final size
     gsap.set(searchLegendWrapper, {
       width: targetWidth,
@@ -106,27 +122,30 @@ function initSearchLegend() {
       scale: 1,
       opacity: 1,
     });
-    
+
     // Make search content visible
     gsap.set('.search-legend-wrapper .filters-and-search', {
       opacity: 1,
     });
-      // Set final position
+    // Set final position
     setSearchTopPosition();
     preventSizeChanges();
   } else {
-    // Trigger animation on page load for fresh loads
-    setTimeout(() => {
-      console.log('Starting search animation...');
-      animateSearchEnter();    }, 2000); // Increased delay to ensure all elements are ready
+    // Trigger animation immediately on page load for fresh loads
+    console.log('Starting search animation...');
+    animateSearchEnter();
   }
-  
+
   // Create simple scroll listener for sticky behavior - no ScrollTrigger needed
-  window.addEventListener('scroll', () => {
-    if (searchLegendNav && searchLegendNav.classList.contains('visible')) {
-      updateSearchPosition();
-    }
-  }, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (searchLegendNav && searchLegendNav.classList.contains('visible')) {
+        updateSearchPosition();
+      }
+    },
+    { passive: true }
+  );
 
   // Add window resize handler to update width responsively
   window.addEventListener('resize', () => {
@@ -138,16 +157,21 @@ function initSearchLegend() {
 }
 
 function updateSearchPosition() {
-  const containerRect = document.querySelector('.search-legend-container').getBoundingClientRect();
-  const heroRect = document.querySelector('.properties-hero').getBoundingClientRect();
-  
+  const containerRect = document
+    .querySelector('.search-legend-container')
+    .getBoundingClientRect();
+  const heroRect = document
+    .querySelector('.properties-hero')
+    .getBoundingClientRect();
+
   // Calculate where the legend should naturally be positioned
   const naturalTop = containerRect.top;
-  
+
   // If the natural position would be above our fixed position (68px below header)
   if (naturalTop < 68) {
     // Check if we're still within the hero section bounds
-    if (heroRect.bottom > 120) { // Buffer adjusted for new fixed position
+    if (heroRect.bottom > 120) {
+      // Buffer adjusted for new fixed position
       setSearchFixedPosition();
     } else {
       // Hero is completely scrolled past, hide or position differently if needed
@@ -204,7 +228,7 @@ function animateSearchEnter() {
 
   // Get responsive width
   const targetWidth = getSearchContainerWidth();
-  
+
   // Add animating class
   searchLegendWrapper.classList.add('animating');
   // 1. First set the display property and position
@@ -222,7 +246,10 @@ function animateSearchEnter() {
   searchLegendNav.style.setProperty('--tab-bg-opacity', '1');
   searchLegendNav.style.setProperty('--tab-glow-opacity', '0.8');
   searchLegendNav.style.setProperty('--tab-glow-spread', '25px');
-  searchLegendNav.style.setProperty('--tab-glow-color', 'rgba(226, 64, 122, 0.8)');
+  searchLegendNav.style.setProperty(
+    '--tab-glow-color',
+    'rgba(226, 64, 122, 0.8)'
+  );
 
   // 4. Force another browser reflow before starting animation
   void searchLegendNav.offsetWidth;
@@ -230,7 +257,8 @@ function animateSearchEnter() {
   // Match accordion.css timing exactly but increase by 50%
   const expansionDuration = 0.6;
   const gradientFadeDuration = expansionDuration * 0.75;
-  const glowFadeDuration = gradientFadeDuration * 0.5;    searchTimeline = gsap
+  const glowFadeDuration = gradientFadeDuration * 0.5;
+  searchTimeline = gsap
     .timeline({
       onComplete: () => {
         isSearchAnimating = false;
@@ -238,10 +266,10 @@ function animateSearchEnter() {
         // Remove animating class and add completion class
         searchLegendWrapper.classList.remove('animating');
         searchLegendWrapper.classList.add('animation-complete');
-        
+
         // Lock dimensions to prevent size changes and ensure hero stays stable
         preventSizeChanges();
-        
+
         // Re-lock container height to ensure no size changes
         const container = document.querySelector('.search-legend-container');
         if (container) {
@@ -249,7 +277,7 @@ function animateSearchEnter() {
           container.style.height = `${containerHeight}px`;
           container.style.minHeight = `${containerHeight}px`;
         }
-        
+
         updateSearchPosition();
       },
     })
@@ -263,7 +291,8 @@ function animateSearchEnter() {
         console.log('Animation started');
       },
     })
-    .to({}, { duration: 0.15 })    .to(
+    .to({}, { duration: 0.15 })
+    .to(
       searchLegendWrapper,
       {
         width: targetWidth, // Use responsive width
@@ -332,18 +361,18 @@ function animateSearchExit() {
 // Initialize on DOM content loaded
 document.addEventListener('DOMContentLoaded', () => {
   console.log('DOM loaded, checking for GSAP...');
-  
+
   if (typeof gsap === 'undefined') {
     console.warn('GSAP is required for search legend animations');
     return;
   }
-  
+
   // Register ScrollTrigger plugin
   if (typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
     console.log('ScrollTrigger registered');
   }
-  
+
   console.log('Initializing search legend...');
-  setTimeout(initSearchLegend, 500);
+  setTimeout(initSearchLegend, 100); // Minimal delay just for DOM readiness
 });
