@@ -74,8 +74,7 @@ function initSearchLegend() {
   });
 
   // Check if page is loaded from cache - skip animation if so
-  const isFromCache = window.IS_FROM_CACHE || false;
-  if (isFromCache) {
+  const isFromCache = window.IS_FROM_CACHE || false;  if (isFromCache) {
     console.log('Skipping search legend animation - page loaded from cache');
     // Make search legend visible immediately without animation
     const targetWidth = getSearchContainerWidth();
@@ -108,8 +107,7 @@ function initSearchLegend() {
     gsap.set('.search-legend-wrapper .filters-and-search', {
       opacity: 1,
     });
-    
-    // Set final position
+      // Set final position
     setSearchTopPosition();
     preventSizeChanges();
   } else {
@@ -244,16 +242,14 @@ function animateSearchEnter() {
   // Match accordion.css timing exactly but increase by 50%
   const expansionDuration = 0.6;
   const gradientFadeDuration = expansionDuration * 0.75;
-  const glowFadeDuration = gradientFadeDuration * 0.5;
-    searchTimeline = gsap
+  const glowFadeDuration = gradientFadeDuration * 0.5;    searchTimeline = gsap
     .timeline({
       onComplete: () => {
         isSearchAnimating = false;
         console.log('Search animation complete');
         // Remove animating class and add completion class
         searchLegendWrapper.classList.remove('animating');
-        searchLegendWrapper.classList.add('animation-complete');
-        // Lock dimensions to prevent size changes
+        searchLegendWrapper.classList.add('animation-complete');        // Lock dimensions to prevent size changes
         preventSizeChanges();
         updateSearchPosition();
       },
