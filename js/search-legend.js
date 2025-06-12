@@ -120,45 +120,15 @@ function initSearchLegend() {
     // Trigger animation on page load for fresh loads
     setTimeout(() => {
       console.log('Starting search animation...');
-      animateSearchEnter();
-    }, 2000); // Increased delay to ensure all elements are ready
+      animateSearchEnter();    }, 2000); // Increased delay to ensure all elements are ready
   }
-  // Create scroll trigger for sticky behavior
-  ScrollTrigger.create({
-    trigger: '.properties-hero',
-    start: 'bottom top',
-    end: 'bottom bottom',
-    onEnter: () => {
-      console.log('ScrollTrigger: onEnter');
+  
+  // Create simple scroll listener for sticky behavior - no ScrollTrigger needed
+  window.addEventListener('scroll', () => {
+    if (searchLegendNav && searchLegendNav.classList.contains('visible')) {
       updateSearchPosition();
-    },
-    onLeave: () => {
-      console.log('ScrollTrigger: onLeave');
-      updateSearchPosition();
-    },
-    onEnterBack: () => {
-      console.log('ScrollTrigger: onEnterBack');
-      updateSearchPosition();
-    },
-    onLeaveBack: () => {
-      console.log('ScrollTrigger: onLeaveBack');
-      updateSearchPosition();
-    },
-    onUpdate: (self) => {
-      if (searchLegendNav.style.display === 'flex') {
-        updateSearchPosition();
-      }
-    },
-  });
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (searchLegendNav.style.display === 'flex') {
-        updateSearchPosition();
-      }
-    },
-    { passive: true }
-  );
+    }
+  }, { passive: true });
 
   // Add window resize handler to update width responsively
   window.addEventListener('resize', () => {
@@ -170,31 +140,37 @@ function initSearchLegend() {
 }
 
 function updateSearchPosition() {
-  const sectionRect = searchSection.getBoundingClientRect();
-
-  if (sectionRect.bottom <= 0 || sectionRect.top >= window.innerHeight) {
-    return;
-  }
-
-  // Use a percentage of the viewport height for responsiveness
-  const bottomThreshold = window.innerHeight * 0.2;
-  if (sectionRect.top + SEARCH_TOP_DOCK_OFFSET > 0) {
-    setSearchTopPosition();
-  } else if (sectionRect.bottom > bottomThreshold) {
-    setSearchFixedPosition();
+  const containerRect = document.querySelector('.search-legend-container').getBoundingClientRect();
+  const heroRect = document.querySelector('.properties-hero').getBoundingClientRect();
+  
+  // Calculate where the legend should naturally be positioned
+  const naturalTop = containerRect.top;
+  
+  // If the natural position would be above our fixed position (68px below header)
+  if (naturalTop < 68) {
+    // Check if we're still within the hero section bounds
+    if (heroRect.bottom > 120) { // Buffer adjusted for new fixed position
+      setSearchFixedPosition();
+    } else {
+      // Hero is completely scrolled past, hide or position differently if needed
+      setSearchFixedPosition();
+    }
   } else {
-    setSearchBottomPosition();
+    // Natural position is visible, use normal flow
+    setSearchTopPosition();
   }
 }
 
 function setSearchFixedPosition() {
   searchLegendNav.classList.add('fixed');
   searchLegendNav.classList.remove('absolute');
-  // Standard top docking position
-  searchLegendNav.style.top = '20px';
+  // Position below the header (3rem = 48px + some padding)
+  searchLegendNav.style.position = 'fixed';
+  searchLegendNav.style.top = '68px'; // Header height (48px) + 20px padding
   searchLegendNav.style.bottom = 'auto';
   searchLegendNav.style.left = '50%';
   searchLegendNav.style.transform = 'translateX(-50%)';
+  searchLegendNav.style.width = '100%';
 }
 
 function setSearchTopPosition() {
@@ -206,6 +182,7 @@ function setSearchTopPosition() {
   searchLegendNav.style.bottom = 'auto';
   searchLegendNav.style.left = 'auto';
   searchLegendNav.style.transform = 'none';
+  searchLegendNav.style.width = 'auto';
 }
 
 function setSearchBottomPosition() {
