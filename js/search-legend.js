@@ -16,6 +16,15 @@ function getSearchContainerWidth() {
   return '600px';
 }
 
+// New function to determine border radius based on screen width
+function getSearchBorderRadius(isExpanded = false) {
+  const screenWidth = window.innerWidth;
+  if (screenWidth <= 770) {
+    return isExpanded ? '1.5rem' : '10rem'; // More rectangular for mobile when expanded
+  }
+  return isExpanded ? '5rem' : '10rem'; // Pill shape for desktop
+}
+
 // Add this function to prevent size changes during interactions
 function preventSizeChanges() {
   const searchBox = document.querySelector(
@@ -27,10 +36,14 @@ function preventSizeChanges() {
   const wrapper = document.querySelector('.search-legend-wrapper');
 
   if (wrapper) {
-    // Lock the wrapper dimensions after animation
-    const rect = wrapper.getBoundingClientRect();
-    wrapper.style.width = `${rect.width}px`;
-    wrapper.style.height = `${rect.height}px`;
+    // Use our responsive function instead of current dimensions
+    const targetWidth = getSearchContainerWidth();
+    wrapper.style.width = targetWidth;
+    wrapper.style.maxWidth = `calc(100vw - 32px)`;
+    wrapper.style.height = 'auto';
+
+    // Make sure the appropriate border radius is applied
+    wrapper.style.borderRadius = getSearchBorderRadius(true);
   }
 
   // Prevent transforms on interactive elements
@@ -86,7 +99,7 @@ function initSearchLegend() {
   gsap.set(searchLegendWrapper, {
     width: '40px',
     height: '40px',
-    borderRadius: '10rem',
+    borderRadius: getSearchBorderRadius(false), // Use function instead of hardcoded value
     scale: 0,
     opacity: 0,
   });
@@ -114,11 +127,11 @@ function initSearchLegend() {
     // Remove gradient active class to ensure clean final state
     searchLegendWrapper.classList.remove('gradient-active');
 
-    // Set wrapper to final size
+    // Set wrapper to final size with dynamic border radius
     gsap.set(searchLegendWrapper, {
       width: targetWidth,
       height: 'auto',
-      borderRadius: '3rem',
+      borderRadius: getSearchBorderRadius(true), // Use function for expanded state
       scale: 1,
       opacity: 1,
     });
@@ -147,11 +160,17 @@ function initSearchLegend() {
     { passive: true }
   );
 
-  // Add window resize handler to update width responsively
+  // Add window resize handler to update width and border radius responsively
   window.addEventListener('resize', () => {
     if (searchLegendWrapper && !isSearchAnimating) {
       const newWidth = getSearchContainerWidth();
-      gsap.set(searchLegendWrapper, { width: newWidth });
+      // Update border radius on resize when animation is complete
+      if (searchLegendNav.classList.contains('animation-complete')) {
+        gsap.set(searchLegendWrapper, {
+          width: newWidth,
+          borderRadius: getSearchBorderRadius(true),
+        });
+      }
     }
   });
 }
@@ -226,8 +245,9 @@ function animateSearchEnter() {
   if (searchTimeline) searchTimeline.kill();
   isSearchAnimating = true;
 
-  // Get responsive width
+  // Get responsive values
   const targetWidth = getSearchContainerWidth();
+  const targetBorderRadius = getSearchBorderRadius(true);
 
   // Add animating class
   searchLegendWrapper.classList.add('animating');
@@ -263,22 +283,26 @@ function animateSearchEnter() {
       onComplete: () => {
         isSearchAnimating = false;
         console.log('Search animation complete');
-        // Remove animating class and add completion class
+
+        // First add the completion class
         searchLegendWrapper.classList.remove('animating');
         searchLegendWrapper.classList.add('animation-complete');
 
-        // Lock dimensions to prevent size changes and ensure hero stays stable
-        preventSizeChanges();
+        // Small delay to ensure styles are applied before locking dimensions
+        setTimeout(() => {
+          // Lock dimensions to prevent size changes and ensure hero stays stable
+          preventSizeChanges();
 
-        // Re-lock container height to ensure no size changes
-        const container = document.querySelector('.search-legend-container');
-        if (container) {
-          const containerHeight = container.offsetHeight;
-          container.style.height = `${containerHeight}px`;
-          container.style.minHeight = `${containerHeight}px`;
-        }
+          // Re-lock container height to ensure no size changes
+          const container = document.querySelector('.search-legend-container');
+          if (container) {
+            const containerHeight = container.offsetHeight;
+            container.style.height = `${containerHeight}px`;
+            container.style.minHeight = `${containerHeight}px`;
+          }
 
-        updateSearchPosition();
+          updateSearchPosition();
+        }, 50); // Small delay of 50ms
       },
     })
     .to(searchLegendWrapper, {
@@ -297,7 +321,7 @@ function animateSearchEnter() {
       {
         width: targetWidth, // Use responsive width
         height: 'auto',
-        borderRadius: '3rem',
+        borderRadius: targetBorderRadius, // Use responsive border radius
         duration: expansionDuration,
         ease: 'power2.inOut',
       },

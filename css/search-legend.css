@@ -217,9 +217,9 @@
 .search-legend-wrapper.animation-complete {
   /* Lock final dimensions */
   width: 600px !important;
-  max-width: calc(100vw - 32px) !important;
   height: auto !important;
   min-height: auto !important;
+  transition: none !important; /* Prevent any transitions after animation */
 }
 
 /* Ensure all interactive elements maintain consistent sizing */
@@ -263,7 +263,8 @@
 
   /* Mobile responsive size locking */
   .search-legend-wrapper.animation-complete {
-    width: calc(100vw - 32px) !important;
     max-width: calc(100vw - 32px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
 }
