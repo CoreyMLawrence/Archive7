@@ -10,12 +10,52 @@
     />
     <link rel="icon" href="../../images/favicon.png" type="image/png" />
 
+    <!-- Preload critical fonts to prevent flash of unstyled text -->
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      as="style"
+    />
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/inter/v12/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Inline critical font styles to prevent FOUC -->
+    <style>
+      /* Font fallbacks to prevent layout shifts */
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-display: swap;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-display: swap;
+      }
+      /* Hide content until fonts are loaded or timeout occurs */
+      .fonts-loading {
+        visibility: hidden;
+      }
+    </style>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
 
     <!-- Font Awesome -->
@@ -34,6 +74,20 @@
     <link rel="stylesheet" href="css/cache-animations.css" />
     <!-- Search Legend CSS -->
     <link rel="stylesheet" href="../css/search-legend.css" />
+
+    <!-- Font loading script -->
+    <script>
+      // Add fonts-loading class to body
+      document.documentElement.classList.add('fonts-loading');
+
+      // Remove the class when fonts are loaded or after timeout
+      document.addEventListener('DOMContentLoaded', function () {
+        // Use Font Face Observer pattern (simplified)
+        setTimeout(function () {
+          document.documentElement.classList.remove('fonts-loading');
+        }, 100); // Short timeout for perceived performance
+      });
+    </script>
   </head>
   <body>
     <!-- Main header -->
