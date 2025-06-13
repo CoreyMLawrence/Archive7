@@ -151,17 +151,26 @@ function initSearchLegend() {
   );
 
   // Add window resize handler to update width and border radius responsively
+  let resizeTimeout;
   window.addEventListener('resize', () => {
-    if (searchLegendWrapper && !isSearchAnimating) {
-      const newWidth = getSearchContainerWidth();
-      // Update border radius on resize when animation is complete
-      if (searchLegendNav.classList.contains('animation-complete')) {
-        gsap.set(searchLegendWrapper, {
-          width: newWidth,
-          borderRadius: getSearchBorderRadius(true),
-        });
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      if (searchLegendWrapper && !isSearchAnimating) {
+        const newWidth = getSearchContainerWidth();
+        const newBorderRadius = getSearchBorderRadius(true);
+        
+        // Update dimensions immediately if animation is complete
+        if (searchLegendNav.classList.contains('visible')) {
+          gsap.set(searchLegendWrapper, {
+            width: newWidth,
+            borderRadius: newBorderRadius,
+          });
+          
+          // Update maxWidth for mobile constraint
+          searchLegendWrapper.style.maxWidth = `calc(100vw - 32px)`;
+        }
       }
-    }
+    }, 150); // Debounce resize events
   });
 }
 
@@ -306,8 +315,8 @@ function animateSearchEnter() {
     .to(
       searchLegendWrapper,
       {
-        width: targetWidth, // Use responsive width
-        height: 'auto',
+        width: targetWidth // Use responsive width
+        , height: 'auto',
         borderRadius: targetBorderRadius, // Use responsive border radius
         duration: expansionDuration,
         ease: 'power2.inOut',

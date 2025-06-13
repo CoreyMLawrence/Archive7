@@ -270,6 +270,34 @@ function initializeAnimations() {
       });
     }
   }
+
+  // Add resize handler to recalculate grid layout if needed
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      // Only recalculate if cards are visible and not from cache
+      const cards = document.querySelectorAll('.property-card');
+      const isFromCache = window.IS_FROM_CACHE || false;
+      
+      if (!isFromCache && cards.length > 0) {
+        // Get current visibility state
+        const firstCard = cards[0];
+        const computedStyle = window.getComputedStyle(firstCard);
+        const isVisible = computedStyle.opacity !== '0' && computedStyle.visibility !== 'hidden';
+        
+        // If cards are already visible, no need to re-animate
+        if (isVisible) {
+          // Just ensure they stay visible with proper layout
+          gsap.set(cards, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+          });
+        }
+      }
+    }, 250);
+  });
 }
 
 async function copyPropertyLink(event, propertyId) {
