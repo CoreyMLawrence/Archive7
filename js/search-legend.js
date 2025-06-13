@@ -168,7 +168,7 @@ function updateSearchPosition() {
   const naturalTop = containerRect.top;
 
   // If the natural position would be above our fixed position (58px below header)
-  if (naturalTop < 58) {
+  if (naturalTop < 32) {
     // Check if we're still within the hero section bounds
     if (heroRect.bottom > 110) {
       // Buffer adjusted for new fixed position
