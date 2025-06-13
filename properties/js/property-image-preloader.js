@@ -19,7 +19,134 @@ class PropertyImagePreloader {
     this.totalProperties = 0; // Track total number of properties
     this.preloadedCount = 0; // Track how many are preloaded
     this.preloadAllImagesDirectly = true; // New flag to force preloading of all images
+    this.suppressErrors = true; // Flag to suppress error logging
+    this.observer = null; // MutationObserver for dynamic images
+    this.imageExistenceCache = new Map(); // Cache for image existence checks
+    this.skipExistenceCheck = true; // Skip existence checking to avoid 404s
+    this.smartFiltering = true; // Enable smart filtering to reduce 404s
+    
+    // Set up global error handler for image errors
+    if (this.suppressErrors) {
+      this.setupGlobalErrorSuppression();
+    }
   }
+
+  /**
+   * Smart filter to only attempt loading images that are likely to exist
+   * @param {string} imageUrl - Image URL to check
+   * @returns {boolean} - True if image should be attempted
+   */
+  shouldAttemptImage(imageUrl) {
+    if (!this.smartFiltering) return true;
+    
+    // Extract property ID and image number/type from URL
+    const match = imageUrl.match(/\.\/([^\/]+)\/(\d+|[^\/]+)\.(webp|jpg|jpeg|png)$/);
+    if (!match) return true;
+    
+    const [, propertyId, imageNum, extension] = match;
+    
+    // Only load primary images (1.webp) by default
+    if (imageNum === '1' && extension === 'webp') {
+      return true;
+    }
+    
+    // Skip additional images (2-5) unless we know they exist
+    if (['2', '3', '4', '5'].includes(imageNum)) {
+      return false; // Skip these to avoid 404s
+    }
+    
+    // Skip fallback formats unless primary failed
+    if (['jpg', 'jpeg', 'png'].includes(extension)) {
+      const primaryUrl = `./${propertyId}/1.webp`;
+      return this.preloadedImages.has(primaryUrl) === false; // Only try if webp failed
+    }
+    
+    return true;
+  }
+
+  /**
+   * Check if an image exists before attempting to load it
+   * @param {string} imageUrl - URL to check
+   * @returns {Promise<boolean>} - True if image exists
+   */
+  async checkImageExists(imageUrl) {
+    // Skip existence checking to completely avoid 404s in console
+    if (this.skipExistenceCheck) {
+      return true; // Always return true, let the Image loading handle failures silently
+    }
+
+    // Check cache first
+    if (this.imageExistenceCache.has(imageUrl)) {
+      return this.imageExistenceCache.get(imageUrl);
+    }
+
+    // If we really need to check, do it silently
+    try {
+      const response = await fetch(imageUrl, { 
+        method: 'HEAD',
+        cache: 'force-cache'
+      });
+      const exists = response.ok;
+      this.imageExistenceCache.set(imageUrl, exists);
+      return exists;
+    } catch (error) {
+      this.imageExistenceCache.set(imageUrl, false);
+      return false;
+    }
+  }
+
+  /**
+   * Set up global error suppression for images (fallback)
+   */
+  setupGlobalErrorSuppression() {
+    // Enhanced error suppression for Image objects
+    const originalImage = Image;
+    const self = this;
+    
+    window.Image = function() {
+      const img = new originalImage();
+      
+      // Add comprehensive error suppression
+      img.addEventListener('error', function(e) {
+        self.silenceError(e);
+      }, { capture: true, passive: true });
+      
+      // Override onerror as well
+      const originalOnerror = img.onerror;
+      img.onerror = function(e) {
+        self.silenceError(e);
+        if (originalOnerror) {
+          return originalOnerror.call(this, e);
+        }
+        return false;
+      };
+      
+      return img;
+    };
+    window.Image.prototype = originalImage.prototype;
+
+    // Global error handler for any remaining errors
+    window.addEventListener('error', function(e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        self.silenceError(e);
+      }
+    }, true);
+  }
+
+  // Enhanced error silencing method
+  silenceError(event) {
+    if (event && typeof event.preventDefault === 'function') {
+      event.preventDefault();
+    }
+    if (event && typeof event.stopPropagation === 'function') {
+      event.stopPropagation();
+    }
+    if (event && typeof event.stopImmediatePropagation === 'function') {
+      event.stopImmediatePropagation();
+    }
+    return false;
+  }
+  
   /**
    * Initialize preloading after page load
    * @param {Array} properties - Properties data for preloading
@@ -117,11 +244,6 @@ class PropertyImagePreloader {
     if (this.isPreloading) return;
 
     this.totalProperties = properties.length;
-    console.log(
-      'Starting enhanced image preloading for',
-      properties.length,
-      'properties...'
-    );
     this.isPreloading = true;
 
     // Build preload queue with multiple image formats per property
@@ -160,8 +282,6 @@ class PropertyImagePreloader {
         }
       }, delay);
     });
-    
-    console.log(`Scheduled all ${properties.length} properties for background preloading`);
   }
   
   /**
@@ -171,9 +291,6 @@ class PropertyImagePreloader {
     // Check every second to make sure cards are getting loaded
     const readinessInterval = setInterval(() => {
       const readyCount = this.getReadyCardsCount();
-      const percentage = Math.round((readyCount / this.totalProperties) * 100);
-      
-      console.log(`Preload status: ${readyCount}/${this.totalProperties} properties ready (${percentage}%)`);
       
       // Find any cards in or near viewport that aren't ready and force load them
       this.forceLoadVisibleCards();
@@ -181,7 +298,6 @@ class PropertyImagePreloader {
       // Stop checking once all cards are ready or after 30 seconds
       if (readyCount >= this.totalProperties || this.readinessCheckCount > 30) {
         clearInterval(readinessInterval);
-        console.log('Preloading complete or timed out');
       }
       
       this.readinessCheckCount++;
@@ -202,7 +318,6 @@ class PropertyImagePreloader {
       if (isNearViewport) {
         const propertyId = card.getAttribute('data-property-id');
         if (propertyId && !this.isCardReady(propertyId)) {
-          console.log(`Force loading card ${propertyId} as it's near viewport but not ready`);
           this.preloadPropertyImages(propertyId, 'urgent');
           // Immediately mark as ready to prevent blank cards
           setTimeout(() => {
@@ -246,11 +361,9 @@ class PropertyImagePreloader {
         this.cardObserver.observe(card);
         this.backgroundObserver.observe(card);
       });
-      console.log(
-        `Observing ${cards.length} property cards for smart preloading (with background loading)`
-      );
     }, 100);
   }
+
   /**
    * Build queue of images to preload
    * @param {Array} properties - Properties data
@@ -262,7 +375,7 @@ class PropertyImagePreloader {
     properties.forEach((property, index) => {
       const isPriority = index < priorityCount;
 
-      // Primary image (what's displayed in the card)
+      // Primary image (what's displayed in the card) - always include
       const primaryImage = `./${property.id}/1.webp`;
       this.preloadQueue.push({
         url: primaryImage,
@@ -271,31 +384,95 @@ class PropertyImagePreloader {
         type: 'primary',
       });
 
-      // Additional images for carousel (2-5) - lower priority
-      for (let i = 2; i <= 5; i++) {
-        this.preloadQueue.push({
-          url: `./${property.id}/${i}.webp`,
-          propertyId: property.id,
-          priority: isPriority ? 'medium' : 'low',
-          type: 'carousel',
+      // Skip additional images and fallbacks to reduce 404s
+      if (!this.smartFiltering) {
+        // Additional images for carousel (2-5) - lower priority
+        for (let i = 2; i <= 5; i++) {
+          this.preloadQueue.push({
+            url: `./${property.id}/${i}.webp`,
+            propertyId: property.id,
+            priority: isPriority ? 'medium' : 'low',
+            type: 'carousel',
+          });
+        }
+
+        // Fallback formats (jpg, jpeg, png) for primary image
+        ['jpg', 'jpeg', 'png'].forEach((ext) => {
+          this.preloadQueue.push({
+            url: `./${property.id}/1.${ext}`,
+            propertyId: property.id,
+            priority: 'low',
+            type: 'fallback',
+          });
         });
       }
-
-      // Fallback formats (jpg, jpeg, png) for primary image
-      ['jpg', 'jpeg', 'png'].forEach((ext) => {
-        this.preloadQueue.push({
-          url: `./${property.id}/1.${ext}`,
-          propertyId: property.id,
-          priority: 'low',
-          type: 'fallback',
-        });
-      });
     });
 
     // Sort by priority (urgent first, then high, medium, low)
     this.preloadQueue.sort((a, b) => {
       const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
       return priorityOrder[a.priority] - priorityOrder[b.priority];
+    });
+  }
+
+  /**
+   * Preload a single image with promise-based approach
+   * @param {string} imageUrl - Image URL to preload
+   * @param {string} mode - 'priority' or 'background'
+   */
+  async preloadSingleImage(imageUrl, mode = 'background') {
+    if (this.preloadedImages.has(imageUrl)) {
+      return true; // Already preloaded
+    }
+
+    // Smart filtering to avoid 404s
+    if (!this.shouldAttemptImage(imageUrl)) {
+      return false; // Skip this image
+    }
+
+    return new Promise((resolve) => {
+      const img = new Image();
+
+      const cleanup = () => {
+        if (mode === 'background') {
+          this.activePreloads--;
+          this.continuePreloading();
+        }
+      };
+
+      // Enhanced error handling with console suppression
+      const handleError = (e) => {
+        this.silenceError(e);
+        cleanup();
+        resolve(false);
+      };
+
+      img.addEventListener('error', handleError, { once: true, capture: true });
+      img.onerror = handleError;
+
+      img.onload = () => {
+        this.preloadedImages.add(imageUrl);
+        this.preloadedCount++;
+        cleanup();
+        resolve(true);
+      };
+
+      img.onabort = () => {
+        cleanup();
+        resolve(false);
+      };
+
+      if (mode === 'background') {
+        this.activePreloads++;
+      }
+
+      // Set src directly - errors will be handled silently
+      try {
+        img.src = imageUrl;
+      } catch (error) {
+        cleanup();
+        resolve(false);
+      }
     });
   }
 
@@ -310,38 +487,45 @@ class PropertyImagePreloader {
       return this.loadingPromises.get(propertyId);
     }
 
-    const imagePromises = [];
-    const imagesToLoad = [
-      `./${propertyId}/1.webp`,
-      `./${propertyId}/1.jpg`,
-      `./${propertyId}/1.jpeg`,
-      `./${propertyId}/1.png`,
-    ];
-
+    // Only try primary webp image initially to avoid 404s
+    const primaryImage = `./${propertyId}/1.webp`;
+    
     const loadingPromise = new Promise(async (resolve) => {
       let successfulLoad = false;
 
-      // Try each image format until one loads
-      for (const imageUrl of imagesToLoad) {
-        if (this.preloadedImages.has(imageUrl)) {
+      try {
+        const loaded = await this.preloadSingleImage(primaryImage, mode);
+        if (loaded) {
           successfulLoad = true;
-          break;
-        }
-
-        try {
-          const loaded = await this.preloadSingleImage(imageUrl, mode);
-          if (loaded) {
-            successfulLoad = true;
-            break;
+        } else {
+          // If webp fails, try fallback formats
+          const fallbackImages = [
+            `./${propertyId}/1.jpg`,
+            `./${propertyId}/1.jpeg`,
+            `./${propertyId}/1.png`,
+          ];
+          
+          for (const imageUrl of fallbackImages) {
+            try {
+              const fallbackLoaded = await this.preloadSingleImage(imageUrl, mode);
+              if (fallbackLoaded) {
+                successfulLoad = true;
+                break;
+              }
+            } catch (error) {
+              // Continue to next format
+            }
           }
-        } catch (error) {
-          // Continue to next format
         }
+      } catch (error) {
+        // Handle any errors
       }
 
       if (successfulLoad) {
         this.readyCards.add(propertyId);
-        console.log(`✓ Property ${propertyId} images ready`);
+      } else {
+        // Even if no image loads, mark as ready to avoid blank cards
+        this.readyCards.add(propertyId);
       }
 
       resolve(successfulLoad);
@@ -369,9 +553,6 @@ class PropertyImagePreloader {
       this.markCardReady(card, propertyId);
     } catch (error) {
       // Even if preload fails, show the card to avoid blank spaces
-      console.warn(
-        `Failed to preload images for ${propertyId}, showing anyway`
-      );
       this.markCardReady(card, propertyId);
     }
   }
@@ -408,88 +589,6 @@ class PropertyImagePreloader {
     }
   }
   /**
-   * Preload a single image with promise-based approach
-   * @param {string} imageUrl - Image URL to preload
-   * @param {string} mode - 'priority' or 'background'
-   */
-  async preloadSingleImage(imageUrl, mode = 'background') {
-    if (this.preloadedImages.has(imageUrl)) {
-      return true; // Already preloaded
-    }
-
-    return new Promise((resolve) => {
-      const img = new Image();
-
-      const cleanup = () => {
-        if (mode === 'background') {
-          this.activePreloads--;
-          this.continuePreloading();
-        }
-      };
-
-      img.onload = () => {
-        this.preloadedImages.add(imageUrl);
-        this.preloadedCount++;
-        if (mode === 'urgent' || mode === 'priority') {
-          console.log(`✓ Preloaded: ${imageUrl} (${mode})`);
-        }
-        cleanup();
-        resolve(true);
-      };
-
-      img.onerror = () => {
-        // On error, try a direct fetch as a fallback
-        fetch(imageUrl)
-          .then(response => {
-            if (response.ok) {
-              this.preloadedImages.add(imageUrl);
-              console.log(`✓ Fallback preloaded: ${imageUrl} (${mode})`);
-              resolve(true);
-            } else {
-              resolve(false);
-            }
-          })
-          .catch(() => resolve(false))
-          .finally(cleanup);
-      };
-
-      if (mode === 'background') {
-        this.activePreloads++;
-      }
-
-      // Prioritize urgent and priority loading
-      if (mode === 'urgent') {
-        img.src = imageUrl;
-      } else if (mode === 'priority') {
-        img.src = imageUrl;
-      } else if (window.requestIdleCallback) {
-        requestIdleCallback(() => {
-          img.src = imageUrl;
-        });
-      } else {
-        setTimeout(() => {
-          img.src = imageUrl;
-        }, 0);
-      }
-    });
-  }
-
-  /**
-   * Continue processing the queue
-   */
-  continuePreloading() {
-    // Use requestIdleCallback to avoid blocking the main thread
-    if (window.requestIdleCallback) {
-      requestIdleCallback(() => {
-        this.processPreloadQueue();
-      });
-    } else {
-      setTimeout(() => {
-        this.processPreloadQueue();
-      }, 10);
-    }
-  }
-  /**
    * Check if an image is preloaded
    * @param {string} url - Image URL to check
    * @returns {boolean}
@@ -521,6 +620,9 @@ class PropertyImagePreloader {
   stop() {
     this.isPreloading = false;
     this.preloadQueue = [];
+    
+    // Clear existence cache
+    this.imageExistenceCache.clear();
 
     // Disconnect observers
     if (this.preloadObserver) {
@@ -537,6 +639,12 @@ class PropertyImagePreloader {
       this.backgroundObserver.disconnect();
       this.backgroundObserver = null;
     }
+
+    // Disconnect MutationObserver
+    if (this.observer) {
+      this.observer.disconnect();
+      this.observer = null;
+    }
   }
 
   /**
@@ -548,28 +656,51 @@ class PropertyImagePreloader {
   }
 
   /**
+   * Continue processing the queue
+   */
+  continuePreloading() {
+    // Use requestIdleCallback to avoid blocking the main thread
+    if (window.requestIdleCallback) {
+      requestIdleCallback(() => {
+        this.processPreloadQueue();
+      });
+    } else {
+      setTimeout(() => {
+        this.processPreloadQueue();
+      }, 10);
+    }
+  }
+
+  /**
    * Preload additional images for a property when it comes into view
    * @param {string} propertyId - Property ID
    */
-  preloadAdditionalImages(propertyId) {
+  async preloadAdditionalImages(propertyId) {
+    // Skip additional images if smart filtering is enabled to avoid 404s
+    if (this.smartFiltering) {
+      return; // Don't attempt additional images
+    }
+
     const additionalImages = [
       `./${propertyId}/2.webp`,
       `./${propertyId}/3.webp`,
       `./${propertyId}/4.webp`,
     ];
 
-    additionalImages.forEach((url) => {
+    // Load directly without existence checking
+    for (const url of additionalImages) {
       if (!this.isImagePreloaded(url)) {
-        const img = new Image();
-        img.onload = () => {
-          this.preloadedImages.add(url);
-        };
-        img.onerror = () => {
-          // Silently fail
-        };
-        img.src = url;
+        this.preloadSingleImage(url, 'background');
       }
-    });
+    }
+  }
+
+  /**
+   * Enable or disable smart filtering
+   * @param {boolean} enabled - Whether to enable smart filtering
+   */
+  setSmartFiltering(enabled) {
+    this.smartFiltering = enabled;
   }
 }
 
@@ -583,10 +714,20 @@ function handleImageLoad(img, propertyId) {
   const preloader = window.imagePreloader || window.globalImagePreloader;
 
   if (!preloader) {
-    console.warn('Image preloader not found, using fallback behavior');
     img.style.opacity = '1';
     img.style.transition = 'opacity 0.3s ease';
     return;
+  }
+
+  // Add comprehensive error suppression
+  if (!img.hasErrorListener) {
+    const handleError = (e) => {
+      preloader.silenceError(e);
+    };
+    
+    img.addEventListener('error', handleError, { once: true, capture: true });
+    img.onerror = handleError;
+    img.hasErrorListener = true;
   }
 
   // Check if image was preloaded

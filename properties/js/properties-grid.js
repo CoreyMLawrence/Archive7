@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentYearElement.textContent = new Date().getFullYear();
     }
 
-    console.log('Loading properties from JSON');
     // Load properties from JSON
     const response = await fetch('../properties.json');
     if (!response.ok) {
@@ -26,8 +25,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const data = await response.json();
     const properties = data.properties || [];
-
-    console.log('Loaded properties:', properties.length);
 
     // Create property grid
     createPropertyGrid(properties);
@@ -160,15 +157,6 @@ function initializeAnimations() {
     ease: 'power2.out',
   });
 
-  // Animate search box
-  gsap.from('.search-container', {
-    y: 15,
-    opacity: 0,
-    duration: 0.6,
-    delay: 0.2,
-    ease: 'power2.out',
-  });
-
   // Get all property cards
   const cards = document.querySelectorAll('.property-card');
 
@@ -176,7 +164,6 @@ function initializeAnimations() {
   const isFromCache = window.IS_FROM_CACHE || false;
 
   if (isFromCache) {
-    console.log('Skipping property card animations - page loaded from cache');
     // Make cards visible immediately without animation
     gsap.set(cards, {
       autoAlpha: 1,
@@ -223,9 +210,6 @@ function initializeAnimations() {
       1,
       Math.floor((containerWidth + gap) / (cardWidth + gap))
     );
-    console.log(
-      `Cards per row: ${cardsPerRow}, Container width: ${containerWidth}px, Card width: ${cardWidth}px`
-    );
 
     // Group cards by row
     const rowGroups = [];
@@ -242,10 +226,6 @@ function initializeAnimations() {
     const CARD_THRESHOLD = 30; // If more than this many cards, use faster animation
 
     if (cards.length > CARD_THRESHOLD) {
-      console.log(
-        `Large property set detected (${cards.length} cards). Using optimized animation.`
-      );
-
       // For large sets, only animate the first few rows with stagger
       const visibleRowCount = 4; // Only animate first 4 rows with stagger
       const fastRevealDelay = 1.2; // When to reveal all remaining cards
@@ -473,13 +453,4 @@ window.addEventListener('scroll', () => {
     requestAnimationFrame(updateScrollAnimations);
     ticking = true;
   }
-});
-
-// Initialize intersection observer after DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  // Wait a bit for the grid to be created
-  setTimeout(() => {
-    // Use the global function from the module
-    window.setupIntersectionObserver();
-  }, 500);
 });

@@ -69,13 +69,6 @@ function initSearchLegend() {
   searchSection = document.querySelector('.properties-hero');
   const container = document.querySelector('.search-legend-container');
 
-  console.log('Initializing search legend...', {
-    searchLegendNav,
-    searchLegendWrapper,
-    searchSection,
-    container,
-  });
-
   if (
     !searchLegendNav ||
     !searchLegendWrapper ||
@@ -94,7 +87,6 @@ function initSearchLegend() {
   const containerHeight = container.offsetHeight;
   container.style.height = `${containerHeight}px`;
   container.style.minHeight = `${containerHeight}px`;
-  console.log(`Immediately locked container height to ${containerHeight}px`);
   // Set up GSAP initial states
   gsap.set(searchLegendWrapper, {
     width: '40px',
@@ -107,7 +99,6 @@ function initSearchLegend() {
   // Check if page is loaded from cache - skip animation if so
   const isFromCache = window.IS_FROM_CACHE || false;
   if (isFromCache) {
-    console.log('Skipping search legend animation - page loaded from cache');
     // Make search legend visible immediately without animation
     const targetWidth = getSearchContainerWidth();
     // Set final state immediately
@@ -145,7 +136,6 @@ function initSearchLegend() {
     preventSizeChanges();
   } else {
     // Trigger animation immediately on page load for fresh loads
-    console.log('Starting search animation...');
     animateSearchEnter();
   }
 
@@ -241,7 +231,6 @@ function animateSearchEnter() {
     return;
   }
 
-  console.log('Animating search enter...');
   if (searchTimeline) searchTimeline.kill();
   isSearchAnimating = true;
 
@@ -282,7 +271,6 @@ function animateSearchEnter() {
     .timeline({
       onComplete: () => {
         isSearchAnimating = false;
-        console.log('Search animation complete');
 
         // First add the completion class
         searchLegendWrapper.classList.remove('animating');
@@ -312,7 +300,6 @@ function animateSearchEnter() {
       ease: 'back.out(1.7)',
       onStart: () => {
         searchLegendWrapper.classList.add('gradient-active');
-        console.log('Animation started');
       },
     })
     .to({}, { duration: 0.15 })
@@ -384,8 +371,6 @@ function animateSearchExit() {
 
 // Initialize on DOM content loaded
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM loaded, checking for GSAP...');
-
   if (typeof gsap === 'undefined') {
     console.warn('GSAP is required for search legend animations');
     return;
@@ -394,9 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Register ScrollTrigger plugin
   if (typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
-    console.log('ScrollTrigger registered');
   }
 
-  console.log('Initializing search legend...');
   setTimeout(initSearchLegend, 100); // Minimal delay just for DOM readiness
 });
