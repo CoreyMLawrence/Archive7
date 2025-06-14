@@ -1,7 +1,12 @@
 // Search Legend Navigation - copied and adapted from map-legend.js
 let searchLegendNav, searchLegendWrapper, searchSection;
 let searchTimeline = null;
+let searchBottomTimeline = null; // Add timeline for bottom slide animations
 let isSearchAnimating = false;
+let isBottomSlideActive = false; // Track bottom slide state
+let lastViewportHeight = window.innerHeight; // Track viewport height changes
+let scrollThrottleTimeout = null; // Add scroll throttling
+let lastScrollY = window.scrollY; // Track scroll position
 
 const SEARCH_TOP_DOCK_OFFSET = 150;
 const SEARCH_BOTTOM_DOCK_OFFSET = 60;
@@ -139,12 +144,23 @@ function initSearchLegend() {
     animateSearchEnter();
   }
 
-  // Create simple scroll listener for sticky behavior - no ScrollTrigger needed
+  // Create throttled scroll listener for better performance
   window.addEventListener(
     'scroll',
     () => {
       if (searchLegendNav && searchLegendNav.classList.contains('visible')) {
-        updateSearchPosition();
+        if (scrollThrottleTimeout) return; // Skip if already scheduled
+
+        scrollThrottleTimeout = setTimeout(() => {
+          // Additional safety check before updating position
+          if (
+            document.querySelector('.search-legend-container') &&
+            document.querySelector('.properties-hero')
+          ) {
+            updateSearchPosition();
+          }
+          scrollThrottleTimeout = null;
+        }, 16); // ~60fps throttling
       }
     },
     { passive: true }
@@ -155,49 +171,198 @@ function initSearchLegend() {
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
+      const currentViewportHeight = window.innerHeight;
+      const isViewportHeightChange =
+        Math.abs(currentViewportHeight - lastViewportHeight) > 50;
+
       if (searchLegendWrapper && !isSearchAnimating) {
         const newWidth = getSearchContainerWidth();
         const newBorderRadius = getSearchBorderRadius(true);
-        
+
         // Update dimensions immediately if animation is complete
         if (searchLegendNav.classList.contains('visible')) {
           gsap.set(searchLegendWrapper, {
             width: newWidth,
             borderRadius: newBorderRadius,
           });
-          
+
           // Update maxWidth for mobile constraint
           searchLegendWrapper.style.maxWidth = `calc(100vw - 32px)`;
         }
+
+        // Only reset bottom slide state for actual resize, not viewport height changes
+        if (isBottomSlideActive && !isViewportHeightChange) {
+          if (searchBottomTimeline) searchBottomTimeline.kill();
+          isBottomSlideActive = false;
+          searchLegendNav.classList.remove('bottom-slide');
+          updateSearchPosition(); // Recalculate position
+        }
       }
+
+      // Update viewport height tracking
+      lastViewportHeight = currentViewportHeight;
     }, 150); // Debounce resize events
   });
 }
 
 function updateSearchPosition() {
-  const containerRect = document
-    .querySelector('.search-legend-container')
-    .getBoundingClientRect();
-  const heroRect = document
-    .querySelector('.properties-hero')
-    .getBoundingClientRect();
+  // Add safety check to ensure elements exist
+  const container = document.querySelector('.search-legend-container');
+  const hero = document.querySelector('.properties-hero');
+
+  if (
+    !container ||
+    !hero ||
+    !searchLegendNav ||
+    !searchLegendNav.classList.contains('visible')
+  ) {
+    return; // Exit early if elements don't exist or legend isn't visible
+  }
+
+  const containerRect = container.getBoundingClientRect();
+  const heroRect = hero.getBoundingClientRect();
+
+  const screenWidth = window.innerWidth;
+  const currentViewportHeight = window.innerHeight;
+  const currentScrollY = window.scrollY;
+  const isMobile = screenWidth <= 770;
+
+  // TEMPORARILY DISABLE MOBILE POSITIONING - just return early for mobile
+  if (isMobile) {
+    return; // Skip all mobile positioning logic
+  }
+
+  // Detect viewport height changes (likely address bar show/hide)
+  const isViewportHeightChange =
+    Math.abs(currentViewportHeight - lastViewportHeight) > 50;
+  const scrollDelta = Math.abs(currentScrollY - lastScrollY);
+
+  if (isViewportHeightChange && scrollDelta < 10) {
+    lastViewportHeight = currentViewportHeight;
+    // Don't trigger position changes during viewport transitions with minimal scroll
+    return;
+  }
+
+  lastScrollY = currentScrollY;
 
   // Calculate where the legend should naturally be positioned
   const naturalTop = containerRect.top;
 
-  // If the natural position would be above our fixed position (58px below header)
-  if (naturalTop < 32) {
-    // Check if we're still within the hero section bounds
-    if (heroRect.bottom > 110) {
-      // Buffer adjusted for new fixed position
-      setSearchFixedPosition();
-    } else {
-      // Hero is completely scrolled past, hide or position differently if needed
-      setSearchFixedPosition();
+  // COMMENTED OUT MOBILE LOGIC - keeping for later re-enable
+  /*
+  if (isMobile) {
+    // Simplified mobile behavior - focus on the container position only
+    if (naturalTop < -150) {
+      // Legend has been scrolled well past
+      if (!isBottomSlideActive && !isSearchAnimating) {
+        slideSearchFromBottom();
+      }
+    } else if (naturalTop > -50) {
+      // Back to natural position area
+      if (isBottomSlideActive && !isSearchAnimating) {
+        slideSearchToTop();
+      } else if (!isBottomSlideActive) {
+        setSearchTopPosition();
+      }
     }
+    // In between -150 and -50, maintain current state to prevent jumping
   } else {
-    // Natural position is visible, use normal flow
-    setSearchTopPosition();
+  */
+    // Desktop behavior: existing fixed positioning
+    if (naturalTop < 32) {
+      if (heroRect.bottom > 110) {
+        setSearchFixedPosition();
+      } else {
+        setSearchFixedPosition();
+      }
+    } else {
+      setSearchTopPosition();
+    }
+  // }
+}
+
+function slideSearchFromBottom() {
+  if (isBottomSlideActive || isSearchAnimating) return;
+
+  isBottomSlideActive = true;
+  isSearchAnimating = true;
+
+  // Kill any existing bottom timeline
+  if (searchBottomTimeline) searchBottomTimeline.kill();
+
+  // Set initial bottom position
+  searchLegendNav.classList.remove('fixed');
+  searchLegendNav.classList.add('bottom-slide');
+
+  // Create reversible timeline
+  searchBottomTimeline = gsap.timeline({
+    onComplete: () => {
+      isSearchAnimating = false;
+    },
+  });
+
+  // Set initial state and animate slide up with more stable positioning
+  searchBottomTimeline
+    .set(searchLegendNav, {
+      position: 'fixed',
+      bottom: '-120px',
+      left: '1rem',
+      right: '1rem',
+      top: 'auto',
+      transform: 'none',
+      opacity: 1,
+      willChange: 'bottom', // Optimize for animation
+    })
+    .to(searchLegendNav, {
+      bottom: '4px', // Use fixed pixel value for stability
+      duration: 0.3,
+      ease: 'power2.out',
+      onComplete: () => {
+        // Remove will-change after animation
+        searchLegendNav.style.willChange = 'auto';
+      },
+    });
+}
+
+function slideSearchToTop() {
+  if (!isBottomSlideActive || isSearchAnimating) return;
+
+  isSearchAnimating = true;
+
+  // Reverse the timeline smoothly
+  if (searchBottomTimeline) {
+    searchBottomTimeline.reverse();
+    searchBottomTimeline.eventCallback('onReverseComplete', () => {
+      isBottomSlideActive = false;
+      isSearchAnimating = false;
+      searchLegendNav.classList.remove('bottom-slide');
+
+      // Smoothly transition to top position
+      gsap.to(searchLegendNav, {
+        duration: 0.3,
+        ease: 'power2.out',
+        onStart: () => {
+          setSearchTopPosition();
+        },
+        onComplete: () => {
+          // Ensure clean final state
+          searchLegendNav.style.opacity = '1';
+        },
+      });
+    });
+  } else {
+    // Fallback if timeline doesn't exist
+    gsap.to(searchLegendNav, {
+      bottom: '-120px',
+      duration: 0.3,
+      ease: 'power2.in',
+      onComplete: () => {
+        isBottomSlideActive = false;
+        isSearchAnimating = false;
+        searchLegendNav.classList.remove('bottom-slide');
+        setSearchTopPosition();
+      },
+    });
   }
 }
 
@@ -214,15 +379,23 @@ function setSearchFixedPosition() {
 }
 
 function setSearchTopPosition() {
-  // When at top, use normal document flow (relative positioning)
-  searchLegendNav.classList.remove('fixed');
-  searchLegendNav.classList.remove('absolute');
-  searchLegendNav.style.position = 'relative';
-  searchLegendNav.style.top = 'auto';
-  searchLegendNav.style.bottom = 'auto';
-  searchLegendNav.style.left = 'auto';
-  searchLegendNav.style.transform = 'none';
-  searchLegendNav.style.width = 'auto';
+  // When at top, use normal document flow with smooth transition
+  searchLegendNav.classList.remove('fixed', 'bottom-slide');
+
+  // Smooth transition to relative positioning
+  gsap.to(searchLegendNav, {
+    duration: 0.2,
+    ease: 'power1.out',
+    onStart: () => {
+      searchLegendNav.style.position = 'relative';
+      searchLegendNav.style.top = 'auto';
+      searchLegendNav.style.bottom = 'auto';
+      searchLegendNav.style.left = 'auto';
+      searchLegendNav.style.right = 'auto';
+      searchLegendNav.style.transform = 'none';
+      searchLegendNav.style.width = 'auto';
+    },
+  });
 }
 
 function setSearchBottomPosition() {
@@ -315,8 +488,8 @@ function animateSearchEnter() {
     .to(
       searchLegendWrapper,
       {
-        width: targetWidth // Use responsive width
-        , height: 'auto',
+        width: targetWidth, // Use responsive width
+        height: 'auto',
         borderRadius: targetBorderRadius, // Use responsive border radius
         duration: expansionDuration,
         ease: 'power2.inOut',
