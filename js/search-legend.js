@@ -268,16 +268,16 @@ function updateSearchPosition() {
     // In between -150 and -50, maintain current state to prevent jumping
   } else {
   */
-    // Desktop behavior: existing fixed positioning
-    if (naturalTop < 32) {
-      if (heroRect.bottom > 110) {
-        setSearchFixedPosition();
-      } else {
-        setSearchFixedPosition();
-      }
+  // Desktop behavior: existing fixed positioning
+  if (naturalTop < 33) {
+    if (heroRect.bottom > 110) {
+      setSearchFixedPosition();
     } else {
-      setSearchTopPosition();
+      setSearchFixedPosition();
     }
+  } else {
+    setSearchTopPosition();
+  }
   // }
 }
 
