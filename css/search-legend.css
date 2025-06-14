@@ -271,7 +271,17 @@
 
   .search-legend-wrapper .filters-container {
     width: 100%;
-    gap: 0.5rem;
+    max-width: 100%; /* Remove constraint to match search bar */
+    gap: 1rem;
+    box-sizing: border-box;
+  }
+
+  .search-legend-wrapper .filter-dropdown {
+    height: 2.75rem;
+    min-width: 0;
+    max-width: none;
+    width: calc((100% - 1rem) / 2); /* Each dropdown gets half width minus half gap */
+    box-sizing: border-box;
   }
 
   .search-legend-wrapper .search-box {
@@ -306,5 +316,17 @@
   .search-legend-container {
     /* Use more stable height calculation on mobile */
     min-height: 0 !important;
+  }
+}
+
+/* Add 480px breakpoint for search legend to match properties grid */
+@media (max-width: 480px) {
+  .search-legend-wrapper .filter-dropdown {
+    height: 2.5rem;
+    width: calc((100% - 0.5rem) / 2); /* Adjust for smaller gap on mobile */
+  }
+
+  .search-legend-wrapper .filters-container {
+    gap: 0.5rem; /* Match smaller gap from properties grid */
   }
 }
