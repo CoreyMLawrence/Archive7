@@ -174,8 +174,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // New function to animate all h2 elements with scroll trigger
   function setupHeadingAnimations() {
-    // Select all h2 elements
-    const headings = gsap.utils.toArray('h2');
+    // Select all h2 elements except those in modals
+    const headings = gsap.utils.toArray('h2:not(.property-modal-title h2)');
 
     // Create animation for each heading
     headings.forEach((heading) => {

@@ -17,7 +17,8 @@
   align-items: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+  transition:
+    opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
     visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1); /* iOS-like easing */
   will-change: opacity, visibility;
 }
@@ -41,7 +42,8 @@
   position: relative;
   transform: scale(0.98); /* Removed translateY */
   opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+  transition:
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform, opacity;
   top: 0 !important;
@@ -709,7 +711,8 @@
   stroke-dasharray: 150, 200;
   stroke-dashoffset: -10;
   stroke-linecap: round;
-  animation: spinner-dash 1.5s ease-in-out infinite,
+  animation:
+    spinner-dash 1.5s ease-in-out infinite,
     spinner-color 6s ease-in-out infinite;
 }
 
@@ -812,10 +815,12 @@
   .property-modal-title {
     grid-column: 1 / -1;
     grid-row: 1;
+    opacity: 1 !important;
   }
   .property-modal-title h2 {
-    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    font-size: clamp(1.8rem, 2.5vw, 2rem);
     margin: 0;
+    opacity: 1 !important;
   }
 
   .property-modal-meta {
