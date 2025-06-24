@@ -1,0 +1,31 @@
+{
+  "name": "ashton-gray-cms",
+  "version": "1.0.0",
+  "description": "Sanity CMS for Ashton Gray Website",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "setup": "sanity init --env",
+    "export": "sanity dataset export production backup.tar.gz",
+    "import": "sanity dataset import backup.tar.gz production",
+    "manage": "sanity manage"
+  },
+  "dependencies": {
+    "@sanity/client": "^6.10.0",
+    "@sanity/dashboard": "^4.1.3",
+    "sanity": "^3.20.1",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/styled-components": "^5.1.34",
+    "typescript": "^5.3.3"
+  },
+  "browserslist": [
+    "> 0.2%",
+    "not dead"
+  ]
+}

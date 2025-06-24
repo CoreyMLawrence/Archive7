@@ -3,14 +3,22 @@
   position: relative !important;
   transform: none !important;
   opacity: 0; /* Start hidden to prevent FOUC */
-  margin: 2rem auto !important;
+  margin: 1.75rem auto 2rem auto !important; /* Increased top margin from 2rem to 4rem */
   background: transparent !important;
   box-shadow: none !important;
-  max-width: 95svw;
+  max-width: min(95svw, 120rem);
+  min-height: clamp(38rem, 85vh, 55rem);
+}
+.property-modal-content {
+  min-height: clamp(35rem, calc(85vh - 3rem), 52rem);
 }
 
 .property-modal-header {
   background: transparent !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+.property-modal-content {
 }
 
 /* Carousel minimum height to prevent layout shift */
@@ -36,15 +44,62 @@
 /* Ensure proper spacing on page */
 main {
   min-height: calc(100vh - 6rem);
-  padding: 2rem 0;
+  padding: 4rem 0 2rem 0; /* Increased top padding from 2rem to 4rem */
   background-color: rgba(18, 18, 18, 0.92);
 }
 
-/* Mobile adjustments for standalone pages */
+/* Property Listings Button */
+.property-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  position: relative; /* For positioning context */
+}
+
+.property-listings-btn {
+  display: flex;
+  align-items: center;
+  color: var(--gradient-blue);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+  gap: 0.5rem;
+  margin-left: 8%;
+  margin-top: 0.75rem;
+  opacity: 0;
+  max-width: 10rem; /* Limit width for better appearance */
+}
+
+.property-listings-btn i {
+  opacity: 0;
+  font-size: 0.875rem;
+}
+
+.property-listings-btn:hover {
+  margin-left: calc(8% - 0.75rem);
+  gap: 0.75rem;
+}
+
+.property-listings-btn:active {
+  transform: translateY(0);
+}
+
+.property-listings-btn i {
+  font-size: 0.875rem;
+}
+
+/* Mobile adaptations */
 @media (max-width: 1050px) {
+  main {
+    position: relative;
+  }
+
   .property-modal {
     width: 95% !important;
-    margin: 4rem auto !important;
+    margin: 2rem auto !important; /* Increased from 1rem to 2rem */
     min-height: auto !important;
     max-height: none !important;
     height: auto !important;
@@ -56,5 +111,28 @@ main {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+  }
+
+  .property-modal-header {
+    padding: 0.75rem 1.5rem !important;
+  }
+  /* Reposition the back button to be outside the modal on mobile */
+  .property-listings-btn {
+    margin-left: 3%;
+    margin-top: 1.5rem;
+  }
+
+  .property-listings-btn:hover {
+    color: var(--gradient-blue);
+    transform: translateY(-2px);
+    background-color: transparent;
+    border: none;
+  }
+
+  .property-modal-header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
   }
 }

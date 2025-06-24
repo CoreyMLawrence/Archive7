@@ -148,29 +148,29 @@
 .map-legend-button[data-status='available'].active {
   background: linear-gradient(
     135deg,
+    rgba(66, 133, 244, 0.5) 0%,
+    rgba(51, 103, 214, 0.5) 100%
+  );
+  border-color: rgba(66, 133, 244, 0.6);
+}
+
+.map-legend-button[data-status='available'].active::before {
+  background-color: #4285f4;
+  border-color: #4285f4;
+}
+
+.map-legend-button[data-status='completed'].active {
+  background: linear-gradient(
+    135deg,
     rgba(32, 237, 176, 0.5) 0%,
     rgba(16, 179, 120, 0.5) 100%
   );
   border-color: rgba(32, 237, 176, 0.6);
 }
 
-.map-legend-button[data-status='available'].active::before {
+.map-legend-button[data-status='completed'].active::before {
   background-color: #20edb0;
   border-color: #20edb0;
-}
-
-.map-legend-button[data-status='completed'].active {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 125, 53, 0.5) 0%,
-    rgba(232, 95, 17, 0.5) 100%
-  );
-  border-color: rgba(255, 125, 53, 0.6);
-}
-
-.map-legend-button[data-status='completed'].active::before {
-  background-color: #ff7d35;
-  border-color: #ff7d35;
 }
 
 .map-legend-button[data-status='development'].active {
@@ -372,11 +372,11 @@
 
 /* Status-specific indicators */
 .tab-button[data-status='available'].active ~ .tab-indicator {
-  background: linear-gradient(135deg, #20edb0 0%, #10b378 100%);
+  background: linear-gradient(135deg, #4285f4 0%, #3367d6 100%);
 }
 
 .tab-button[data-status='completed'].active ~ .tab-indicator {
-  background: linear-gradient(135deg, #ff7d35 0%, #e85f11 100%);
+  background: linear-gradient(135deg, #20edb0 0%, #10b378 100%);
 }
 
 .tab-button[data-status='development'].active ~ .tab-indicator {

@@ -1,1 +1,113 @@
+# Large video files
 videos/hero.mov
+
+# Dependencies
+node_modules/
+cms/node_modules/
+build/node_modules/
+automation/node_modules/
+
+# Environment variables (keep .env.example for reference)
+.env
+.env.local
+.env.production
+.env.development
+
+# Build outputs (Netlify will build these)
+build/dist/
+.cache/
+_site/
+
+# Sanity
+cms/.sanity/
+cms/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Backup files
+*-backup.json
+*.backup
+
+# Netlify
+.netlify/
+
+# Local development
+.next/
+.nuxt/
+.vuepress/dist
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.parcel-cache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Sanity export files (these will be regenerated)
+automation/content-export.json
+build/src/_data/sanity-content.json
+
+# Keep these files for Netlify (DO NOT IGNORE):
+# - netlify.toml
+# - package.json (all levels)
+# - automation/ scripts
+# - cms/ configuration files
+# - build/ source files
+# - All existing HTML, CSS, JS, and asset files

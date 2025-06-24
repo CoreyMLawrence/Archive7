@@ -137,9 +137,9 @@ export const darkMapStyle = [
 export function getStatusColor(status) {
   // Enhanced colors with gradients for 3D effect
   const colors = {
-    available: '#20edb0', // Brighter teal
-    leased: '#ff7d35', // Brighter orange (legacy support)
-    completed: '#ff7d35', // Brighter orange
+    available: '#4285f4', // Blue (changed from teal)
+    leased: '#20edb0', // Teal (changed from orange, legacy support)
+    completed: '#20edb0', // Teal (changed from orange)
     development: '#b65aff', // Brighter purple
     'in development': '#b65aff', // Support both formats for backward compatibility
   };

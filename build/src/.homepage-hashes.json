@@ -1,0 +1,18 @@
+{
+  "sanity-images/site-favicon.png": "29cd3f3902e0e3d6b78b56bc154d1f41",
+  "sanity-images/site-favicon.png_assetId": "image-15f7b530426ac36f956e5d2ec389ed94510ce391-200x200-png",
+  "sanity-images/site-logo.webp": "edc6c828eac9c5078db37d3cf0571c0f",
+  "sanity-images/site-logo.webp_assetId": "image-fe331b454323f847e1cb2e59efe31f7a05a748fa-3156x300-webp",
+  "sanity-images/site-menu-icon.webp": "edc6c828eac9c5078db37d3cf0571c0f",
+  "sanity-images/site-menu-icon.webp_assetId": "image-fe331b454323f847e1cb2e59efe31f7a05a748fa-3156x300-webp",
+  "sanity-videos/hero-mobile.mp4": "c4398d04ef6d59f0213dcc1cdf9e9d17",
+  "sanity-videos/hero-mobile.mp4_assetId": "file-d680c10bd8d6641986afa1d6eda68f654e0feb27-mp4",
+  "sanity-images/hero-poster.webp": "2b9c07216ec9e9389877705c3cf131db",
+  "sanity-images/hero-poster.webp_assetId": "image-2315ff229433f107346bdb4ef127b4949f830001-1920x1080-webp",
+  "sanity-videos/hero-desktop.mp4": "144cee721e6d60c1500b0863de56c61e",
+  "sanity-videos/hero-desktop.mp4_assetId": "file-8569e5cfed0fab12e8ef59521c0cc0580b506289-mp4",
+  "sanity-videos/hero-tablet.mp4": "425849b7c34bc368faa96c92d9615e07",
+  "sanity-videos/hero-tablet.mp4_assetId": "file-5a5b91e4c2bf2161fd1751e098a8e11714eff60e-mp4",
+  "sanity-videos/service-siteselection.mp4": "9bb5b56a9365548ccb59d4bf37e98c7b",
+  "sanity-videos/service-siteselection.mp4_assetId": "file-d81ff05bc6dc7f403099e854b93c635349048935-mp4"
+}

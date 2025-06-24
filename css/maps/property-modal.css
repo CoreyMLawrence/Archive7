@@ -136,13 +136,13 @@
 }
 
 .property-modal-badge.available {
-  background-color: var(--teal);
-  color: var(--rich-black);
+  background-color: var(--gradient-blue);
+  color: var(--white);
 }
 
 .property-modal-badge.completed {
-  background-color: var(--gradient-orange);
-  color: var(--white);
+  background-color: var(--teal);
+  color: var(--rich-black);
 }
 
 .property-modal-badge.coming-soon,

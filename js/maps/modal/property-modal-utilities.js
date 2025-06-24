@@ -191,7 +191,10 @@ export function formatPropertyDescription(description) {
 
   // First, handle bullets that appear in the middle of lines by splitting on them
   // This regex looks for bullet characters followed by a space or word character
-  const withSplitBullets = description.replace(/([•‣▪▫◦◘◙■□▲►▶★✓✦✧])(\s*[A-Za-z])/g, '\n$1$2');
+  const withSplitBullets = description.replace(
+    /([•‣▪▫◦◘◙■□▲►▶★✓✦✧])(\s*[A-Za-z])/g,
+    '\n$1$2'
+  );
 
   // Split the description by newlines
   const items = withSplitBullets.split('\n').filter((item) => item.trim());
@@ -200,7 +203,12 @@ export function formatPropertyDescription(description) {
   const listItems = items.map((item) => {
     // Enhanced regex to handle more bullet characters and missing spaces
     // Handles: bullet chars, numbered lists (1. 2. a. b.), lettered lists (a) b)), dashes, asterisks, plus signs
-    const cleanItem = item.trim().replace(/^(?:[•‣▪▫◦◘◙■□▲►▶★✓✦✧\-\*\+\·]|[\da-zA-Z]+[\.\)]|[\da-zA-Z]\))\s*/, '');
+    const cleanItem = item
+      .trim()
+      .replace(
+        /^(?:[•‣▪▫◦◘◙■□▲►▶★✓✦✧\-\*\+\·]|[\da-zA-Z]+[\.\)]|[\da-zA-Z]\))\s*/,
+        ''
+      );
     return `<li>${cleanItem}</li>`;
   });
 
@@ -221,6 +229,16 @@ export function getPropertyBrochureUrl(property) {
   return brochureUrl;
 }
 
+// Detect base path for GitHub Pages or subdirectory deployments
+const BASE_PATH = (() => {
+  // If hosted on GitHub Pages, the repo name is the first folder after the domain
+  const match = window.location.pathname.match(/^\/(.+?)\//);
+  if (window.location.hostname.endsWith('github.io') && match) {
+    return `/${match[1]}/`;
+  }
+  return '/';
+})();
+
 /**
  * Calculates the relative path to the root directory from current page
  * @returns {string} Relative path to root (e.g., '../../' or './')
@@ -237,11 +255,18 @@ function getRootPath() {
   // Calculate how many levels deep we are
   const depth = pathParts.length;
 
+  let rel = './';
   if (depth === 0) {
-    return './'; // We're at root
+    rel = './'; // We're at root
+  } else {
+    rel = '../'.repeat(depth);
   }
-
-  return '../'.repeat(depth);
+  // Only prepend BASE_PATH if not '/'
+  if (BASE_PATH !== '/') {
+    return BASE_PATH + rel.replace('./', '');
+  } else {
+    return rel;
+  }
 }
 
 /**
@@ -250,6 +275,10 @@ function getRootPath() {
  * @returns {Promise<Array<string>>} Array of image URLs
  */
 export async function fetchPropertyImages(property) {
+  // If static images exist, skip all dynamic loading and placeholders
+  if (hasStaticImages()) {
+    return [];
+  }
   if (!property || !property.id) {
     return [getRootPath() + 'images/placeholder.jpg'];
   }
@@ -332,6 +361,15 @@ export async function fetchPropertyImages(property) {
 }
 
 /**
+ * Checks if static images already exist in the carousel container
+ * @returns {boolean}
+ */
+export function hasStaticImages() {
+  const carouselContainer = document.querySelector('.carousel-container');
+  return !!(carouselContainer && /<img\s/i.test(carouselContainer.innerHTML));
+}
+
+/**
  * Fixes property paths for the current page context
  * @param {Object} property - The property data
  * @returns {Object} Property with corrected paths
@@ -403,6 +441,17 @@ export function debounce(func, wait) {
 export function hideModal(updateHistory = true) {
   if (typeof window.closePropertyModal === 'function') {
     window.closePropertyModal(updateHistory);
+  }
+}
+
+/**
+ * Clears the carousel images when modal is closed
+ * This ensures fresh image loading for each property
+ */
+export function clearCarouselImages() {
+  const carouselContainer = document.querySelector('.carousel-container');
+  if (carouselContainer) {
+    carouselContainer.innerHTML = '';
   }
 }
 

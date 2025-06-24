@@ -77,11 +77,11 @@ gmp-advanced-marker {
 }
 
 .legend-marker.available {
-  background-color: #20edb0;
+  background-color: #4285f4;
 }
 
 .legend-marker.leased {
-  background-color: #ff7d35;
+  background-color: #20edb0;
 }
 
 .legend-marker.development {
@@ -111,7 +111,7 @@ gmp-advanced-marker {
 
 :root {
   /* Map marker colors */
-  --map-marker-available-color: #20edb0;
-  --map-marker-completed-color: #ff7d35;
+  --map-marker-available-color: #4285f4;
+  --map-marker-completed-color: #20edb0;
   --map-marker-development-color: #b65aff;
 }

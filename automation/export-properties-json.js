@@ -1,0 +1,67 @@
+import { createClient } from '@sanity/client';
+import { writeFileSync } from 'fs';
+import { join } from 'path';
+import 'dotenv/config';
+
+// Helper function to sanitize property IDs for folder names
+function sanitizePropertyId(slug, name) {
+  const base = slug || name || '';
+  return base
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+// Create Sanity client
+const client = createClient({
+  projectId: process.env.SANITY_PROJECT_ID || 'yc5n5fy1',
+  dataset: process.env.SANITY_DATASET || 'production',
+  useCdn: false,
+  apiVersion: '2024-01-01',
+});
+
+async function exportPropertiesJson() {
+  try {
+    const query = `*[_type == "property"] | order(name asc) {
+      _id,
+      name,
+      slug,
+      address,
+      coordinates { lat, lng },
+      lot_size,
+      availability,
+      year_built,
+      size,
+      available_space,
+      co_tenants,
+      description
+    }`;
+    const properties = await client.fetch(query);
+    const processed = {
+      properties: properties.map((p) => ({
+        id: sanitizePropertyId(p.slug?.current, p.name),
+        name: p.name,
+        address: p.address,
+        lat: p.coordinates?.lat || '',
+        lng: p.coordinates?.lng || '',
+        lot_size: p.lot_size || null,
+        availability: p.availability || '',
+        year_built: p.year_built || null,
+        size: p.size || '',
+        available_space: p.available_space || '',
+        co_tenants: p.co_tenants || '',
+        description: p.description || ''
+      }))
+    };
+    const outPath = join(process.cwd(), 'properties.json');
+    writeFileSync(outPath, JSON.stringify(processed, null, 2));
+    console.log('✅ properties.json exported from CMS.');
+  } catch (err) {
+    console.error('❌ Failed to export properties.json:', err);
+    process.exit(1);
+  }
+}
+
+exportPropertiesJson();

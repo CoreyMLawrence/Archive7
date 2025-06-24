@@ -218,7 +218,27 @@ export async function renderStandardProperty(property) {
   }
 
   // 5. First show loading spinner while we check for images
-  renderCarouselContent([LOADING_SPINNER]);
+
+  // --- IMAGE LOADING LOGIC ---
+  // If images already exist in the carousel, skip all loader and dynamic logic
+  const carouselContainer = document.querySelector('.carousel-container');
+  if (carouselContainer && /<img\s/i.test(carouselContainer.innerHTML)) {
+    // Attach scroll event for dot updates
+    if (carouselContainer && !carouselContainer._dotScrollAttached) {
+      carouselContainer.addEventListener('scroll', () => {
+        // Import here to avoid circular dependency
+        import('./property-modal-carousel.js').then(mod => {
+          if (mod.handleCarouselScroll) {
+            mod.handleCarouselScroll();
+          }
+        });
+      });
+      carouselContainer._dotScrollAttached = true;
+    }
+    return;
+  } else {
+    renderCarouselContent([LOADING_SPINNER]);
+  }
 
   // Ensure the spinner is visible for at least 800ms so users can see it
   const spinnerStartTime = Date.now();

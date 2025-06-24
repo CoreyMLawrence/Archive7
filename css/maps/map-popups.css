@@ -63,13 +63,13 @@
 }
 
 .popup-badge.available {
-  background-color: var(--teal);
-  color: var(--rich-black);
+  background-color: var(--gradient-blue);
+  color: var(--white);
 }
 
 .popup-badge.completed {
-  background-color: var(--gradient-orange);
-  color: var(--white);
+  background-color: var(--teal);
+  color: var(--rich-black);
 }
 
 .popup-badge.coming-soon,

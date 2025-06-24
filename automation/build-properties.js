@@ -1,0 +1,379 @@
+import { createClient } from '@sanity/client';
+import imageUrlBuilder from '@sanity/image-url';
+import { writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, readFileSync, rmSync } from 'fs';
+import { join, extname, dirname } from 'path';
+import { fetch } from 'undici';
+import crypto from 'crypto';
+import nunjucks from 'nunjucks';
+import 'dotenv/config';
+import { generateTimestamp } from './image-timestamp-utils.js';
+
+// Create Sanity client
+const client = createClient({
+  projectId: process.env.SANITY_PROJECT_ID || 'yc5n5fy1',
+  dataset: process.env.SANITY_DATASET || 'production',
+  useCdn: false,
+  apiVersion: '2024-01-01',
+});
+
+// Create image URL builder
+const builder = imageUrlBuilder(client);
+
+function urlFor(source) {
+  return builder.image(source);
+}
+
+// Configure Nunjucks
+const templateDir = join(process.cwd(), 'build', 'src');
+nunjucks.configure(templateDir, { autoescape: false });
+
+// Helper function to sanitize property IDs for folder names
+function sanitizePropertyId(slug, name) {
+  const base = slug || name || '';
+  return base
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+// Helper function to calculate file hash
+function calculateFileHash(filePath) {
+  try {
+    const fileBuffer = readFileSync(filePath);
+    return crypto.createHash('md5').update(fileBuffer).digest('hex');
+  } catch (error) {
+    return null;
+  }
+}
+
+// Helper function to download and save an asset with hash check
+async function downloadAssetWithHash(url, filename, propertyDir, expectedHash = null) {
+  if (!url) return null;
+
+  const filePath = join(propertyDir, filename);
+  
+  // Check if file exists and hash matches
+  if (existsSync(filePath) && expectedHash) {
+    const currentHash = calculateFileHash(filePath);
+    if (currentHash === expectedHash) {
+      console.log(`✓ File unchanged: ${filename}`);
+      return filename;
+    }
+  }
+
+  try {
+    console.log(`📥 Downloading: ${filename}`);
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.warn(`⚠️  Failed to download ${filename}: ${response.status}`);
+      return null;
+    }
+
+    const arrayBuffer = await response.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    writeFileSync(filePath, buffer);
+
+    console.log(`✓ Downloaded: ${filename}`);
+    return filename;
+  } catch (error) {
+    console.warn(`⚠️  Failed to download ${filename}:`, error.message);
+    return null;
+  }
+}
+
+// Helper function to process property images
+async function processPropertyImages(images, propertyDir, fileHashes) {
+  if (!images || !Array.isArray(images)) images = [];
+
+  // Build the new asset ID list from Sanity
+  const newAssetIds = images.map(img => img?.asset?._ref || img?.asset?._id || '');
+  const prevAssetIds = fileHashes._imageAssetIds || [];
+  let forceRedownload = false;
+
+  // If the asset ID list or order has changed (including removals), force redownload
+  if (newAssetIds.length !== prevAssetIds.length || newAssetIds.some((id, i) => id !== prevAssetIds[i])) {
+    forceRedownload = true;
+    // Remove all existing numbered image files
+    const existingFiles = readdirSync(propertyDir);
+    for (const file of existingFiles) {
+      if (/^\d+\.webp$/.test(file)) {
+        try {
+          unlinkSync(join(propertyDir, file));
+        } catch (e) {
+          console.warn(`⚠️  Could not delete old image file: ${file}`);
+        }
+      }
+    }
+    // Also remove old image hashes for removed images
+    Object.keys(fileHashes).forEach(key => {
+      if (/^image_\d+$/.test(key)) {
+        delete fileHashes[key];
+      }
+    });
+  }
+
+  const processedImages = [];
+  for (let i = 0; i < images.length; i++) {
+    const image = images[i];
+    if (!image || !image.asset || !image.asset._ref) continue;
+    try {
+      const imageUrl = urlFor(image).format('webp').quality(90).url();
+      const filename = `${i + 1}.webp`;
+      const hashKey = `image_${i + 1}`;
+      let downloaded = null;
+      if (forceRedownload) {
+        downloaded = await downloadAssetWithHash(imageUrl, filename, propertyDir, null);
+      } else {
+        downloaded = await downloadAssetWithHash(imageUrl, filename, propertyDir, fileHashes[hashKey]);
+      }
+      if (downloaded) {
+        processedImages.push({
+          filename: downloaded,
+          alt: image.alt || '',
+          index: i
+        });
+        // Update hash
+        fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+      }
+    } catch (error) {
+      console.warn(`⚠️  Failed to process image ${i + 1}:`, error.message);
+    }
+  }
+  // Always update the asset ID list for next build
+  fileHashes._imageAssetIds = newAssetIds;
+  return processedImages;
+}
+
+// Helper function to process property PDF
+async function processPropertyPDF(pdfAsset, propertyDir, fileHashes, propertyId) {
+  if (!pdfAsset || !pdfAsset.asset) return null;
+
+  try {
+    const ref = pdfAsset.asset._ref || pdfAsset.asset._id;
+    if (!ref) return null;
+
+    const pdfUrl = `https://cdn.sanity.io/files/${client.config().projectId}/${client.config().dataset}/${ref.replace('file-', '').replace('-pdf', '.pdf')}`;
+    const filename = `${propertyId}.pdf`;
+    const hashKey = 'pdf_brochure';
+    
+    const downloaded = await downloadAssetWithHash(
+      pdfUrl, 
+      filename, 
+      propertyDir, 
+      fileHashes[hashKey]
+    );
+
+    if (downloaded) {
+      fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+      return filename;
+    }
+  } catch (error) {
+    console.warn('⚠️  Failed to process PDF:', error.message);
+  }
+
+  return null;
+}
+
+// Load and save file hashes
+function loadFileHashes(propertyDir) {
+  const hashFile = join(propertyDir, '.file-hashes.json');
+  try {
+    if (existsSync(hashFile)) {
+      return JSON.parse(readFileSync(hashFile, 'utf-8'));
+    }
+  } catch (error) {
+    console.warn('⚠️  Failed to load file hashes:', error.message);
+  }
+  return {};
+}
+
+function saveFileHashes(propertyDir, hashes) {
+  const hashFile = join(propertyDir, '.file-hashes.json');
+  try {
+    writeFileSync(hashFile, JSON.stringify(hashes, null, 2));
+  } catch (error) {
+    console.warn('⚠️  Failed to save file hashes:', error.message);
+  }
+}
+
+// Configure Nunjucks to use the build/src directory for templates
+nunjucks.configure(join(process.cwd(), 'build', 'src'), { autoescape: true });
+
+// Generate property page HTML using Nunjucks template
+function renderPropertyHTML(property, images, pdfFilename) {
+  const templateData = {
+    property: {
+      ...property,
+      images: images,
+      brochure: pdfFilename ? true : false
+    },
+    buildTimestamp: generateTimestamp()
+  };
+
+  return nunjucks.render('property.njk', templateData);
+}
+
+// Main function to build properties
+async function buildProperties() {
+  console.log('🏗️  Building property pages from Sanity...');
+  
+  try {
+    // Fetch all properties from Sanity
+    const query = `*[_type == "property"] | order(name asc) {
+      _id,
+      id,
+      name,
+      slug,
+      address,
+      lat,
+      lng,
+      availability,
+      size,
+      availableSpace,
+      coTenants,
+      description,
+      images[]{
+        asset,
+        alt
+      },
+      brochure{
+        asset
+      }
+    }`;
+
+    console.log('📊 Fetching properties from Sanity...');
+    const sanityProperties = await client.fetch(query);
+    console.log(`📋 Found ${sanityProperties.length} properties in Sanity`);
+
+    // Load existing properties.json for comparison
+    const propertiesJsonPath = join(process.cwd(), 'properties.json');
+    let existingProperties = [];
+    
+    try {
+      if (existsSync(propertiesJsonPath)) {
+        const existingData = JSON.parse(readFileSync(propertiesJsonPath, 'utf-8'));
+        existingProperties = existingData.properties || [];
+      }
+    } catch (error) {
+      console.warn('⚠️  Could not load existing properties.json:', error.message);
+    }
+
+    // Get existing property directories
+    const propertiesDir = join(process.cwd(), 'properties');
+    if (!existsSync(propertiesDir)) {
+      mkdirSync(propertiesDir, { recursive: true });
+    }
+
+    const existingDirs = readdirSync(propertiesDir, { withFileTypes: true })
+      .filter(dirent => dirent.isDirectory())
+      .map(dirent => dirent.name);
+
+    // Build updated properties array and process each property
+    const updatedProperties = [];
+    const processedDirs = new Set();    for (const sanityProperty of sanityProperties) {
+      // Use the exact id field from Sanity (no sanitation)
+      const propertyId = sanityProperty.id;
+      if (!propertyId) {
+        console.warn(`⚠️  Property ${sanityProperty.name} has no id, skipping`);
+        continue;
+      }
+      const propertyDir = join(propertiesDir, propertyId);
+      processedDirs.add(propertyId);
+
+      // Create property directory
+      if (!existsSync(propertyDir)) {
+        mkdirSync(propertyDir, { recursive: true });
+        console.log(`📁 Created directory: properties/${propertyId}`);
+      }
+
+      // Load existing file hashes
+      const fileHashes = loadFileHashes(propertyDir);
+
+      console.log(`\n🏠 Processing: ${sanityProperty.name}`);
+
+      // Process images
+      const images = await processPropertyImages(sanityProperty.images, propertyDir, fileHashes);
+      
+      // Process PDF brochure
+      const pdfFilename = await processPropertyPDF(sanityProperty.brochure, propertyDir, fileHashes, propertyId);
+
+      // Save updated file hashes
+      saveFileHashes(propertyDir, fileHashes);
+
+      // Create the property data object
+      const propertyData = {
+        id: propertyId,
+        name: sanityProperty.name,
+        address: sanityProperty.address,
+        lat: sanityProperty.lat?.toString() || '',
+        lng: sanityProperty.lng?.toString() || '',
+        lot_size: null,
+        availability: sanityProperty.availability || 'Available',
+        year_built: null,
+        size: sanityProperty.size || '',
+        available_space: sanityProperty.availableSpace || '',
+        co_tenants: sanityProperty.coTenants || '',
+        description: sanityProperty.description || ''
+      };
+
+      updatedProperties.push(propertyData);      // Generate the HTML page using Nunjucks template
+      const htmlContent = renderPropertyHTML(propertyData, images, pdfFilename);
+      const htmlPath = join(propertyDir, 'index.html');
+      writeFileSync(htmlPath, htmlContent);
+      console.log(`✓ Generated: properties/${propertyId}/index.html`);
+
+      // Copy property-page.css if it doesn't exist
+      const cssPath = join(propertyDir, 'property-page.css');
+      if (!existsSync(cssPath)) {
+        const templateCssPath = join(process.cwd(), 'automation', 'templates', 'property-page.css');
+        if (existsSync(templateCssPath)) {
+          const cssContent = readFileSync(templateCssPath, 'utf-8');
+          writeFileSync(cssPath, cssContent);
+          console.log(`✓ Copied CSS: properties/${propertyId}/property-page.css`);
+        }
+      }
+    }
+
+    // Remove directories for properties that no longer exist in Sanity
+    const reservedDirs = ['css', 'js']; // Add more if needed
+    for (const existingDir of existingDirs) {
+      if (reservedDirs.includes(existingDir)) continue; // Never delete reserved dirs
+      if (!processedDirs.has(existingDir)) {
+        const dirPath = join(propertiesDir, existingDir);
+        console.log(`🗑️  Removing obsolete property: properties/${existingDir}`);
+        // Only remove managed files, preserve custom CSS/JS
+        const managedFiles = [
+          'index.html',
+          'brochure.pdf',
+          '.file-hashes.json'
+        ];
+        // Remove numbered images (e.g., 1.webp, 2.webp, ...)
+        const files = readdirSync(dirPath);
+        for (const file of files) {
+          if (managedFiles.includes(file) || /^\d+\.webp$/.test(file)) {
+            try {
+              unlinkSync(join(dirPath, file));
+            } catch (e) {
+              console.warn(`⚠️  Could not delete file: ${file}`);
+            }
+          }
+        }
+        // If the directory is now empty, remove it
+        if (readdirSync(dirPath).length === 0) {
+          rmSync(dirPath, { recursive: true, force: true });
+        }
+      }
+    }
+
+    console.log('\n🎉 Property build complete!');
+    
+  } catch (error) {
+    console.error('❌ Error building properties:', error);
+    process.exit(1);
+  }
+}
+
+// Run the build
+buildProperties();

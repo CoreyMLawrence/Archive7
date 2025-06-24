@@ -23,7 +23,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Try to import the property service
-    let propertyManager, renderStandardProperty, setupCarouselEvents;
+    let propertyManager,
+      renderStandardProperty,
+      setupCarouselEvents,
+      setupStaticCarousel;
 
     try {
       const modules = await Promise.all([
@@ -35,6 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       propertyManager = modules[0].propertyManager;
       renderStandardProperty = modules[1].renderStandardProperty;
       setupCarouselEvents = modules[2].setupCarouselEvents;
+      setupStaticCarousel = modules[2].setupStaticCarousel;
 
       // Initialize property manager
       await propertyManager.initialize();
@@ -157,7 +161,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           await renderStandardProperty(property);
           console.log('Property rendered successfully');
 
-          // Setup carousel events
+          // For standalone pages, setup static carousel instead of dynamic rendering
+          if (setupStaticCarousel) {
+            setupStaticCarousel();
+          }
+
+          // Also setup carousel events for navigation
           if (setupCarouselEvents) {
             setupCarouselEvents();
             console.log('Carousel events setup');
@@ -168,7 +177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Setup download brochure button with proper path
-        setupBrochureButton(property);        // Setup contact button
+        setupBrochureButton(property); // Setup contact button
         const contactBtn = document.querySelector('.modal-btn-secondary');
         if (contactBtn) {
           contactBtn.addEventListener('click', () => {
@@ -407,4 +416,33 @@ document.addEventListener('DOMContentLoaded', function () {
   if (currentYearElement) {
     currentYearElement.textContent = new Date().getFullYear();
   }
+});
+
+// Animate the property listings button on enter and leave (iOS-inspired, elegant feedback)
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.querySelector('.property-listings-btn');
+  if (!btn || typeof gsap === 'undefined') return;
+
+  const arrow = btn.querySelector('i');
+  const text = btn.querySelector('span');
+
+  // Set initial state - ensure arrow stays hidden
+  gsap.set(btn, { x: -40, opacity: 0 });
+  if (arrow) gsap.set(arrow, { x: -16, scale: 0.8, opacity: 0 });
+  if (text) gsap.set(text, { x: -16, opacity: 0 });
+
+  // Create a timeline for enter animation
+  const enterTL = gsap.timeline();
+  enterTL
+    .to(btn, { x: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
+    .to(
+      arrow,
+      { x: 7, scale: 1.18, duration: 0.32, ease: 'back.out(1.7)' },
+      0.18
+    )
+    .to(arrow, { x: 0, scale: 1, duration: 0.18, ease: 'power1.out' }, 0.5)
+    .to(text, { x: 7, opacity: 1, duration: 0.32, ease: 'back.out(1.7)' }, 0.32)
+    .to(text, { x: 0, duration: 0.18, ease: 'power1.out' }, 0.6)
+    // Arrow opacity - only animate once, after positioning starts
+    .to(arrow, { opacity: 1, duration: 0.12 }, 0.18); // arrow fades in when positioning starts
 });

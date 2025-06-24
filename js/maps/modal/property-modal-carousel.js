@@ -326,6 +326,48 @@ export function resetCarousel() {
 }
 
 /**
+ * Setup static carousel (for standalone property pages with pre-rendered HTML)
+ * This function handles carousels where the slides and dots are already in the HTML
+ */
+export function setupStaticCarousel() {
+  const carouselContainer = document.querySelector('.carousel-container');
+  const carouselNavDots = document.querySelector('.carousel-nav');
+  const carouselControls = document.querySelector('.carousel-controls');
+  const existingDots = document.querySelectorAll('.carousel-dot');
+  const existingSlides = document.querySelectorAll('.carousel-slide');
+
+  if (!carouselContainer || !carouselNavDots || !existingDots.length) return;
+
+  // Hide or show navigation based on item count
+  if (existingSlides.length <= 1) {
+    // Hide navigation for single images
+    if (carouselNavDots) carouselNavDots.style.display = 'none';
+    if (carouselControls) carouselControls.style.display = 'none';
+    console.log('Single image detected - hiding controls and dots');
+  } else {
+    // Show navigation for multiple images
+    if (carouselNavDots) carouselNavDots.style.display = '';
+    if (carouselControls) carouselControls.style.display = '';
+
+    // Set dot count CSS variable for responsive container width
+    carouselNavDots.style.setProperty('--dot-count', existingSlides.length);
+
+    // Add click event listeners to existing dots
+    existingDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        showCarouselSlide(index);
+      });
+    });
+
+    // Add scroll event listener to update active dot
+    carouselContainer.addEventListener('scroll', handleCarouselScroll);
+  }
+
+  // Reset active carousel index
+  activeCarouselIndex = 0;
+}
+
+/**
  * Make carousel functions accessible to other modules
  */
 // Make carousel functions available globally
@@ -335,4 +377,5 @@ window.propertyCarouselModule = {
   navigateCarousel,
   updateActiveCarouselDot,
   setupCarouselEvents,
+  setupStaticCarousel,
 };

@@ -230,11 +230,11 @@
 }
 
 .property-card[data-status='available'] .property-status {
-  background-color: var(--teal);
+  background-color: var(--gradient-blue);
 }
 
 .property-card[data-status='leased'] .property-status {
-  background-color: var(--gradient-orange);
+  background-color: var(--teal);
 }
 
 .property-card[data-status='coming-soon'] .property-status {

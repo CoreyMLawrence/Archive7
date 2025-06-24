@@ -1,0 +1,49 @@
+{
+  "name": "ashton-gray-website",
+  "version": "1.0.0",
+  "description": "Build Script for Ashton Gray Website with Sanity CMS and Eleventy",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "cms",
+    "build"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:cms\" \"npm run dev:build\"",
+    "dev:cms": "npm run dev --workspace=cms",
+    "dev:build": "npm run dev --workspace=build",
+    "build": "node automation/export-properties-json.js && node automation/sanity-export.js && node automation/build-properties.js && npm run build --workspace=build && node automation/copy-built-files.js && npm run build --workspace=cms",
+    "build:local": "node simple-build.js",
+    "build:fast": "node automation/fast-build.js",
+    "build:properties": "node automation/build-properties.js",
+    "import:properties": "node automation/import-properties.js",
+    "test:deployment": "node test-deployment.js",
+    "setup": "npm install && npm run setup --workspace=cms && npm run setup --workspace=build",
+    "setup:webhook": "node setup-webhook.js",
+    "test": "node automation/test-setup.js"
+  },
+  "dependencies": {
+    "@sanity/client": "^6.29.1",
+    "@sanity/image-url": "^1.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoreyMLawrence/website2.0-cms.git"
+  },
+  "keywords": [
+    "real-estate",
+    "sanity",
+    "eleventy",
+    "static-site",
+    "cms"
+  ]
+}

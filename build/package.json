@@ -1,0 +1,30 @@
+{
+  "name": "ashton-gray-build",
+  "version": "1.0.0",
+  "description": "Eleventy build system for Ashton Gray Website",
+  "scripts": {
+    "dev": "concurrently \"npm run watch:assets\" \"npm run serve\"",
+    "serve": "eleventy --serve --port=3000",
+    "build": "npm run build:assets && eleventy",
+    "build:assets": "node scripts/build-assets.js",
+    "watch:assets": "node scripts/watch-assets.js",
+    "clean": "rimraf dist",
+    "setup": "npm install && npm run clean"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@sanity/client": "^6.10.0",
+    "dotenv": "^16.3.1",
+    "groq": "^3.20.1"
+  },
+  "devDependencies": {
+    "chokidar": "^3.5.3",
+    "concurrently": "^9.1.2",
+    "fs-extra": "^11.2.0",
+    "rimraf": "^5.0.5",
+    "sharp": "^0.33.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

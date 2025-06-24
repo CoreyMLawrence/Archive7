@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> - Ashton Gray Development</title>
+    <meta
+      name="description"
+      content=" - Ashton Gray Development."
+    />
+    <link rel="icon" href="../../images/favicon-new.png" type="image/png" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    </noscript>
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="stylesheet" href="../../css/header.css" />
+    <link rel="stylesheet" href="../../css/footer.css" />
+    <link rel="stylesheet" href="../../css/mobile-menu.css" />
+    <link rel="stylesheet" href="../../css/maps/property-modal.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../../css/maps/carousel-fullscreen.css" media="print" onload="this.media='all'" />    
+    <link rel="stylesheet" href="../../css/maps/carousel-fullscreen-animations.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../../css/maps/carousel-fullscreen-animations.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../css/standalone-property-modal.css" media="print" onload="this.media='all'" />    
+    <script type="module" src="../js/standalone-property-modal.js"></script>
+  </head>
+  <body>
+    <!-- Main header -->
+    <header style="background-color: black; height: 3rem; border-bottom: 1px solid rgba(255,255,255,0.25);">
+      <div class="container">
+        <div class="logo">
+          <a href="/">
+            <img src="../../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+          </a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="../../#solution">OUR APPROACH</a></li>
+            <li><a href="../../#partners">OUR PARTNERS</a></li>
+            <li><a href="../../#services">SERVICES</a></li>
+            <li><a href="../../#properties">PROPERTIES</a></li>
+            <li><a href="../../#contact" class="btn-contact">CONTACT US</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- Mobile Menu -->
+    <header id="mobile-menu">
+      <nav>
+        <div id="menu-visible">
+          <div class="logo">
+            <img src="../../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+          </div>
+          <div class="menu-actions">
+            <img id="menu-indicator-down" src="../../images/icons/down.svg" alt="Menu Toggle" />
+            <div class="email-button-container">
+              <a href="../../#contact" class="cta-mobile">CONTACT</a>
+            </div>
+          </div>
+        </div>
+        <div id="menu-hidden">
+          <ul>
+            <li><a class="full-width" href="../../">HOME</a></li>
+            <li><a class="full-width" href="../../#solution">OUR APPROACH</a></li>
+            <li><a class="full-width" href="../../#partners">OUR PARTNERS</a></li>
+            <li><a class="full-width" href="../../#services">SERVICES</a></li>
+            <li><a class="full-width" href="../../#properties">PROPERTIES</a></li>
+            <li><a class="full-width" href="../../#contact">CONTACT US</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <!-- Main content area -->
+    <main>
+      <a href="../" class="property-listings-btn" id="backToProperties">
+        <i class="fas fa-arrow-left"></i>
+        <span>Property Listings</span>
+      </a>
+      <div class="property-modal" style="opacity: 0">
+        <div class="property-modal-header">
+          <div class="property-modal-meta">
+            <span class="property-modal-badge "></span>
+            <div class="property-modal-location">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span id="property-modal-address"></span>
+            </div>
+          </div>
+        </div>
+        <div class="property-modal-content">
+          <div class="property-modal-details">
+            <div class="property-modal-title">
+              <h2></h2>
+            </div>
+            <p class="property-description" id="property-description-element" style="overflow-y: auto; flex-grow: 1">
+              
+            </p>
+            <div class="property-modal-buttons">
+              <button class="modal-btn modal-btn-secondary" onclick="window.location.href='../../#contact'">
+                Contact Us
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+              
+            </div>
+          </div>
+          <div class="property-modal-media-section">
+            <div class="property-modal-media">
+              <div class="property-modal-carousel">
+                <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
+                  
+                </div>
+                <div class="carousel-controls">
+                  <button class="carousel-button carousel-prev" aria-label="Previous slide">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </button>
+                  <button class="carousel-button carousel-next" aria-label="Next slide">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </button>
+                </div>
+                <div class="carousel-nav" data-has-static-dots="true">
+                  <!-- Static carousel dots -->
+                  
+                </div>
+              </div>
+            </div>
+            <div class="property-detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Building Size</span>
+                <span class="detail-value" id="property-building-size">N/A</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Available Space</span>
+                <span class="detail-value" id="property-available-space">N/A</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Co-Tenants</span>
+                <span class="detail-value" id="property-co-tenants"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Property Status</span>
+                <span class="detail-value" id="property-status">Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer Section -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-column" data-animation="fade-up">
+            <div class="footer-logo">
+              <img src="../../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+            </div>
+            <p class="footer-tagline">Medical Retail Development Reimagined</p>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../../">Home</a></li>
+              <li><a href="../../#solution">Our Approach</a></li>
+              <li><a href="../../#partners">Our Partners</a></li>
+              <li><a href="../../#properties">Properties</a></li>
+              <li><a href="../../#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Services</h4>
+            <ul class="footer-links">
+              <li><a href="../../#services">Development</a></li>
+              <li><a href="../../#services">Construction</a></li>
+              <li><a href="../../#services">Site Selection</a></li>
+              <li><a href="../../#services">Property Management</a></li>
+              <li><a href="../../#services">Asset Management</a></li>
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-locations">
+              <address class="footer-address">
+                <div class="address-line">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>12360 Market Drive<br />Oklahoma City, OK 73114</span>
+                </div>
+              </address>
+            </div>
+            <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
+            <div class="footer-social">
+              <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom" data-animation="fade-up">
+          <p class="copyright">
+            &copy; <span id="current-year"></span> Ashton Gray Development. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="../../privacy-policy/">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="../../terms-of-use/" target="_blank">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Core JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>    <script src="../../js/header.js"></script>
+    <script src="../../js/footer.js"></script>
+    <script src="../../js/mobile-menu.js"></script>
+    <script src="../js/smart-back.js"></script>
+    <script type="module" src="../../js/maps/property-service.js"></script>
+    <script type="module" src="../../js/maps/modal/property-modal-utilities.js"></script>
+    <script type="module" src="../../js/maps/modal/property-modal-carousel.js"></script>
+    <script type="module" src="../../js/maps/modal/carousel-fullscreen.js"></script>
+    <script type="module" src="../../js/maps/modal/property-modal-renderer.js"></script>
+  </body>
+</html>

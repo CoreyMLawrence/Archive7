@@ -26,6 +26,7 @@ import {
   setupResizeObserver,
   debounce,
   hideModal,
+  clearCarouselImages,
 } from './modal/property-modal-utilities.js';
 import {
   renderStandardProperty,
@@ -328,6 +329,9 @@ function closePropertyModal(updateHistory = true, byNavigation = false) {
   setTimeout(
     () => {
       propertyManager.setActiveProperty(null);
+
+      // Clear carousel images to prepare for next property
+      clearCarouselImages();
 
       // Reset scroll positions
       const modalContent = document.querySelector('.property-modal-content');
