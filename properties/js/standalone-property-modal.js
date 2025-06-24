@@ -290,6 +290,7 @@ function renderPropertyManually(property) {
       descriptionElement.textContent = property.description;
     }
   }
+  movePropertyTitleForStandalone();
 
   // Update details
   const buildingSizeElement = document.querySelector('#property-building-size');
@@ -368,6 +369,33 @@ function renderPropertyManually(property) {
     }
   }
 }
+
+// Responsive title positioning for standalone property page
+function movePropertyTitleForStandalone() {
+  const isMobile = window.innerWidth < 1050;
+  const modalHeader = document.querySelector('.property-modal-header');
+  const modalDetails = document.querySelector('.property-modal-details');
+  const modalTitle = document.querySelector('.property-modal-title');
+  const modalMeta = document.querySelector('.property-modal-meta');
+
+  if (!modalHeader || !modalDetails || !modalTitle) return;
+
+  if (isMobile) {
+    // Move title to header, above badge/meta
+    if (!modalHeader.contains(modalTitle)) {
+      modalHeader.insertBefore(modalTitle, modalMeta ? modalMeta : modalHeader.firstChild);
+    }
+  } else {
+    // Move title back to details section if not already there
+    if (!modalDetails.contains(modalTitle)) {
+      modalDetails.insertBefore(modalTitle, modalDetails.firstChild);
+    }
+  }
+}
+
+window.addEventListener('resize', movePropertyTitleForStandalone);
+// Ensure title is positioned correctly on initial load
+window.addEventListener('DOMContentLoaded', movePropertyTitleForStandalone);
 
 // Helper function to show error messages
 function showErrorMessage(title, message) {

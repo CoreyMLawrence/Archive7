@@ -122,6 +122,10 @@ main {
     margin-top: 1.5rem;
   }
 
+  .property-modal-title {
+    margin: 0.5rem 0 !important;
+  }
+
   .property-listings-btn:hover {
     color: var(--gradient-blue);
     transform: translateY(-2px);
