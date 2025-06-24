@@ -1,0 +1,143 @@
+name: Manual Build and Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: false
+        default: 'full'
+        type: choice
+        options:
+          - 'full'
+          - 'fast'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Load environment variables
+        run: |
+          echo "SANITY_PROJECT_ID=${{ secrets.SANITY_PROJECT_ID }}" >> $GITHUB_ENV
+          echo "SANITY_DATASET=${{ secrets.SANITY_DATASET }}" >> $GITHUB_ENV
+          echo "SANITY_TOKEN=${{ secrets.SANITY_TOKEN }}" >> $GITHUB_ENV
+
+      # Cache admin build for fast builds
+      - name: Cache admin build
+        if: github.event.inputs.build_type == 'fast'
+        uses: actions/cache@v3
+        with:
+          path: |
+            cms/dist
+            cms/node_modules
+          key: admin-build-${{ hashFiles('cms/package-lock.json', 'cms/sanity.config.js', 'cms/schemas/**') }}
+          restore-keys: |
+            admin-build-
+
+      # Cache build dependencies
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            build/node_modules
+            node_modules
+          key: build-deps-${{ hashFiles('package-lock.json', 'build/package-lock.json') }}
+          restore-keys: |
+            build-deps-
+
+      - name: Install dependencies
+        run: |
+          npm install
+          cd build && npm install
+          # Only install CMS dependencies if not cached or doing full build
+          if [ ! -d "cms/node_modules" ] || [ "${{ github.event.inputs.build_type }}" = "full" ]; then
+            cd ../cms && npm install
+          fi
+
+      - name: Build site
+        run: |
+          if [ "${{ github.event.inputs.build_type }}" = "full" ]; then
+            npm run build
+          else
+            npm run build:fast
+          fi
+
+      - name: Copy built files to root
+        run: |
+          # Copy built site files to root
+          cp -r ./build/_site/* ./ || true
+          
+          # Copy CMS build to admin directory
+          if [ -d "./cms/dist" ]; then
+            mkdir -p ./admin
+            cp -r ./cms/dist/* ./admin/ || true
+            echo "✅ Copied admin build"
+          fi
+          
+          # Ensure .nojekyll exists to disable Jekyll
+          touch .nojekyll
+
+      - name: Fix admin paths for GitHub Pages
+        run: |
+          if [ -f "./admin/index.html" ]; then
+            # Fix absolute paths to relative paths in admin/index.html
+            sed -i 's|"/static/|"./static/|g' ./admin/index.html
+            sed -i "s|'/static/|'./static/|g" ./admin/index.html
+            echo "✅ Fixed admin paths for GitHub Pages"
+          fi
+
+      - name: Check for changes
+        id: changes
+        run: |
+          git add .
+          if git diff --staged --quiet; then
+            echo "No changes detected"
+            echo "changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changes detected"
+            echo "changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: steps.changes.outputs.changes == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          
+          # Create commit message based on build type
+          if [ "${{ github.event.inputs.build_type }}" = "fast" ]; then
+            git commit -m "⚡ Manual fast build: Updated site content [skip ci]"
+          else
+            git commit -m "🔄 Manual full build: Complete site rebuild [skip ci]"
+          fi
+          
+          git push
+
+      - name: Deploy to GitHub Pages
+        if: steps.changes.outputs.changes == 'true'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: .
+          clean: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build summary
+        run: |
+          echo "## 🔄 Manual Deploy Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- **Build Type**: ${{ github.event.inputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Changes Deployed**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes detected' }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "🌐 **Site will be available at**: https://CoreyMLawrence.github.io/website2.0-cms/" >> $GITHUB_STEP_SUMMARY

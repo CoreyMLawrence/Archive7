@@ -1,0 +1,149 @@
+name: Sanity Webhook - Direct Fast Deploy
+
+on:
+  repository_dispatch:
+    types: [sanity-webhook]
+  workflow_dispatch:
+    inputs:
+      force_full_build:
+        description: 'Force full build (ignore cache)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  fast-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set environment variables
+        run: |
+          echo "SANITY_PROJECT_ID=${{ secrets.SANITY_PROJECT_ID }}" >> $GITHUB_ENV
+          echo "SANITY_DATASET=${{ secrets.SANITY_DATASET }}" >> $GITHUB_ENV
+          echo "SANITY_TOKEN=${{ secrets.SANITY_TOKEN }}" >> $GITHUB_ENV
+
+      - name: Cache admin build
+        uses: actions/cache@v3
+        with:
+          path: |
+            cms/dist
+            cms/node_modules
+          key: admin-build-${{ hashFiles('cms/package-lock.json', 'cms/sanity.config.js') }}
+          restore-keys: |
+            admin-build-
+
+      - name: Cache build dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            build/node_modules
+            node_modules
+          key: build-deps-${{ hashFiles('package-lock.json', 'build/package-lock.json') }}
+          restore-keys: |
+            build-deps-
+
+      - name: Install dependencies
+        run: |
+          npm install
+          cd build && npm install
+          # Only install CMS dependencies if not cached or forced
+          if [ ! -d "cms/node_modules" ] || [ "${{ github.event.inputs.force_full_build }}" = "true" ]; then
+            cd ../cms && npm install
+          fi
+
+      - name: Determine build type
+        id: build-type
+        run: |
+          if [ "${{ github.event.inputs.force_full_build }}" = "true" ]; then
+            echo "build_command=npm run build" >> $GITHUB_OUTPUT
+            echo "build_type=full" >> $GITHUB_OUTPUT
+          else
+            echo "build_command=npm run build:fast" >> $GITHUB_OUTPUT
+            echo "build_type=fast" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build site
+        run: ${{ steps.build-type.outputs.build_command }}
+
+      - name: Copy built files to root
+        run: |
+          # Copy built site files to root
+          cp -r ./build/_site/* ./ || true
+          
+          # Copy CMS build to admin directory
+          if [ -d "./cms/dist" ]; then
+            mkdir -p ./admin
+            cp -r ./cms/dist/* ./admin/ || true
+            echo "✅ Copied admin build"
+          fi
+          
+          # Ensure .nojekyll exists to disable Jekyll
+          touch .nojekyll
+
+      - name: Fix admin paths for GitHub Pages
+        run: |
+          if [ -f "./admin/index.html" ]; then
+            # Fix absolute paths to relative paths in admin/index.html
+            sed -i 's|"/static/|"./static/|g' ./admin/index.html
+            sed -i "s|'/static/|'./static/|g" ./admin/index.html
+            echo "✅ Fixed admin paths for GitHub Pages"
+          fi
+
+      - name: Check for changes
+        id: changes
+        run: |
+          git add .
+          if git diff --staged --quiet; then
+            echo "No changes detected"
+            echo "changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changes detected"
+            echo "changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: steps.changes.outputs.changes == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          
+          # Create commit message based on build type and trigger
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            TRIGGER_TYPE="🪝 Webhook"
+          else
+            TRIGGER_TYPE="👤 Manual"
+          fi
+          
+          if [ "${{ steps.build-type.outputs.build_type }}" = "fast" ]; then
+            git commit -m "⚡ Fast update: ${TRIGGER_TYPE} - Latest Sanity content [skip ci]"
+          else
+            git commit -m "🔄 Full rebuild: ${TRIGGER_TYPE} - Updated site with latest content [skip ci]"
+          fi
+          
+          git push
+
+      - name: Build summary
+        run: |
+          echo "## 🚀 Sanity Webhook - Direct Fast Deploy" >> $GITHUB_STEP_SUMMARY
+          echo "- **Trigger**: ${{ github.event_name == 'repository_dispatch' && '🪝 Sanity Webhook' || '👤 Manual' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Build Type**: ${{ steps.build-type.outputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Admin Cached**: ${{ steps.build-type.outputs.build_type == 'fast' && '✅ Yes' || '❌ No' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Changes Deployed**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes' }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "- **Document Type**: ${{ github.event.client_payload.type || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
+            echo "- **Document ID**: ${{ github.event.client_payload.document || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "🌐 **Site deployed at**: https://CoreyMLawrence.github.io/website2.0-cms/" >> $GITHUB_STEP_SUMMARY
+          echo "⚡ **Direct deployment** - No workflow dispatch overhead" >> $GITHUB_STEP_SUMMARY
