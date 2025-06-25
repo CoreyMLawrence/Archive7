@@ -368,10 +368,62 @@ function enterFullscreen() {
 
 /**
  * Exit fullscreen mode
+ * @param {boolean} immediate - If true, exit immediately without animation
  */
-function exitFullscreen() {
+function exitFullscreen(immediate = false) {
   if (!isFullScreenActive) {
     isTransitioning = false;
+    return;
+  }
+
+  if (immediate) {
+    // Immediate exit for back button - no animation
+    isFullScreenActive = false;
+    isTransitioning = false;
+
+    // Hide overlay immediately
+    if (fullscreenOverlay) {
+      fullscreenOverlay.style.display = 'none';
+      fullscreenOverlay.classList.remove('active');
+    }
+
+    // Move carousel back immediately
+    const carousel = document.querySelector('.carousel-container');
+    const originalModalCarousel = document.querySelector('.property-modal-carousel');
+    
+    if (carousel && originalModalCarousel) {
+      // Move controls and navigation back immediately
+      const controls = fullscreenContainer?.querySelector('.carousel-controls');
+      const nav = fullscreenContainer?.querySelector('.carousel-nav');
+
+      // Reset carousel styles immediately
+      gsap.set(carousel, {
+        position: 'relative',
+        top: 'auto',
+        left: 'auto',
+        width: '100%',
+        height: '100%',
+        transform: 'none',
+        opacity: 1,
+        borderRadius: '1rem',
+        clearProps: 'all'
+      });
+
+      // Move elements back
+      originalModalCarousel.appendChild(carousel);
+      if (controls) originalModalCarousel.appendChild(controls);
+      if (nav) originalModalCarousel.appendChild(nav);
+    }
+
+    // Update button icon
+    updateFullscreenButtonIcon(false);
+
+    // Clear timeline
+    if (fullscreenTimeline) {
+      fullscreenTimeline.kill();
+      fullscreenTimeline = null;
+    }
+
     return;
   }
 
@@ -1023,8 +1075,8 @@ function setupFullscreenHistoryHandling() {
   const handlePopState = (event) => {
     // Only handle if fullscreen is active
     if (isFullScreenActive) {
-      // Close fullscreen without updating history (since we're responding to history change)
-      exitFullscreen();
+      // Close fullscreen immediately without animation (for back gesture)
+      exitFullscreen(true);
       
       // Prevent the event from bubbling to the modal's popstate handler
       event.stopImmediatePropagation();
