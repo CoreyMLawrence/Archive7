@@ -31,9 +31,13 @@
 /* Container for the fullscreen carousel */
 .carousel-fullscreen-container {
   position: relative;
-  display: inline-block; /* Allow container to shrink to its content */
-  max-width: 90vw;
-  max-height: 90vh;
+  display: flex; /* Use flexbox for better sizing control */
+  align-items: center;
+  justify-content: center;
+  max-width: 95vw; /* Allow more space for viewing */
+  max-height: 95vh; /* Allow more space for viewing */
+  width: auto; /* Let width adjust based on content */
+  height: auto; /* Let height adjust based on content */
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);

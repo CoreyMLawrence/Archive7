@@ -54,17 +54,18 @@
   border-radius: 12px; /* Explicit border radius */
   overflow: hidden; /* Critical for border radius to work */
   margin: 0 auto; /* Center the slides */
-  width: 100%; /* Ensure slide takes full width */
-  height: auto; /* Let height adjust based on content */
+  width: 100%; /* Ensure slide takes full width of container */
+  height: 100%; /* Ensure slide takes full height of container */
 }
 
 .carousel-fullscreen-container .carousel-slide img {
   display: block;
-  width: 100% !important; /* Force full width */
-  height: auto !important; /* Force automatic height to maintain aspect ratio */
-  max-width: none; /* Remove width constraints */
-  max-height: none; /* Remove height constraints */
-  object-fit: contain;
+  max-width: 100%; /* Don't exceed container width */
+  max-height: 100%; /* Don't exceed container height */
+  width: auto; /* Let width adjust to maintain aspect ratio */
+  height: auto; /* Let height adjust to maintain aspect ratio */
+  object-fit: contain; /* Ensure entire image is visible without cropping */
+  object-position: center; /* Center the image within its container */
   border-radius: 24px;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
