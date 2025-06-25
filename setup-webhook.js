@@ -46,9 +46,27 @@ async function main() {
   } catch (error) {
     log('red', '❌ Could not read package.json');
     process.exit(1);
-  }  // For this specific repo, hardcode the correct values
-  const owner = 'CoreyMLawrence';
-  const repo = 'website2.0-cms';
+  // Extract owner/repo from package.json repository URL
+  let owner, repo;
+  try {
+    if (packageJson.repository && packageJson.repository.url) {
+      const repoUrl = packageJson.repository.url;
+      const match = repoUrl.match(/github\.com[\/:]([^\/]+)\/([^\/\.]+)/);
+      if (match) {
+        owner = match[1];
+        repo = match[2];
+      } else {
+        throw new Error('Could not parse repository URL');
+      }
+    } else {
+      throw new Error('No repository URL found in package.json');
+    }
+  } catch (error) {
+    log('red', '❌ Could not determine GitHub repository from package.json');
+    log('yellow', '💡 Please update the repository URL in package.json first');
+    process.exit(1);
+  }
+  
   const webhookUrl = `https://api.github.com/repos/${owner}/${repo}/dispatches`;
 
   logStep('1', 'GitHub Repository Configuration');

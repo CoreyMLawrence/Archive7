@@ -140,4 +140,4 @@ jobs:
           echo "- **Build Type**: ${{ github.event.inputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Changes Deployed**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes detected' }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "🌐 **Site will be available at**: https://CoreyMLawrence.github.io/website2.0-cms/" >> $GITHUB_STEP_SUMMARY
+          echo "🌐 **Site deployed at**: https://ashtongray.com" >> $GITHUB_STEP_SUMMARY
