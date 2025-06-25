@@ -1,6 +1,7 @@
 /* 
- * Enhanced Carousel Fullscreen Animations
+ * Enhanced Carousel Fullscreen Animations with Swipe Gesture Support
  * Provides optimized animations for the fullscreen carousel transition
+ * and implements back swipe gesture to close fullscreen mode
  */
 
 /* Ensure smooth border-radius transitions */
