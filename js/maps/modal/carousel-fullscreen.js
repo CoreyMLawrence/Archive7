@@ -191,8 +191,8 @@ function setupFullscreenEvents() {
   // Setup focus trap for accessibility
   setupFullscreenFocusTrap();
 
-  // Setup swipe gesture detection for closing fullscreen
-  setupSwipeGestureDetection();
+  // Setup browser back button handling for fullscreen
+  setupFullscreenHistoryHandling();
 
   // Listen for window resize events
   window.addEventListener('resize', handleFullscreenResize);
@@ -338,6 +338,13 @@ function enterFullscreen() {
 
   // Update state
   isFullScreenActive = true;
+
+  // Push history state for back button functionality
+  history.pushState(
+    { fullscreenActive: true },
+    '',
+    window.location.href
+  );
 
   // Initial resize check in case the window dimensions changed since page load
   handleFullscreenResize();
@@ -1008,161 +1015,22 @@ function handleFullscreenResize() {
 export { toggleFullscreen, enterFullscreen, exitFullscreen };
 
 /**
- * Set up swipe gesture detection for closing fullscreen mode
- * Detects a back swipe gesture (right swipe from left edge) to close fullscreen
+ * Set up browser back button handling for fullscreen mode
+ * Uses history API to enable back button to close fullscreen, similar to modal behavior
  */
-function setupSwipeGestureDetection() {
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchStartTime = 0;
-  let isSwipeInProgress = false;
-
-  // Touch start handler
-  const handleTouchStart = (e) => {
-    if (!isFullScreenActive || !fullscreenOverlay) return;
-
-    const touch = e.touches[0];
-    touchStartX = touch.clientX;
-    touchStartY = touch.clientY;
-    touchStartTime = Date.now();
-    isSwipeInProgress = true;
-  };
-
-  // Touch move handler - provide visual feedback
-  const handleTouchMove = (e) => {
-    if (!isFullScreenActive || !isSwipeInProgress || !fullscreenOverlay) return;
-
-    const touch = e.touches[0];
-    const deltaX = touch.clientX - touchStartX;
-    const deltaY = touch.clientY - touchStartY;
-
-    // Only process if it's a horizontal swipe from the left edge
-    if (touchStartX < 50 && deltaX > 0 && Math.abs(deltaY) < 100) {
-      // Prevent default to avoid interfering with carousel scrolling
-      e.preventDefault();
-
-      // Apply visual feedback - smooth transform instead of opacity
-      const progress = Math.min(deltaX / 200, 1);
-      if (progress > 0.05) {
-        const container = fullscreenContainer;
-        if (container) {
-          // Use transform for smoother animation
-          container.style.transform = `translateX(${deltaX * 0.3}px) scale(${1 - progress * 0.05})`;
-          container.style.transition = 'none'; // Disable transition during gesture
-          fullscreenOverlay.style.opacity = 1 - (progress * 0.4);
-        }
-      }
-    }
-  };
-
-  // Touch end handler - detect completed swipe
-  const handleTouchEnd = (e) => {
-    if (!isFullScreenActive || !isSwipeInProgress || !fullscreenOverlay) return;
-
-    const touch = e.changedTouches[0];
-    const deltaX = touch.clientX - touchStartX;
-    const deltaY = touch.clientY - touchStartY;
-    const deltaTime = Date.now() - touchStartTime;
-
-    // Detect swipe: started from left edge, moved right, minimal vertical movement
-    const isSwipeFromLeftEdge = touchStartX < 50;
-    const isHorizontalSwipe = Math.abs(deltaY) < 100;
-    const isRightwardSwipe = deltaX > 100; // Minimum 100px swipe
-    const isFastEnough = deltaTime < 500; // Within 500ms
-
-    if (isSwipeFromLeftEdge && isHorizontalSwipe && isRightwardSwipe && isFastEnough) {
-      // Smoothly transition from gesture to exit animation
-      const container = fullscreenContainer;
-      if (container) {
-        // Set initial state for smooth exit animation
-        container.style.transition = 'transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease';
-        container.style.transform = `translateX(${deltaX}px) scale(0.9)`;
-        container.style.opacity = '0.6';
-        
-        // Trigger exit after a brief moment to allow the transition to start
-        setTimeout(() => {
-          exitFullscreen();
-        }, 50);
-      } else {
-        exitFullscreen();
-      }
-    } else {
-      // Reset visual feedback smoothly if swipe wasn't completed
-      const container = fullscreenContainer;
-      if (container) {
-        container.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
-        container.style.transform = '';
-        container.style.opacity = '';
-        fullscreenOverlay.style.opacity = '';
-        
-        // Clear transitions after animation
-        setTimeout(() => {
-          if (container) {
-            container.style.transition = '';
-          }
-        }, 250);
-      } else {
-        fullscreenOverlay.style.opacity = '';
-      }
-    }
-
-    isSwipeInProgress = false;
-  };
-
-  // Touch cancel handler
-  const handleTouchCancel = () => {
-    if (!isFullScreenActive || !fullscreenOverlay) return;
-
-    // Reset visual feedback smoothly
-    const container = fullscreenContainer;
-    if (container) {
-      container.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
-      container.style.transform = '';
-      container.style.opacity = '';
-      fullscreenOverlay.style.opacity = '';
+function setupFullscreenHistoryHandling() {
+  // Listen for popstate events (back button)
+  const handlePopState = (event) => {
+    // Only handle if fullscreen is active
+    if (isFullScreenActive) {
+      // Close fullscreen without updating history (since we're responding to history change)
+      exitFullscreen();
       
-      // Clear transitions after animation
-      setTimeout(() => {
-        if (container) {
-          container.style.transition = '';
-        }
-      }, 250);
-    } else {
-      fullscreenOverlay.style.opacity = '';
+      // Prevent the event from bubbling to the modal's popstate handler
+      event.stopImmediatePropagation();
     }
-    isSwipeInProgress = false;
   };
 
-  // Add event listeners to the fullscreen overlay
-  if (fullscreenOverlay) {
-    fullscreenOverlay.addEventListener('touchstart', handleTouchStart, { passive: false });
-    fullscreenOverlay.addEventListener('touchmove', handleTouchMove, { passive: false });
-    fullscreenOverlay.addEventListener('touchend', handleTouchEnd, { passive: false });
-    fullscreenOverlay.addEventListener('touchcancel', handleTouchCancel, { passive: false });
-  }
-
-  // Also set up for dynamically created overlays
-  document.addEventListener('touchstart', (e) => {
-    if (e.target.closest('.carousel-fullscreen-overlay')) {
-      handleTouchStart(e);
-    }
-  }, { passive: false });
-
-  document.addEventListener('touchmove', (e) => {
-    if (e.target.closest('.carousel-fullscreen-overlay')) {
-      handleTouchMove(e);
-    }
-  }, { passive: false });
-
-  document.addEventListener('touchend', (e) => {
-    if (e.target.closest('.carousel-fullscreen-overlay')) {
-      handleTouchEnd(e);
-    }
-  }, { passive: false });
-
-  document.addEventListener('touchcancel', (e) => {
-    if (e.target.closest('.carousel-fullscreen-overlay')) {
-      handleTouchCancel(e);
-    }
-  }, { passive: false });
+  // Add the event listener
+  window.addEventListener('popstate', handlePopState, { capture: true });
 }
