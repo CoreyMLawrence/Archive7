@@ -53,13 +53,16 @@
   border-radius: 12px; /* Explicit border radius */
   overflow: hidden; /* Critical for border radius to work */
   margin: 0 auto; /* Center the slides */
+  width: 100%; /* Ensure slide takes full width */
+  height: auto; /* Let height adjust based on content */
 }
+
 .carousel-fullscreen-container .carousel-slide img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100% !important; /* Force full width */
+  height: auto !important; /* Force automatic height to maintain aspect ratio */
+  max-width: none; /* Remove width constraints */
+  max-height: none; /* Remove height constraints */
   object-fit: contain;
   border-radius: 24px;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
