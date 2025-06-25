@@ -1,3 +1,4 @@
+
 # Large video files
 videos/hero.mov
 
@@ -111,3 +112,4 @@ build/src/_data/sanity-content.json
 # - cms/ configuration files
 # - build/ source files
 # - All existing HTML, CSS, JS, and asset files
+node_modules
