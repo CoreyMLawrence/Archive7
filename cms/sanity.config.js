@@ -1,16 +1,17 @@
 import { defineConfig } from 'sanity';
-import { structureTool } from 'sanity/structure';
+import { deskTool } from 'sanity/desk';
 import { schemaTypes } from './schemas';
 
 export default defineConfig({
   name: 'ashton-gray-cms',
   title: 'Ashton Gray Content Management',
-
+  
   projectId: 'yc5n5fy1',
   dataset: 'production',
+  basePath: '/admin',
 
   plugins: [
-    structureTool({
+    deskTool({
       structure: (S) =>
         S.list()
           .title('Content')
@@ -36,16 +37,5 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-  },
-
-  // API configuration
-  api: {
-    projectId: 'yc5n5fy1',
-    dataset: 'production',
-  },
-
-  // Studio configuration
-  studio: {
-    basePath: '/admin',
   },
 });
