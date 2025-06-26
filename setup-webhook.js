@@ -2,7 +2,7 @@
 
 /**
  * Sanity Webhook Setup Helper
- * 
+ *
  * This script helps you set up automatic deployment when content is published in Sanity.
  * Run with: node setup-webhook.js
  */
@@ -25,7 +25,7 @@ const colors = {
   cyan: '\x1b[36m',
   white: '\x1b[37m',
   reset: '\x1b[0m',
-  bold: '\x1b[1m'
+  bold: '\x1b[1m',
 };
 
 function log(color, message) {
@@ -33,7 +33,9 @@ function log(color, message) {
 }
 
 function logStep(step, message) {
-  console.log(`${colors.cyan}${colors.bold}[${step}]${colors.reset} ${message}`);
+  console.log(
+    `${colors.cyan}${colors.bold}[${step}]${colors.reset} ${message}`
+  );
 }
 
 async function main() {
@@ -42,10 +44,13 @@ async function main() {
   // Read package.json to get repo info
   let packageJson;
   try {
-    packageJson = JSON.parse(readFileSync(join(__dirname, 'package.json'), 'utf8'));
+    packageJson = JSON.parse(
+      readFileSync(join(__dirname, 'package.json'), 'utf8')
+    );
   } catch (error) {
     log('red', '❌ Could not read package.json');
     process.exit(1);
+  }
   // Extract owner/repo from package.json repository URL
   let owner, repo;
   try {
@@ -66,7 +71,7 @@ async function main() {
     log('yellow', '💡 Please update the repository URL in package.json first');
     process.exit(1);
   }
-  
+
   const webhookUrl = `https://api.github.com/repos/${owner}/${repo}/dispatches`;
 
   logStep('1', 'GitHub Repository Configuration');
@@ -78,7 +83,7 @@ async function main() {
   log('white', '   Dataset: production\n');
 
   logStep('3', 'Required Setup Steps');
-  
+
   log('yellow', '📋 GitHub Personal Access Token:');
   log('white', '   1. Go to: https://github.com/settings/tokens');
   log('white', '   2. Generate new token (classic)');
@@ -119,11 +124,17 @@ async function main() {
   `);
 
   log('yellow', '🔐 GitHub Repository Secrets:');
-  log('white', `   Go to: https://github.com/${owner}/${repo}/settings/secrets/actions`);
+  log(
+    'white',
+    `   Go to: https://github.com/${owner}/${repo}/settings/secrets/actions`
+  );
   log('white', '   Add these secrets:');
   log('white', '   • SANITY_PROJECT_ID: yc5n5fy1');
   log('white', '   • SANITY_DATASET: production');
-  log('white', '   • SANITY_TOKEN: (create at https://manage.sanity.io/ → API → Tokens)\n');
+  log(
+    'white',
+    '   • SANITY_TOKEN: (create at https://manage.sanity.io/ → API → Tokens)\n'
+  );
 
   logStep('4', 'Testing Your Setup');
   log('white', '   1. Edit any content in Sanity Studio');
@@ -131,8 +142,14 @@ async function main() {
   log('white', `   3. Check: https://github.com/${owner}/${repo}/actions`);
   log('white', '   4. You should see a new workflow run\n');
 
-  log('green', '✅ Setup complete! Your site will now auto-deploy when you publish content.');
-  log('cyan', `🌐 Your site will be available at: https://${owner}.github.io/${repo}/`);
+  log(
+    'green',
+    '✅ Setup complete! Your site will now auto-deploy when you publish content.'
+  );
+  log(
+    'cyan',
+    `🌐 Your site will be available at: https://${owner}.github.io/${repo}/`
+  );
 }
 
 main().catch((error) => {
