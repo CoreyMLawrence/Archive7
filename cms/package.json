@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "sanity dev",
     "start": "sanity start",
-    "build": "sanity build",
+    "build": "sanity build && node ../automation/copy-built-files.js",
     "deploy": "sanity deploy",
     "setup": "sanity init --env",
     "export": "sanity dataset export production backup.tar.gz",
