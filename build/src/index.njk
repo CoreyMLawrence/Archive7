@@ -193,11 +193,17 @@
         </div>
         <nav>
           <ul>
-            <li><a href="#solution">OUR APPROACH</a></li>
-            <li><a href="#partners">OUR PARTNERS</a></li>
-            <li><a href="#services">SERVICES</a></li>
-            <li><a href="#properties">PROPERTIES</a></li>
-            <li><a href="#contact" class="btn-contact">CONTACT US</a></li>
+            {% if sanity.header.navigation %}
+              {% for item in sanity.header.navigation %}
+                <li><a href="{{ item.anchor or '#' }}"{% if item.isButton %} class="btn-contact"{% endif %}>{{ item.label }}</a></li>
+              {% endfor %}
+            {% else %}
+              <li><a href="#solution">OUR APPROACH</a></li>
+              <li><a href="#partners">OUR PARTNERS</a></li>
+              <li><a href="#services">SERVICES</a></li>
+              <li><a href="#properties">PROPERTIES</a></li>
+              <li><a href="#contact" class="btn-contact">CONTACT US</a></li>
+            {% endif %}
           </ul>
         </nav>
       </div>
@@ -217,8 +223,8 @@
           <div class="menu-actions">
             <img
               id="menu-indicator-down"
-              src="/images/icons/down.svg"
-              alt="Menu Toggle"
+              src="{{ sanity.siteImages.mobileMenuIcon.url or '/images/icons/down.svg' }}"
+              alt="{{ sanity.siteImages.mobileMenuIcon.alt or 'Menu Toggle' }}"
             />
             <div class="email-button-container">
               <a href="#contact" class="cta-mobile">CONTACT</a>
@@ -229,11 +235,17 @@
           <ul>
             <!-- Added Home link at the top -->
             <li><a class="full-width" href="./">HOME</a></li>
-            <li><a class="full-width" href="#solution">OUR APPROACH</a></li>
-            <li><a class="full-width" href="#partners">OUR PARTNERS</a></li>
-            <li><a class="full-width" href="#services">SERVICES</a></li>
-            <li><a class="full-width" href="#properties">PROPERTIES</a></li>
-            <li><a class="full-width" href="#contact">CONTACT US</a></li>
+            {% if sanity.header.navigation %}
+              {% for item in sanity.header.navigation %}
+                <li><a class="full-width" href="{{ item.anchor or '#' }}">{{ item.label }}</a></li>
+              {% endfor %}
+            {% else %}
+              <li><a class="full-width" href="#solution">OUR APPROACH</a></li>
+              <li><a class="full-width" href="#partners">OUR PARTNERS</a></li>
+              <li><a class="full-width" href="#services">SERVICES</a></li>
+              <li><a class="full-width" href="#properties">PROPERTIES</a></li>
+              <li><a class="full-width" href="#contact">CONTACT US</a></li>
+            {% endif %}
           </ul>
         </div>
       </nav>
@@ -301,16 +313,6 @@
                   {{ sanity.hero.subheading or "As the fastest growing medically-anchored developer and investment manager in the U.S. we merge retail convenience with medical necessity." }}
                 </p>
               </div>
-
-              <!-- Redesigned CTA buttons
-              <div class="hero-cta-container">
-                <a href="#contact" class="hero-btn-primary"
-                  >Schedule Consultation</a
-                >
-                <a href="#property-slider" class="hero-btn-secondary"
-                  >Explore Properties</a
-                >
-              </div> -->
             </div>
           </div>
         </div>
@@ -322,18 +324,26 @@
       <div class="container">
         <div class="highlight-text-container">
           <p class="highlight-text">
-            <span class="highlight-group" data-part="1">
-              Healthcare is evolving and we're building the spaces that fuel its
-              future.
-            </span>
-            <span class="highlight-group" data-part="2">
-              Our developments generate long-term value while expanding commerce
-              opportunities.
-            </span>
-            <span class="highlight-group" data-part="3">
-              We're shaping the next generation of retail healthcare real
-              estate.
-            </span>
+            {% if sanity.challengeSection.highlightText %}
+              {% for item in sanity.challengeSection.highlightText | sort(attribute="order") %}
+                <span class="highlight-group" data-part="{{ item.order }}">
+                  {{ item.text }}
+                </span>
+              {% endfor %}
+            {% else %}
+              <span class="highlight-group" data-part="1">
+                Healthcare is evolving and we're building the spaces that fuel its
+                future.
+              </span>
+              <span class="highlight-group" data-part="2">
+                Our developments generate long-term value while expanding commerce
+                opportunities.
+              </span>
+              <span class="highlight-group" data-part="3">
+                We're shaping the next generation of retail healthcare real
+                estate.
+              </span>
+            {% endif %}
           </p>
         </div>
       </div>
@@ -342,17 +352,17 @@
     <!-- The Ashton Gray Approach Section with Split Accordion -->
     <section class="accordion-section">
       <div class="accordion-container">
-        <h2 id="solution" class="section-title">Our Approach</h2>
+        <h2 id="solution" class="section-title">{{ sanity.approachSection.sectionTitle or "Our Approach" }}</h2>
 
         <!-- New Tab Navigation -->
         <div class="tab-navigation-wrapper">
           <div class="tab-navigation">
             <div class="tab-wrapper">
               <button class="tab-button active" data-tab="providers">
-                For Real Estate
+                {{ sanity.approachSection.realEstateTab.tabLabel or "For Real Estate" }}
               </button>
               <button class="tab-button" data-tab="investors">
-                For Investors
+                {{ sanity.approachSection.investorsTab.tabLabel or "For Investors" }}
               </button>
               <div class="tab-indicator"></div>
             </div>
@@ -367,119 +377,162 @@
           <!-- Left side with accordion controls -->
           <div class="accordion-content-side">
             <div class="accordion-wrapper">
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Real Estate Expertise</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      With decades of industry expertise and real estate
-                      experience, we're committed to creating spaces where
-                      healthcare and retail thrive.
-                    </p>
+              {% if sanity.approachSection.realEstateTab.accordionItems %}
+                {% for item in sanity.approachSection.realEstateTab.accordionItems | sort(attribute="order") %}
+                  <div class="accordion-item">
+                    <button class="accordion-header">
+                      <span class="accordion-title">{{ item.title }}</span>
+                      <span class="accordion-icon">
+                        <svg viewBox="0 0 24 24">
+                          <polyline points="6 15 12 9 18 15"></polyline>
+                        </svg>
+                      </span>
+                    </button>
+                    <div class="accordion-content">
+                      <div class="accordion-content-inner">
+                        <p class="accordion-text">{{ item.content }}</p>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <!-- Default content if no schema data -->
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Real Estate Expertise</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        With decades of industry expertise and real estate
+                        experience, we're committed to creating spaces where
+                        healthcare and retail thrive.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Full-Service Developer</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      As a vertically integrated developer we manage each step
-                      of the process from site selection and construction to
-                      long-term asset management.
-                    </p>
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Full-Service Developer</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        As a vertically integrated developer we manage each step
+                        of the process from site selection and construction to
+                        long-term asset management.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Driving Commerce</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      We partner with national franchises, quick-service
-                      restaurants, banking institutions, medical groups, and
-                      regional users to deliver essential, high-growth locations
-                      for our tenants and partners.
-                    </p>
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Driving Commerce</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        We partner with national franchises, quick-service
+                        restaurants, banking institutions, medical groups, and
+                        regional users to deliver essential, high-growth locations
+                        for our tenants and partners.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              {% endif %}
             </div>
           </div>
 
-          <!-- Right side with metrics instead of images -->
+          <!-- Right side with metrics -->
           <div class="accordion-image-side">
             <div class="metrics-container">
-              <!-- Metrics for first accordion item -->
-              <div class="metric-group" data-tab="0">
-                <div class="metric">
-                  <div class="metric-value gradient-1">#1</div>
-                  <div class="metric-label">Medtail Developer in the U.S.</div>
+              {% if sanity.approachSection.realEstateTab.metrics %}
+                {% for metric in sanity.approachSection.realEstateTab.metrics %}
+                  <div class="metric-group" data-tab="{{ metric.accordionIndex }}">
+                    {% if metric.metric1Value %}
+                      <div class="metric">
+                        <div class="metric-value gradient-1">{{ metric.metric1Value }}</div>
+                        <div class="metric-label">{{ metric.metric1Label }}</div>
+                      </div>
+                    {% endif %}
+                    {% if metric.metric2Value %}
+                      <div class="metric">
+                        <div class="metric-value gradient-2">{{ metric.metric2Value }}</div>
+                        <div class="metric-label">{{ metric.metric2Label }}</div>
+                      </div>
+                    {% endif %}
+                    {% if metric.tagline %}
+                      <div class="metric-tagline gradient-3">{{ metric.tagline }}</div>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              {% else %}
+                <!-- Default metrics -->
+                <div class="metric-group" data-tab="0">
+                  <div class="metric">
+                    <div class="metric-value gradient-1">#1</div>
+                    <div class="metric-label">Medtail Developer in the U.S.</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-value gradient-2">$1B+</div>
+                    <div class="metric-label">Collective Execution</div>
+                  </div>
+                  <div class="metric-tagline gradient-3">
+                    Retail Healthcare Specialists
+                  </div>
                 </div>
-                <div class="metric">
-                  <div class="metric-value gradient-2">$1B+</div>
-                  <div class="metric-label">Collective Execution</div>
-                </div>
-                <div class="metric-tagline gradient-3">
-                  Retail Healthcare Specialists
-                </div>
-              </div>
 
-              <!-- Metrics for second accordion item -->
-              <div class="metric-group" data-tab="1">
-                <div class="metric">
-                  <div class="metric-value gradient-1-r">150+</div>
-                  <div class="metric-label">Completed Developments</div>
+                <!-- Metrics for second accordion item -->
+                <div class="metric-group" data-tab="1">
+                  <div class="metric">
+                    <div class="metric-value gradient-1-r">150+</div>
+                    <div class="metric-label">Completed Developments</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-value gradient-2-r">7+ YRS</div>
+                    <div class="metric-label">Founded in 2018</div>
+                  </div>
+                  <div class="metric-tagline gradient-3-r">
+                    Vertically Integrated Approach
+                  </div>
                 </div>
-                <div class="metric">
-                  <div class="metric-value gradient-2-r">7+ YRS</div>
-                  <div class="metric-label">Founded in 2018</div>
-                </div>
-                <div class="metric-tagline gradient-3-r">
-                  Vertically Integrated Approach
-                </div>
-              </div>
 
-              <!-- Metrics for third accordion item -->
-              <div class="metric-group" data-tab="2">
-                <div class="metric">
-                  <div class="metric-value gradient-1">100+</div>
-                  <div class="metric-label">Active Properties</div>
+                <!-- Metrics for third accordion item -->
+                <div class="metric-group" data-tab="2">
+                  <div class="metric">
+                    <div class="metric-value gradient-1">100+</div>
+                    <div class="metric-label">Active Properties</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-value gradient-2">200+</div>
+                    <div class="metric-label">Active Tenants</div>
+                  </div>
+                  <div class="metric-tagline gradient-3">
+                    Essential High-Growth Locations
+                  </div>
                 </div>
-                <div class="metric">
-                  <div class="metric-value gradient-2">200+</div>
-                  <div class="metric-label">Active Tenants</div>
-                </div>
-                <div class="metric-tagline gradient-3">
-                  Essential High-Growth Locations
-                </div>
-              </div>
+              {% endif %}
             </div>
           </div>
         </div>
 
-        <!-- Investors Accordion - Updated Version -->
+        <!-- Investors Accordion -->
         <div
           class="accordion-box hidden"
           id="investors-accordion"
@@ -488,143 +541,177 @@
           <!-- Left side with accordion controls -->
           <div class="accordion-content-side">
             <div class="accordion-wrapper">
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Why It Works</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      We manage private investment vehicles available to
-                      accredited investors. Our investment strategies are
-                      offered through private placements with qualified
-                      investors through private funds focused on real estate.
-                    </p>
+              {% if sanity.approachSection.investorsTab.accordionItems %}
+                {% for item in sanity.approachSection.investorsTab.accordionItems | sort(attribute="order") %}
+                  <div class="accordion-item">
+                    <button class="accordion-header">
+                      <span class="accordion-title">{{ item.title }}</span>
+                      <span class="accordion-icon">
+                        <svg viewBox="0 0 24 24">
+                          <polyline points="6 15 12 9 18 15"></polyline>
+                        </svg>
+                      </span>
+                    </button>
+                    <div class="accordion-content">
+                      <div class="accordion-content-inner">
+                        <p class="accordion-text">{{ item.content }}</p>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <!-- Default content -->
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Why It Works</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        We manage private investment vehicles available to
+                        accredited investors. Our investment strategies are
+                        offered through private placements with qualified
+                        investors through private funds focused on real estate.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Proven Track Record</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      Our founding team fuses total alignment, development
-                      expertise, and proven execution delivering overall
-                      excellence.
-                    </p>
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Proven Track Record</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        Our founding team fuses total alignment, development
+                        expertise, and proven execution delivering overall
+                        excellence.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="accordion-item">
-                <button class="accordion-header">
-                  <span class="accordion-title">Stable, Long-Term Assets</span>
-                  <span class="accordion-icon">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="6 15 12 9 18 15"></polyline>
-                    </svg>
-                  </span>
-                </button>
-                <div class="accordion-content">
-                  <div class="accordion-content-inner">
-                    <p class="accordion-text">
-                      Medically-anchored retail buildings with long-term leases
-                      spanning 10-15+ years, providing consistent returns and
-                      stability for investors seeking dependable income streams.
-                    </p>
+                <div class="accordion-item">
+                  <button class="accordion-header">
+                    <span class="accordion-title">Stable, Long-Term Assets</span>
+                    <span class="accordion-icon">
+                      <svg viewBox="0 0 24 24">
+                        <polyline points="6 15 12 9 18 15"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                      <p class="accordion-text">
+                        Medically-anchored retail buildings with long-term leases
+                        spanning 10-15+ years, providing consistent returns and
+                        stability for investors seeking dependable income streams.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              {% endif %}
             </div>
           </div>
 
-          <!-- Right side with metrics - Updated Values -->
+          <!-- Right side with metrics -->
           <div class="accordion-image-side">
             <div class="metrics-container">
-              <!-- Metrics for first investor accordion item -->
-              <div class="metric-group" data-tab="0">
-                <div class="metric">
-                  <div id="208k" class="metric-value gradient-green-1">
-                    208k+ SF
+              {% if sanity.approachSection.investorsTab.metrics %}
+                {% for metric in sanity.approachSection.investorsTab.metrics %}
+                  <div class="metric-group" data-tab="{{ metric.accordionIndex }}">
+                    {% if metric.metric1Value %}
+                      <div class="metric">
+                        <div class="metric-value gradient-green-1{% if metric.metric1Value == '$400M+' %} oversized-metric{% endif %}">{{ metric.metric1Value }}</div>
+                        <div class="metric-label">{{ metric.metric1Label }}</div>
+                      </div>
+                    {% endif %}
+                    {% if metric.metric2Value %}
+                      <div class="metric">
+                        <div class="metric-value gradient-green-2">{{ metric.metric2Value }}</div>
+                        <div class="metric-label">{{ metric.metric2Label }}</div>
+                      </div>
+                    {% endif %}
+                    {% if metric.tagline %}
+                      <div class="metric-tagline gradient-green-3">{{ metric.tagline | safe }}</div>
+                    {% endif %}
                   </div>
-                  <div class="metric-label">Medically-anchored retail</div>
-                </div>
-                <div class="metric">
-                  <div class="metric-value gradient-green-2">100%</div>
-                  <div class="metric-label">Current Occupancy</div>
-                </div>
-                <div class="metric-tagline gradient-green-3">
-                  Recession resistant stability
-                </div>
-              </div>
-
-              <!-- Metrics for second investor accordion item -->
-              <div class="metric-group" data-tab="1">
-                <div class="metric">
-                  <div class="metric-value gradient-green-1-r oversized-metric">
-                    $400M+
+                {% endfor %}
+              {% else %}
+                <!-- Default metrics -->
+                <div class="metric-group" data-tab="0">
+                  <div class="metric">
+                    <div class="metric-value gradient-green-1">208k+ SF</div>
+                    <div class="metric-label">Medically-anchored retail</div>
                   </div>
-                  <div class="metric-label">total development</div>
+                  <div class="metric">
+                    <div class="metric-value gradient-green-2">100%</div>
+                    <div class="metric-label">Current Occupancy</div>
+                  </div>
+                  <div class="metric-tagline gradient-green-3">
+                    Recession resistant stability
+                  </div>
                 </div>
-                <div class="metric">
-                  <div class="metric-value gradient-green-2-r">50+</div>
-                  <div class="metric-label">Property exits</div>
-                </div>
-                <div class="metric-tagline gradient-green-3-r">
-                  &lt;7% Average Disposition CAP Rate
-                </div>
-              </div>
 
-              <!-- Metrics for third investor accordion item -->
-              <div class="metric-group" data-tab="2">
-                <!-- <div class="metric>
-                    <div class="metric-value gradient-green-1">7%</div>
-                    <div class="metric-label">Annual cash-on-cash return*</div>
-                  </div> -->
-                <div class="metric">
-                  <div class="metric-value gradient-green-2">10+</div>
-                  <div class="metric-label">Year lease terms*</div>
+                <!-- Metrics for second investor accordion item -->
+                <div class="metric-group" data-tab="1">
+                  <div class="metric">
+                    <div class="metric-value gradient-green-1-r oversized-metric">
+                      $400M+
+                    </div>
+                    <div class="metric-label">total development</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-value gradient-green-2-r">50+</div>
+                    <div class="metric-label">Property exits</div>
+                  </div>
+                  <div class="metric-tagline gradient-green-3-r">
+                    &lt;7% Average Disposition CAP Rate
+                  </div>
                 </div>
-                <div class="metric-tagline gradient-green-3">
-                  Reliable, long-term tenants
+
+                <!-- Metrics for third investor accordion item -->
+                <div class="metric-group" data-tab="2">
+                  <!-- <div class="metric>
+                      <div class="metric-value gradient-green-1">7%</div>
+                      <div class="metric-label">Annual cash-on-cash return*</div>
+                    </div> -->
+                  <div class="metric">
+                    <div class="metric-value gradient-green-2">10+</div>
+                    <div class="metric-label">Year lease terms*</div>
+                  </div>
+                  <div class="metric-tagline gradient-green-3">
+                    Reliable, long-term tenants
+                  </div>
                 </div>
-              </div>
+              {% endif %}
             </div>
           </div>
           <div class="accordion-disclaimer">
-            **The information on this website is not an offer to sell or a
-            solicitation of an offer to buy any securities. Investments are
-            offered only through a private placement memorandum to accredited
-            investors who meet certain eligibility requirements. This material
-            is for informational purposes only and is intended for qualified and
-            accredited investors. It does not constitute an offer,
-            recommendation, or financial advice.
+            {{ sanity.approachSection.investorsTab.disclaimer or "**The information on this website is not an offer to sell or a solicitation of an offer to buy any securities..." }}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Partners Logo Carousel Section - Apple-Inspired Design -->
-
+    <!-- Partners Logo Carousel Section -->
     <section id="partners" class="partners-section">
       <div class="container">
         <div class="partners-content-wrapper">
           <!-- Centered content block -->
           <div class="partners-content">
-            <h2 class="section-title">Our Trusted Partners</h2>
+            <h2 class="section-title">{{ sanity.partnersSection.sectionTitle or "Our Trusted Partners" }}</h2>
           </div>
         </div>
 
@@ -671,17 +758,17 @@
               {{ sanity.servicesSection.mainServices.leasingService.title or "We know where growth starts" }}
             </h3>
             <p class="service-description">
-              {{ sanity.servicesSection.mainServices.leasingService.description or "Strong tenant mix is the heartbeat of any development. Our leasing approach combines decades of real estate expertise, targeted marketing, broker outreach, with a deep understanding of evolving consumer patterns to connect the right locations with the right tenants. Whether it's securing national brands, healthcare operators, or local users, our real estate team drives real growth with real results." }}
+              {{ sanity.servicesSection.mainServices.leasingService.description or "Strong tenant mix is the heartbeat of any development..." }}
             </p>
           </div>
           <div class="service-image">
             <img
               id="leasing-image"
               class="service-image"
-              src="{{ sanity.serviceImages.leasing.image.url or 'images/service-leasing.webp' }}?updated={{ sanity.buildTimestamp }}"
+              src="{{ sanity.servicesSection.mainServices.leasingService.image.url or 'images/service-leasing.webp' }}?updated={{ sanity.buildTimestamp }}"
               width="800"
               height="600"
-              alt="{{ sanity.serviceImages.leasing.image.alt or 'Aerial view of a completed medical retail property with visible tenants' }}"
+              alt="{{ sanity.servicesSection.mainServices.leasingService.image.alt or 'Aerial view of a completed medical retail property with visible tenants' }}"
               loading="lazy"
               aria-describedby="leasing-description"
             />
@@ -697,35 +784,35 @@
             <span class="service-tag service-tag-{{ sanity.servicesSection.mainServices.developmentService.tagColor or 'pink' }}">{{ sanity.servicesSection.mainServices.developmentService.tag or "Development" }}</span>
             <h3 class="service-title service-title-large">{{ sanity.servicesSection.mainServices.developmentService.title or "Geared for growth" }}</h3>
             <p class="service-description">
-              {{ sanity.servicesSection.mainServices.developmentService.description or "From vision to vertical, our integrated development team manages the full lifecycle from design, engineering, managing each project with a detail-driven approach ensuring every milestone is met with optimal precision." }}
+              {{ sanity.servicesSection.mainServices.developmentService.description or "From vision to vertical, our integrated development team manages the full lifecycle..." }}
             </p>
           </div>
           <div class="service-image-collage">
             <div class="collage-main">
               <img
                 class="development-image service-image"
-                src="{{ sanity.serviceImages.development.mainImage.url or 'images/service-development-small2.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.mainImage.url or 'images/service-development-small2.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="640"
                 height="480"
-                alt="{{ sanity.serviceImages.development.mainImage.alt or 'Modern dental office building developed by Ashton Gray' }}"
+                alt="{{ sanity.servicesSection.mainServices.developmentService.mainImage.alt or 'Modern dental office building developed by Ashton Gray' }}"
                 loading="lazy"
               />
             </div>
             <div class="collage-side">
               <img
                 class="development-image collage-small"
-                src="{{ sanity.serviceImages.development.smallImage1.url or 'images/service-development-small.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage1.url or 'images/service-development-small.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="320"
                 height="240"
-                alt="{{ sanity.serviceImages.development.smallImage1.alt or 'Exterior view of recently completed dental facility' }}"
+                alt="{{ sanity.servicesSection.mainServices.developmentService.smallImage1.alt or 'Exterior view of recently completed dental facility' }}"
                 loading="lazy"
               />
               <img
                 class="development-image collage-small"
-                src="{{ sanity.serviceImages.development.smallImage2.url or 'images/service-development-large.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage2.url or 'images/service-development-large.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="320"
                 height="240"
-                alt="{{ sanity.serviceImages.development.smallImage2.alt or 'Medical office building development project' }}"
+                alt="{{ sanity.servicesSection.mainServices.developmentService.smallImage2.alt or 'Medical office building development project' }}"
                 loading="lazy"
               />
             </div>
@@ -747,10 +834,10 @@
               <div class="construction-image">
                 <img
                   id="construction-image"
-                  src="{{ sanity.serviceImages.construction.image.url or 'images/ground-breaking.webp' }}?updated={{ sanity.buildTimestamp }}"
+                  src="{{ sanity.servicesSection.mainServices.constructionService.image.url or 'images/ground-breaking.webp' }}?updated={{ sanity.buildTimestamp }}"
                   width="900"
                   height="600"
-                  alt="{{ sanity.serviceImages.construction.image.alt or 'Ground breaking ceremony for new medical development project' }}"
+                  alt="{{ sanity.servicesSection.mainServices.constructionService.image.alt or 'Ground breaking ceremony for new medical development project' }}"
                   loading="lazy"
                   aria-describedby="construction-description"
                 />
@@ -760,7 +847,7 @@
                 <div class="construction-gradient"></div>
                 <div class="construction-text-container">
                   <p id="construction-description">
-                    {{ sanity.servicesSection.mainServices.constructionService.description or "With decades of construction expertise and development experience, our team manages every development from ground-up builds to final delivery with precision, speed, and budget control driving long-term value." }}
+                    {{ sanity.servicesSection.mainServices.constructionService.description or "With decades of construction expertise and development experience..." }}
                   </p>
                 </div>
               </div>
@@ -790,7 +877,7 @@
           </div>
           <div class="service-content-floating">
             <p class="service-description">
-              {{ sanity.servicesSection.mainServices.siteSelectionService.description or "We identify locations where healthcare meets high-demand retail. Our team curates the most viable locations with data-driven insights, deep market intelligence, demographic and retail analysis to identify high-growth locations aligned with your business goals. We go beyond the map to uncover opportunities others overlook ensuring long-term success from the start." }}
+              {{ sanity.servicesSection.mainServices.siteSelectionService.description or "We identify locations where healthcare meets high-demand retail..." }}
             </p>
           </div>
         </div>
@@ -813,7 +900,7 @@
                   >
                   <h3 class="service-title">{{ sanity.servicesSection.additionalServices.propertyManagementService.title or "Long term tenant relationships" }}</h3>
                   <p class="service-description">
-                    {{ sanity.servicesSection.additionalServices.propertyManagementService.description or "We prioritize proactive maintenance, strong tenant relationships to increase tenant occupancy and overall asset quality." }}
+                    {{ sanity.servicesSection.additionalServices.propertyManagementService.description or "We prioritize proactive maintenance, strong tenant relationships..." }}
                   </p>
                 </div>
               </div>
@@ -824,7 +911,7 @@
                   <span class="service-tag service-tag-{{ sanity.servicesSection.additionalServices.legalService.tagColor or 'purple' }}">{{ sanity.servicesSection.additionalServices.legalService.tag or "Legal" }}</span>
                   <h3 class="service-title">{{ sanity.servicesSection.additionalServices.legalService.title or "Keep moving forward" }}</h3>
                   <p class="service-description">
-                    {{ sanity.servicesSection.additionalServices.legalService.description or "Delivering comprehensive support with acquisitions, leasing, compliance, entitlements and more. We coordinate and manage various aspects of the project such as purchase and sale agreements, divestitures, development contracts, lease negotiations, title reviews, to ensure each project continues moving forward with confidence with every step." }}
+                    {{ sanity.servicesSection.additionalServices.legalService.description or "Delivering comprehensive support with acquisitions, leasing, compliance..." }}
                   </p>
                 </div>
               </div>
@@ -835,7 +922,7 @@
                   <span class="service-tag service-tag-{{ sanity.servicesSection.additionalServices.financeService.tagColor or 'orange' }}">{{ sanity.servicesSection.additionalServices.financeService.tag or "Finance" }}</span>
                   <h3 class="service-title">{{ sanity.servicesSection.additionalServices.financeService.title or "Strategic financial planning" }}</h3>
                   <p class="service-description">
-                    {{ sanity.servicesSection.additionalServices.financeService.description or "Our finance team structures capital stacks that fuel our development pipeline, streamline funding, while maximizing returns to meet our trusted tenant and investor needs. Creating long-term investment strategies that keep projects moving forward with confidence every step of the way." }}
+                    {{ sanity.servicesSection.additionalServices.financeService.description or "Our finance team structures capital stacks that fuel our development pipeline..." }}
                   </p>
                 </div>
               </div>
@@ -850,7 +937,7 @@
                     {{ sanity.servicesSection.additionalServices.assetManagementService.title or "Responsive, reliable, results driven" }}
                   </h3>
                   <p class="service-description">
-                    {{ sanity.servicesSection.additionalServices.assetManagementService.description or "Our team of asset management specialists optimize the best return for the asset, decreasing expenses, and minimizing risk of market fluctuations impact risk, to increase asset value and overall success." }}
+                    {{ sanity.servicesSection.additionalServices.assetManagementService.description or "Our team of asset management specialists optimize the best return for the asset..." }}
                   </p>
                 </div>
               </div>
@@ -862,20 +949,28 @@
 
     <section class="map-container">
       <div class="map-header">
-        <h2 id="properties" class="section-title">Properties</h2>
+        <h2 id="properties" class="section-title">{{ sanity.propertiesSection.sectionTitle or "Properties" }}</h2>
       </div>
 
       <div class="map-legend-navigation">
         <div class="map-legend-wrapper gradient-glow">
-          <button class="map-legend-button" data-status="available">
-            Available
-          </button>
-          <button class="map-legend-button" data-status="development">
-            In Development
-          </button>
-          <button class="map-legend-button" data-status="completed">
-            Completed
-          </button>
+          {% if sanity.propertiesSection.mapLegend %}
+            {% for item in sanity.propertiesSection.mapLegend %}
+              <button class="map-legend-button" data-status="{{ item.status }}">
+                {{ item.label }}
+              </button>
+            {% endfor %}
+          {% else %}
+            <button class="map-legend-button" data-status="available">
+              Available
+            </button>
+            <button class="map-legend-button" data-status="development">
+              In Development
+            </button>
+            <button class="map-legend-button" data-status="completed">
+              Completed
+            </button>
+          {% endif %}
           <div class="map-legend-indicator"></div>
         </div>
       </div>
@@ -907,7 +1002,7 @@
       <div class="contact-container">
         <!-- Section header -->
         <div class="contact-header">
-          <h2 class="contact-title">Contact Us</h2>
+          <h2 class="contact-title">{{ sanity.contactSection.sectionTitle or "Contact Us" }}</h2>
           <p class="contact-subtitle"></p>
         </div>
 
@@ -915,10 +1010,10 @@
         <div class="audience-tabs">
           <div class="audience-tabs-wrapper">
             <button class="audience-tab active" data-audience="realestate">
-              For Real Estate
+              {{ sanity.contactSection.realEstateTab.tabLabel or "For Real Estate" }}
             </button>
             <button class="audience-tab" data-audience="investors">
-              For Investors
+              {{ sanity.contactSection.investorsTab.tabLabel or "For Investors" }}
             </button>
             <div class="audience-indicator" data-audience="realestate"></div>
           </div>
@@ -934,9 +1029,9 @@
             <!-- Real Estate form content -->
             <div class="audience-specific active" data-audience="realestate">
               <span class="audience-tagline investors-tag"
-                >For Real Estate</span
+                >{{ sanity.contactSection.realEstateTab.tagline or "For Real Estate" }}</span
               >
-              <h3 class="audience-heading">Let's Talk</h3>
+              <h3 class="audience-heading">{{ sanity.contactSection.realEstateTab.heading or "Let's Talk" }}</h3>
 
               <!-- Real Estate form -->
               <form
@@ -1108,8 +1203,7 @@
                       required
                       aria-required="true"
                       rows="4"
-                    >
-I'm interested one of your properties online and want to learn more.</textarea
+                    >{{ sanity.contactSection.realEstateTab.defaultMessage or "I'm interested one of your properties online and want to learn more." }}</textarea
                     >
                     <div class="form-error" role="alert"></div>
                   </div>
@@ -1143,14 +1237,14 @@ I'm interested one of your properties online and want to learn more.</textarea
               <div class="alt-contact">
                 <p class="alt-contact-title">Or reach out via:</p>
                 <div class="alt-methods">
-                  <a href="tel:+14053004003" class="alt-method">
-                    <i class="fas fa-phone"></i> (405) 300-4003
+                  <a href="tel:+1{{ sanity.contactSection.contactMethods.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="alt-method">
+                    <i class="fas fa-phone"></i> {{ sanity.contactSection.contactMethods.phone or "(405) 300-4003" }}
                   </a>
                   <a
-                    href="mailto:info@ashtongray.com"
+                    href="mailto:{{ sanity.contactSection.contactMethods.email or 'info@ashtongray.com' }}"
                     class="alt-method schedule-btn"
                   >
-                    <i class="fas fa-envelope"></i> info@ashtongray.com
+                    <i class="fas fa-envelope"></i> {{ sanity.contactSection.contactMethods.email or "info@ashtongray.com" }}
                   </a>
                 </div>
               </div>
@@ -1159,15 +1253,14 @@ I'm interested one of your properties online and want to learn more.</textarea
               <div class="calendly-container"></div>
 
               <p class="privacy-notice">
-                We respect your privacy. Your information will only be used to
-                respond to your inquiry.
+                {{ sanity.contactSection.privacyNotice or "We respect your privacy. Your information will only be used to respond to your inquiry." }}
               </p>
             </div>
 
             <!-- Investor-specific form content -->
             <div class="audience-specific" data-audience="investors">
-              <span class="audience-tagline providers-tag">For Investors</span>
-              <h3 class="audience-heading">Expand your opportunities</h3>
+              <span class="audience-tagline providers-tag">{{ sanity.contactSection.investorsTab.tagline or "For Investors" }}</span>
+              <h3 class="audience-heading">{{ sanity.contactSection.investorsTab.heading or "Expand your opportunities" }}</h3>
 
               <!-- Investor form -->
               <form
@@ -1338,8 +1431,7 @@ I'm interested one of your properties online and want to learn more.</textarea
                       required
                       aria-required="true"
                       rows="4"
-                    >
-I am a qualified investor able to discuss potential investment opportunities.</textarea
+                    >{{ sanity.contactSection.investorsTab.defaultMessage or "I am a qualified investor able to discuss potential investment opportunities." }}</textarea
                     >
                     <div class="form-error" role="alert"></div>
                   </div>
@@ -1374,14 +1466,14 @@ I am a qualified investor able to discuss potential investment opportunities.</t
               <div class="alt-contact">
                 <p class="alt-contact-title">Or reach out via:</p>
                 <div class="alt-methods">
-                  <a href="tel:+14053004003" class="alt-method">
-                    <i class="fas fa-phone"></i> (405) 300-4003
+                  <a href="tel:+1{{ sanity.contactSection.contactMethods.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="alt-method">
+                    <i class="fas fa-phone"></i> {{ sanity.contactSection.contactMethods.phone or "(405) 300-4003" }}
                   </a>
                   <a
-                    href="mailto:info@ashtongray.com"
+                    href="mailto:{{ sanity.contactSection.contactMethods.email or 'info@ashtongray.com' }}"
                     class="alt-method schedule-btn"
                   >
-                    <i class="fas fa-envelope"></i> info@ashtongray.com
+                    <i class="fas fa-envelope"></i> {{ sanity.contactSection.contactMethods.email or "info@ashtongray.com" }}
                   </a>
                 </div>
               </div>
@@ -1390,8 +1482,7 @@ I am a qualified investor able to discuss potential investment opportunities.</t
               <div class="calendly-container"></div>
 
               <p class="privacy-notice">
-                We respect your privacy. Your information will only be used to
-                respond to your inquiry.
+                {{ sanity.contactSection.privacyNotice or "We respect your privacy. Your information will only be used to respond to your inquiry." }}
               </p>
             </div>
           </div>
@@ -1406,12 +1497,12 @@ I am a qualified investor able to discuss potential investment opportunities.</t
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
               <img
-                src="{{ sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}"
-                alt="{{ sanity.siteImages.logo.alt or 'Ashton Gray Logo' }}"
+                src="{{ sanity.footer.logo.url or sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}"
+                alt="{{ sanity.footer.logo.alt or sanity.siteImages.logo.alt or 'Ashton Gray Logo' }}"
               />
             </div>
             <p class="footer-tagline">
-              The #1 fastest growing medtail developer in the United States.
+              {{ sanity.footer.tagline or "The #1 fastest growing medtail developer in the United States." }}
             </p>
           </div>
 
@@ -1419,11 +1510,17 @@ I am a qualified investor able to discuss potential investment opportunities.</t
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Quick Links</h4>
             <ul class="footer-links">
-              <li><a href="#solution">Our Approach</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#properties">Properties</a></li>
-              <li><a href="#partners">Our Partners</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              {% if sanity.footer.quickLinks %}
+                {% for link in sanity.footer.quickLinks %}
+                  <li><a href="{{ link.anchor }}">{{ link.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="#solution">Our Approach</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#partners">Our Partners</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+              {% endif %}
             </ul>
           </div>
 
@@ -1431,13 +1528,17 @@ I am a qualified investor able to discuss potential investment opportunities.</t
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Services</h4>
             <ul class="footer-links">
-              <li><a href="#service-leasing">Leasing</a></li>
-              <li><a href="#service-development">Development</a></li>
-              <li><a href="#service-construction">Construction</a></li>
-              <li><a href="#service-site-selection">Site Selection</a></li>
-              <li>
-                <a href="#service-asset-management">Asset Management</a>
-              </li>
+              {% if sanity.footer.serviceLinks %}
+                {% for link in sanity.footer.serviceLinks %}
+                  <li><a href="{{ link.anchor }}">{{ link.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="#service-leasing">Leasing</a></li>
+                <li><a href="#service-development">Development</a></li>
+                <li><a href="#service-construction">Construction</a></li>
+                <li><a href="#service-site-selection">Site Selection</a></li>
+                <li><a href="#service-asset-management">Asset Management</a></li>
+              {% endif %}
             </ul>
           </div>
 
@@ -1445,56 +1546,80 @@ I am a qualified investor able to discuss potential investment opportunities.</t
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Contact</h4>
             <div class="footer-locations">
-              <div class="location">
-                <i class="fas fa-map-marker-alt location-icon"></i>
-                <address class="footer-address">
-                  600 N. Robinson Ave, Suite 1000<br />
-                  Oklahoma City, OK 73102
-                </address>
-              </div>
-              <div class="location">
-                <i class="fas fa-map-marker-alt location-icon"></i>
-                <address class="footer-address">
-                  3102 Maple Ave, Suite 260<br />
-                  Dallas, TX 75201
-                </address>
-              </div>
+              {% if sanity.footer.locations %}
+                {% for location in sanity.footer.locations %}
+                  <div class="location">
+                    <i class="fas fa-map-marker-alt location-icon"></i>
+                    <address class="footer-address">
+                      {{ location.address | replace('\n', '<br />') | safe }}
+                    </address>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="location">
+                  <i class="fas fa-map-marker-alt location-icon"></i>
+                  <address class="footer-address">
+                    600 N. Robinson Ave, Suite 1000<br />
+                    Oklahoma City, OK 73102
+                  </address>
+                </div>
+                <div class="location">
+                  <i class="fas fa-map-marker-alt location-icon"></i>
+                  <address class="footer-address">
+                    3102 Maple Ave, Suite 260<br />
+                    Dallas, TX 75201
+                  </address>
+                </div>
+              {% endif %}
             </div>
-            <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
+            <a href="tel:+1{{ sanity.contactSection.contactMethods.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ sanity.contactSection.contactMethods.phone or "405.300.4003" }}</a>
 
             <div class="footer-social">
-              <a
-                href="https://www.facebook.com/Ashton-Gray-429080484298518/"
-                target="_blank"
-                aria-label="Facebook"
-                class="social-link"
-              >
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/ashton-gray/"
-                target="_blank"
-                aria-label="LinkedIn"
-                class="social-link"
-              >
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/ashtongray_ok/"
-                target="_blank"
-                aria-label="Instagram"
-                class="social-link"
-              >
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a
-                href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw"
-                target="_blank"
-                aria-label="YouTube"
-                class="social-link"
-              >
-                <i class="fab fa-youtube"></i>
-              </a>
+              {% if sanity.footer.socialLinks %}
+                {% for social in sanity.footer.socialLinks %}
+                  <a
+                    href="{{ social.url }}"
+                    target="_blank"
+                    aria-label="{{ social.platform }}"
+                    class="social-link"
+                  >
+                    <i class="{{ social.icon }}"></i>
+                  </a>
+                {% endfor %}
+              {% else %}
+                <a
+                  href="https://www.facebook.com/Ashton-Gray-429080484298518/"
+                  target="_blank"
+                  aria-label="Facebook"
+                  class="social-link"
+                >
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/ashton-gray/"
+                  target="_blank"
+                  aria-label="LinkedIn"
+                  class="social-link"
+                >
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a
+                  href="https://www.instagram.com/ashtongray_ok/"
+                  target="_blank"
+                  aria-label="Instagram"
+                  class="social-link"
+                >
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a
+                  href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw"
+                  target="_blank"
+                  aria-label="YouTube"
+                  class="social-link"
+                >
+                  <i class="fab fa-youtube"></i>
+                </a>
+              {% endif %}
             </div>
           </div>
         </div>
@@ -1505,9 +1630,16 @@ I am a qualified investor able to discuss potential investment opportunities.</t
             rights reserved.
           </p>
           <div class="footer-legal">
-            <a href="./privacy-policy/" target="_blank">Privacy Policy</a>
-            <span class="separator">|</span>
-            <a href="./terms-of-use/">Terms of Use</a>
+            {% if sanity.footer.legalLinks %}
+              {% for link in sanity.footer.legalLinks %}
+                <a href="{{ link.url }}"{% if link.url and link.url.indexOf('http') == 0 %} target="_blank"{% endif %}>{{ link.label }}</a>
+                {% if not loop.last %}<span class="separator">|</span>{% endif %}
+              {% endfor %}
+            {% else %}
+              <a href="./privacy-policy/" target="_blank">Privacy Policy</a>
+              <span class="separator">|</span>
+              <a href="./terms-of-use/">Terms of Use</a>
+            {% endif %}
           </div>
         </div>
       </div>
