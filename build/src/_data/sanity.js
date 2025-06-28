@@ -53,9 +53,12 @@ module.exports = function() {
             {text: 'OUR APPROACH', href: '#solution'},
             {text: 'OUR PARTNERS', href: '#partners'},
             {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'},
-            {text: 'CONTACT US', href: '#contact'}
-          ]
+            {text: 'PROPERTIES', href: '#properties'}
+          ],
+          ctaButton: {
+            text: 'CONTACT US',
+            href: '#contact'
+          }
         },
         mobile: {
           logo: {
@@ -64,7 +67,7 @@ module.exports = function() {
           menuIcon: {
             alt: 'Menu Icon'
           },
-          contactButton: {
+          ctaButton: {
             text: 'CONTACT',
             href: '#contact'
           },
@@ -109,9 +112,12 @@ module.exports = function() {
           {text: 'OUR APPROACH', href: '#solution'},
           {text: 'OUR PARTNERS', href: '#partners'},
           {text: 'SERVICES', href: '#services'},
-          {text: 'PROPERTIES', href: '#properties'},
-          {text: 'CONTACT US', href: '#contact'}
-        ]
+          {text: 'PROPERTIES', href: '#properties'}
+        ],
+        ctaButton: {
+          text: 'CONTACT US',
+          href: '#contact'
+        }
       },
       mobile: {
         logo: {
@@ -120,7 +126,7 @@ module.exports = function() {
         menuIcon: {
           alt: 'Menu Icon'
         },
-        contactButton: {
+        ctaButton: {
           text: 'CONTACT',
           href: '#contact'
         },

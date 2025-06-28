@@ -27,9 +27,20 @@ export default defineConfig({
                   .title('Homepage Content')
               ),
 
+            // Header & Navigation (singleton)
+            S.listItem()
+              .title('Header & Navigation')
+              .id('headerSettings')
+              .child(
+                S.document()
+                  .schemaType('headerSettings')
+                  .documentId('headerSettings')
+                  .title('Header & Navigation Settings')
+              ),
+
             // All other document types (if any are added later)
             ...S.documentTypeListItems().filter(
-              (listItem) => !['homepage'].includes(listItem.getId())
+              (listItem) => !['homepage', 'headerSettings'].includes(listItem.getId())
             ),
           ]),
     }),

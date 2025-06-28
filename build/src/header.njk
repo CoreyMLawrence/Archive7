@@ -11,8 +11,13 @@
     <nav>
       <ul>
         {% for navItem in sanity.headerSettings.desktop.navigation %}
-        <li><a href="{{ navItem.href }}">{{ navItem.text }}</a></li>
+        <li>
+          <a href="{{ navItem.href }}">{{ navItem.text }}</a>
+        </li>
         {% endfor %}
+        <li>
+          <a href="{{ sanity.headerSettings.desktop.ctaButton.href }}" class="btn-contact">{{ sanity.headerSettings.desktop.ctaButton.text }}</a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -36,7 +41,7 @@
           alt="{{ sanity.headerSettings.mobile.menuIcon.alt or 'Menu Icon' }}"
         />
         <div class="email-button-container">
-          <a href="{{ sanity.headerSettings.mobile.contactButton.href or '#contact' }}" class="cta-mobile">{{ sanity.headerSettings.mobile.contactButton.text or 'CONTACT' }}</a>
+          <a href="{{ sanity.headerSettings.mobile.ctaButton.href or '#contact' }}" class="cta-mobile">{{ sanity.headerSettings.mobile.ctaButton.text or 'CONTACT' }}</a>
         </div>
       </div>
     </div>

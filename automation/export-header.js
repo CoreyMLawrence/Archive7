@@ -22,7 +22,7 @@ async function exportHeaderData() {
     console.log('🔍 Fetching header settings from Sanity...');
     
     const query = `*[_type == "headerSettings"][0]{
-      desktop{
+      desktopHeader{
         logo{
           image{
             asset->{
@@ -32,12 +32,16 @@ async function exportHeaderData() {
           alt,
           link
         },
-        navigation[]{
+        navigationLinks[]{
+          text,
+          href
+        },
+        ctaButton{
           text,
           href
         }
       },
-      mobile{
+      mobileMenu{
         logo{
           image{
             asset->{
@@ -54,11 +58,11 @@ async function exportHeaderData() {
           },
           alt
         },
-        contactButton{
+        ctaButton{
           text,
           href
         },
-        navigation[]{
+        navigationLinks[]{
           text,
           href
         }
@@ -73,37 +77,40 @@ async function exportHeaderData() {
         desktop: {
           logo: {
             image: {
-              url: headerSettings.desktop?.logo?.image?.asset?.url || 'sanity-images/site-logo.webp'
+              url: headerSettings.desktopHeader?.logo?.image?.asset?.url || 'sanity-images/site-logo.webp'
             },
-            alt: headerSettings.desktop?.logo?.alt || 'Ashton Gray Logo - Medical Retail Development',
-            link: headerSettings.desktop?.logo?.link || './'
+            alt: headerSettings.desktopHeader?.logo?.alt || 'Ashton Gray Logo - Medical Retail Development',
+            link: headerSettings.desktopHeader?.logo?.link || './'
           },
-          navigation: headerSettings.desktop?.navigation || [
+          navigation: headerSettings.desktopHeader?.navigationLinks || [
             {text: 'OUR APPROACH', href: '#solution'},
             {text: 'OUR PARTNERS', href: '#partners'},
             {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'},
-            {text: 'CONTACT US', href: '#contact'}
-          ]
+            {text: 'PROPERTIES', href: '#properties'}
+          ],
+          ctaButton: headerSettings.desktopHeader?.ctaButton || {
+            text: 'CONTACT US',
+            href: '#contact'
+          }
         },
         mobile: {
           logo: {
             image: {
-              url: headerSettings.mobile?.logo?.image?.asset?.url || 'sanity-images/site-logo.webp'
+              url: headerSettings.mobileMenu?.logo?.image?.asset?.url || 'sanity-images/site-logo.webp'
             },
-            alt: headerSettings.mobile?.logo?.alt || 'Ashton Gray Logo - Medical Retail Development'
+            alt: headerSettings.mobileMenu?.logo?.alt || 'Ashton Gray Logo - Medical Retail Development'
           },
           menuIcon: {
             image: {
-              url: headerSettings.mobile?.menuIcon?.image?.asset?.url || 'images/icons/down.svg'
+              url: headerSettings.mobileMenu?.menuIcon?.image?.asset?.url || 'images/icons/down.svg'
             },
-            alt: headerSettings.mobile?.menuIcon?.alt || 'Menu Icon'
+            alt: headerSettings.mobileMenu?.menuIcon?.alt || 'Menu Icon'
           },
-          contactButton: {
-            text: headerSettings.mobile?.contactButton?.text || 'CONTACT',
-            href: headerSettings.mobile?.contactButton?.href || '#contact'
+          ctaButton: headerSettings.mobileMenu?.ctaButton || {
+            text: 'CONTACT',
+            href: '#contact'
           },
-          navigation: headerSettings.mobile?.navigation || [
+          navigation: headerSettings.mobileMenu?.navigationLinks || [
             {text: 'HOME', href: './'},
             {text: 'OUR APPROACH', href: '#solution'},
             {text: 'OUR PARTNERS', href: '#partners'},
