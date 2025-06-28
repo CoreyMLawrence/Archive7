@@ -5,8 +5,9 @@
   "scripts": {
     "dev": "concurrently \"npm run watch:assets\" \"npm run serve\"",
     "serve": "eleventy --serve --port=3000",
-    "build": "npm run build:assets && eleventy",
+    "build": "npm run build:assets && eleventy && npm run build:header",
     "build:assets": "node scripts/build-assets.js",
+    "build:header": "node scripts/build-header.js",
     "watch:assets": "node scripts/watch-assets.js",
     "clean": "rimraf dist",
     "setup": "npm install && npm run clean"

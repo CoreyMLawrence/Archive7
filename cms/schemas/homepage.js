@@ -74,48 +74,6 @@ export default defineType({
         },
       ],
     }),
-
-    // Header Section
-    defineField({
-      name: 'header',
-      title: 'Header',
-      type: 'object',
-      fields: [
-        {
-          name: 'navigation',
-          title: 'Navigation Menu',
-          type: 'array',
-          of: [
-            {
-              type: 'object',
-              fields: [
-                { name: 'label', type: 'string', title: 'Menu Label' },
-                {
-                  name: 'anchor',
-                  type: 'string',
-                  title: 'Anchor Link (e.g., #solution)',
-                },
-                {
-                  name: 'isButton',
-                  type: 'boolean',
-                  title: 'Style as Button',
-                  initialValue: false,
-                },
-              ],
-            },
-          ],
-          initialValue: [
-            { label: 'OUR APPROACH', anchor: '#solution' },
-            { label: 'OUR PARTNERS', anchor: '#partners' },
-            { label: 'SERVICES', anchor: '#services' },
-            { label: 'PROPERTIES', anchor: '#properties' },
-            { label: 'CONTACT US', anchor: '#contact', isButton: true },
-          ],
-        },
-      ],
-    }),
-
-    // Hero Section
     defineField({
       name: 'hero',
       title: 'Hero Section',

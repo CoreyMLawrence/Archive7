@@ -12,7 +12,7 @@
     "dev": "concurrently \"npm run dev:cms\" \"npm run dev:build\"",
     "dev:cms": "npm run dev --workspace=cms",
     "dev:build": "npm run dev --workspace=build",
-    "build": "node automation/export-properties-json.js && node automation/sanity-export.js && node automation/build-properties.js && npm run build --workspace=build && node automation/copy-built-files.js && npm run build --workspace=cms",
+    "build": "node automation/export-properties-json.js && node automation/export-header.js && node automation/sanity-export.js && node automation/build-properties.js && npm run build --workspace=build && node automation/copy-built-files.js && npm run build --workspace=cms",
     "build:local": "node simple-build.js",
     "build:fast": "node automation/fast-build.js",
     "build:properties": "node automation/build-properties.js",

@@ -19,23 +19,77 @@ module.exports = function() {
   
   try {
     const backupPath = path.join(process.cwd(), 'src', '_data', 'homepage-backup.json');
+    const headerPath = path.join(process.cwd(), 'src', '_data', 'header-backup.json');
     console.log('🔍 Looking for:', backupPath);
+    console.log('🔍 Looking for header:', headerPath);
     
+    let homepage = {};
+    let headerSettings = {};
+    
+    // Load homepage data
     if (fs.existsSync(backupPath)) {
       const data = fs.readFileSync(backupPath, 'utf-8');
-      const homepage = JSON.parse(data);
-      
-      // Add build timestamp for cache busting
-      homepage.buildTimestamp = generateTimestamp();
-      
-      console.log('✅ SUCCESS: Found and loaded JSON data');
-      console.log('📊 Hero line1:', homepage.hero?.heading?.line1);
-      console.log('🕒 Build timestamp:', homepage.buildTimestamp);
-      
-      return homepage;
+      homepage = JSON.parse(data);
+      console.log('✅ SUCCESS: Found and loaded homepage JSON data');
     } else {
-      console.log('❌ JSON file not found');
+      console.log('❌ Homepage JSON file not found');
     }
+    
+    // Load header data
+    if (fs.existsSync(headerPath)) {
+      const headerData = fs.readFileSync(headerPath, 'utf-8');
+      headerSettings = JSON.parse(headerData);
+      console.log('✅ SUCCESS: Found and loaded header JSON data');
+    } else {
+      console.log('❌ Header JSON file not found - using defaults');
+      // Provide default header settings
+      headerSettings = {
+        desktop: {
+          logo: {
+            link: './',
+            alt: 'Ashton Gray Logo - Medical Retail Development'
+          },
+          navigation: [
+            {text: 'OUR APPROACH', href: '#solution'},
+            {text: 'OUR PARTNERS', href: '#partners'},
+            {text: 'SERVICES', href: '#services'},
+            {text: 'PROPERTIES', href: '#properties'},
+            {text: 'CONTACT US', href: '#contact'}
+          ]
+        },
+        mobile: {
+          logo: {
+            alt: 'Ashton Gray Logo - Medical Retail Development'
+          },
+          menuIcon: {
+            alt: 'Menu Icon'
+          },
+          contactButton: {
+            text: 'CONTACT',
+            href: '#contact'
+          },
+          navigation: [
+            {text: 'HOME', href: './'},
+            {text: 'OUR APPROACH', href: '#solution'},
+            {text: 'OUR PARTNERS', href: '#partners'},
+            {text: 'SERVICES', href: '#services'},
+            {text: 'PROPERTIES', href: '#properties'},
+            {text: 'CONTACT US', href: '#contact'}
+          ]
+        }
+      };
+    }
+    
+    // Add build timestamp for cache busting
+    const buildTimestamp = generateTimestamp();
+    homepage.buildTimestamp = buildTimestamp;
+    homepage.headerSettings = headerSettings;
+    
+    console.log('📊 Hero line1:', homepage.hero?.heading?.line1);
+    console.log('🕒 Build timestamp:', homepage.buildTimestamp);
+    
+    return homepage;
+    
   } catch (error) {
     console.log('❌ ERROR:', error.message);
   }
@@ -45,6 +99,41 @@ module.exports = function() {
   return {
     title: 'FALLBACK TITLE - DATA NOT LOADING',
     buildTimestamp: generateTimestamp(),
+    headerSettings: {
+      desktop: {
+        logo: {
+          link: './',
+          alt: 'Ashton Gray Logo - Medical Retail Development'
+        },
+        navigation: [
+          {text: 'OUR APPROACH', href: '#solution'},
+          {text: 'OUR PARTNERS', href: '#partners'},
+          {text: 'SERVICES', href: '#services'},
+          {text: 'PROPERTIES', href: '#properties'},
+          {text: 'CONTACT US', href: '#contact'}
+        ]
+      },
+      mobile: {
+        logo: {
+          alt: 'Ashton Gray Logo - Medical Retail Development'
+        },
+        menuIcon: {
+          alt: 'Menu Icon'
+        },
+        contactButton: {
+          text: 'CONTACT',
+          href: '#contact'
+        },
+        navigation: [
+          {text: 'HOME', href: './'},
+          {text: 'OUR APPROACH', href: '#solution'},
+          {text: 'OUR PARTNERS', href: '#partners'},
+          {text: 'SERVICES', href: '#services'},
+          {text: 'PROPERTIES', href: '#properties'},
+          {text: 'CONTACT US', href: '#contact'}
+        ]
+      }
+    },
     hero: {
       heading: {
         line1: 'FALLBACK',

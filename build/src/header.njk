@@ -1,0 +1,51 @@
+<!-- Desktop Header Content -->
+<div class="desktop-header">
+  <div class="container">
+    <div class="logo">
+      <a href="{{ sanity.headerSettings.desktop.logo.link or './' }}"
+        ><img
+          src="{{ sanity.headerSettings.desktop.logo.image.url }}?updated={{ sanity.buildTimestamp }}"
+          alt="{{ sanity.headerSettings.desktop.logo.alt or 'Ashton Gray Logo - Medical Retail Development' }}"
+      /></a>
+    </div>
+    <nav>
+      <ul>
+        {% for navItem in sanity.headerSettings.desktop.navigation %}
+        <li><a href="{{ navItem.href }}">{{ navItem.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Mobile Menu Content -->
+<div class="mobile-menu">
+  <nav>
+    <div id="menu-visible">
+      <div class="logo">
+        <!-- Logo is no longer a link -->
+        <img
+          src="{{ sanity.headerSettings.mobile.logo.image.url }}?updated={{ sanity.buildTimestamp }}"
+          alt="{{ sanity.headerSettings.mobile.logo.alt or 'Ashton Gray Logo - Medical Retail Development' }}"
+        />
+      </div>
+      <div class="menu-actions">
+        <img
+          id="menu-indicator-down"
+          src="{{ sanity.headerSettings.mobile.menuIcon.image.url or 'images/icons/down.svg' }}?updated={{ sanity.buildTimestamp }}"
+          alt="{{ sanity.headerSettings.mobile.menuIcon.alt or 'Menu Icon' }}"
+        />
+        <div class="email-button-container">
+          <a href="{{ sanity.headerSettings.mobile.contactButton.href or '#contact' }}" class="cta-mobile">{{ sanity.headerSettings.mobile.contactButton.text or 'CONTACT' }}</a>
+        </div>
+      </div>
+    </div>
+    <div id="menu-hidden">
+      <ul>
+        {% for navItem in sanity.headerSettings.mobile.navigation %}
+        <li><a class="full-width" href="{{ navItem.href }}">{{ navItem.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+</div>
