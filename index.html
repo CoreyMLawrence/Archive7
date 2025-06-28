@@ -45,6 +45,7 @@
     <script defer src="js/header.js"></script>
     <script defer src="js/animations.js"></script>
     <script defer src="js/mobile-menu.js"></script>
+    <script defer src="js/load-header.js"></script>
 
     <!-- Load Google Fonts asynchronously -->
     <link
@@ -185,72 +186,11 @@
     </script>
   </head>
   <body>
-    <!-- Hide the header -->
-    <header>
-      <div class="container">
-        <div class="logo">
-          <a href="./"
-            ><img
-              src="sanity-images/site-logo.webp?updated=20250627212240"
-              alt="Ashton Gray Logo - Medical Retail Development"
-          /></a>
-        </div>
-        <nav>
-          <ul>
-            <li><a href="#solution">OUR APPROACH</a></li>
+    <!-- Desktop Header Placeholder -->
+    <header id="header-placeholder"></header>
 
-            <li><a href="#partners">OUR PARTNERS</a></li>
-
-            <li><a href="#services">SERVICES</a></li>
-
-            <li><a href="#properties">PROPERTIES</a></li>
-
-            <li><a href="#contact">CONTACT US</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Mobile Menu -->
-    <header id="mobile-menu">
-      <nav>
-        <div id="menu-visible">
-          <div class="logo">
-            <!-- Logo is no longer a link -->
-            <img
-              src="sanity-images/site-logo.webp?updated=20250627212240"
-              alt="Ashton Gray Logo - Medical Retail Development"
-            />
-          </div>
-          <div class="menu-actions">
-            <img
-              id="menu-indicator-down"
-              src="sanity-images/site-menu-icon.webp"
-              alt="Ashton Gray Logo - Medical Retail Development"
-            />
-            <div class="email-button-container">
-              <a href="#contact" class="cta-mobile">CONTACT</a>
-            </div>
-          </div>
-        </div>
-        <div id="menu-hidden">
-          <ul>
-            <!-- Added Home link at the top -->
-            <li><a class="full-width" href="./">HOME</a></li>
-
-            <li><a class="full-width" href="#solution">OUR APPROACH</a></li>
-
-            <li><a class="full-width" href="#partners">OUR PARTNERS</a></li>
-
-            <li><a class="full-width" href="#services">SERVICES</a></li>
-
-            <li><a class="full-width" href="#properties">PROPERTIES</a></li>
-
-            <li><a class="full-width" href="#contact">CONTACT US</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <!-- Mobile Menu Placeholder -->
+    <header id="mobile-menu"></header>
 
     <section class="hero">
       <!-- New dedicated glow panel -->
