@@ -188,23 +188,6 @@ export default defineType({
             },
           ],
         },
-        {
-          name: 'profileImage',
-          title: 'Profile/Feature Image',
-          type: 'image',
-          description: 'Main profile or feature image displayed in hero',
-          options: {
-            hotspot: true,
-          },
-          fields: [
-            {
-              name: 'alt',
-              title: 'Alt Text',
-              type: 'string',
-              description: 'Describe the image for screen readers',
-            },
-          ],
-        },
       ],
     }),
 
