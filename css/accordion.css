@@ -517,15 +517,15 @@
 
 /* Mobile metrics container styles */
 .mobile-metrics-container {
-  margin-top: 0.5rem; /* Reduced further from 1rem */
-  margin-bottom: 0.25rem; /* Reduced further from 0.5rem */
+  margin-top: 0; /* Remove all top margin */
+  margin-bottom: 0; /* Remove all bottom margin */
   width: 100%;
 }
 
 /* Mobile metric group styles */
 .mobile-metric-group {
   position: relative !important;
-  padding: 0.5rem 0 !important; /* Reduced from 1rem 0 */
+  padding: 0 !important; /* Remove all padding */
   opacity: 1 !important;
   visibility: visible !important;
   height: auto !important;
@@ -547,7 +547,7 @@
 
 .mobile-metric-group .metric-tagline {
   font-size: 1.6rem; /* Increased from 1.25rem */
-  margin-top: 1.5rem;
+  margin-top: 0.5rem; /* Significantly reduced from 1.5rem */
   opacity: 1;
   max-width: 100%;
 }
@@ -561,10 +561,12 @@
   .accordion-container {
     padding: 0 1rem;
   }
-
+  .accordion-content-inner {
+    padding-bottom: 10rem; /* Remove bottom padding entirely */
+  }
   .accordion-box {
     flex-direction: column;
-    padding: 3rem 2rem;
+    padding: 2rem 1.5rem; /* Reduced from 3rem 2rem */
   }
 
   .accordion-content-side,
@@ -587,6 +589,12 @@
 
   .accordion-content {
     padding-right: 0;
+    padding-top: 1rem; /* Increased from 0.75rem for better spacing */
+    padding-bottom: 0.75rem; /* Increased from 0.5rem for better spacing */
+  }
+
+  .accordion-header {
+    padding: 0.75rem 0; /* Reduced from default 1.25rem */
   }
 
   /* Remove separator by removing the border on mobile */
@@ -606,7 +614,7 @@
     font-size: 5.5rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem; /* Reduced from 0.5rem */
   }
 
   .mobile-metric-group .metric-label {
@@ -619,7 +627,7 @@
   .mobile-metric-group .metric-tagline {
     font-size: 2rem;
     font-weight: 600;
-    margin-top: 1.75rem;
+    margin-top: 0.75rem; /* Reduced from 1.75rem */
   }
 
   /* Remove margin between subtitle and metrics on mobile */

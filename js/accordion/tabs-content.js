@@ -68,8 +68,8 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       const inner = targetFirstContent.querySelector('.accordion-content-inner');
       if (inner) {
         const isMobile = window.innerWidth < 1050;
-        const extraSpacing = isMobile ? 20 : 35; // Match the helper function
-        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 80 : 100);
+        const extraSpacing = isMobile ? 10 : 50; // Match the helper function
+        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 60 : 120);
         contentHeights.set(targetFirstContent, measuredHeight);
       }
     }
@@ -187,8 +187,8 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       const inner = targetFirstContent.querySelector('.accordion-content-inner');
       if (inner) {
         const isMobile = window.innerWidth < 1050;
-        const extraSpacing = isMobile ? 20 : 35;
-        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 80 : 100);
+        const extraSpacing = isMobile ? 10 : 50; // Match helper function
+        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 60 : 120);
         contentHeights.set(targetFirstContent, measuredHeight);
         targetHeight = measuredHeight;
       }

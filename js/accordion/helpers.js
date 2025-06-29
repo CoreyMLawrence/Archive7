@@ -9,21 +9,25 @@ const contentHeights = new Map();
 const animationManager = {
   metricsAnimations: new Map(),
   accordionAnimations: new Map(),
-  
+
   killAnimation(key) {
-    const animation = this.metricsAnimations.get(key) || this.accordionAnimations.get(key);
+    const animation =
+      this.metricsAnimations.get(key) || this.accordionAnimations.get(key);
     if (animation) {
       animation.kill();
       this.metricsAnimations.delete(key);
       this.accordionAnimations.delete(key);
     }
   },
-  
+
   killAllAnimations() {
-    [...this.metricsAnimations.values(), ...this.accordionAnimations.values()].forEach(anim => anim.kill());
+    [
+      ...this.metricsAnimations.values(),
+      ...this.accordionAnimations.values(),
+    ].forEach((anim) => anim.kill());
     this.metricsAnimations.clear();
     this.accordionAnimations.clear();
-  }
+  },
 };
 
 /**
@@ -35,7 +39,7 @@ function openAccordionItem(item) {
   const textElement = content.querySelector('.accordion-text');
   const chevron = item.querySelector('.accordion-icon');
   const itemId = item.dataset.accordionId || `accordion-${Date.now()}`;
-  
+
   // Kill any existing animation for this item
   animationManager.killAnimation(itemId);
 
@@ -68,7 +72,7 @@ function openAccordionItem(item) {
       }
       gsap.set(chevron, { rotation: 180 });
       animationManager.accordionAnimations.delete(itemId);
-    }
+    },
   });
 
   // Store animation for cleanup
@@ -82,19 +86,27 @@ function openAccordionItem(item) {
     ease: 'power2.inOut',
     onComplete: () => {
       // DON'T set to 'auto' to prevent jumping - keep calculated height
-    }
+    },
   })
-  .to(textElement, {
-    opacity: 1,
-    y: 0,
-    duration: 0.4,
-    ease: 'power2.out',
-  }, '-=0.2')
-  .to(chevron, {
-    rotation: 180,
-    duration: 0.5,
-    ease: 'back.out(1.7)',
-  }, '-=0.4');
+    .to(
+      textElement,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        ease: 'power2.out',
+      },
+      '-=0.2'
+    )
+    .to(
+      chevron,
+      {
+        rotation: 180,
+        duration: 0.5,
+        ease: 'back.out(1.7)',
+      },
+      '-=0.4'
+    );
 }
 
 /**
@@ -106,7 +118,7 @@ function closeAccordionItem(item) {
   const textElement = content.querySelector('.accordion-text');
   const chevron = item.querySelector('.accordion-icon');
   const itemId = item.dataset.accordionId || `accordion-${Date.now()}`;
-  
+
   // Kill any existing animation for this item
   animationManager.killAnimation(itemId);
 
@@ -130,7 +142,7 @@ function closeAccordionItem(item) {
       if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
       gsap.set(chevron, { rotation: 0 });
       animationManager.accordionAnimations.delete(itemId);
-    }
+    },
   });
 
   // Store animation for cleanup
@@ -143,20 +155,32 @@ function closeAccordionItem(item) {
     duration: 0.3,
     ease: 'power2.in',
   })
-  .to(content, {
-    opacity: 0,
-    duration: 0.3,
-  }, '-=0.1')
-  .to(content, {
-    height: 0,
-    duration: 0.4,
-    ease: 'power2.inOut',
-  }, '-=0.2')
-  .to(chevron, {
-    rotation: 0,
-    duration: 0.5,
-    ease: 'back.in(1.7)',
-  }, 0);
+    .to(
+      content,
+      {
+        opacity: 0,
+        duration: 0.3,
+      },
+      '-=0.1'
+    )
+    .to(
+      content,
+      {
+        height: 0,
+        duration: 0.4,
+        ease: 'power2.inOut',
+      },
+      '-=0.2'
+    )
+    .to(
+      chevron,
+      {
+        rotation: 0,
+        duration: 0.5,
+        ease: 'back.in(1.7)',
+      },
+      0
+    );
 }
 
 /**
@@ -187,12 +211,12 @@ function updateMetricValueFormatting() {
  */
 function animateMetrics(metricGroup) {
   if (!metricGroup) return;
-  
+
   const groupId = metricGroup.dataset.metricsId || `metrics-${Date.now()}`;
-  
+
   // Kill any existing animation for this group
   animationManager.killAnimation(groupId);
-  
+
   // Update metric value formatting before animating
   updateMetricValueFormatting();
 
@@ -228,7 +252,7 @@ function animateMetrics(metricGroup) {
       gsap.set(metricLabels, { opacity: 1, y: 0 });
       gsap.set(metricTagline, { opacity: 1, y: 0 });
       animationManager.metricsAnimations.delete(groupId);
-    }
+    },
   });
 
   // Store animation for cleanup
@@ -243,19 +267,27 @@ function animateMetrics(metricGroup) {
     stagger: 0.12,
     ease: 'back.out(1.2)',
   })
-  .to(metricLabels, {
-    opacity: 1,
-    y: 0,
-    duration: 0.5,
-    stagger: 0.1,
-    ease: 'power2.out',
-  }, '-=0.5')
-  .to(metricTagline, {
-    opacity: 1,
-    y: 0,
-    duration: 0.6,
-    ease: 'power2.out',
-  }, '-=0.4');
+    .to(
+      metricLabels,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power2.out',
+      },
+      '-=0.5'
+    )
+    .to(
+      metricTagline,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+      },
+      '-=0.4'
+    );
 }
 
 /**
@@ -265,12 +297,12 @@ function animateMetrics(metricGroup) {
  */
 function animateMetricsWithDuration(metricGroup, duration) {
   if (!metricGroup) return;
-  
+
   const groupId = metricGroup.dataset.metricsId || `metrics-${Date.now()}`;
-  
+
   // Kill any existing animation for this group
   animationManager.killAnimation(groupId);
-  
+
   // Update metric value formatting before animating
   updateMetricValueFormatting();
 
@@ -306,7 +338,7 @@ function animateMetricsWithDuration(metricGroup, duration) {
       gsap.set(metricLabels, { opacity: 1, y: 0 });
       gsap.set(metricTagline, { opacity: 1, y: 0 });
       animationManager.metricsAnimations.delete(groupId);
-    }
+    },
   });
 
   // Store animation for cleanup
@@ -314,28 +346,40 @@ function animateMetricsWithDuration(metricGroup, duration) {
 
   // Animate with synchronized duration - all elements complete within the specified duration
   const staggerDelay = Math.min(duration * 0.2, 0.12); // Limit stagger to prevent overflow
-  
-  tl.to(metricValues, {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    duration: duration * 0.8, // Values take 80% of total duration
-    stagger: staggerDelay,
-    ease: 'back.out(1.2)',
-  }, 0) // Start immediately
-  .to(metricLabels, {
-    opacity: 1,
-    y: 0,
-    duration: duration * 0.6, // Labels take 60% of total duration
-    stagger: staggerDelay * 0.8,
-    ease: 'power2.out',
-  }, duration * 0.2) // Start 20% into the animation
-  .to(metricTagline, {
-    opacity: 1,
-    y: 0,
-    duration: duration * 0.4, // Tagline takes 40% of total duration
-    ease: 'power2.out',
-  }, duration * 0.6); // Start 60% into the animation to finish at same time
+
+  tl.to(
+    metricValues,
+    {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: duration * 0.8, // Values take 80% of total duration
+      stagger: staggerDelay,
+      ease: 'back.out(1.2)',
+    },
+    0
+  ) // Start immediately
+    .to(
+      metricLabels,
+      {
+        opacity: 1,
+        y: 0,
+        duration: duration * 0.6, // Labels take 60% of total duration
+        stagger: staggerDelay * 0.8,
+        ease: 'power2.out',
+      },
+      duration * 0.2
+    ) // Start 20% into the animation
+    .to(
+      metricTagline,
+      {
+        opacity: 1,
+        y: 0,
+        duration: duration * 0.4, // Tagline takes 40% of total duration
+        ease: 'power2.out',
+      },
+      duration * 0.6
+    ); // Start 60% into the animation to finish at same time
 }
 
 /**
@@ -364,31 +408,16 @@ function recalculateContentHeight(content) {
 
   // Force layout recalculation before measuring
   content.offsetHeight; // Trigger reflow
-  
-  // Measure after ensuring layout is complete
-  const contentHeight = inner.scrollHeight; // Use scrollHeight for more accurate measurement
-  
-  // Add padding for mobile metrics if they exist
-  const mobileMetrics = inner.querySelector('.mobile-metrics-container');
-  const mobileMetricsHeight = mobileMetrics ? mobileMetrics.scrollHeight : 0;
-  
-  // Add responsive spacing - less on mobile, more on desktop for breathing room
-  const isMobile = window.innerWidth < 1050;
-  const extraSpacing = isMobile ? 20 : 35; // Reduced mobile, increased desktop slightly
-  
-  // Store the total height including mobile metrics
-  const totalHeight = Math.max(contentHeight + mobileMetricsHeight + extraSpacing, isMobile ? 80 : 100);
-  contentHeights.set(content, totalHeight);
 
-  // Debug logging (remove in production)
-  console.log('Height calculation:', {
-    contentHeight,
-    mobileMetricsHeight,
-    extraSpacing,
-    totalHeight,
-    isMobile,
-    element: content
-  });
+  // Measure after ensuring layout is complete - use just the content height
+  const contentHeight = inner.scrollHeight;
+  
+  // Add mobile padding that we set in CSS (1rem top + 0.75rem bottom = 1.75rem total)
+  const isMobile = window.innerWidth < 1050;
+  const mobilePadding = isMobile ? 28 : 0; // 1.75rem ≈ 28px at typical font sizes
+  
+  // Store the content height with mobile padding accounted for
+  contentHeights.set(content, contentHeight + mobilePadding);
 
   // Restore original styles
   Object.assign(content.style, originalStyles);
@@ -504,7 +533,7 @@ window.addEventListener('DOMContentLoaded', updateMetricValueFormatting);
  */
 function scrollIntoViewWithOffset(element, offset = 80) {
   if (!element) return;
-  
+
   const elementPosition = element.getBoundingClientRect().top;
   const offsetPosition = elementPosition + window.pageYOffset - offset;
 
