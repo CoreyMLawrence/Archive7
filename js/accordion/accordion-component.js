@@ -4,28 +4,91 @@
 
 import {
   contentHeights,
+  animationManager,
   openAccordionItem,
+  closeAccordionItem,
   animateMetrics,
   recalculateAllContentHeights,
+  scrollIntoViewWithOffset,
 } from './helpers.js';
 
 /**
- * Scrolls an element into view with an offset for the fixed header
+ * Scrolls an accordion item into view with proper offset
  * @param {HTMLElement} element - Element to scroll to
  */
 function scrollToAccordionItem(element) {
   // Only scroll on mobile screens
   if (window.innerWidth >= 1050) return;
-
-  // Account for header height (60px) plus tab navigation height
-  const offset = 80;
-  const elementPosition = element.getBoundingClientRect().top;
-  const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-  window.scrollTo({
-    top: offsetPosition,
-    behavior: 'smooth',
+  
+  // Use requestAnimationFrame for smooth scrolling
+  requestAnimationFrame(() => {
+    scrollIntoViewWithOffset(element, 80);
   });
+}
+
+/**
+ * Handles mobile metrics animation
+ * @param {HTMLElement} currentItem - The currently active accordion item
+ * @param {HTMLElement} previousItem - The previously active accordion item
+ */
+function handleMobileMetrics(currentItem, previousItem) {
+  if (window.innerWidth >= 1050) return;
+
+  const currentMobileMetrics = currentItem?.querySelector('.mobile-metric-group');
+  
+  if (currentMobileMetrics) {
+    // Ensure metrics are visible
+    currentMobileMetrics.style.opacity = '1';
+    currentMobileMetrics.style.visibility = 'visible';
+
+    // Animate the metrics using GSAP
+    const values = currentMobileMetrics.querySelectorAll('.metric-value');
+    const labels = currentMobileMetrics.querySelectorAll('.metric-label');
+    const tagline = currentMobileMetrics.querySelector('.metric-tagline');
+
+    gsap.fromTo(
+      values,
+      { opacity: 0, y: 20, scale: 0.9 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'back.out(1.2)',
+        force3D: true,
+      }
+    );
+
+    gsap.fromTo(
+      labels,
+      { opacity: 0, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power2.out',
+        delay: 0.2,
+        force3D: true,
+      }
+    );
+
+    if (tagline) {
+      gsap.fromTo(
+        tagline,
+        { opacity: 0, y: 15 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          delay: 0.3,
+          force3D: true,
+        }
+      );
+    }
+  }
 }
 
 /**
@@ -34,21 +97,25 @@ function scrollToAccordionItem(element) {
 function initAccordion() {
   const accordionItems = document.querySelectorAll('.accordion-item');
 
-  // Remove contentHeights cache for open/close animation, but keep for initial setup if needed
-  accordionItems.forEach((item) => {
+  // Initialize accordion items with proper IDs for animation tracking
+  accordionItems.forEach((item, index) => {
+    item.dataset.accordionId = `accordion-item-${index}`;
     const content = item.querySelector('.accordion-content');
-    const inner = content.querySelector('.accordion-content-inner');
-    // Set height to 0 initially for all except active
+    
+    // Set initial state
     if (!item.classList.contains('active')) {
       content.style.height = '0px';
+      content.style.opacity = '0';
     } else {
       content.style.height = 'auto';
+      content.style.opacity = '1';
     }
   });
 
+  // Pre-calculate all heights
   recalculateAllContentHeights();
 
-  // Add a ScrollTrigger to apply that logic upon scrolling into view:
+  // ScrollTrigger for initial animation
   ScrollTrigger.create({
     trigger: '.accordion-section',
     start: 'top 10%',
@@ -56,27 +123,18 @@ function initAccordion() {
     onEnter: () => {
       if (accordionItems.length > 0) {
         const firstItem = accordionItems[0];
-        openAccordionItem(firstItem);
+        
+        // Use requestAnimationFrame for smooth initialization
+        requestAnimationFrame(() => {
+          openAccordionItem(firstItem);
 
-        // Also show first image
-        const images = document.querySelectorAll('.accordion-image');
-        if (images.length > 0) {
-          images[0].classList.add('active');
-        }
-
-        // Show first metric group
-        const metricGroups = document.querySelectorAll('.metric-group');
-        if (metricGroups.length > 0) {
-          metricGroups[0].classList.add('active');
-          animateMetrics(metricGroups[0]);
-        }
-
-        // Rotate the first chevron
-        const firstIcon = firstItem.querySelector('.accordion-icon');
-        gsap.to(firstIcon, {
-          rotation: 180,
-          duration: 0.6,
-          ease: 'back.out(1.7)',
+          // Show first metric group
+          const metricGroups = document.querySelectorAll('.metric-group');
+          if (metricGroups.length > 0) {
+            metricGroups[0].classList.add('active');
+            metricGroups[0].dataset.metricsId = 'metrics-group-0';
+            animateMetrics(metricGroups[0]);
+          }
         });
       }
     },
@@ -87,236 +145,84 @@ function initAccordion() {
     header.addEventListener('click', () => {
       const parent = header.closest('.accordion-item');
       const isActive = parent.classList.contains('active');
-      const chevron = header.querySelector('.accordion-icon');
 
-      // If clicking on already active tab, do nothing and return
-      if (isActive) {
-        return;
-      }
+      // If clicking on already active tab, do nothing
+      if (isActive) return;
 
       // Get the accordion container this item belongs to
       const accordionBox = parent.closest('.accordion-box');
-
-      // First identify the currently active item within THIS accordion box
       const activeItem = accordionBox.querySelector('.accordion-item.active');
-      const activeChevron = activeItem?.querySelector('.accordion-icon');
-      const activeContent = activeItem?.querySelector('.accordion-content');
 
       // Find the index of this item within its accordion group
-      const accordionItems = Array.from(
-        accordionBox.querySelectorAll('.accordion-item')
-      );
-      const index = accordionItems.indexOf(parent);
+      const itemsInBox = Array.from(accordionBox.querySelectorAll('.accordion-item'));
+      const index = itemsInBox.indexOf(parent);
 
-      // Handle metrics groups for THIS tab only
+      // Kill any existing animations for this accordion box
+      itemsInBox.forEach(item => {
+        const itemId = item.dataset.accordionId;
+        if (itemId) {
+          animationManager.killAnimation(itemId);
+        }
+      });
+
+      // Handle metrics groups
       const metricGroups = accordionBox.querySelectorAll('.metric-group');
-      metricGroups.forEach((group) => {
+      metricGroups.forEach((group, groupIndex) => {
         group.classList.remove('active');
-        gsap.set(group, { opacity: 0 }); // Ensure they stay hidden to prevent flashing
+        const groupId = group.dataset.metricsId || `metrics-group-${groupIndex}`;
+        group.dataset.metricsId = groupId;
+        animationManager.killAnimation(groupId);
+        gsap.set(group, { opacity: 0 });
       });
 
-      // Activate the corresponding metric group in the main metrics container
-      if (metricGroups[index]) {
-        metricGroups[index].classList.add('active');
-      }
+      // Use requestAnimationFrame for smooth state changes
+      requestAnimationFrame(() => {
+        // Close active item if exists
+        if (activeItem && activeItem !== parent) {
+          closeAccordionItem(activeItem);
+        }
 
-      // Handle mobile metrics visibility
-      // Find mobile metric group in the previously active accordion item
-      const activeMobileMetrics = activeItem?.querySelector(
-        '.mobile-metric-group'
-      );
-      // Find mobile metric group in the current accordion item
-      const currentMobileMetrics = parent.querySelector('.mobile-metric-group');
+        // Open new item
+        openAccordionItem(parent);
 
-      // Create a single timeline for the synchronized animation with enhanced settings
-      const tl = gsap.timeline({
-        onComplete: () => {
-          // After animation completes, scroll to the item on mobile
-          if (window.innerWidth < 1050) {
-            scrollToAccordionItem(parent);
-          }
-        },
-      });
-
-      // Animate the new item open
-      const newContent = parent.querySelector('.accordion-content');
-      const newText = parent.querySelector('.accordion-text');
-
-      // --- Accordion Animation Logic ---
-      // 1. Animate chevron open
-      tl.to(
-        chevron,
-        {
-          rotation: 180,
-          duration: 0.4,
-          ease: 'back.out(1.7)',
-          force3D: true,
-          immediateRender: true,
-        },
-        0
-      );
-
-      // 2. Animate active item closed
-      if (activeItem) {
-        tl.to(
-          activeChevron,
-          {
-            rotation: 0,
-            duration: 0.4,
-            ease: 'power3.out',
-            force3D: true,
-            immediateRender: true,
-          },
-          0
-        ).to(
-          activeContent,
-          {
-            height: 0,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.inOut',
-            force3D: true,
-            immediateRender: true,
-            onComplete: () => {
-              activeItem.classList.remove('active');
-              activeContent.style.height = '0px';
-            },
-          },
-          0
-        );
-      }
-
-      // 3. Animate new content open (measure height live)
-      tl.add(() => {
-        parent.classList.add('active');
-        // Set height to 0 first for animation
-        newContent.style.height = '0px';
-        newContent.style.opacity = '0';
-        newContent.style.overflow = 'hidden';
-      }, 0)
-        .to(
-          newContent,
-          {
-            height: newContent.querySelector('.accordion-content-inner').scrollHeight + 'px',
-            opacity: 1,
-            duration: 0.5,
-            ease: 'power2.inOut',
-            force3D: true,
-            immediateRender: true,
-            onComplete: () => {
-              newContent.style.height = 'auto'; // Allow for dynamic content
-              newContent.style.overflow = '';
-            },
-          },
-          0
-        )
-        .to(
-          newText,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            ease: 'power2.out',
-            force3D: true,
-            immediateRender: true,
-          },
-          0.15
-        )
-        .call(
-          () => {
-            // Animate the desktop metrics
+        // Activate corresponding metric group
+        if (metricGroups[index]) {
+          metricGroups[index].classList.add('active');
+          // Delay metrics animation slightly to let accordion open
+          setTimeout(() => {
             animateMetrics(metricGroups[index]);
+          }, 100);
+        }
 
-            // For mobile, we need to animate the metrics within the accordion
-            if (window.innerWidth < 1050 && currentMobileMetrics) {
-              // First make sure metrics are visible
-              currentMobileMetrics.style.opacity = '1';
-              currentMobileMetrics.style.visibility = 'visible';
+        // Handle mobile metrics
+        handleMobileMetrics(parent, activeItem);
 
-              // Then animate the metrics using GSAP
-              const values =
-                currentMobileMetrics.querySelectorAll('.metric-value');
-              const labels =
-                currentMobileMetrics.querySelectorAll('.metric-label');
-              const tagline =
-                currentMobileMetrics.querySelector('.metric-tagline');
-
-              gsap.fromTo(
-                values,
-                { opacity: 0, y: 20, scale: 0.9 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  duration: 0.6,
-                  stagger: 0.1,
-                  ease: 'back.out(1.2)',
-                  force3D: true,
-                  immediateRender: true,
-                }
-              );
-
-              gsap.fromTo(
-                labels,
-                { opacity: 0, y: 10 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.5,
-                  stagger: 0.08,
-                  ease: 'power2.out',
-                  delay: 0.2,
-                  force3D: true,
-                  immediateRender: true,
-                }
-              );
-
-              if (tagline) {
-                gsap.fromTo(
-                  tagline,
-                  { opacity: 0, y: 15 },
-                  {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.6,
-                    ease: 'power2.out',
-                    delay: 0.3,
-                    force3D: true,
-                    immediateRender: true,
-                  }
-                );
-              }
-            }
-          },
-          [],
-          0.2
-        );
-
-      // Force text visibility in the new active item
-      if (newText) {
-        // Apply styles directly to force visibility
-        newText.style.opacity = '1';
-        newText.style.transform = 'translateY(0)';
-        newText.style.visibility = 'visible';
-        newText.style.display = 'block';
-      }
+        // Scroll to item on mobile with delay
+        if (window.innerWidth < 1050) {
+          setTimeout(() => {
+            scrollToAccordionItem(parent);
+          }, 200);
+        }
+      });
     });
   });
 
-  // Handle window resize to recalculate heights and reopen the active item with a delay
+  // Handle window resize with debouncing
   let resizeTimeout;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
+      // Kill all animations during resize to prevent conflicts
+      animationManager.killAllAnimations();
+      
+      // Recalculate heights
       recalculateAllContentHeights();
+      
+      // Reset active accordion items
       accordionItems.forEach((item) => {
         if (item.classList.contains('active')) {
-          // Re-measure and set height to auto for active items
           const content = item.querySelector('.accordion-content');
-          content.style.height = content.querySelector('.accordion-content-inner').scrollHeight + 'px';
-          setTimeout(() => {
-            content.style.height = 'auto';
-          }, 500); // After animation
+          content.style.height = 'auto';
         }
       });
     }, 150);

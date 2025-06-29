@@ -6,6 +6,7 @@
 import {
   recalculateAllContentHeights,
   handleResponsiveAccordion,
+  animationManager,
 } from './accordion/helpers.js';
 import { initAccordion } from './accordion/accordion-component.js';
 import { initTabsCore } from './accordion/tabs-core.js';
@@ -23,8 +24,16 @@ document.addEventListener('DOMContentLoaded', function () {
   handleResponsiveAccordion();
 
   // Handle window resize events for global recalculation
+  let resizeTimeout;
   window.addEventListener('resize', () => {
-    recalculateAllContentHeights();
-    handleResponsiveAccordion();
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      // Kill all animations during resize to prevent conflicts
+      animationManager.killAllAnimations();
+      
+      // Recalculate heights and handle responsive changes
+      recalculateAllContentHeights();
+      handleResponsiveAccordion();
+    }, 150);
   });
 });
