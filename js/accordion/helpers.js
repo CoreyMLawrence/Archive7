@@ -51,13 +51,66 @@ function openAccordionItem(item) {
     recalculateContentHeight(content);
   }
 
-  // Set everything instantly to final state
-  content.style.height = contentHeights.get(content) + 'px';
-  content.style.opacity = '1';
-  if (textElement) {
-    gsap.set(textElement, { opacity: 1, y: 0 });
-  }
-  gsap.set(chevron, { rotation: 180 });
+  const targetHeight = contentHeights.get(content);
+  const animationDuration = 0.4; // Match tab switching duration
+
+  // Create mathematically precise animation
+  const tl = gsap.timeline({
+    id: itemId,
+    defaults: { ease: 'power2.inOut', force3D: true },
+    onComplete: () => {
+      // Set final state
+      content.style.height = targetHeight + 'px';
+      content.style.opacity = '1';
+      if (textElement) {
+        gsap.set(textElement, { opacity: 1, y: 0 });
+      }
+      gsap.set(chevron, { rotation: 180 });
+      animationManager.accordionAnimations.delete(itemId);
+    },
+    onInterrupt: () => {
+      // Force to final state if interrupted
+      content.style.height = targetHeight + 'px';
+      content.style.opacity = '1';
+      if (textElement) {
+        gsap.set(textElement, { opacity: 1, y: 0 });
+      }
+      gsap.set(chevron, { rotation: 180 });
+      animationManager.accordionAnimations.delete(itemId);
+    },
+  });
+
+  // Store animation for cleanup
+  animationManager.accordionAnimations.set(itemId, tl);
+
+  // Mathematical progression from 0 to target height
+  tl.to({}, {
+    duration: animationDuration,
+    ease: 'power2.inOut',
+    onUpdate: function() {
+      const progress = this.progress(); // 0 to 1
+      
+      // Height increases mathematically from 0 to targetHeight
+      const currentHeight = targetHeight * progress;
+      content.style.height = currentHeight + 'px';
+      content.style.opacity = progress;
+    }
+  })
+  .to(chevron, {
+    rotation: 180,
+    duration: animationDuration,
+    ease: 'power2.inOut'
+  }, 0) // Start at same time
+  .fromTo(textElement, 
+    { opacity: 0, y: 10 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: animationDuration * 0.4,
+      ease: 'power2.out'
+    }, 
+    animationDuration * 0.6 // Start when accordion is 60% open
+  );
 }
 
 /**
@@ -73,12 +126,63 @@ function closeAccordionItem(item) {
   // Kill any existing animation for this item
   animationManager.killAnimation(itemId);
 
-  // Set everything instantly to final closed state
-  item.classList.remove('active');
-  content.style.height = '0px';
-  content.style.opacity = '0';
-  if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
-  gsap.set(chevron, { rotation: 0 });
+  // Get current height for mathematical calculation
+  const currentHeight = content.offsetHeight;
+  const animationDuration = 0.4; // Match opening duration
+
+  // Create mathematically precise closing animation
+  const tl = gsap.timeline({
+    id: itemId,
+    defaults: { force3D: true },
+    onComplete: () => {
+      item.classList.remove('active');
+      content.style.height = '0px';
+      content.style.opacity = '0';
+      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
+      gsap.set(chevron, { rotation: 0 });
+      animationManager.accordionAnimations.delete(itemId);
+    },
+    onInterrupt: () => {
+      // Force to final closed state
+      item.classList.remove('active');
+      content.style.height = '0px';
+      content.style.opacity = '0';
+      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
+      gsap.set(chevron, { rotation: 0 });
+      animationManager.accordionAnimations.delete(itemId);
+    },
+  });
+
+  // Store animation for cleanup
+  animationManager.accordionAnimations.set(itemId, tl);
+
+  // Mathematical progression from current height to 0
+  tl.to({}, {
+    duration: animationDuration,
+    ease: 'power2.inOut',
+    onUpdate: function() {
+      const progress = this.progress(); // 0 to 1
+      
+      // Height decreases mathematically from currentHeight to 0
+      const remainingHeight = currentHeight * (1 - progress);
+      content.style.height = remainingHeight + 'px';
+      content.style.opacity = (1 - progress);
+    },
+    onComplete: () => {
+      item.classList.remove('active');
+    }
+  })
+  .to(chevron, {
+    rotation: 0,
+    duration: animationDuration,
+    ease: 'power2.inOut'
+  }, 0) // Start at same time
+  .to(textElement, {
+    opacity: 0,
+    y: -10,
+    duration: animationDuration * 0.3, // Quick fade at start
+    ease: 'power2.in'
+  }, 0); // Start immediately
 }
 
 /**

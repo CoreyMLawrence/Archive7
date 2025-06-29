@@ -186,59 +186,107 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       }
     }
 
-    // INSTANT SYNCHRONIZED ACCORDION ANIMATION - close current and open target immediately
-    if (currentOpenContent) {
-      // Instantly close current accordion content
-      tl.to(currentOpenContent.querySelector('.accordion-text'), {
-        opacity: 0,
-        y: -10,
-        duration: 0, // Instant
-        ease: 'none'
-      }, 0)
-      .to(currentOpenContent, {
-        opacity: 0,
-        duration: 0, // Instant
-        ease: 'none'
-      }, 0)
-      .to(currentOpenContent, {
-        height: '0px',
-        duration: 0, // Instant
-        ease: 'none'
-      }, 0)
-      .call(() => {
-        currentOpenItem.classList.remove('active');
-      }, [], 0); // Instant cleanup
+    // MATHEMATICALLY SYNCHRONIZED ACCORDION ANIMATION - perfect height transfer
+    if (currentOpenContent && targetFirstContent) {
+      // Get the current height of the open accordion
+      const currentHeight = contentHeights.get(currentOpenContent) || currentOpenContent.offsetHeight;
+      
+      // Create a master timeline that controls both accordions simultaneously
+      const syncDuration = 0.4; // Total duration for the synchronized animation
+      
+      // Create the synchronized animation using a single timeline
+      tl.to({}, {
+        duration: syncDuration,
+        ease: 'power2.inOut',
+        onUpdate: function() {
+          const progress = this.progress(); // 0 to 1
+          
+          // Calculate heights: as one closes (decreases), the other opens (increases)
+          const closingHeight = currentHeight * (1 - progress); // Decreases from currentHeight to 0
+          const openingHeight = targetHeight * progress; // Increases from 0 to targetHeight
+          
+          // Apply heights simultaneously
+          if (currentOpenContent) {
+            currentOpenContent.style.height = closingHeight + 'px';
+            currentOpenContent.style.opacity = (1 - progress);
+          }
+          
+          if (targetFirstContent) {
+            targetFirstContent.style.height = openingHeight + 'px';
+            targetFirstContent.style.opacity = progress;
+          }
+        },
+        onStart: () => {
+          // Set initial states
+          targetFirstItem.classList.add('active');
+          if (currentOpenItem) {
+            // Don't remove active class yet, wait for animation to complete
+          }
+        },
+        onComplete: () => {
+          // Clean up final states
+          if (currentOpenItem) {
+            currentOpenItem.classList.remove('active');
+            currentOpenContent.style.height = '0px';
+            currentOpenContent.style.opacity = '0';
+          }
+          targetFirstContent.style.height = targetHeight + 'px';
+          targetFirstContent.style.opacity = '1';
+        }
+      }, 0);
+      
+      // Animate text content with the same mathematical precision
+      if (currentOpenContent) {
+        const currentText = currentOpenContent.querySelector('.accordion-text');
+        if (currentText) {
+          tl.to(currentText, {
+            opacity: 0,
+            y: -10,
+            duration: syncDuration * 0.3, // Fade out quickly at the start
+            ease: 'power2.in'
+          }, 0);
+        }
+      }
+      
+      const targetText = targetFirstContent.querySelector('.accordion-text');
+      if (targetText) {
+        tl.fromTo(targetText, 
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: syncDuration * 0.4, // Fade in during the middle/end
+            ease: 'power2.out'
+          }, 
+          syncDuration * 0.6 // Start when accordion is 60% open
+        );
+      }
+      
+      // Animate chevrons with perfect synchronization
+      if (currentOpenItem) {
+        const currentChevron = currentOpenItem.querySelector('.accordion-icon');
+        tl.to(currentChevron, {
+          rotation: 0,
+          duration: syncDuration,
+          ease: 'power2.inOut'
+        }, 0);
+      }
+      
+      const targetChevron = targetFirstItem.querySelector('.accordion-icon');
+      tl.to(targetChevron, {
+        rotation: 180,
+        duration: syncDuration,
+        ease: 'power2.inOut'
+      }, 0);
     }
-
-    // Instantly open target accordion content
-    tl.call(() => {
-      targetFirstItem.classList.add('active');
-    }, [], 0)
-    .to(targetFirstContent, {
-      height: targetHeight + 'px',
-      opacity: 1,
-      duration: 0, // Instant
-      ease: 'none'
-    }, 0)
-    .to(targetFirstItem.querySelector('.accordion-icon'), {
-      rotation: 180,
-      duration: 0, // Instant
-      ease: 'none'
-    }, 0)
-    .to(targetFirstContent.querySelector('.accordion-text'), {
-      opacity: 1,
-      y: 0,
-      duration: 0, // Instant
-      ease: 'none'
-    }, 0);
   }
 
-  // Handle metrics transition instantly
+  // Handle metrics transition synchronized with accordion timing
   if (targetMetricGroups[0]) {
     tl.call(() => {
       targetMetricGroups[0].classList.add('active');
-      // Start metrics animation instantly (no delay)
-      animateMetricsWithDuration(targetMetricGroups[0], 0); // Instant metrics
+      // Start metrics animation with duration matching accordion (0.4s for perfect sync)
+      animateMetricsWithDuration(targetMetricGroups[0], 0.4);
     }, [], 0);
   }
 }
