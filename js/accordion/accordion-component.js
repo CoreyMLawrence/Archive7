@@ -260,11 +260,14 @@ function initAccordion() {
       // Recalculate heights
       recalculateAllContentHeights();
       
-      // Reset active accordion items
+      // Update active accordion items with new calculated heights
       accordionItems.forEach((item) => {
         if (item.classList.contains('active')) {
           const content = item.querySelector('.accordion-content');
-          content.style.height = 'auto';
+          const newHeight = contentHeights.get(content);
+          if (newHeight) {
+            content.style.height = newHeight + 'px';
+          }
         }
       });
     }, 150);

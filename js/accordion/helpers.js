@@ -52,8 +52,7 @@ function openAccordionItem(item) {
     id: itemId,
     defaults: { ease: 'power2.out', force3D: true },
     onComplete: () => {
-      // Set final state
-      content.style.height = 'auto';
+      // Set final state but keep calculated height to prevent jumping
       content.style.opacity = '1';
       if (textElement) {
         gsap.set(textElement, { opacity: 1, y: 0 });
@@ -62,8 +61,7 @@ function openAccordionItem(item) {
       animationManager.accordionAnimations.delete(itemId);
     },
     onInterrupt: () => {
-      // Force to final state if interrupted
-      content.style.height = 'auto';
+      // Force to final state if interrupted but keep calculated height
       content.style.opacity = '1';
       if (textElement) {
         gsap.set(textElement, { opacity: 1, y: 0 });
@@ -82,6 +80,9 @@ function openAccordionItem(item) {
     opacity: 1,
     duration: 0.5,
     ease: 'power2.inOut',
+    onComplete: () => {
+      // DON'T set to 'auto' to prevent jumping - keep calculated height
+    }
   })
   .to(textElement, {
     opacity: 1,
@@ -265,25 +266,44 @@ function recalculateContentHeight(content) {
   const inner = content.querySelector('.accordion-content-inner');
   if (!inner) return;
 
-  // Temporarily make content visible for measurement
+  // Store original styles
   const originalStyles = {
     visibility: content.style.visibility,
     height: content.style.height,
     opacity: content.style.opacity,
-    position: content.style.position,
+    overflow: content.style.overflow,
+    display: content.style.display,
   };
 
+  // Set styles for accurate measurement - keep in normal flow
   content.style.visibility = 'hidden';
   content.style.height = 'auto';
   content.style.opacity = '0';
-  content.style.position = 'absolute';
+  content.style.overflow = 'visible';
+  content.style.display = 'block';
 
-  // Force layout
-  const contentHeight = inner.offsetHeight;
-  const extraSpacing = 4.25 * 16; // 1.25em converted to pixels
+  // Force layout and measure
+  const contentHeight = inner.scrollHeight; // Use scrollHeight for more accurate measurement
+  
+  // Add padding for mobile metrics if they exist
+  const mobileMetrics = inner.querySelector('.mobile-metrics-container');
+  const mobileMetricsHeight = mobileMetrics ? mobileMetrics.scrollHeight : 0;
+  
+  // Add generous spacing for text, metrics, and padding
+  const extraSpacing = 80; // Increased even more for better spacing
+  
+  // Store the total height including mobile metrics
+  const totalHeight = Math.max(contentHeight + mobileMetricsHeight + extraSpacing, 150); // Minimum 150px
+  contentHeights.set(content, totalHeight);
 
-  // Store the adjusted height
-  contentHeights.set(content, contentHeight + extraSpacing);
+  // Debug logging (remove in production)
+  console.log('Height calculation:', {
+    contentHeight,
+    mobileMetricsHeight,
+    extraSpacing,
+    totalHeight,
+    element: content
+  });
 
   // Restore original styles
   Object.assign(content.style, originalStyles);

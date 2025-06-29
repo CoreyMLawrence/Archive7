@@ -2,14 +2,11 @@
 .accordion-section {
   position: relative;
   background-color: var(--dark-charcoal);
-  padding: var(--space-xl) 0;
   color: var(--white);
-  /* Create section overlap with negative margins */
-  padding: calc(var(--space-xl) + 6rem) 0 calc(var(--space-xl) + 6rem);
-  /* Ensure section has enough padding for the tab */
-  padding-top: calc(var(--space-xl) + 60px);
   z-index: 2; /* Higher than partners section */
   overflow: hidden;
+  /* Streamlined padding - reasonable top/bottom spacing */
+  padding: 4rem 0 6rem;
 }
 
 .tab-navigation-wrapper {
@@ -23,7 +20,7 @@
 /* Tab navigation with standard positioning */
 .tab-navigation {
   justify-content: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem; /* Reduced from 2.5rem */
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   width: 100%;
   opacity: 1;
@@ -234,7 +231,7 @@
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   height: 100%;
-  padding: 5.5rem;
+  padding: 3rem; /* Reduced from 5.5rem for tighter spacing */
   /* Add these properties to prevent size collapse during transitions */
   min-height: 500px; /* Minimum height to prevent collapse */
   transition: width 0.3s ease, height 0.3s ease;
