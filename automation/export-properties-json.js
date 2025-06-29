@@ -39,21 +39,28 @@ async function exportPropertiesJson() {
       description
     }`;
     const properties = await client.fetch(query);
+    const uniqueProperties = new Map();
+    properties.forEach((p) => {
+      const id = sanitizePropertyId(p.slug?.current, p.name);
+      if (!uniqueProperties.has(id)) {
+        uniqueProperties.set(id, {
+          id,
+          name: p.name,
+          address: p.address,
+          lat: p.coordinates?.lat || '',
+          lng: p.coordinates?.lng || '',
+          lot_size: p.lot_size || null,
+          availability: p.availability || '',
+          year_built: p.year_built || null,
+          size: p.size || '',
+          available_space: p.available_space || '',
+          co_tenants: p.co_tenants || '',
+          description: p.description || ''
+        });
+      }
+    });
     const processed = {
-      properties: properties.map((p) => ({
-        id: sanitizePropertyId(p.slug?.current, p.name),
-        name: p.name,
-        address: p.address,
-        lat: p.coordinates?.lat || '',
-        lng: p.coordinates?.lng || '',
-        lot_size: p.lot_size || null,
-        availability: p.availability || '',
-        year_built: p.year_built || null,
-        size: p.size || '',
-        available_space: p.available_space || '',
-        co_tenants: p.co_tenants || '',
-        description: p.description || ''
-      }))
+      properties: Array.from(uniqueProperties.values())
     };
     const outPath = join(process.cwd(), 'properties.json');
     writeFileSync(outPath, JSON.stringify(processed, null, 2));
