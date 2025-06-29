@@ -28,7 +28,15 @@ const MobileMenu = {
     isOpen: false,
   },
 
+  isInitialized: false,
+
   init() {
+    // Prevent double initialization
+    if (this.isInitialized) {
+      console.log('Mobile menu already initialized');
+      return;
+    }
+
     // Initialize DOM elements
     this.elements = {
       menu: document.querySelector('#mobile-menu'),
@@ -51,6 +59,9 @@ const MobileMenu = {
       console.warn('Mobile menu: #menu-indicator-down element not found');
       return;
     }
+
+    // Mark as initialized
+    this.isInitialized = true;
 
     // Set initial state
     this.elements.menu.style.height = this.config.closedHeight;
@@ -202,22 +213,43 @@ const MobileMenu = {
   },
 };
 
+// Track initialization to prevent double-initialization
+let mobileMenuInitialized = false;
+
+// Safe initialization function
+function initializeMobileMenu() {
+  if (mobileMenuInitialized) {
+    console.log('Mobile menu already initialized, skipping...');
+    return;
+  }
+  
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuHidden = document.getElementById('menu-hidden');
+  
+  if (mobileMenu && menuHidden) {
+    console.log('Initializing mobile menu...');
+    MobileMenu.init();
+    mobileMenuInitialized = true;
+  } else {
+    console.log('Mobile menu elements not ready yet...');
+  }
+}
+
 // Initialize when header is loaded (for pages using dynamic header loading)
 document.addEventListener('headerLoaded', () => {
-  console.log('Header loaded event received, initializing mobile menu...');
+  console.log('Header loaded event received');
   // Small delay to ensure DOM elements are fully ready
-  setTimeout(() => MobileMenu.init(), 100);
+  setTimeout(() => initializeMobileMenu(), 100);
 });
 
 // Fallback: Initialize when DOM is ready (for pages with static header)
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM loaded, checking for static header...');
-  // Only initialize if header content already exists (static header pages)
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenu && mobileMenu.innerHTML.trim()) {
-    console.log('Static header found, initializing mobile menu...');
-    MobileMenu.init();
-  } else {
-    console.log('No static header found, waiting for dynamic header...');
-  }
+  console.log('DOM loaded, checking for mobile menu elements...');
+  // Only try to initialize if we haven't already initialized via headerLoaded
+  setTimeout(() => {
+    if (!mobileMenuInitialized) {
+      console.log('Trying fallback initialization...');
+      initializeMobileMenu();
+    }
+  }, 300); // Longer delay to ensure headerLoaded has had a chance to fire
 });
