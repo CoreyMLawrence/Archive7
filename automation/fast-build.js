@@ -50,6 +50,10 @@ async function main() {
       console.log('🏢 Exporting properties data...');
       execSync('node automation/export-properties-json.js', { stdio: 'inherit' });
       
+      // Export header data (needed for navigation)
+      console.log('🧭 Exporting header/navigation data...');
+      execSync('node automation/export-header.js', { stdio: 'inherit' });
+      
       // Export homepage and process assets
       console.log('🏠 Exporting homepage content and assets...');
       execSync('node automation/sanity-export.js', { stdio: 'inherit' });
@@ -83,6 +87,10 @@ async function main() {
     // Export properties.json first (needed for property pages)
     console.log('🏢 Exporting properties data...');
     execSync('node automation/export-properties-json.js', { stdio: 'inherit' });
+    
+    // Export header data (needed for navigation)
+    console.log('🧭 Exporting header/navigation data...');
+    execSync('node automation/export-header.js', { stdio: 'inherit' });
     
     // Export homepage and process assets
     console.log('🏠 Exporting homepage content and assets...');
@@ -118,6 +126,9 @@ async function main() {
       // Fallback to full build
       console.log('🏢 Exporting properties data...');
       execSync('node automation/export-properties-json.js', { stdio: 'inherit' });
+      
+      console.log('🧭 Exporting header/navigation data...');
+      execSync('node automation/export-header.js', { stdio: 'inherit' });
       
       console.log('🏠 Exporting homepage content and assets...');
       execSync('node automation/sanity-export.js', { stdio: 'inherit' });
