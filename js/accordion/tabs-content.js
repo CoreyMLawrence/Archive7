@@ -6,6 +6,7 @@ import {
   contentHeights,
   animationManager,
   animateMetrics,
+  animateMetricsWithDuration,
   recalculateAllContentHeights,
   scrollIntoViewWithOffset,
 } from './helpers.js';
@@ -131,9 +132,11 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     group.dataset.metricsId = `${targetTab}-metrics-group-${groupIndex}`;
     gsap.set(group, { opacity: 0 });
   });
-  
-  // Create the transition timeline - fade content, not background
+   // Create the transition timeline with perfect synchronization
   const transitionDuration = 0.6;
+  const contentAnimationDuration = 0.5; // Unified duration for all content animations
+  const synchronizedStartTime = transitionDuration * 0.3; // When height changes begin
+  
   const tl = gsap.timeline({
     onComplete: () => {
       // Clean up by hiding previous content
@@ -148,7 +151,7 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       handleScrollAfterTabSwitch(scrollPosition);
     }
   });
-  
+
   // Fade out current accordion items and metrics
   if (currentContent) {
     tl.to(currentAccordionItems, {
@@ -163,7 +166,7 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       ease: 'power2.out'
     }, 0);
   }
-  
+
   // Fade in target accordion items
   tl.to(targetAccordionItems, {
     opacity: 1,
@@ -171,67 +174,84 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     ease: 'power2.in',
     stagger: 0.05
   }, transitionDuration * 0.2);
-  
-  // Open the first accordion item in the target tab with precise height
-  if (targetFirstItem && targetFirstContent) {
-    const targetHeight = contentHeights.get(targetFirstContent);
+
+  // CRITICAL: Handle accordion height changes with perfect synchronization
+  if (currentContent && targetFirstItem && targetFirstContent) {
+    // Get current open accordion item to close
+    const currentOpenItem = currentContent.querySelector('.accordion-item.active');
+    const currentOpenContent = currentOpenItem?.querySelector('.accordion-content');
     
-    // Double-check height by measuring again if needed
-    if (!targetHeight || targetHeight < 50) { // Lowered threshold
-      // Force another measurement if height seems too small
+    // Get target height for new accordion
+    let targetHeight = contentHeights.get(targetFirstContent);
+    if (!targetHeight || targetHeight < 50) {
       const inner = targetFirstContent.querySelector('.accordion-content-inner');
       if (inner) {
         const isMobile = window.innerWidth < 1050;
-        const extraSpacing = isMobile ? 20 : 35; // Match helper function
+        const extraSpacing = isMobile ? 20 : 35;
         const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 80 : 100);
         contentHeights.set(targetFirstContent, measuredHeight);
+        targetHeight = measuredHeight;
       }
     }
-    
-    const finalHeight = contentHeights.get(targetFirstContent);
-    
-    // Synchronize accordion opening with container height animation
+
+    // SYNCHRONIZED ACCORDION ANIMATION - close current and open target at EXACT same time
+    if (currentOpenContent) {
+      // Close current accordion content at exact sync time
+      tl.to(currentOpenContent.querySelector('.accordion-text'), {
+        opacity: 0,
+        y: -10,
+        duration: contentAnimationDuration * 0.3,
+        ease: 'power2.in'
+      }, synchronizedStartTime)
+      .to(currentOpenContent, {
+        opacity: 0,
+        duration: contentAnimationDuration * 0.3,
+        ease: 'power2.in'
+      }, synchronizedStartTime + 0.1)
+      .to(currentOpenContent, {
+        height: '0px',
+        duration: contentAnimationDuration,
+        ease: 'power2.inOut'
+      }, synchronizedStartTime + 0.2)
+      .call(() => {
+        currentOpenItem.classList.remove('active');
+      }, [], synchronizedStartTime + contentAnimationDuration);
+    }
+
+    // Open target accordion content at exact sync time (simultaneous with close)
     tl.call(() => {
       targetFirstItem.classList.add('active');
-    }, [], transitionDuration * 0.3) // Start slightly earlier
+    }, [], synchronizedStartTime)
     .to(targetFirstContent, {
-      height: finalHeight + 'px',
+      height: targetHeight + 'px',
       opacity: 1,
-      duration: transitionDuration * 0.6, // Slightly longer duration
+      duration: contentAnimationDuration,
       ease: 'power2.inOut',
-      // Ensure smooth height transition
       onUpdate: function() {
         // Force layout update during animation
         this.targets()[0].offsetHeight;
       }
-    }, transitionDuration * 0.3) // Start at same time as container animation
+    }, synchronizedStartTime + 0.2) // Start height change at same time as current close
     .to(targetFirstItem.querySelector('.accordion-icon'), {
       rotation: 180,
-      duration: transitionDuration * 0.4,
+      duration: contentAnimationDuration,
       ease: 'back.out(1.7)'
-    }, transitionDuration * 0.4);
-    
-    // Animate text content
-    const textElement = targetFirstContent.querySelector('.accordion-text');
-    if (textElement) {
-      tl.to(textElement, {
-        opacity: 1,
-        y: 0,
-        duration: transitionDuration * 0.3,
-        ease: 'power2.out'
-      }, transitionDuration * 0.6);
-    }
+    }, synchronizedStartTime)
+    .to(targetFirstContent.querySelector('.accordion-text'), {
+      opacity: 1,
+      y: 0,
+      duration: contentAnimationDuration * 0.6,
+      ease: 'power2.out'
+    }, synchronizedStartTime + 0.3);
   }
-  
-  // Handle metrics transition with delay
+
+  // Handle metrics transition at exact same time as accordion
   if (targetMetricGroups[0]) {
     tl.call(() => {
       targetMetricGroups[0].classList.add('active');
-      // Small delay before animating metrics
-      setTimeout(() => {
-        animateMetrics(targetMetricGroups[0]);
-      }, 100);
-    }, [], transitionDuration * 0.8);
+      // Start metrics animation immediately (no delay)
+      animateMetricsWithDuration(targetMetricGroups[0], contentAnimationDuration);
+    }, [], synchronizedStartTime);
   }
 }
 

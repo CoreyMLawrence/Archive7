@@ -259,6 +259,86 @@ function animateMetrics(metricGroup) {
 }
 
 /**
+ * Animates metric elements with a specified duration for synchronization
+ * @param {HTMLElement} metricGroup - The group of metrics to animate
+ * @param {number} duration - The duration for the animation to match other animations
+ */
+function animateMetricsWithDuration(metricGroup, duration) {
+  if (!metricGroup) return;
+  
+  const groupId = metricGroup.dataset.metricsId || `metrics-${Date.now()}`;
+  
+  // Kill any existing animation for this group
+  animationManager.killAnimation(groupId);
+  
+  // Update metric value formatting before animating
+  updateMetricValueFormatting();
+
+  // Ensure the group itself is visible
+  gsap.set(metricGroup, { opacity: 1 });
+
+  const metricValues = metricGroup.querySelectorAll('.metric-value');
+  const metricLabels = metricGroup.querySelectorAll('.metric-label');
+  const metricTagline = metricGroup.querySelector('.metric-tagline');
+
+  // Reset metrics to initial state
+  gsap.set(metricValues, { opacity: 0, y: 30, scale: 0.9 });
+  gsap.set(metricLabels, { opacity: 0, y: 20 });
+  gsap.set(metricTagline, { opacity: 0, y: 25 });
+
+  // Create timeline with specified duration for synchronization
+  const tl = gsap.timeline({
+    id: groupId,
+    defaults: {
+      ease: 'power2.out',
+      force3D: true,
+    },
+    onComplete: () => {
+      // Ensure final visible state
+      gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(metricLabels, { opacity: 1, y: 0 });
+      gsap.set(metricTagline, { opacity: 1, y: 0 });
+      animationManager.metricsAnimations.delete(groupId);
+    },
+    onInterrupt: () => {
+      // If interrupted, force to final visible state
+      gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(metricLabels, { opacity: 1, y: 0 });
+      gsap.set(metricTagline, { opacity: 1, y: 0 });
+      animationManager.metricsAnimations.delete(groupId);
+    }
+  });
+
+  // Store animation for cleanup
+  animationManager.metricsAnimations.set(groupId, tl);
+
+  // Animate with synchronized duration - all elements complete within the specified duration
+  const staggerDelay = Math.min(duration * 0.2, 0.12); // Limit stagger to prevent overflow
+  
+  tl.to(metricValues, {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: duration * 0.8, // Values take 80% of total duration
+    stagger: staggerDelay,
+    ease: 'back.out(1.2)',
+  }, 0) // Start immediately
+  .to(metricLabels, {
+    opacity: 1,
+    y: 0,
+    duration: duration * 0.6, // Labels take 60% of total duration
+    stagger: staggerDelay * 0.8,
+    ease: 'power2.out',
+  }, duration * 0.2) // Start 20% into the animation
+  .to(metricTagline, {
+    opacity: 1,
+    y: 0,
+    duration: duration * 0.4, // Tagline takes 40% of total duration
+    ease: 'power2.out',
+  }, duration * 0.6); // Start 60% into the animation to finish at same time
+}
+
+/**
  * Calculates height for a single accordion content element
  * @param {HTMLElement} content - The accordion content element
  */
@@ -441,6 +521,7 @@ export {
   openAccordionItem,
   closeAccordionItem,
   animateMetrics,
+  animateMetricsWithDuration,
   recalculateContentHeight,
   recalculateAllContentHeights,
   handleResponsiveAccordion,
