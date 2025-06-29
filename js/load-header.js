@@ -5,7 +5,12 @@ function loadHeader() {
     
     if (!headerPlaceholder || !mobileMenu) return;
     
-    fetch("components/header.html")
+    // Use absolute path from site root - this works for both development and production
+    const headerPath = "/components/header.html";
+    
+    console.log('Loading header from:', headerPath);
+    
+    fetch(headerPath)
         .then(response => response.text())
         .then(data => {
             // Create a temporary container to parse the HTML

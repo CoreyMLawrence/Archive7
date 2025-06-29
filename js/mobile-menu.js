@@ -36,7 +36,21 @@ const MobileMenu = {
       menuHidden: document.querySelector('#menu-hidden'),
     };
 
-    if (!this.elements.menu) return;
+    // Check if required elements exist
+    if (!this.elements.menu) {
+      console.warn('Mobile menu: #mobile-menu element not found');
+      return;
+    }
+    
+    if (!this.elements.menuHidden) {
+      console.warn('Mobile menu: #menu-hidden element not found');
+      return;
+    }
+    
+    if (!this.elements.indicatorDown) {
+      console.warn('Mobile menu: #menu-indicator-down element not found');
+      return;
+    }
 
     // Set initial state
     this.elements.menu.style.height = this.config.closedHeight;
@@ -60,34 +74,23 @@ const MobileMenu = {
   },
 
   setupListItemClickHandlers() {
-    // Get all list items in the hidden menu
-    const menuItems = document.querySelectorAll('#menu-hidden li');
-
-    // Add click handler to each list item
+    // Close the menu when links are clicked
+    const menuItems = document.querySelectorAll('#menu-hidden a');
     menuItems.forEach((item) => {
       item.addEventListener('click', (e) => {
-        // Only handle clicks on the li itself, not its children
-        if (e.target === item) {
-          // Find the anchor within this list item
-          const anchor = item.querySelector('a');
-          if (anchor) {
-            e.preventDefault();
-
-            // Close the menu
-            this.toggleMenu(false);
-
-            // Navigate to the anchor's href after a slight delay
-            // to allow the menu animation to start
-            setTimeout(() => {
-              window.location.href = anchor.getAttribute('href');
-            }, 50);
-          }
-        }
+        // Close the menu when any link is clicked
+        this.toggleMenu(false);
       });
     });
   },
 
   bindEvents() {
+    // Validate that all required elements exist before binding events
+    if (!this.elements.menu || !this.elements.menuHidden) {
+      console.warn('Mobile menu: Cannot bind events - required elements not found');
+      return;
+    }
+
     // Bind methods to this context
     this.toggleMenu = this.toggleMenu.bind(this);
     this.handleClickOutside = this.handleClickOutside.bind(this);
@@ -199,5 +202,22 @@ const MobileMenu = {
   },
 };
 
-// Initialize when DOM is ready
-document.addEventListener('DOMContentLoaded', () => MobileMenu.init());
+// Initialize when header is loaded (for pages using dynamic header loading)
+document.addEventListener('headerLoaded', () => {
+  console.log('Header loaded event received, initializing mobile menu...');
+  // Small delay to ensure DOM elements are fully ready
+  setTimeout(() => MobileMenu.init(), 100);
+});
+
+// Fallback: Initialize when DOM is ready (for pages with static header)
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded, checking for static header...');
+  // Only initialize if header content already exists (static header pages)
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileMenu && mobileMenu.innerHTML.trim()) {
+    console.log('Static header found, initializing mobile menu...');
+    MobileMenu.init();
+  } else {
+    console.log('No static header found, waiting for dynamic header...');
+  }
+});

@@ -12,11 +12,11 @@
       <ul>
         {% for navItem in sanity.headerSettings.desktop.navigation %}
         <li>
-          <a href="{{ navItem.href }}">{{ navItem.text }}</a>
+          <a href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a>
         </li>
         {% endfor %}
         <li>
-          <a href="{{ sanity.headerSettings.desktop.ctaButton.href }}" class="btn-contact">{{ sanity.headerSettings.desktop.ctaButton.text }}</a>
+          <a href="{% if sanity.headerSettings.desktop.ctaButton.href[0] == '#' %}/{{ sanity.headerSettings.desktop.ctaButton.href }}{% else %}{{ sanity.headerSettings.desktop.ctaButton.href }}{% endif %}" class="btn-contact">{{ sanity.headerSettings.desktop.ctaButton.text }}</a>
         </li>
       </ul>
     </nav>
@@ -41,14 +41,14 @@
           alt="{{ sanity.headerSettings.mobile.menuIcon.alt or 'Menu Icon' }}"
         />
         <div class="email-button-container">
-          <a href="{{ sanity.headerSettings.mobile.ctaButton.href or '#contact' }}" class="cta-mobile">{{ sanity.headerSettings.mobile.ctaButton.text or 'CONTACT' }}</a>
+          <a href="{% if sanity.headerSettings.mobile.ctaButton.href[0] == '#' %}/{{ sanity.headerSettings.mobile.ctaButton.href }}{% else %}{{ sanity.headerSettings.mobile.ctaButton.href }}{% endif %}" class="cta-mobile">{{ sanity.headerSettings.mobile.ctaButton.text or 'CONTACT' }}</a>
         </div>
       </div>
     </div>
     <div id="menu-hidden">
       <ul>
         {% for navItem in sanity.headerSettings.mobile.navigation %}
-        <li><a class="full-width" href="{{ navItem.href }}">{{ navItem.text }}</a></li>
+        <li><a class="full-width" href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a></li>
         {% endfor %}
       </ul>
     </div>

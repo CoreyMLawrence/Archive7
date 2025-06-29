@@ -46,6 +46,9 @@ module.exports = function() {
       headerSettings = {
         desktop: {
           logo: {
+            image: {
+              url: 'sanity-images/site-logo.webp'
+            },
             link: './',
             alt: 'Ashton Gray Logo - Medical Retail Development'
           },
@@ -62,9 +65,15 @@ module.exports = function() {
         },
         mobile: {
           logo: {
+            image: {
+              url: 'sanity-images/site-logo.webp'
+            },
             alt: 'Ashton Gray Logo - Medical Retail Development'
           },
           menuIcon: {
+            image: {
+              url: '/images/icons/down.svg'
+            },
             alt: 'Menu Icon'
           },
           ctaButton: {
@@ -105,6 +114,9 @@ module.exports = function() {
     headerSettings: {
       desktop: {
         logo: {
+          image: {
+            url: 'sanity-images/site-logo.webp'
+          },
           link: './',
           alt: 'Ashton Gray Logo - Medical Retail Development'
         },
@@ -121,9 +133,15 @@ module.exports = function() {
       },
       mobile: {
         logo: {
+          image: {
+            url: 'sanity-images/site-logo.webp'
+          },
           alt: 'Ashton Gray Logo - Medical Retail Development'
         },
         menuIcon: {
+          image: {
+            url: '/images/icons/down.svg'
+          },
           alt: 'Menu Icon'
         },
         ctaButton: {
