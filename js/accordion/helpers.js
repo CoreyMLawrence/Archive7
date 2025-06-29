@@ -292,11 +292,12 @@ function recalculateContentHeight(content) {
   const mobileMetrics = inner.querySelector('.mobile-metrics-container');
   const mobileMetricsHeight = mobileMetrics ? mobileMetrics.scrollHeight : 0;
   
-  // Add generous spacing for text, metrics, and padding
-  const extraSpacing = 80; // Increased even more for better spacing
+  // Add responsive spacing - less on mobile, more on desktop for breathing room
+  const isMobile = window.innerWidth < 1050;
+  const extraSpacing = isMobile ? 20 : 35; // Reduced mobile, increased desktop slightly
   
   // Store the total height including mobile metrics
-  const totalHeight = Math.max(contentHeight + mobileMetricsHeight + extraSpacing, 150); // Minimum 150px
+  const totalHeight = Math.max(contentHeight + mobileMetricsHeight + extraSpacing, isMobile ? 80 : 100);
   contentHeights.set(content, totalHeight);
 
   // Debug logging (remove in production)
@@ -305,6 +306,7 @@ function recalculateContentHeight(content) {
     mobileMetricsHeight,
     extraSpacing,
     totalHeight,
+    isMobile,
     element: content
   });
 

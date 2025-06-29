@@ -66,11 +66,13 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     if (!contentHeights.has(targetFirstContent)) {
       const inner = targetFirstContent.querySelector('.accordion-content-inner');
       if (inner) {
-        const measuredHeight = Math.max(inner.scrollHeight + 80, 200);
+        const isMobile = window.innerWidth < 1050;
+        const extraSpacing = isMobile ? 20 : 35; // Match the helper function
+        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 80 : 100);
         contentHeights.set(targetFirstContent, measuredHeight);
       }
     }
-    targetContainerHeight = contentHeights.get(targetFirstContent) || 200;
+    targetContainerHeight = contentHeights.get(targetFirstContent) || 80;
   }
   
   // Pre-calculate and set container height to prevent jumping
@@ -175,11 +177,13 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     const targetHeight = contentHeights.get(targetFirstContent);
     
     // Double-check height by measuring again if needed
-    if (!targetHeight || targetHeight < 100) {
+    if (!targetHeight || targetHeight < 50) { // Lowered threshold
       // Force another measurement if height seems too small
       const inner = targetFirstContent.querySelector('.accordion-content-inner');
       if (inner) {
-        const measuredHeight = Math.max(inner.scrollHeight + 80, 200); // Minimum 200px
+        const isMobile = window.innerWidth < 1050;
+        const extraSpacing = isMobile ? 20 : 35; // Match helper function
+        const measuredHeight = Math.max(inner.scrollHeight + extraSpacing, isMobile ? 80 : 100);
         contentHeights.set(targetFirstContent, measuredHeight);
       }
     }

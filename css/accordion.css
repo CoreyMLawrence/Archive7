@@ -143,7 +143,9 @@
   cursor: pointer;
   position: relative;
   z-index: 2;
-  transition: color 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -176,7 +178,9 @@
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease,
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease,
     width 0.4s ease;
   z-index: 1;
   opacity: 0;
@@ -232,14 +236,14 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   padding: 3rem; /* Reduced from 5.5rem for tighter spacing */
   /* Add these properties to prevent size collapse during transitions */
-  min-height: 300px; /* Reduced minimum height for smoother transitions */
+  min-height: 40rem; /* Reduced minimum height for smoother transitions */
   transition: width 0.3s ease; /* Removed height transition to prevent conflicts */
   /* Use position relative as base for absolute positioning */
   position: relative;
 }
 
 /* Smooth height transitions when set by JavaScript */
-.accordion-box[style*="height"] {
+.accordion-box[style*='height'] {
   transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -256,7 +260,8 @@
 .accordion-content-side {
   width: 45%;
   padding: var(--space-md);
-  overflow-y: auto;
+  overflow-y: hidden;
+
   display: flex;
   flex-direction: column;
   justify-content: center; /* Center content vertically */
@@ -349,7 +354,8 @@
   height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0 2rem 0 0;
 }
@@ -359,7 +365,7 @@
 }
 
 .accordion-content-inner {
-  padding-bottom: 2rem;
+  padding-bottom: 0.5rem; /* Reduced from 2rem for tighter spacing */
   max-width: 100%; /* Full width */
   margin: 0; /* Align with heading */
 }
@@ -384,7 +390,7 @@
   color: var(--light-gray);
   font-size: 1.125rem;
   line-height: 1.6;
-  margin: 0 0 1.25rem 0; /* Add bottom margin to match header padding */
+  margin: 0 0 0.75rem 0; /* Increased from 0.5rem for better desktop spacing */
   opacity: 0;
   transform: translateY(10px);
 }
@@ -393,7 +399,9 @@
 .accordion-item.active .accordion-text {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
 /* Results section styles */
@@ -509,15 +517,15 @@
 
 /* Mobile metrics container styles */
 .mobile-metrics-container {
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
+  margin-top: 0.5rem; /* Reduced further from 1rem */
+  margin-bottom: 0.25rem; /* Reduced further from 0.5rem */
   width: 100%;
 }
 
 /* Mobile metric group styles */
 .mobile-metric-group {
   position: relative !important;
-  padding: 1rem 0 !important;
+  padding: 0.5rem 0 !important; /* Reduced from 1rem 0 */
   opacity: 1 !important;
   visibility: visible !important;
   height: auto !important;
