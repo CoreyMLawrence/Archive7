@@ -22,8 +22,54 @@ function scrollToAccordionItem(element) {
   
   // Use requestAnimationFrame for smooth scrolling
   requestAnimationFrame(() => {
-    scrollIntoViewWithOffset(element, 80);
+    // Wait for accordion animations to settle before scrolling
+    setTimeout(() => {
+      // Scroll to the accordion header, not the whole item
+      const header = element.querySelector('.accordion-header');
+      const targetElement = header || element;
+      
+      scrollIntoViewWithOffset(targetElement, 100); // Increased offset for better mobile positioning
+    }, 50);
   });
+}
+
+/**
+ * Enhanced mobile scroll handler that waits for accordion animation completion
+ * @param {HTMLElement} accordionItem - The accordion item that just opened
+ */
+function scrollToAccordionOnMobile(accordionItem) {
+  if (window.innerWidth >= 1050) return;
+  
+  // Wait for the accordion opening animation to complete
+  const content = accordionItem.querySelector('.accordion-content');
+  if (!content) return;
+  
+  // Use a combination of timeout and transition end detection
+  let scrolled = false;
+  
+  // Fallback timeout
+  const timeoutId = setTimeout(() => {
+    if (!scrolled) {
+      scrolled = true;
+      scrollToAccordionItem(accordionItem);
+    }
+  }, 700); // Wait for accordion animation to complete
+  
+  // Listen for transition end (more reliable)
+  const handleTransitionEnd = (event) => {
+    if (event.target === content && event.propertyName === 'height' && !scrolled) {
+      scrolled = true;
+      clearTimeout(timeoutId);
+      content.removeEventListener('transitionend', handleTransitionEnd);
+      
+      // Small delay after animation completion
+      setTimeout(() => {
+        scrollToAccordionItem(accordionItem);
+      }, 100);
+    }
+  };
+  
+  content.addEventListener('transitionend', handleTransitionEnd);
 }
 
 /**
@@ -197,12 +243,8 @@ function initAccordion() {
         // Handle mobile metrics
         handleMobileMetrics(parent, activeItem);
 
-        // Scroll to item on mobile with delay
-        if (window.innerWidth < 1050) {
-          setTimeout(() => {
-            scrollToAccordionItem(parent);
-          }, 200);
-        }
+        // Use enhanced mobile scroll handler
+        scrollToAccordionOnMobile(parent);
       });
     });
   });

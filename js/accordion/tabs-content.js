@@ -18,8 +18,10 @@ import { elements } from './tabs-core.js';
  */
 function handleScrollAfterTabSwitch(scrollPosition) {
   if (window.innerWidth < 1050) {
-    // On mobile, scroll tab navigation into view
-    scrollIntoViewWithOffset(elements.tabNav, 80);
+    // On mobile, scroll tab navigation into view with improved timing
+    setTimeout(() => {
+      scrollIntoViewWithOffset(elements.tabNav, 100); // Increased offset for better mobile positioning
+    }, 100); // Small delay to ensure content is rendered
   } else {
     // On desktop, restore the previous scroll position
     window.scrollTo({
