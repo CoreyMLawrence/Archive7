@@ -51,62 +51,13 @@ function openAccordionItem(item) {
     recalculateContentHeight(content);
   }
 
-  // Create reversible timeline with proper cleanup
-  const tl = gsap.timeline({
-    id: itemId,
-    defaults: { ease: 'power2.out', force3D: true },
-    onComplete: () => {
-      // Set final state but keep calculated height to prevent jumping
-      content.style.opacity = '1';
-      if (textElement) {
-        gsap.set(textElement, { opacity: 1, y: 0 });
-      }
-      gsap.set(chevron, { rotation: 180 });
-      animationManager.accordionAnimations.delete(itemId);
-    },
-    onInterrupt: () => {
-      // Force to final state if interrupted but keep calculated height
-      content.style.opacity = '1';
-      if (textElement) {
-        gsap.set(textElement, { opacity: 1, y: 0 });
-      }
-      gsap.set(chevron, { rotation: 180 });
-      animationManager.accordionAnimations.delete(itemId);
-    },
-  });
-
-  // Store animation for cleanup
-  animationManager.accordionAnimations.set(itemId, tl);
-
-  // Animate with improved timing
-  tl.to(content, {
-    height: contentHeights.get(content) + 'px',
-    opacity: 1,
-    duration: 0.5,
-    ease: 'power2.inOut',
-    onComplete: () => {
-      // DON'T set to 'auto' to prevent jumping - keep calculated height
-    },
-  })
-    .to(
-      textElement,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.4,
-        ease: 'power2.out',
-      },
-      '-=0.2'
-    )
-    .to(
-      chevron,
-      {
-        rotation: 180,
-        duration: 0.5,
-        ease: 'back.out(1.7)',
-      },
-      '-=0.4'
-    );
+  // Set everything instantly to final state
+  content.style.height = contentHeights.get(content) + 'px';
+  content.style.opacity = '1';
+  if (textElement) {
+    gsap.set(textElement, { opacity: 1, y: 0 });
+  }
+  gsap.set(chevron, { rotation: 180 });
 }
 
 /**
@@ -122,65 +73,12 @@ function closeAccordionItem(item) {
   // Kill any existing animation for this item
   animationManager.killAnimation(itemId);
 
-  // Create reversible timeline
-  const tl = gsap.timeline({
-    id: itemId,
-    defaults: { force3D: true },
-    onComplete: () => {
-      item.classList.remove('active');
-      content.style.height = '0px';
-      content.style.opacity = '0';
-      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
-      gsap.set(chevron, { rotation: 0 });
-      animationManager.accordionAnimations.delete(itemId);
-    },
-    onInterrupt: () => {
-      // Force to final closed state
-      item.classList.remove('active');
-      content.style.height = '0px';
-      content.style.opacity = '0';
-      if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
-      gsap.set(chevron, { rotation: 0 });
-      animationManager.accordionAnimations.delete(itemId);
-    },
-  });
-
-  // Store animation for cleanup
-  animationManager.accordionAnimations.set(itemId, tl);
-
-  // Animate close sequence
-  tl.to(textElement, {
-    opacity: 0,
-    y: -10,
-    duration: 0.3,
-    ease: 'power2.in',
-  })
-    .to(
-      content,
-      {
-        opacity: 0,
-        duration: 0.3,
-      },
-      '-=0.1'
-    )
-    .to(
-      content,
-      {
-        height: 0,
-        duration: 0.4,
-        ease: 'power2.inOut',
-      },
-      '-=0.2'
-    )
-    .to(
-      chevron,
-      {
-        rotation: 0,
-        duration: 0.5,
-        ease: 'back.in(1.7)',
-      },
-      0
-    );
+  // Set everything instantly to final closed state
+  item.classList.remove('active');
+  content.style.height = '0px';
+  content.style.opacity = '0';
+  if (textElement) gsap.set(textElement, { opacity: 0, y: -10 });
+  gsap.set(chevron, { rotation: 0 });
 }
 
 /**
@@ -312,6 +210,14 @@ function animateMetricsWithDuration(metricGroup, duration) {
   const metricValues = metricGroup.querySelectorAll('.metric-value');
   const metricLabels = metricGroup.querySelectorAll('.metric-label');
   const metricTagline = metricGroup.querySelector('.metric-tagline');
+
+  // If duration is 0, set everything instantly to final state
+  if (duration === 0) {
+    gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(metricLabels, { opacity: 1, y: 0 });
+    gsap.set(metricTagline, { opacity: 1, y: 0 });
+    return;
+  }
 
   // Reset metrics to initial state
   gsap.set(metricValues, { opacity: 0, y: 30, scale: 0.9 });

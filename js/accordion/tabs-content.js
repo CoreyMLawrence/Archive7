@@ -19,10 +19,8 @@ import { elements } from './tabs-core.js';
  */
 function handleScrollAfterTabSwitch(scrollPosition) {
   if (window.innerWidth < 1050) {
-    // On mobile, scroll tab navigation into view with improved timing
-    setTimeout(() => {
-      scrollIntoViewWithOffset(elements.tabNav, 100); // Increased offset for better mobile positioning
-    }, 100); // Small delay to ensure content is rendered
+    // On mobile, scroll tab navigation into view instantly
+    scrollIntoViewWithOffset(elements.tabNav, 100); // Instant scroll, no delay
   } else {
     // On desktop, restore the previous scroll position
     window.scrollTo({
@@ -87,21 +85,15 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     const containerPadding = 120; // Account for accordion-box padding (3rem * 2 = 96px + extra)
     const finalContainerHeight = targetContainerHeight + containerPadding;
     
-    // Only animate if heights are significantly different (prevents micro-jumps)
+    // Only change height if heights are significantly different (prevents micro-jumps)
     if (Math.abs(currentContainerHeight - finalContainerHeight) > 20) {
-      // Temporarily set explicit height to current height
-      gsap.set(containerBox, { height: currentContainerHeight + 'px' });
+      // Set height instantly to target height
+      containerBox.style.height = finalContainerHeight + 'px';
       
-      // Animate to target height smoothly
-      gsap.to(containerBox, {
-        height: finalContainerHeight + 'px',
-        duration: 0.6,
-        ease: 'power2.inOut',
-        onComplete: () => {
-          // Remove explicit height after animation for responsiveness
-          containerBox.style.height = '';
-        }
-      });
+      // Remove explicit height immediately for responsiveness
+      setTimeout(() => {
+        containerBox.style.height = '';
+      }, 1);
     }
   }
   
@@ -132,10 +124,10 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     group.dataset.metricsId = `${targetTab}-metrics-group-${groupIndex}`;
     gsap.set(group, { opacity: 0 });
   });
-   // Create the transition timeline with perfect synchronization
-  const transitionDuration = 0.6;
-  const contentAnimationDuration = 0.5; // Unified duration for all content animations
-  const synchronizedStartTime = transitionDuration * 0.3; // When height changes begin
+   // Create instant transition - no animation delays
+  const transitionDuration = 0; // Instant transition
+  const contentAnimationDuration = 0; // Instant accordion animations
+  const synchronizedStartTime = 0; // No delay
   
   const tl = gsap.timeline({
     onComplete: () => {
@@ -152,28 +144,28 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     }
   });
 
-  // Fade out current accordion items and metrics
+  // Instant fade out of current accordion items and metrics
   if (currentContent) {
     tl.to(currentAccordionItems, {
       opacity: 0,
-      duration: transitionDuration * 0.3,
-      ease: 'power2.out',
-      stagger: 0.05
+      duration: 0, // Instant
+      ease: 'none',
+      stagger: 0 // No stagger
     }, 0)
     .to(currentMetricGroups, {
       opacity: 0,
-      duration: transitionDuration * 0.2,
-      ease: 'power2.out'
+      duration: 0, // Instant
+      ease: 'none'
     }, 0);
   }
 
-  // Fade in target accordion items
+  // Instant fade in of target accordion items
   tl.to(targetAccordionItems, {
     opacity: 1,
-    duration: transitionDuration * 0.3,
-    ease: 'power2.in',
-    stagger: 0.05
-  }, transitionDuration * 0.2);
+    duration: 0, // Instant
+    ease: 'none',
+    stagger: 0 // No stagger
+  }, 0);
 
   // CRITICAL: Handle accordion height changes with perfect synchronization
   if (currentContent && targetFirstItem && targetFirstContent) {
@@ -194,64 +186,60 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
       }
     }
 
-    // SYNCHRONIZED ACCORDION ANIMATION - close current and open target at EXACT same time
+    // INSTANT SYNCHRONIZED ACCORDION ANIMATION - close current and open target immediately
     if (currentOpenContent) {
-      // Close current accordion content at exact sync time
+      // Instantly close current accordion content
       tl.to(currentOpenContent.querySelector('.accordion-text'), {
         opacity: 0,
         y: -10,
-        duration: contentAnimationDuration * 0.3,
-        ease: 'power2.in'
-      }, synchronizedStartTime)
+        duration: 0, // Instant
+        ease: 'none'
+      }, 0)
       .to(currentOpenContent, {
         opacity: 0,
-        duration: contentAnimationDuration * 0.3,
-        ease: 'power2.in'
-      }, synchronizedStartTime + 0.1)
+        duration: 0, // Instant
+        ease: 'none'
+      }, 0)
       .to(currentOpenContent, {
         height: '0px',
-        duration: contentAnimationDuration,
-        ease: 'power2.inOut'
-      }, synchronizedStartTime + 0.2)
+        duration: 0, // Instant
+        ease: 'none'
+      }, 0)
       .call(() => {
         currentOpenItem.classList.remove('active');
-      }, [], synchronizedStartTime + contentAnimationDuration);
+      }, [], 0); // Instant cleanup
     }
 
-    // Open target accordion content at exact sync time (simultaneous with close)
+    // Instantly open target accordion content
     tl.call(() => {
       targetFirstItem.classList.add('active');
-    }, [], synchronizedStartTime)
+    }, [], 0)
     .to(targetFirstContent, {
       height: targetHeight + 'px',
       opacity: 1,
-      duration: contentAnimationDuration,
-      ease: 'power2.inOut',
-      onUpdate: function() {
-        // Force layout update during animation
-        this.targets()[0].offsetHeight;
-      }
-    }, synchronizedStartTime + 0.2) // Start height change at same time as current close
+      duration: 0, // Instant
+      ease: 'none'
+    }, 0)
     .to(targetFirstItem.querySelector('.accordion-icon'), {
       rotation: 180,
-      duration: contentAnimationDuration,
-      ease: 'back.out(1.7)'
-    }, synchronizedStartTime)
+      duration: 0, // Instant
+      ease: 'none'
+    }, 0)
     .to(targetFirstContent.querySelector('.accordion-text'), {
       opacity: 1,
       y: 0,
-      duration: contentAnimationDuration * 0.6,
-      ease: 'power2.out'
-    }, synchronizedStartTime + 0.3);
+      duration: 0, // Instant
+      ease: 'none'
+    }, 0);
   }
 
-  // Handle metrics transition at exact same time as accordion
+  // Handle metrics transition instantly
   if (targetMetricGroups[0]) {
     tl.call(() => {
       targetMetricGroups[0].classList.add('active');
-      // Start metrics animation immediately (no delay)
-      animateMetricsWithDuration(targetMetricGroups[0], contentAnimationDuration);
-    }, [], synchronizedStartTime);
+      // Start metrics animation instantly (no delay)
+      animateMetricsWithDuration(targetMetricGroups[0], 0); // Instant metrics
+    }, [], 0);
   }
 }
 
