@@ -46,6 +46,9 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
   // Force recalculation of heights for target content
   recalculateAllContentHeights();
   
+  // Get container element for height management
+  const accordionContainer = targetContent.closest('.accordion-section') || targetContent;
+  
   // Setup target content initial state
   const targetAccordionItems = targetContent.querySelectorAll('.accordion-item');
   const targetFirstItem = targetAccordionItems[0];
@@ -55,6 +58,49 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
   // Get the content elements that should fade (not the background)
   const currentAccordionItems = currentContent?.querySelectorAll('.accordion-item') || [];
   const currentMetricGroups = currentContent?.querySelectorAll('.metric-group') || [];
+  
+  // Pre-calculate the target height for smooth container transition
+  let targetContainerHeight = 0;
+  if (targetFirstContent) {
+    // Force height calculation if not already done
+    if (!contentHeights.has(targetFirstContent)) {
+      const inner = targetFirstContent.querySelector('.accordion-content-inner');
+      if (inner) {
+        const measuredHeight = Math.max(inner.scrollHeight + 80, 200);
+        contentHeights.set(targetFirstContent, measuredHeight);
+      }
+    }
+    targetContainerHeight = contentHeights.get(targetFirstContent) || 200;
+  }
+  
+  // Pre-calculate and set container height to prevent jumping
+  const containerBox = targetContent.closest('.accordion-box');
+  if (containerBox && currentContent) {
+    // Get the current container height
+    const currentBox = currentContent.closest('.accordion-box');
+    const currentContainerHeight = currentBox ? currentBox.offsetHeight : containerBox.offsetHeight;
+    
+    // Calculate target container height (content + padding + margins)
+    const containerPadding = 120; // Account for accordion-box padding (3rem * 2 = 96px + extra)
+    const finalContainerHeight = targetContainerHeight + containerPadding;
+    
+    // Only animate if heights are significantly different (prevents micro-jumps)
+    if (Math.abs(currentContainerHeight - finalContainerHeight) > 20) {
+      // Temporarily set explicit height to current height
+      gsap.set(containerBox, { height: currentContainerHeight + 'px' });
+      
+      // Animate to target height smoothly
+      gsap.to(containerBox, {
+        height: finalContainerHeight + 'px',
+        duration: 0.6,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          // Remove explicit height after animation for responsiveness
+          containerBox.style.height = '';
+        }
+      });
+    }
+  }
   
   // Reset all accordion items in target tab to closed state
   targetAccordionItems.forEach((item, index) => {
@@ -140,15 +186,21 @@ function createSynchronizedTabTransition(currentContent, targetContent, targetTa
     
     const finalHeight = contentHeights.get(targetFirstContent);
     
+    // Synchronize accordion opening with container height animation
     tl.call(() => {
       targetFirstItem.classList.add('active');
-    }, [], transitionDuration * 0.4)
+    }, [], transitionDuration * 0.3) // Start slightly earlier
     .to(targetFirstContent, {
       height: finalHeight + 'px',
       opacity: 1,
-      duration: transitionDuration * 0.5,
-      ease: 'power2.inOut'
-    }, transitionDuration * 0.4)
+      duration: transitionDuration * 0.6, // Slightly longer duration
+      ease: 'power2.inOut',
+      // Ensure smooth height transition
+      onUpdate: function() {
+        // Force layout update during animation
+        this.targets()[0].offsetHeight;
+      }
+    }, transitionDuration * 0.3) // Start at same time as container animation
     .to(targetFirstItem.querySelector('.accordion-icon'), {
       rotation: 180,
       duration: transitionDuration * 0.4,

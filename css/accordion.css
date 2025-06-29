@@ -230,13 +230,17 @@
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  height: 100%;
   padding: 3rem; /* Reduced from 5.5rem for tighter spacing */
   /* Add these properties to prevent size collapse during transitions */
-  min-height: 500px; /* Minimum height to prevent collapse */
-  transition: width 0.3s ease, height 0.3s ease;
+  min-height: 300px; /* Reduced minimum height for smoother transitions */
+  transition: width 0.3s ease; /* Removed height transition to prevent conflicts */
   /* Use position relative as base for absolute positioning */
   position: relative;
+}
+
+/* Smooth height transitions when set by JavaScript */
+.accordion-box[style*="height"] {
+  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 /* Make the hidden tabs use absolute positioning instead of display:none */

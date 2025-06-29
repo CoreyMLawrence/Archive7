@@ -282,7 +282,10 @@ function recalculateContentHeight(content) {
   content.style.overflow = 'visible';
   content.style.display = 'block';
 
-  // Force layout and measure
+  // Force layout recalculation before measuring
+  content.offsetHeight; // Trigger reflow
+  
+  // Measure after ensuring layout is complete
   const contentHeight = inner.scrollHeight; // Use scrollHeight for more accurate measurement
   
   // Add padding for mobile metrics if they exist
