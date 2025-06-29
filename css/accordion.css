@@ -562,7 +562,8 @@
     padding: 0 1rem;
   }
   .accordion-content-inner {
-    padding-bottom: 10rem; /* Remove bottom padding entirely */
+    padding-bottom: 8rem;
+    padding-top: 0.5rem;
   }
   .accordion-box {
     flex-direction: column;
@@ -589,12 +590,16 @@
 
   .accordion-content {
     padding-right: 0;
-    padding-top: 1rem; /* Increased from 0.75rem for better spacing */
+  }
+
+  /* Only apply padding to active accordion content on mobile */
+  .accordion-item.active .accordion-content {
+    padding-top: 0rem; /* Increased from 0.75rem for better spacing */
     padding-bottom: 0.75rem; /* Increased from 0.5rem for better spacing */
   }
 
   .accordion-header {
-    padding: 0.75rem 0; /* Reduced from default 1.25rem */
+    padding: 1.5rem 0; /* Reduced from default 1.25rem */
   }
 
   /* Remove separator by removing the border on mobile */
@@ -605,7 +610,7 @@
 
   /* Make metric groups non-absolute for mobile */
   .mobile-metric-group {
-    top: auto;
+    top: 2rem;
     left: auto;
   }
 

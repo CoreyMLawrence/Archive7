@@ -520,8 +520,109 @@ function handleResponsiveAccordion() {
   updateMetricValueFormatting();
 }
 
-// Add event listener for window resize to update metric formatting
-window.addEventListener('resize', updateMetricValueFormatting);
+// Debounce function to prevent excessive resize calls
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+// Comprehensive resize handler
+function handleResize() {
+  const isMobile = window.innerWidth < 1050;
+  
+  // Update metric formatting first
+  updateMetricValueFormatting();
+  
+  // Handle responsive accordion layout changes
+  handleResponsiveAccordion();
+  
+  // Recalculate all content heights for new screen size
+  recalculateAllContentHeights();
+  
+  // Update heights for currently active accordion items
+  const activeAccordionItems = document.querySelectorAll('.accordion-item.active');
+  activeAccordionItems.forEach((item) => {
+    const content = item.querySelector('.accordion-content');
+    if (content) {
+      const newHeight = contentHeights.get(content);
+      if (newHeight) {
+        // Apply the new height immediately to prevent layout jumping
+        content.style.height = newHeight + 'px';
+      }
+    }
+  });
+  
+  // For desktop transitions, ensure metrics are properly visible
+  if (!isMobile) {
+    const accordionBoxes = document.querySelectorAll('.accordion-box');
+    accordionBoxes.forEach((box) => {
+      const metricGroups = box.querySelectorAll('.metric-group');
+      const accordionItems = box.querySelectorAll('.accordion-item');
+      const metricsContainer = box.querySelector('.metrics-container');
+      
+      // Ensure metrics container is fully visible
+      if (metricsContainer) {
+        metricsContainer.style.display = 'flex';
+        metricsContainer.style.visibility = 'visible';
+        metricsContainer.style.opacity = '1';
+      }
+      
+      // Restore proper state for each metric group
+      metricGroups.forEach((group, index) => {
+        const correspondingAccordionItem = accordionItems[index];
+        
+        // Reset positioning for desktop
+        group.style.position = 'absolute';
+        group.style.top = '0';
+        group.style.left = '0';
+        group.style.width = '100%';
+        group.style.height = '100%';
+        
+        // Set visibility based on active accordion item
+        if (correspondingAccordionItem && correspondingAccordionItem.classList.contains('active')) {
+          group.style.visibility = 'visible';
+          group.style.opacity = '1';
+          group.classList.add('active');
+          
+          // Ensure all metric children are visible
+          const metricValues = group.querySelectorAll('.metric-value');
+          const metricLabels = group.querySelectorAll('.metric-label');
+          const metricTagline = group.querySelector('.metric-tagline');
+          
+          metricValues.forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0) scale(1)';
+          });
+          metricLabels.forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          });
+          if (metricTagline) {
+            metricTagline.style.opacity = '1';
+            metricTagline.style.transform = 'translateY(0)';
+          }
+        } else {
+          group.style.visibility = 'hidden';
+          group.style.opacity = '0';
+          group.classList.remove('active');
+        }
+      });
+    });
+  }
+}
+
+// Create debounced version of resize handler
+const debouncedHandleResize = debounce(handleResize, 150);
+
+// Add event listener for window resize
+window.addEventListener('resize', debouncedHandleResize);
 
 // Run once on load to set initial state
 window.addEventListener('DOMContentLoaded', updateMetricValueFormatting);
