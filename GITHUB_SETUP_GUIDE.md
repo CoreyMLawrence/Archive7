@@ -103,6 +103,7 @@ No action needed here - your domain setup is complete!
 
 - **deploy.yml**: Manual deployment with full or fast build options
 - **sanity-webhook.yml**: Automatic deployment triggered by Sanity content changes
-- **fast-deploy.yml**: Quick manual deployment with caching for faster builds
+
+*Note: fast-deploy.yml has been archived as a backup but is no longer active*
 
 All workflows now automatically detect your repository name and owner, so they'll work with any GitHub account and repository name.

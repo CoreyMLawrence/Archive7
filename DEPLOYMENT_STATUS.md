@@ -21,9 +21,7 @@ Your repository now has 3 automated workflows:
    - Trigger: Automatic when Sanity content changes
    - Use: Automatic deployments when you edit content in Sanity CMS
 
-3. **Fast Build and Deploy** (`fast-deploy.yml`)
-   - Trigger: Manual via GitHub Actions UI
-   - Use: Quick deployments with cached builds
+*Note: Fast Build and Deploy workflow has been archived as backup*
 
 ## 🎯 Next Steps:
 
