@@ -231,7 +231,7 @@ function createSynchronizedTabTransition(
         currentOpenContent.offsetHeight;
 
       // Create a master timeline that controls both accordions simultaneously
-      const syncDuration = 0.4; // Total duration for the synchronized animation
+      const syncDuration = 0.2; // Reduced from 0.4s to 0.2s for faster tab transitions
 
       // Create the synchronized animation using a single timeline
       tl.to(
@@ -342,8 +342,8 @@ function createSynchronizedTabTransition(
     tl.call(
       () => {
         targetMetricGroups[0].classList.add('active');
-        // Start metrics animation with duration matching accordion (0.4s for perfect sync)
-        animateMetricsWithDuration(targetMetricGroups[0], 0.4);
+        // Start metrics animation with duration matching accordion (0.2s for perfect sync)
+        animateMetricsWithDuration(targetMetricGroups[0], 0.2);
       },
       [],
       0
