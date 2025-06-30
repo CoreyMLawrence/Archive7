@@ -1,0 +1,63 @@
+{
+  "logo": {
+    "image": {
+      "url": "https://cdn.sanity.io/images/yc5n5fy1/production/fe331b454323f847e1cb2e59efe31f7a05a748fa-3156x300.webp"
+    },
+    "alt": "Ashton Gray Logo"
+  },
+  "tagline": "The #1 fastest growing medtail developer in the United States. - TEST",
+  "quickLinks": [
+    {
+      "label": "Our Approach",
+      "url": "#solution"
+    },
+    {
+      "label": "Services",
+      "url": "#services"
+    },
+    {
+      "label": "Properties",
+      "url": "#properties"
+    },
+    {
+      "label": "Our Partners",
+      "url": "#partners"
+    },
+    {
+      "label": "Contact Us",
+      "url": "#contact"
+    }
+  ],
+  "services": [
+    {
+      "label": "Leasing",
+      "url": "#service-leasing"
+    },
+    {
+      "label": "Development",
+      "url": "#service-development"
+    },
+    {
+      "label": "Construction",
+      "url": "#service-construction"
+    },
+    {
+      "label": "Site Selection",
+      "url": "#service-site-selection"
+    },
+    {
+      "label": "Asset Management",
+      "url": "#service-asset-management"
+    }
+  ],
+  "locations": [
+    {
+      "address": "600 N. Robinson Ave, Suite 1000\nOklahoma City, OK 73102"
+    },
+    {
+      "address": "3102 Maple Ave, Suite 260\nDallas, TX 75201"
+    }
+  ],
+  "phone": "(405) 300-4003",
+  "socialLinks": []
+}

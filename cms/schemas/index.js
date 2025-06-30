@@ -2,7 +2,7 @@
 import homepage from './homepage.js'
 import property from './property.js'
 import headerSettings from './headerSettings.js'
-import footerSettings from './footerSettings.js'
+import footer from './footer.js'
 
 export const schemaTypes = [
   // Homepage content
@@ -12,5 +12,5 @@ export const schemaTypes = [
   // Header and navigation
   headerSettings,
   // Footer
-  footerSettings,
+  footer,
 ]

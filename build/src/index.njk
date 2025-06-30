@@ -1436,12 +1436,12 @@
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
               <img
-                src="{{ sanity.footer.logo.url or sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}"
-                alt="{{ sanity.footer.logo.alt or sanity.siteImages.logo.alt or 'Ashton Gray Logo' }}"
+                src="{{ footer.logo.image.url or 'images/AG-Horizontal-Logo-White.webp' }}"
+                alt="{{ footer.logo.alt or 'Ashton Gray Logo' }}"
               />
             </div>
             <p class="footer-tagline">
-              {{ sanity.footer.tagline or "The #1 fastest growing medtail developer in the United States." }}
+              {{ footer.tagline or "The #1 fastest growing medtail developer in the United States." }}
             </p>
           </div>
 
@@ -1449,9 +1449,9 @@
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Quick Links</h4>
             <ul class="footer-links">
-              {% if sanity.footer.quickLinks %}
-                {% for link in sanity.footer.quickLinks %}
-                  <li><a href="{{ link.anchor }}">{{ link.label }}</a></li>
+              {% if footer.quickLinks %}
+                {% for link in footer.quickLinks %}
+                  <li><a href="{{ link.url }}">{{ link.label }}</a></li>
                 {% endfor %}
               {% else %}
                 <li><a href="#solution">Our Approach</a></li>
@@ -1467,9 +1467,9 @@
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Services</h4>
             <ul class="footer-links">
-              {% if sanity.footer.serviceLinks %}
-                {% for link in sanity.footer.serviceLinks %}
-                  <li><a href="{{ link.anchor }}">{{ link.label }}</a></li>
+              {% if footer.services %}
+                {% for service in footer.services %}
+                  <li><a href="{{ service.url }}">{{ service.label }}</a></li>
                 {% endfor %}
               {% else %}
                 <li><a href="#service-leasing">Leasing</a></li>
@@ -1485,8 +1485,8 @@
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Contact</h4>
             <div class="footer-locations">
-              {% if sanity.footer.locations %}
-                {% for location in sanity.footer.locations %}
+              {% if footer.locations %}
+                {% for location in footer.locations %}
                   <div class="location">
                     <i class="fas fa-map-marker-alt location-icon"></i>
                     <address class="footer-address">
@@ -1511,18 +1511,18 @@
                 </div>
               {% endif %}
             </div>
-            <a href="tel:+1{{ sanity.contactSection.contactMethods.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ sanity.contactSection.contactMethods.phone or "405.300.4003" }}</a>
+            <a href="tel:+1{{ footer.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ footer.phone or "405.300.4003" }}</a>
 
             <div class="footer-social">
-              {% if sanity.footer.socialLinks %}
-                {% for social in sanity.footer.socialLinks %}
+              {% if footer.socialLinks %}
+                {% for social in footer.socialLinks %}
                   <a
                     href="{{ social.url }}"
-                    target="_blank"
-                    aria-label="{{ social.platform }}"
+                    {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %}
+                    aria-label="{{ social.ariaLabel }}"
                     class="social-link"
                   >
-                    <i class="{{ social.icon }}"></i>
+                    <img src="{{ social.icon.asset.url }}" alt="{{ social.alt }}" />
                   </a>
                 {% endfor %}
               {% else %}

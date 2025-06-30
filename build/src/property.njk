@@ -145,46 +145,85 @@
         <div class="footer-grid">
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
-              <img src="../../images/AG-Horizontal-Logo-White.png" alt="Ashton Gray Logo" />
+              <img 
+                src="{{ footer.logo.image.url or '../../images/AG-Horizontal-Logo-White.png' }}" 
+                alt="{{ footer.logo.alt or 'Ashton Gray Logo' }}" 
+              />
             </div>
-            <p class="footer-tagline">Medical Retail Development Reimagined</p>
+            <p class="footer-tagline">{{ footer.tagline or "The #1 fastest growing medtail developer in the United States." }}</p>
           </div>
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Quick Links</h4>
             <ul class="footer-links">
-              <li><a href="../../">Home</a></li>
-              <li><a href="../../#solution">Our Approach</a></li>
-              <li><a href="../../#partners">Our Partners</a></li>
-              <li><a href="../../#properties">Properties</a></li>
-              <li><a href="../../#contact">Contact</a></li>
+              {% if footer.quickLinks %}
+                {% for link in footer.quickLinks %}
+                  <li><a href="{{ link.url | replace('/', '../../') if not link.url.startsWith('http') }}">{{ link.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="../../">Home</a></li>
+                <li><a href="../../#solution">Our Approach</a></li>
+                <li><a href="../../#partners">Our Partners</a></li>
+                <li><a href="../../#properties">Properties</a></li>
+                <li><a href="../../#contact">Contact</a></li>
+              {% endif %}
             </ul>
           </div>
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Services</h4>
             <ul class="footer-links">
-              <li><a href="../../#services">Development</a></li>
-              <li><a href="../../#services">Construction</a></li>
-              <li><a href="../../#services">Site Selection</a></li>
-              <li><a href="../../#services">Property Management</a></li>
-              <li><a href="../../#services">Asset Management</a></li>
+              {% if footer.services %}
+                {% for service in footer.services %}
+                  <li><a href="{{ service.url | replace('/', '../../') if not service.url.startsWith('http') }}">{{ service.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="../../#services">Development</a></li>
+                <li><a href="../../#services">Construction</a></li>
+                <li><a href="../../#services">Site Selection</a></li>
+                <li><a href="../../#services">Property Management</a></li>
+                <li><a href="../../#services">Asset Management</a></li>
+              {% endif %}
             </ul>
           </div>
           <div class="footer-column" data-animation="fade-up">
             <h4 class="footer-heading">Contact</h4>
             <div class="footer-locations">
-              <address class="footer-address">
-                <div class="address-line">
-                  <i class="fas fa-map-marker-alt"></i>
-                  <span>12360 Market Drive<br />Oklahoma City, OK 73114</span>
-                </div>
-              </address>
+              {% if footer.locations %}
+                {% for location in footer.locations %}
+                  <address class="footer-address">
+                    <div class="address-line">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <span>{{ location.address | replace('\n', '<br />') | safe }}</span>
+                    </div>
+                  </address>
+                {% endfor %}
+              {% else %}
+                <address class="footer-address">
+                  <div class="address-line">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>600 N. Robinson Ave, Suite 1000<br />Oklahoma City, OK 73102</span>
+                  </div>
+                </address>
+              {% endif %}
             </div>
-            <a href="tel:+14053004003" class="footer-phone">405.300.4003</a>
+            <a href="tel:+1{{ footer.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ footer.phone or "405.300.4003" }}</a>
             <div class="footer-social">
-              <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-              <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
-              <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link"><i class="fab fa-youtube"></i></a>
+              {% if footer.socialLinks %}
+                {% for social in footer.socialLinks %}
+                  <a 
+                    href="{{ social.url }}" 
+                    {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %} 
+                    aria-label="{{ social.ariaLabel }}" 
+                    class="social-link"
+                  >
+                    <img src="{{ social.icon.asset.url }}" alt="{{ social.alt }}" />
+                  </a>
+                {% endfor %}
+              {% else %}
+                <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link"><i class="fab fa-youtube"></i></a>
+              {% endif %}
             </div>
           </div>
         </div>

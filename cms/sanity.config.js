@@ -38,9 +38,20 @@ export default defineConfig({
                   .title('Header & Navigation Settings')
               ),
 
+            // Footer (singleton)
+            S.listItem()
+              .title('Footer')
+              .id('footer')
+              .child(
+                S.document()
+                  .schemaType('footer')
+                  .documentId('footer')
+                  .title('Footer Content')
+              ),
+
             // All other document types (if any are added later)
             ...S.documentTypeListItems().filter(
-              (listItem) => !['homepage', 'headerSettings'].includes(listItem.getId())
+              (listItem) => !['homepage', 'headerSettings', 'footer'].includes(listItem.getId())
             ),
           ]),
     }),
