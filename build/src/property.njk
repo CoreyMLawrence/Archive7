@@ -9,6 +9,14 @@
       content="{{ property.description | striptags | replace('\n', ' ') }} - Ashton Gray Development."
     />
     <link rel="icon" href="../../images/favicon-new.png" type="image/png" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE1N761R54"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YE1N761R54');
+    </script>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -215,7 +223,7 @@
                     aria-label="{{ social.ariaLabel }}" 
                     class="social-link"
                   >
-                    <img src="{{ social.icon.asset.url }}" alt="{{ social.alt }}" />
+                    <i class="{{ social.icon }}"></i>
                   </a>
                 {% endfor %}
               {% else %}

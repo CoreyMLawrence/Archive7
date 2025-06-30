@@ -44,12 +44,8 @@ async function exportFooterData() {
       },
       phone,
       socialLinks[]{
-        icon{
-          asset->{
-            url
-          }
-        },
-        alt,
+        platform,
+        icon,
         url,
         ariaLabel
       }
@@ -86,7 +82,32 @@ async function exportFooterData() {
           { address: '3102 Maple Ave, Suite 260\nDallas, TX 75201' }
         ],
         phone: footerData.phone || '(405) 300-4003',
-        socialLinks: footerData.socialLinks || []
+        socialLinks: footerData.socialLinks || [
+          { 
+            platform: 'Facebook',
+            icon: 'fab fa-facebook-f',
+            url: 'https://www.facebook.com/Ashton-Gray-429080484298518/',
+            ariaLabel: 'Facebook'
+          },
+          { 
+            platform: 'LinkedIn',
+            icon: 'fab fa-linkedin-in',
+            url: 'https://www.linkedin.com/company/ashton-gray/',
+            ariaLabel: 'LinkedIn'
+          },
+          { 
+            platform: 'Instagram',
+            icon: 'fab fa-instagram',
+            url: 'https://www.instagram.com/ashtongray_ok/',
+            ariaLabel: 'Instagram'
+          },
+          { 
+            platform: 'YouTube',
+            icon: 'fab fa-youtube',
+            url: 'https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw',
+            ariaLabel: 'YouTube'
+          }
+        ]
       };
       
       // Use the correct path from automation directory to build directory

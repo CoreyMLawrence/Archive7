@@ -37,8 +37,8 @@
       {% if footer.socialLinks.length > 0 %}
       <div class="footer-social">
         {% for social in footer.socialLinks %}
-        <a href="{{ social.url }}" {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %} aria-label="{{ social.ariaLabel }}">
-          <img src="{{ social.icon.asset.url }}" alt="{{ social.alt }}" />
+        <a href="{{ social.url }}" {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %} aria-label="{{ social.ariaLabel }}" class="social-link">
+          <i class="{{ social.icon }}"></i>
         </a>
         {% endfor %}
       </div>
