@@ -585,60 +585,92 @@ function handleResize() {
     }
   });
   
-  // For desktop transitions, ensure metrics are properly visible
+  // Handle tab-based metrics restoration when switching from mobile to desktop
   if (!isMobile) {
-    const accordionBoxes = document.querySelectorAll('.accordion-box');
-    accordionBoxes.forEach((box) => {
-      const metricGroups = box.querySelectorAll('.metric-group');
-      const accordionItems = box.querySelectorAll('.accordion-item');
-      const metricsContainer = box.querySelector('.metrics-container');
+    // Find the currently active tab
+    const activeTab = document.querySelector('.tab-button.active');
+    const activeTabId = activeTab ? activeTab.getAttribute('data-tab') : '';
+    
+    // Handle all tab contents
+    const tabContents = document.querySelectorAll('[data-tab-content]');
+    tabContents.forEach((tabContent) => {
+      const tabId = tabContent.getAttribute('data-tab-content');
+      const isActiveTab = tabId === activeTabId;
       
-      // Ensure metrics container is fully visible
-      if (metricsContainer) {
-        metricsContainer.style.display = 'flex';
-        metricsContainer.style.visibility = 'visible';
-        metricsContainer.style.opacity = '1';
-      }
-      
-      // Restore proper state for each metric group
-      metricGroups.forEach((group, index) => {
-        const correspondingAccordionItem = accordionItems[index];
+      // Find accordion boxes within this tab content
+      const accordionBoxes = tabContent.querySelectorAll('.accordion-box');
+      accordionBoxes.forEach((box) => {
+        const metricGroups = box.querySelectorAll('.metric-group');
+        const accordionItems = box.querySelectorAll('.accordion-item');
+        const metricsContainer = box.querySelector('.metrics-container');
         
-        // Reset positioning for desktop
-        group.style.position = 'absolute';
-        group.style.top = '0';
-        group.style.left = '0';
-        group.style.width = '100%';
-        group.style.height = '100%';
-        
-        // Set visibility based on active accordion item
-        if (correspondingAccordionItem && correspondingAccordionItem.classList.contains('active')) {
-          group.style.visibility = 'visible';
-          group.style.opacity = '1';
-          group.classList.add('active');
-          
-          // Ensure all metric children are visible
-          const metricValues = group.querySelectorAll('.metric-value');
-          const metricLabels = group.querySelectorAll('.metric-label');
-          const metricTagline = group.querySelector('.metric-tagline');
-          
-          metricValues.forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0) scale(1)';
-          });
-          metricLabels.forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
-          });
-          if (metricTagline) {
-            metricTagline.style.opacity = '1';
-            metricTagline.style.transform = 'translateY(0)';
-          }
-        } else {
-          group.style.visibility = 'hidden';
-          group.style.opacity = '0';
-          group.classList.remove('active');
+        // Ensure metrics container is properly set up for desktop
+        if (metricsContainer) {
+          metricsContainer.style.display = 'flex';
+          metricsContainer.style.visibility = 'visible';
+          metricsContainer.style.opacity = '1';
         }
+        
+        // Restore proper state for each metric group
+        metricGroups.forEach((group, index) => {
+          const correspondingAccordionItem = accordionItems[index];
+          
+          // Reset positioning for desktop
+          group.style.position = 'absolute';
+          group.style.top = '0';
+          group.style.left = '0';
+          group.style.width = '100%';
+          group.style.height = '100%';
+          
+          // For active tab: set visibility based on active accordion item
+          // For inactive tabs: hide all metrics
+          if (isActiveTab && correspondingAccordionItem && correspondingAccordionItem.classList.contains('active')) {
+            group.style.visibility = 'visible';
+            group.style.opacity = '1';
+            group.classList.add('active');
+            
+            // Ensure all metric children are visible with proper final state
+            const metricValues = group.querySelectorAll('.metric-value');
+            const metricLabels = group.querySelectorAll('.metric-label');
+            const metricTagline = group.querySelector('.metric-tagline');
+            
+            metricValues.forEach(el => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0px) scale(1)';
+            });
+            metricLabels.forEach(el => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0px)';
+            });
+            if (metricTagline) {
+              metricTagline.style.opacity = '1';
+              metricTagline.style.transform = 'translateY(0px)';
+            }
+          } else {
+            // Hide inactive tab metrics or inactive accordion metrics
+            group.style.visibility = 'hidden';
+            group.style.opacity = '0';
+            group.classList.remove('active');
+            
+            // Reset metric children to initial state for clean future animations
+            const metricValues = group.querySelectorAll('.metric-value');
+            const metricLabels = group.querySelectorAll('.metric-label');
+            const metricTagline = group.querySelector('.metric-tagline');
+            
+            metricValues.forEach(el => {
+              el.style.opacity = '0';
+              el.style.transform = 'translateY(30px) scale(0.9)';
+            });
+            metricLabels.forEach(el => {
+              el.style.opacity = '0';
+              el.style.transform = 'translateY(20px)';
+            });
+            if (metricTagline) {
+              metricTagline.style.opacity = '0';
+              metricTagline.style.transform = 'translateY(25px)';
+            }
+          }
+        });
       });
     });
   }
