@@ -89,57 +89,19 @@ function handleMobileMetrics(currentItem, previousItem) {
   );
 
   if (currentMobileMetrics) {
-    // Ensure metrics are visible
+    // Ensure metrics container is visible
     currentMobileMetrics.style.opacity = '1';
     currentMobileMetrics.style.visibility = 'visible';
 
-    // Animate the metrics using GSAP
+    // Get metric elements
     const values = currentMobileMetrics.querySelectorAll('.metric-value');
     const labels = currentMobileMetrics.querySelectorAll('.metric-label');
     const tagline = currentMobileMetrics.querySelector('.metric-tagline');
 
-    gsap.fromTo(
-      values,
-      { opacity: 0, y: 20, scale: 0.9 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'back.out(1.2)',
-        force3D: true,
-      }
-    );
-
-    gsap.fromTo(
-      labels,
-      { opacity: 0, y: 10 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-        delay: 0.2,
-        force3D: true,
-      }
-    );
-
-    if (tagline) {
-      gsap.fromTo(
-        tagline,
-        { opacity: 0, y: 15 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          delay: 0.3,
-          force3D: true,
-        }
-      );
-    }
+    // On mobile, set everything to full opacity immediately - no animations
+    gsap.set(values, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(labels, { opacity: 1, y: 0 });
+    gsap.set(tagline, { opacity: 1, y: 0 });
   }
 }
 

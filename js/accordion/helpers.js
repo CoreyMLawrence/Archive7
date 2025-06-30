@@ -502,10 +502,16 @@ function handleResponsiveAccordion() {
           mobileMetricsContainer.innerHTML = '';
           mobileMetricsContainer.appendChild(metricGroupClone);
 
-          // Force the correct format for cloned mobile metrics
-          const mobileMetricValues =
-            metricGroupClone.querySelectorAll('.metric-value');
+          // Ensure all mobile metric elements are at full opacity
+          const mobileMetricValues = metricGroupClone.querySelectorAll('.metric-value');
+          const mobileMetricLabels = metricGroupClone.querySelectorAll('.metric-label');
+          const mobileMetricTagline = metricGroupClone.querySelector('.metric-tagline');
+          
+          // Set all mobile metrics to full opacity and proper positioning
           mobileMetricValues.forEach((element) => {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0px) scale(1)';
+            // Force the correct format for mobile
             if (
               element.textContent === '208,000+' ||
               element.textContent === '208k+'
@@ -513,6 +519,16 @@ function handleResponsiveAccordion() {
               element.textContent = '208k+';
             }
           });
+          
+          mobileMetricLabels.forEach((element) => {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0px)';
+          });
+          
+          if (mobileMetricTagline) {
+            mobileMetricTagline.style.opacity = '1';
+            mobileMetricTagline.style.transform = 'translateY(0px)';
+          }
         }
       });
 
