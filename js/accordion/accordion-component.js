@@ -19,7 +19,7 @@ import {
 function scrollToAccordionItem(element) {
   // Only scroll on mobile screens
   if (window.innerWidth >= 1050) return;
-  
+
   // Use requestAnimationFrame for smooth scrolling
   requestAnimationFrame(() => {
     // Wait for accordion animations to settle before scrolling
@@ -27,8 +27,8 @@ function scrollToAccordionItem(element) {
       // Scroll to the accordion header, not the whole item
       const header = element.querySelector('.accordion-header');
       const targetElement = header || element;
-      
-      scrollIntoViewWithOffset(targetElement, 100); // Increased offset for better mobile positioning
+
+      scrollIntoViewWithOffset(targetElement, 75); // Increased offset to 250px for better mobile positioning
     }, 50);
   });
 }
@@ -39,14 +39,14 @@ function scrollToAccordionItem(element) {
  */
 function scrollToAccordionOnMobile(accordionItem) {
   if (window.innerWidth >= 1050) return;
-  
+
   // Wait for the accordion opening animation to complete
   const content = accordionItem.querySelector('.accordion-content');
   if (!content) return;
-  
+
   // Use a combination of timeout and transition end detection
   let scrolled = false;
-  
+
   // Fallback timeout
   const timeoutId = setTimeout(() => {
     if (!scrolled) {
@@ -54,21 +54,25 @@ function scrollToAccordionOnMobile(accordionItem) {
       scrollToAccordionItem(accordionItem);
     }
   }, 700); // Wait for accordion animation to complete
-  
+
   // Listen for transition end (more reliable)
   const handleTransitionEnd = (event) => {
-    if (event.target === content && event.propertyName === 'height' && !scrolled) {
+    if (
+      event.target === content &&
+      event.propertyName === 'height' &&
+      !scrolled
+    ) {
       scrolled = true;
       clearTimeout(timeoutId);
       content.removeEventListener('transitionend', handleTransitionEnd);
-      
+
       // Small delay after animation completion
       setTimeout(() => {
         scrollToAccordionItem(accordionItem);
       }, 100);
     }
   };
-  
+
   content.addEventListener('transitionend', handleTransitionEnd);
 }
 
@@ -80,8 +84,10 @@ function scrollToAccordionOnMobile(accordionItem) {
 function handleMobileMetrics(currentItem, previousItem) {
   if (window.innerWidth >= 1050) return;
 
-  const currentMobileMetrics = currentItem?.querySelector('.mobile-metric-group');
-  
+  const currentMobileMetrics = currentItem?.querySelector(
+    '.mobile-metric-group'
+  );
+
   if (currentMobileMetrics) {
     // Ensure metrics are visible
     currentMobileMetrics.style.opacity = '1';
@@ -147,7 +153,7 @@ function initAccordion() {
   accordionItems.forEach((item, index) => {
     item.dataset.accordionId = `accordion-item-${index}`;
     const content = item.querySelector('.accordion-content');
-    
+
     // Set initial state
     if (!item.classList.contains('active')) {
       content.style.height = '0px';
@@ -169,7 +175,7 @@ function initAccordion() {
     onEnter: () => {
       if (accordionItems.length > 0) {
         const firstItem = accordionItems[0];
-        
+
         // Use requestAnimationFrame for smooth initialization
         requestAnimationFrame(() => {
           openAccordionItem(firstItem);
@@ -200,11 +206,13 @@ function initAccordion() {
       const activeItem = accordionBox.querySelector('.accordion-item.active');
 
       // Find the index of this item within its accordion group
-      const itemsInBox = Array.from(accordionBox.querySelectorAll('.accordion-item'));
+      const itemsInBox = Array.from(
+        accordionBox.querySelectorAll('.accordion-item')
+      );
       const index = itemsInBox.indexOf(parent);
 
       // Kill any existing animations for this accordion box
-      itemsInBox.forEach(item => {
+      itemsInBox.forEach((item) => {
         const itemId = item.dataset.accordionId;
         if (itemId) {
           animationManager.killAnimation(itemId);
@@ -215,7 +223,8 @@ function initAccordion() {
       const metricGroups = accordionBox.querySelectorAll('.metric-group');
       metricGroups.forEach((group, groupIndex) => {
         group.classList.remove('active');
-        const groupId = group.dataset.metricsId || `metrics-group-${groupIndex}`;
+        const groupId =
+          group.dataset.metricsId || `metrics-group-${groupIndex}`;
         group.dataset.metricsId = groupId;
         animationManager.killAnimation(groupId);
         gsap.set(group, { opacity: 0 });
@@ -256,10 +265,10 @@ function initAccordion() {
     resizeTimeout = setTimeout(() => {
       // Kill all animations during resize to prevent conflicts
       animationManager.killAllAnimations();
-      
+
       // Recalculate heights
       recalculateAllContentHeights();
-      
+
       // Update active accordion items with new calculated heights
       accordionItems.forEach((item) => {
         if (item.classList.contains('active')) {

@@ -229,6 +229,14 @@ function animateMetrics(metricGroup) {
   const metricLabels = metricGroup.querySelectorAll('.metric-label');
   const metricTagline = metricGroup.querySelector('.metric-tagline');
 
+  // On mobile, skip animation and set final state immediately
+  if (window.innerWidth < 1050) {
+    gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(metricLabels, { opacity: 1, y: 0 });
+    gsap.set(metricTagline, { opacity: 1, y: 0 });
+    return;
+  }
+
   // Reset metrics to initial state
   gsap.set(metricValues, { opacity: 0, y: 30, scale: 0.9 });
   gsap.set(metricLabels, { opacity: 0, y: 20 });
@@ -314,6 +322,14 @@ function animateMetricsWithDuration(metricGroup, duration) {
   const metricValues = metricGroup.querySelectorAll('.metric-value');
   const metricLabels = metricGroup.querySelectorAll('.metric-label');
   const metricTagline = metricGroup.querySelector('.metric-tagline');
+
+  // On mobile, skip animation and set final state immediately
+  if (window.innerWidth < 1050) {
+    gsap.set(metricValues, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(metricLabels, { opacity: 1, y: 0 });
+    gsap.set(metricTagline, { opacity: 1, y: 0 });
+    return;
+  }
 
   // If duration is 0, set everything instantly to final state
   if (duration === 0) {
