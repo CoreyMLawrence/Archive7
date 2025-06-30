@@ -53,6 +53,9 @@ async function main() {
       // Export header data (needed for navigation)
       console.log('🧭 Exporting header/navigation data...');
       execSync('node automation/export-header.js', { stdio: 'inherit' });
+      // Export footer data (inject component into all built pages)
+      console.log('🦶 Exporting footer data...');
+      execSync('node automation/export-footer.js', { stdio: 'inherit' });
       
       // Export homepage and process assets
       console.log('🏠 Exporting homepage content and assets...');
@@ -91,6 +94,9 @@ async function main() {
     // Export header data (needed for navigation)
     console.log('🧭 Exporting header/navigation data...');
     execSync('node automation/export-header.js', { stdio: 'inherit' });
+    // Export footer data (inject component into all built pages)
+    console.log('🦶 Exporting footer data...');
+    execSync('node automation/export-footer.js', { stdio: 'inherit' });
     
     // Export homepage and process assets
     console.log('🏠 Exporting homepage content and assets...');
@@ -129,6 +135,9 @@ async function main() {
       
       console.log('🧭 Exporting header/navigation data...');
       execSync('node automation/export-header.js', { stdio: 'inherit' });
+      // Export footer data (inject component into all built pages)
+      console.log('🦶 Exporting footer data...');
+      execSync('node automation/export-footer.js', { stdio: 'inherit' });
       
       console.log('🏠 Exporting homepage content and assets...');
       execSync('node automation/sanity-export.js', { stdio: 'inherit' });
