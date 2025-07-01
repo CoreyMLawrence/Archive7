@@ -6,7 +6,7 @@
   z-index: 2; /* Higher than partners section */
   overflow: hidden;
   /* Streamlined padding - reasonable top/bottom spacing */
-  padding: 4rem 0 6rem;
+  padding: 8rem 0 6rem;
 }
 
 .tab-navigation-wrapper {
