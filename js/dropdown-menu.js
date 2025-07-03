@@ -149,15 +149,17 @@ const DropdownMenu = {
 
   setDesktopDropdownInitialState(menu, content) {
     if (typeof gsap !== 'undefined') {
-      // Use GSAP for initial state
+      // Use GSAP for initial state - set blur immediately for smooth transition
       gsap.set(menu, { 
         opacity: 0, 
         visibility: 'hidden',
-        pointerEvents: 'none'
+        pointerEvents: 'none',
+        filter: 'blur(5px)' // Start with blur
       });
       gsap.set(content, { 
-        y: -10, 
-        scale: 0.95,
+        y: -15, 
+        scale: 0.9,
+        opacity: 0.7,
         transformOrigin: 'top center'
       });
     } else {
@@ -325,24 +327,29 @@ const DropdownMenu = {
     this.state.activeDesktopDropdown = dropdown;
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation
+      // GSAP animation with elegant entrance
       const tl = gsap.timeline();
       
+      // First, make the menu visible but maintain blur
       tl.set(menu, { 
         visibility: 'visible',
         pointerEvents: 'all'
       })
+      // Animate opacity and remove blur simultaneously for smooth effect
       .to(menu, {
         opacity: 1,
+        filter: 'blur(0px)', // Remove blur as it becomes visible
         duration: this.config.animationDuration,
         ease: 'power2.out'
       }, 0)
+      // Animate content with more elegant motion
       .to(content, {
         y: 0,
         scale: 1,
+        opacity: 1,
         duration: this.config.animationDuration,
-        ease: 'back.out(1.7)'
-      }, 0);
+        ease: 'back.out(1.2)' // Gentler bounce
+      }, 0.05); // Slight delay for layered effect
     } else {
       // CSS fallback
       menu.style.visibility = 'visible';
@@ -365,17 +372,20 @@ const DropdownMenu = {
     }
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation
+      // GSAP animation with elegant exit
       const tl = gsap.timeline();
       
-      tl.to(menu, {
-        opacity: 0,
+      // Animate content and menu together for smooth exit
+      tl.to(content, {
+        y: -15,
+        scale: 0.9,
+        opacity: 0.7,
         duration: this.config.animationDuration * 0.8,
         ease: 'power2.in'
-      })
-      .to(content, {
-        y: -10,
-        scale: 0.95,
+      }, 0)
+      .to(menu, {
+        opacity: 0,
+        filter: 'blur(5px)', // Add blur as it fades out
         duration: this.config.animationDuration * 0.8,
         ease: 'power2.in'
       }, 0)

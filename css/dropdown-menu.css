@@ -62,17 +62,19 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 1000;
-  transition:
+  /* Remove CSS transitions since GSAP handles all animations */
+  /* transition:
     opacity 0.3s ease,
-    visibility 0.3s ease;
+    visibility 0.3s ease; */
 }
 
-.nav-item.has-dropdown:hover .dropdown-menu,
+/* Remove CSS hover states since GSAP handles all animations */
+/* .nav-item.has-dropdown:hover .dropdown-menu,
 .nav-item.has-dropdown.dropdown-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: all;
-}
+} */
 
 /* Dropdown Content */
 .dropdown-content {
@@ -82,20 +84,24 @@
   padding: 0.75rem 0;
   min-width: 220px;
 
+  /* GSAP will handle the backdrop-filter for smooth animations */
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  transform: translateY(-10px) scale(0.95);
-  transition: transform 0.3s ease;
+  
+  /* Remove CSS transforms since GSAP handles them */
+  /* transform: translateY(-10px) scale(0.95); */
+  /* transition: transform 0.3s ease; */
 
   /* border on all sides but the top */
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-top: none;
 }
 
-.nav-item.has-dropdown:hover .dropdown-content,
+/* Remove CSS hover transforms since GSAP handles all animations */
+/* .nav-item.has-dropdown:hover .dropdown-content,
 .nav-item.has-dropdown.dropdown-open .dropdown-content {
   transform: translateY(0) scale(1);
-}
+} */
 
 .dropdown-content::after {
   content: '';
