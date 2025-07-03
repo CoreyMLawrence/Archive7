@@ -1,0 +1,316 @@
+/**
+ * Property Contact Modal JavaScript
+ * Handles the contact form modal for property pages
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+  initPropertyContactModal();
+});
+
+/**
+ * Initialize the property contact modal functionality
+ */
+function initPropertyContactModal() {
+  // Get DOM elements
+  const openModalBtn = document.getElementById('property-contact-btn');
+  const modalOverlay = document.getElementById('property-contact-modal-overlay');
+  const modal = document.getElementById('property-contact-modal');
+  const closeBtn = document.getElementById('property-contact-modal-close');
+  const form = document.getElementById('property-contact-form');
+  
+  if (!modalOverlay || !modal) {
+    console.error('Property contact modal elements not found');
+    return;
+  }
+  
+  // Open modal when button is clicked
+  if (openModalBtn) {
+    openModalBtn.addEventListener('click', () => {
+      openModal();
+    });
+  }
+  
+  // Close modal when close button is clicked
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      closeModal();
+    });
+  }
+  
+  // Close modal when clicking outside
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+  
+  // Close modal with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
+  });
+  
+  // Handle form submission
+  if (form) {
+    form.addEventListener('submit', handleFormSubmit);
+  }
+  
+  // Initialize form validation
+  setupFormValidation();
+  
+  /**
+   * Open the modal with animation
+   */
+  function openModal() {
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => {
+      modalOverlay.classList.add('active');
+    }, 10);
+    
+    document.body.style.overflow = 'hidden';
+  }
+  
+  /**
+   * Close the modal with animation
+   */
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    
+    setTimeout(() => {
+      modalOverlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 350); // Match transition duration
+  }
+}
+
+/**
+ * Set up form validation
+ */
+function setupFormValidation() {
+  const formInputs = document.querySelectorAll('#property-contact-form .form-input');
+  
+  formInputs.forEach(input => {
+    // Check validation on blur
+    input.addEventListener('blur', () => {
+      validateField(input);
+    });
+    
+    // Clear error on focus
+    input.addEventListener('focus', () => {
+      const errorElement = input.nextElementSibling;
+      if (errorElement && errorElement.classList.contains('form-error')) {
+        errorElement.classList.remove('visible');
+      }
+    });
+  });
+}
+
+/**
+ * Validate a single form field
+ */
+function validateField(field) {
+  const errorElement = field.nextElementSibling;
+  
+  if (!errorElement || !errorElement.classList.contains('form-error')) {
+    return;
+  }
+  
+  // Skip validation for non-required fields that are empty
+  if (!field.hasAttribute('required') && !field.value.trim()) {
+    errorElement.classList.remove('visible');
+    return;
+  }
+  
+  let isValid = true;
+  let errorMessage = '';
+  
+  // Basic validation
+  if (field.hasAttribute('required') && !field.value.trim()) {
+    isValid = false;
+    errorMessage = 'This field is required';
+  } else if (field.type === 'email' && field.value.trim()) {
+    // Email validation
+    if (!validateEmail(field.value.trim())) {
+      isValid = false;
+      errorMessage = 'Please enter a valid email address';
+    }
+  } else if (field.dataset.type === 'phone' && field.value.trim()) {
+    // Phone validation
+    if (!validatePhone(field.value.trim())) {
+      isValid = false;
+      errorMessage = 'Please enter a valid phone number';
+    }
+  }
+  
+  // Update UI based on validation result
+  if (!isValid) {
+    errorElement.textContent = errorMessage;
+    errorElement.classList.add('visible');
+    field.classList.add('error');
+    return false;
+  } else {
+    errorElement.classList.remove('visible');
+    field.classList.remove('error');
+    
+    // Add success indicator for filled fields
+    if (field.value.trim() && field.type !== 'textarea') {
+      showSuccessIndicator(field);
+    }
+    return true;
+  }
+}
+
+/**
+ * Show success indicator for valid inputs
+ */
+function showSuccessIndicator(input) {
+  // Remove any existing indicator first
+  removeSuccessIndicator(input);
+  
+  const inputParent = input.parentNode;
+  if (!inputParent) return;
+  
+  // Create the indicator element
+  const indicator = document.createElement('span');
+  indicator.className = 'success-indicator';
+  indicator.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" fill="currentColor"/></svg>';
+  
+  // Position the indicator
+  inputParent.appendChild(indicator);
+}
+
+/**
+ * Remove success indicator
+ */
+function removeSuccessIndicator(input) {
+  const parent = input.parentNode;
+  if (!parent) return;
+  
+  const indicators = parent.querySelectorAll('.success-indicator');
+  indicators.forEach(indicator => {
+    indicator.remove();
+  });
+}
+
+/**
+ * Handle form submission
+ */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const submitButton = form.querySelector('.form-submit');
+  const formFields = form.querySelectorAll('.form-input');
+  
+  // Check honeypot for spam detection
+  const honeypot = form.querySelector('.honeypot');
+  if (honeypot && honeypot.value) {
+    return; // Likely spam submission
+  }
+  
+  // Validate all fields
+  let isValid = true;
+  let firstInvalidField = null;
+  
+  formFields.forEach(field => {
+    if (!validateField(field) && !firstInvalidField) {
+      firstInvalidField = field;
+      isValid = false;
+    }
+  });
+  
+  if (!isValid && firstInvalidField) {
+    // Scroll to first invalid field
+    firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => firstInvalidField.focus(), 500);
+    return;
+  }
+  
+  // Form is valid, proceed with submission
+  if (submitButton) {
+    // Save original button text
+    const buttonText = submitButton.innerHTML;
+    submitButton.disabled = true;
+    
+    // Animate button to loading state
+    submitButton.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="margin-right: 8px;"></i> Sending...';
+  }
+  
+  // Get property name from URL or page title
+  let propertyName = '';
+  const pathParts = window.location.pathname.split('/').filter(part => part);
+  const propertyId = pathParts[pathParts.length - 1] || pathParts[pathParts.length - 2];
+  const pageTitle = document.title;
+  
+  if (pageTitle) {
+    const titleParts = pageTitle.split(' - ');
+    propertyName = titleParts[0] || '';
+  }
+  
+  // Create FormData
+  const formData = new FormData(form);
+  formData.append('Property Name', propertyName);
+  formData.append('Property ID', propertyId);
+  
+  // Formspree endpoint
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
+  
+  // Submit to Formspree
+  fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    body: formData,
+    headers: {
+      Accept: 'application/json',
+    }
+  })
+    .then(response => {
+      if (response.ok) {
+        // Show success message
+        form.style.display = 'none';
+        const thankYouMessage = document.querySelector('.thank-you-message');
+        if (thankYouMessage) {
+          thankYouMessage.classList.add('visible');
+        }
+        
+        // Reset form
+        form.reset();
+        
+        // Remove success indicators
+        document.querySelectorAll('.success-indicator').forEach(indicator => {
+          indicator.remove();
+        });
+      } else {
+        throw new Error('Form submission failed');
+      }
+    })
+    .catch(error => {
+      console.error('Form submission error:', error);
+      
+      // Reset button
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Try Again';
+      }
+      
+      // Show error message
+      alert('There was an error submitting your form. Please try again later.');
+    });
+}
+
+/**
+ * Email validation helper function
+ */
+function validateEmail(email) {
+  const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  return re.test(String(email).toLowerCase());
+}
+
+/**
+ * Phone number validation
+ */
+function validatePhone(phone) {
+  // Allow various formats but require at least 10 digits
+  const digitsOnly = phone.replace(/\D/g, '');
+  return digitsOnly.length >= 10;
+}
