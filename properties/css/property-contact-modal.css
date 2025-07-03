@@ -37,7 +37,7 @@
   width: 90%;
   max-width: 900px;
   max-height: 90vh;
-  overflow: auto;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -47,32 +47,45 @@
     transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform, opacity;
-  padding: 3.5rem;
   
   /* Custom scrollbar styling - matches site style */
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
-/* Webkit scrollbar styling (Chrome, Safari, Edge) */
-.property-contact-modal::-webkit-scrollbar {
-  width: 8px;
+/* Modal Content Wrapper - for internal scrolling */
+.property-contact-modal-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(90vh - 6rem);
+  padding: 3.5rem;
+  position: relative;
+  z-index: 2;
 }
 
-.property-contact-modal::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 0;
+/* Custom scrollbar styling to match site standards */
+.property-contact-modal-content::-webkit-scrollbar {
+  width: 0.75rem;
 }
 
-.property-contact-modal::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+.property-contact-modal-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0.75rem;
 }
 
-.property-contact-modal::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.25);
+.property-contact-modal-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+}
+
+.property-contact-modal-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox scrollbar */
+.property-contact-modal-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gradient-blue) rgba(255, 255, 255, 0.05);
 }
 
 /* Form panel layered glow system - matches homepage */

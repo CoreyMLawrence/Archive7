@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 function initPropertyContactModal() {
   // Get DOM elements
-  const openModalBtn = document.getElementById('property-contact-btn');
+  const contactModalTrigger = document.getElementById('contact-modal-trigger');
+  const downloadBrochureBtn = document.getElementById('download-brochure-btn');
   const modalOverlay = document.getElementById('property-contact-modal-overlay');
   const modal = document.getElementById('property-contact-modal');
   const closeBtn = document.getElementById('property-contact-modal-close');
@@ -23,10 +24,38 @@ function initPropertyContactModal() {
     return;
   }
   
-  // Open modal when button is clicked
-  if (openModalBtn) {
-    openModalBtn.addEventListener('click', () => {
+  // Open modal when Contact Us button is clicked
+  if (contactModalTrigger) {
+    contactModalTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       openModal();
+    });
+  }
+  
+  // Open modal after delay when Download Brochure button is clicked
+  if (downloadBrochureBtn) {
+    downloadBrochureBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const brochureUrl = e.target.getAttribute('data-brochure');
+      
+      // Download the brochure first
+      if (brochureUrl && brochureUrl !== 'true' && brochureUrl !== '') {
+        const link = document.createElement('a');
+        link.href = brochureUrl;
+        link.download = brochureUrl.split('/').pop();
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+      
+      // Open modal after 1000ms delay
+      setTimeout(() => {
+        openModal();
+      }, 1000);
     });
   }
   

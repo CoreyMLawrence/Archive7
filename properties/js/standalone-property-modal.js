@@ -177,13 +177,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Setup download brochure button with proper path
-        setupBrochureButton(property); // Setup contact button
-        const contactBtn = document.querySelector('.modal-btn-secondary');
-        if (contactBtn) {
-          contactBtn.addEventListener('click', () => {
-            window.location.href = '../../#contact';
-          });
-        }
+        setupBrochureButton(property);
+        // Contact button is now handled by property-contact-modal.js
       } catch (renderError) {
         console.error('Error rendering property:', renderError);
         renderPropertyManually(property);
@@ -247,11 +242,9 @@ function setupBrochureButton(property) {
   if (brochureBtn) {
     if (property.brochure) {
       brochureBtn.classList.remove('disabled');
-      brochureBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        // Direct download without checking if file exists
-        window.open(property.brochure, '_blank');
-      });
+      // Set the data-brochure attribute but don't add event listener
+      // The property-contact-modal.js will handle the click event
+      brochureBtn.setAttribute('data-brochure', property.brochure);
     }
   }
 }
