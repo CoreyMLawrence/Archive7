@@ -25,7 +25,7 @@
   transition: all 0.3s ease;
   text-transform: none;
   padding: 0.25rem 1.2rem;
-  border-radius: 100px;
+  border-radius: 10rem;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -62,7 +62,9 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 1000;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .nav-item.has-dropdown:hover .dropdown-menu,
@@ -76,10 +78,10 @@
 .dropdown-content {
   background: var(--pure-black);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  border-radius: 10rem;
   padding: 0.75rem 0;
   min-width: 220px;
-  box-shadow: 
+  box-shadow:
     0 10px 25px rgba(0, 0, 0, 0.3),
     0 4px 12px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(20px);
@@ -193,7 +195,7 @@
     justify-content: space-between;
     align-items: center;
     width: fit-content; /* Only as wide as content */
-    border-radius: 100px; /* Pill shape for hover effect */
+    border-radius: 10rem; /* Pill shape for hover effect */
     transition: all 0.3s ease;
     cursor: pointer;
     background: none;
@@ -237,15 +239,23 @@
     border-left: 2px solid rgba(66, 133, 244, 0.3);
     margin-left: 0.8rem;
     margin-top: 0.25rem;
-    transition: all 0.4s ease;
+    transform: translateY(-8px);
+    transition: 
+      max-height 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity 0.25s ease-out 0.1s,
+      transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
   .mobile-nav-item.has-dropdown.dropdown-open .mobile-dropdown-content {
-    max-height: none; /* Allow unlimited height */
-    height: auto; /* Natural height */
+    max-height: 500px; /* Generous but bounded height for smooth animation */
     opacity: 1;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+    transform: translateY(0);
+    transition: 
+      max-height 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity 0.25s ease-out 0.05s,
+      transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
   .mobile-dropdown-item {
@@ -254,7 +264,7 @@
     color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     font-size: 0.9rem;
-    border-radius: 8px;
+    border-radius: 10rem;
     margin-bottom: 0.25rem;
     transition: all 0.3s ease;
     border-left: 3px solid transparent;
@@ -301,15 +311,15 @@
   .dropdown-content {
     min-width: 200px;
   }
-  
+
   .dropdown-item {
     padding: 0.6rem 1rem;
   }
-  
+
   .dropdown-item-text {
     font-size: 0.85rem;
   }
-  
+
   .dropdown-item-desc {
     font-size: 0.7rem;
   }

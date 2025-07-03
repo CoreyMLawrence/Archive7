@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Animation Test</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dropdown-menu.css">
+    <link rel="stylesheet" href="css/mobile-menu.css">
+</head>
+<body>
+    <!-- Load the actual header component -->
+    <div id="header-container"></div>
+
+    <!-- Test content -->
+    <div style="padding: 200px 20px; text-align: center;">
+        <h1>Dropdown Animation Test</h1>
+        <p>Test the mobile dropdown animations and menu closing behavior:</p>
+        <ul style="list-style: none; text-align: left; max-width: 600px; margin: 20px auto;">
+            <li>✅ Open mobile menu</li>
+            <li>✅ Click "Properties" to expand dropdown</li>
+            <li>✅ Check animation is smooth (no skipping)</li>
+            <li>✅ Click "Map" (same page link) - menu should close immediately</li>
+            <li>✅ Menu should not reopen after clicking same-page link</li>
+        </ul>
+        
+        <!-- Add some content sections for hash navigation -->
+        <div id="properties" style="margin-top: 100px; padding: 50px; background: #f0f0f0;">
+            <h2>Properties Section</h2>
+            <p>This is the properties section that can be reached via #properties hash link.</p>
+        </div>
+        
+        <div id="contact" style="margin-top: 50px; padding: 50px; background: #e0e0e0;">
+            <h2>Contact Section</h2>
+            <p>This is the contact section that can be reached via #contact hash link.</p>
+        </div>
+    </div>
+
+    <!-- Load scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/load-header.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/dropdown-menu.js"></script>
+
+    <script>
+        // Test script to monitor dropdown events
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 Test page loaded');
+            
+            // Monitor hash changes
+            window.addEventListener('hashchange', () => {
+                console.log('🔗 Hash changed to:', window.location.hash);
+            });
+            
+            // Monitor click events on dropdown items
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.mobile-dropdown-item')) {
+                    console.log('🎯 Dropdown item clicked:', e.target.textContent);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -289,13 +289,23 @@ const DropdownMenu = {
     dropdownItems.forEach(item => {
       item.addEventListener('click', (e) => {
         console.log('Dropdown item clicked, closing dropdown and menu');
-        // Don't prevent default on dropdown items - they should navigate
+        
+        // Always close the dropdown first
         this.hideMobileDropdown(dropdown, content);
         
-        // Also close the mobile menu if it's open
-        if (typeof MobileMenu !== 'undefined' && MobileMenu.state && MobileMenu.state.isOpen) {
+        // Force close the mobile menu immediately and prevent reopening
+        if (typeof MobileMenu !== 'undefined') {
+          console.log('Force closing mobile menu from dropdown item click');
           MobileMenu.toggleMenu(false);
+          
+          // Add a flag to prevent immediate reopening
+          MobileMenu.preventReopen = true;
+          setTimeout(() => {
+            MobileMenu.preventReopen = false;
+          }, 1000); // Prevent reopening for 1 second
         }
+        
+        // Don't prevent default - allow navigation to proceed
       });
     });
   },
@@ -303,15 +313,10 @@ const DropdownMenu = {
   updateMobileMenuHeight() {
     // Force mobile menu height recalculation when dropdowns change
     console.log('Updating mobile menu height due to dropdown change');
-    if (typeof MobileMenu !== 'undefined') {
-      // Always recalculate height when dropdowns change state
-      if (MobileMenu.calculateAndSetHeight) {
-        console.log('Recalculating mobile menu height for dropdown change');
-        MobileMenu.calculateAndSetHeight();
-      } else if (MobileMenu.updateHeight) {
-        console.log('Calling mobile menu updateHeight');
-        MobileMenu.updateHeight();
-      }
+    if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHeight) {
+      // Use updateHeight which checks if menu is open before recalculating
+      console.log('Calling mobile menu updateHeight (with open check)');
+      MobileMenu.updateHeight();
     }
   },
 
@@ -527,6 +532,19 @@ document.addEventListener('keydown', (e) => {
   if (!dropdownMenuInitialized) return;
   
   if (e.key === 'Escape') {
+    DropdownMenu.closeAllDropdowns();
+  }
+});
+
+// Close mobile menu when hash changes (for same-page navigation)
+window.addEventListener('hashchange', () => {
+  console.log('Hash change detected, closing mobile menu');
+  if (typeof MobileMenu !== 'undefined' && MobileMenu.state && MobileMenu.state.isOpen) {
+    console.log('Closing mobile menu due to hash change');
+    MobileMenu.toggleMenu(false);
+  }
+  // Also close any open dropdowns
+  if (dropdownMenuInitialized) {
     DropdownMenu.closeAllDropdowns();
   }
 });
