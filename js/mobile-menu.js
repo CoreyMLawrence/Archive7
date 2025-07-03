@@ -85,11 +85,16 @@ const MobileMenu = {
   },
 
   setupListItemClickHandlers() {
-    // Close the menu when links are clicked
-    const menuItems = document.querySelectorAll('#menu-hidden a');
+    // Close the menu when regular links are clicked
+    const menuItems = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
     menuItems.forEach((item) => {
+      // Skip if this is part of a dropdown (handled by dropdown-menu.js)
+      if (item.closest('.mobile-nav-item.has-dropdown')) {
+        return;
+      }
+      
       item.addEventListener('click', (e) => {
-        // Close the menu when any link is clicked
+        // Close the menu when any regular link is clicked
         this.toggleMenu(false);
       });
     });
@@ -129,8 +134,13 @@ const MobileMenu = {
     window.addEventListener('scroll', this.handleScroll);
 
     // Add menu item click handlers to close menu when link clicked
-    const menuItems = this.elements.menuHidden.querySelectorAll('a');
+    const menuItems = this.elements.menuHidden.querySelectorAll('a:not(.mobile-dropdown-trigger)');
     menuItems.forEach((item) => {
+      // Skip if this is part of a dropdown (handled by dropdown-menu.js)
+      if (item.closest('.mobile-nav-item.has-dropdown')) {
+        return;
+      }
+      
       item.addEventListener('click', (e) => {
         e.stopPropagation(); // Prevent double-toggle
         this.toggleMenu(false);

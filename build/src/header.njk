@@ -11,8 +11,29 @@
     <nav>
       <ul>
         {% for navItem in sanity.headerSettings.desktop.navigation %}
-        <li>
-          <a href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a>
+        <li class="nav-item{% if navItem.hasDropdown %} has-dropdown{% endif %}">
+          {% if navItem.hasDropdown %}
+            <span class="nav-link dropdown-trigger">
+              {{ navItem.text }}
+              <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="dropdown-menu">
+              <div class="dropdown-content">
+                {% for dropdownItem in navItem.dropdownItems %}
+                <a href="{% if dropdownItem.href[0] == '#' %}/{{ dropdownItem.href }}{% else %}{{ dropdownItem.href }}{% endif %}" class="dropdown-item">
+                  <span class="dropdown-item-text">{{ dropdownItem.text }}</span>
+                  {% if dropdownItem.description %}
+                  <span class="dropdown-item-desc">{{ dropdownItem.description }}</span>
+                  {% endif %}
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <a href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a>
+          {% endif %}
         </li>
         {% endfor %}
         <li>
@@ -48,7 +69,28 @@
     <div id="menu-hidden">
       <ul>
         {% for navItem in sanity.headerSettings.mobile.navigation %}
-        <li><a class="full-width" href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a></li>
+        <li class="mobile-nav-item{% if navItem.hasDropdown %} has-dropdown{% endif %}">
+          {% if navItem.hasDropdown %}
+            <div class="mobile-dropdown-trigger">
+              <span class="mobile-nav-text">{{ navItem.text }}</span>
+              <svg class="mobile-dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mobile-dropdown-content">
+              {% for dropdownItem in navItem.dropdownItems %}
+              <a href="{% if dropdownItem.href[0] == '#' %}/{{ dropdownItem.href }}{% else %}{{ dropdownItem.href }}{% endif %}" class="mobile-dropdown-item">
+                <span class="mobile-dropdown-item-text">{{ dropdownItem.text }}</span>
+                {% if dropdownItem.description %}
+                <span class="mobile-dropdown-item-desc">{{ dropdownItem.description }}</span>
+                {% endif %}
+              </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <a class="full-width" href="{% if navItem.href[0] == '#' %}/{{ navItem.href }}{% else %}{{ navItem.href }}{% endif %}">{{ navItem.text }}</a>
+          {% endif %}
+        </li>
         {% endfor %}
       </ul>
     </div>

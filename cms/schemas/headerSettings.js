@@ -67,29 +67,83 @@ export default defineType({
                   name: 'href',
                   title: 'Link URL',
                   type: 'string',
-                  validation: rule => rule.required(),
-                  description: 'URL or anchor link (e.g., #contact, #services)'
+                  description: 'URL or anchor link (e.g., #contact, #services). Leave empty if this item has dropdown sub-items.'
+                },
+                {
+                  name: 'hasDropdown',
+                  title: 'Has Dropdown Menu',
+                  type: 'boolean',
+                  description: 'Enable this to show dropdown sub-items instead of direct link'
+                },
+                {
+                  name: 'dropdownItems',
+                  title: 'Dropdown Sub-Items',
+                  type: 'array',
+                  description: 'Sub-menu items shown in dropdown (only used when "Has Dropdown Menu" is enabled)',
+                  hidden: ({parent}) => !parent?.hasDropdown,
+                  of: [
+                    {
+                      type: 'object',
+                      name: 'dropdownItem',
+                      title: 'Dropdown Item',
+                      fields: [
+                        {
+                          name: 'text',
+                          title: 'Item Text',
+                          type: 'string',
+                          validation: rule => rule.required()
+                        },
+                        {
+                          name: 'href',
+                          title: 'Item URL',
+                          type: 'string',
+                          validation: rule => rule.required()
+                        },
+                        {
+                          name: 'description',
+                          title: 'Item Description (Optional)',
+                          type: 'string',
+                          description: 'Brief description shown under the item text'
+                        }
+                      ],
+                      preview: {
+                        select: {
+                          title: 'text',
+                          subtitle: 'href'
+                        }
+                      }
+                    }
+                  ]
                 }
               ],
               preview: {
                 select: {
                   title: 'text',
-                  subtitle: 'href'
+                  subtitle: 'href',
+                  hasDropdown: 'hasDropdown',
+                  dropdownCount: 'dropdownItems.length'
                 },
-                prepare({title, subtitle}) {
+                prepare({title, subtitle, hasDropdown, dropdownCount}) {
                   return {
                     title: title,
-                    subtitle: subtitle || 'No URL set'
+                    subtitle: hasDropdown ? `Dropdown with ${dropdownCount || 0} items` : (subtitle || 'No URL set')
                   }
                 }
               }
             }
           ],
           initialValue: [
-            {text: 'OUR APPROACH', href: '#solution'},
-            {text: 'OUR PARTNERS', href: '#partners'},
-            {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'}
+            {text: 'OUR APPROACH', href: '#solution', hasDropdown: false},
+            {text: 'OUR PARTNERS', href: '#partners', hasDropdown: false},
+            {text: 'SERVICES', href: '#services', hasDropdown: false},
+            {
+              text: 'PROPERTIES', 
+              hasDropdown: true,
+              dropdownItems: [
+                {text: 'Map', href: '/#properties', description: 'Interactive property map'},
+                {text: 'All Properties', href: '/properties', description: 'Complete property listings'}
+              ]
+            }
           ]
         },
         {
@@ -218,19 +272,66 @@ export default defineType({
                   name: 'href',
                   title: 'Link URL',
                   type: 'string',
-                  validation: rule => rule.required(),
-                  description: 'URL or anchor link (e.g., #contact, #services)'
+                  description: 'URL or anchor link (e.g., #contact, #services). Leave empty if this item has dropdown sub-items.'
+                },
+                {
+                  name: 'hasDropdown',
+                  title: 'Has Dropdown Menu',
+                  type: 'boolean',
+                  description: 'Enable this to show dropdown sub-items instead of direct link'
+                },
+                {
+                  name: 'dropdownItems',
+                  title: 'Dropdown Sub-Items',
+                  type: 'array',
+                  description: 'Sub-menu items shown in dropdown (only used when "Has Dropdown Menu" is enabled)',
+                  hidden: ({parent}) => !parent?.hasDropdown,
+                  of: [
+                    {
+                      type: 'object',
+                      name: 'mobileDropdownItem',
+                      title: 'Mobile Dropdown Item',
+                      fields: [
+                        {
+                          name: 'text',
+                          title: 'Item Text',
+                          type: 'string',
+                          validation: rule => rule.required()
+                        },
+                        {
+                          name: 'href',
+                          title: 'Item URL',
+                          type: 'string',
+                          validation: rule => rule.required()
+                        },
+                        {
+                          name: 'description',
+                          title: 'Item Description (Optional)',
+                          type: 'string',
+                          description: 'Brief description shown under the item text'
+                        }
+                      ],
+                      preview: {
+                        select: {
+                          title: 'text',
+                          subtitle: 'href'
+                        }
+                      }
+                    }
+                  ]
                 }
               ],
               preview: {
                 select: {
                   title: 'text',
-                  subtitle: 'href'
+                  subtitle: 'href',
+                  hasDropdown: 'hasDropdown',
+                  dropdownCount: 'dropdownItems.length'
                 },
-                prepare({title, subtitle}) {
+                prepare({title, subtitle, hasDropdown, dropdownCount}) {
                   return {
                     title: title,
-                    subtitle: subtitle || 'No URL set'
+                    subtitle: hasDropdown ? `Dropdown with ${dropdownCount || 0} items` : (subtitle || 'No URL set')
                   }
                 }
               }
@@ -241,7 +342,14 @@ export default defineType({
             {text: 'OUR APPROACH', href: '#solution'},
             {text: 'OUR PARTNERS', href: '#partners'},
             {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'},
+            {
+              text: 'PROPERTIES', 
+              hasDropdown: true,
+              dropdownItems: [
+                {text: 'Map', href: '/#properties', description: 'Interactive property map'},
+                {text: 'All Properties', href: '/properties', description: 'Complete property listings'}
+              ]
+            },
             {text: 'CONTACT US', href: '#contact'}
           ]
         }

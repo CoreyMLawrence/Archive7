@@ -34,7 +34,13 @@ async function exportHeaderData() {
         },
         navigationLinks[]{
           text,
-          href
+          href,
+          hasDropdown,
+          dropdownItems[]{
+            text,
+            href,
+            description
+          }
         },
         ctaButton{
           text,
@@ -64,7 +70,13 @@ async function exportHeaderData() {
         },
         navigationLinks[]{
           text,
-          href
+          href,
+          hasDropdown,
+          dropdownItems[]{
+            text,
+            href,
+            description
+          }
         }
       }
     }`;
@@ -82,12 +94,24 @@ async function exportHeaderData() {
             alt: headerSettings.desktopHeader?.logo?.alt || 'Ashton Gray Logo - Medical Retail Development',
             link: headerSettings.desktopHeader?.logo?.link || './'
           },
-          navigation: headerSettings.desktopHeader?.navigationLinks || [
-            {text: 'OUR APPROACH', href: '#solution'},
-            {text: 'OUR PARTNERS', href: '#partners'},
-            {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'}
-          ],
+          navigation: (headerSettings.desktopHeader?.navigationLinks || [
+            {text: 'OUR APPROACH', href: '#solution', hasDropdown: false},
+            {text: 'OUR PARTNERS', href: '#partners', hasDropdown: false},
+            {text: 'SERVICES', href: '#services', hasDropdown: false},
+            {
+              text: 'PROPERTIES', 
+              hasDropdown: true,
+              dropdownItems: [
+                {text: 'Map', href: '/#properties', description: 'Interactive property map'},
+                {text: 'All Properties', href: '/properties', description: 'Complete property listings'}
+              ]
+            }
+          ]).map(item => ({
+            text: item.text,
+            href: item.href || null,
+            hasDropdown: Boolean(item.hasDropdown),
+            dropdownItems: item.hasDropdown && item.dropdownItems ? item.dropdownItems : null
+          })),
           ctaButton: headerSettings.desktopHeader?.ctaButton || {
             text: 'CONTACT US',
             href: '#contact'
@@ -110,14 +134,26 @@ async function exportHeaderData() {
             text: 'CONTACT',
             href: '#contact'
           },
-          navigation: headerSettings.mobileMenu?.navigationLinks || [
-            {text: 'HOME', href: './'},
-            {text: 'OUR APPROACH', href: '#solution'},
-            {text: 'OUR PARTNERS', href: '#partners'},
-            {text: 'SERVICES', href: '#services'},
-            {text: 'PROPERTIES', href: '#properties'},
-            {text: 'CONTACT US', href: '#contact'}
-          ]
+          navigation: (headerSettings.mobileMenu?.navigationLinks || [
+            {text: 'HOME', href: './', hasDropdown: false},
+            {text: 'OUR APPROACH', href: '#solution', hasDropdown: false},
+            {text: 'OUR PARTNERS', href: '#partners', hasDropdown: false},
+            {text: 'SERVICES', href: '#services', hasDropdown: false},
+            {
+              text: 'PROPERTIES', 
+              hasDropdown: true,
+              dropdownItems: [
+                {text: 'Map', href: '/#properties', description: 'Interactive property map'},
+                {text: 'All Properties', href: '/properties', description: 'Complete property listings'}
+              ]
+            },
+            {text: 'CONTACT US', href: '#contact', hasDropdown: false}
+          ]).map(item => ({
+            text: item.text,
+            href: item.href || null,
+            hasDropdown: Boolean(item.hasDropdown),
+            dropdownItems: item.hasDropdown && item.dropdownItems ? item.dropdownItems : null
+          }))
         }
       };
       
