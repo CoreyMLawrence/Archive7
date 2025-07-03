@@ -52,9 +52,11 @@
     <link rel="stylesheet" href="../../css/maps/carousel-fullscreen.css" media="print" onload="this.media='all'" />    
     <link rel="stylesheet" href="../../css/maps/carousel-fullscreen-animations.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../../css/maps/carousel-fullscreen-animations.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="../css/standalone-property-modal.css" media="print" onload="this.media='all'" />    
+    <link rel="stylesheet" href="../css/standalone-property-modal.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../css/property-contact-modal.css" media="print" onload="this.media='all'" />
     <script type="module" src="../js/standalone-property-modal.js"></script>
-        <script defer src="../../js/load-header.js"></script>
+    <script type="module" src="../js/property-contact-modal.js"></script>
+    <script defer src="../../js/load-header.js"></script>
 
   </head>
   <body>
@@ -122,7 +124,7 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   
                   <div class="carousel-slide">
-                    <img src="./1.webp?updated=20250702233656" alt="AG Melissa" loading="lazy" />
+                    <img src="./1.webp?updated=20250703111824" alt="AG Melissa" loading="lazy" />
                   </div>
                   
                 </div>
@@ -161,6 +163,109 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+      
+      <!-- Contact Us Button -->
+      <button id="property-contact-btn" class="property-contact-btn">
+        <i class="fas fa-envelope"></i> Inquire About This Property
+      </button>
+      
+      <!-- Property Contact Modal -->
+      <div id="property-contact-modal-overlay" class="property-contact-modal-overlay">
+        <div id="property-contact-modal" class="property-contact-modal">
+          <!-- Close button -->
+          <button id="property-contact-modal-close" class="property-contact-modal-close">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          
+          <!-- Header -->
+          <div class="property-contact-modal-header">
+            <h2 class="property-contact-modal-title">Inquire About AG Melissa</h2>
+          </div>
+          
+          <!-- Contact Form -->
+          <form id="property-contact-form" class="property-contact-form">
+            <!-- Name Row -->
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="property-first-name">First Name</label>
+                <input type="text" class="form-input" id="property-first-name" name="first-name" placeholder="Enter your first name" required>
+                <div class="form-error"></div>
+              </div>
+              
+              <div class="form-field">
+                <label class="form-label" for="property-last-name">Last Name</label>
+                <input type="text" class="form-input" id="property-last-name" name="last-name" placeholder="Enter your last name" required>
+                <div class="form-error"></div>
+              </div>
+            </div>
+            
+            <!-- Email Row -->
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="property-email">Email</label>
+                <input type="email" class="form-input" id="property-email" name="email" placeholder="Enter your email address" required>
+                <div class="form-error"></div>
+              </div>
+              
+              <div class="form-field">
+                <label class="form-label" for="property-phone">Phone <span style="font-size: 0.75em; color: #aaa">(optional)</span></label>
+                <input type="tel" class="form-input" id="property-phone" name="phone" placeholder="Enter your number">
+                <div class="form-error"></div>
+              </div>
+            </div>
+            
+            <!-- Message Row -->
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="property-message">Message</label>
+                <textarea class="form-input form-textarea" id="property-message" name="message" rows="4" required>I'm interested in AG Melissa and would like more information.</textarea>
+                <div class="form-error"></div>
+              </div>
+            </div>
+            
+            <!-- Honeypot for spam protection -->
+            <div class="form-row honeypot-field">
+              <input type="text" class="honeypot" name="website" tabindex="-1">
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="form-submit-wrapper">
+              <button type="submit" class="form-submit">
+                Send Inquiry
+              </button>
+            </div>
+          </form>
+          
+          <!-- Thank You Message (hidden by default) -->
+          <div class="thank-you-message">
+            <i class="fas fa-check-circle thank-you-icon"></i>
+            <h3 class="thank-you-title">Thank You!</h3>
+            <p class="thank-you-text">
+              Your inquiry about AG Melissa has been sent successfully. Our team will contact you shortly to provide more information.
+            </p>
+          </div>
+          
+          <!-- Alternative Contact Methods -->
+          <div class="alt-contact">
+            <p class="alt-contact-title">Or reach out via:</p>
+            <div class="alt-methods">
+              <a href="tel:+14053004003" class="alt-method">
+                <i class="fas fa-phone"></i> (405) 300-4003
+              </a>
+              <a href="mailto:info@ashtongray.com" class="alt-method">
+                <i class="fas fa-envelope"></i> info@ashtongray.com
+              </a>
+            </div>
+          </div>
+          
+          <p class="privacy-notice">
+            We respect your privacy. Your information will only be used to respond to your inquiry.
+          </p>
         </div>
       </div>
     </main>
