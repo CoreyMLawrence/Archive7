@@ -85,6 +85,30 @@ const MobileMenu = {
   },
 
   setupListItemClickHandlers() {
+    // Debug: Check what menu items are found
+    const allMenuItems = document.querySelectorAll('#menu-hidden li');
+    const menuLinks = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
+    
+    console.log('Mobile menu setup - found menu items:', allMenuItems.length);
+    console.log('Mobile menu setup - found menu links:', menuLinks.length);
+    
+    // Check if CONTACT US button exists
+    const contactButton = document.querySelector('#menu-hidden a[href*="contact"]');
+    console.log('CONTACT US button found:', contactButton);
+    
+    // If CONTACT US button is missing due to DOM corruption, add it
+    if (!contactButton && this.elements.menuHidden) {
+      console.log('CONTACT US button missing, adding fallback...');
+      const menuList = this.elements.menuHidden.querySelector('ul');
+      if (menuList) {
+        const contactLi = document.createElement('li');
+        contactLi.className = 'mobile-nav-item';
+        contactLi.innerHTML = '<a class="full-width" href="/#contact">CONTACT US</a>';
+        menuList.appendChild(contactLi);
+        console.log('Added fallback CONTACT US button');
+      }
+    }
+    
     // Close the menu when regular links are clicked (but not dropdown triggers)
     const menuItems = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
     menuItems.forEach((item) => {
@@ -200,48 +224,62 @@ const MobileMenu = {
 
   calculateAndSetHeight() {
     try {
-      // Force a reflow to get accurate measurements
+      // Temporarily set height to auto to get accurate measurements
       this.elements.menuHidden.style.height = 'auto';
+      this.elements.menuHidden.style.maxHeight = 'none';
+      this.elements.menuHidden.style.overflowY = 'visible';
+      
+      // Force a reflow to ensure all content is rendered and measured
       this.elements.menuHidden.offsetHeight; // Force reflow
       
-      // Get content and viewport measurements
-      const contentHeight = this.elements.menuHidden.scrollHeight;
-      const viewportHeight = window.innerHeight;
-      const baseHeight = 60; // Base menu bar height
-      const maxAllowedHeight = viewportHeight * 0.9; // Max 90% of viewport
-
-      console.log(`Content height: ${contentHeight}px, Viewport: ${viewportHeight}px`);
-
-      // Calculate dynamic height with no arbitrary limits on dropdown content
-      if (contentHeight > 0) {
-        const totalHeight = baseHeight + contentHeight + 40; // Base + content + padding
-        const finalHeight = Math.min(totalHeight, maxAllowedHeight);
+      // Wait a moment for any animations to settle, then measure again
+      setTimeout(() => {
+        // Get accurate content measurements after any dropdown animations
+        const contentHeight = this.elements.menuHidden.scrollHeight;
+        const viewportHeight = window.innerHeight;
+        const baseHeight = 60; // Base menu bar height
+        const padding = 40; // Extra padding for better spacing
+        const maxAllowedHeight = viewportHeight * 0.95; // Max 95% of viewport for safety
         
-        this.elements.menu.style.height = `${finalHeight}px`;
-        console.log(`Mobile menu height set to: ${finalHeight}px (total calculated: ${totalHeight}px)`);
+        console.log(`Content height: ${contentHeight}px, Viewport: ${viewportHeight}px`);
         
-        // If content exceeds viewport, allow scrolling within the menu content area
-        if (totalHeight > maxAllowedHeight) {
-          this.elements.menuHidden.style.maxHeight = `${maxAllowedHeight - baseHeight - 40}px`;
-          this.elements.menuHidden.style.overflowY = 'auto';
-          console.log('Content too tall for viewport, enabling internal scrolling');
+        // Calculate dynamic height with generous space for all content
+        if (contentHeight > 0) {
+          const totalHeight = baseHeight + contentHeight + padding;
+          
+          // Always prioritize showing all content over arbitrary size limits
+          if (totalHeight <= maxAllowedHeight) {
+            // Content fits comfortably, use natural height
+            this.elements.menu.style.height = `${totalHeight}px`;
+            this.elements.menuHidden.style.maxHeight = 'none';
+            this.elements.menuHidden.style.overflowY = 'visible';
+            console.log(`Mobile menu height set to: ${totalHeight}px (content fits)`);
+          } else {
+            // Content is larger than viewport, enable scrolling
+            this.elements.menu.style.height = `${maxAllowedHeight}px`;
+            this.elements.menuHidden.style.maxHeight = `${maxAllowedHeight - baseHeight - 20}px`;
+            this.elements.menuHidden.style.overflowY = 'auto';
+            console.log(`Mobile menu height set to: ${maxAllowedHeight}px with scrolling (content: ${contentHeight}px)`);
+          }
         } else {
-          this.elements.menuHidden.style.maxHeight = 'none';
-          this.elements.menuHidden.style.overflowY = 'visible';
+          // Fallback if content height can't be measured
+          const fallbackHeight = Math.min(500, viewportHeight * 0.8);
+          this.elements.menu.style.height = `${fallbackHeight}px`;
+          console.log(`Using fallback height: ${fallbackHeight}px`);
         }
-      } else {
-        // Fallback if content height can't be measured
-        this.elements.menu.style.height = '400px';
-        console.log('Using fallback height: 400px');
-      }
-
-      // Fade in the content
-      this.elements.menuHidden.style.opacity = '1';
+        
+        // Ensure content is visible
+        this.elements.menuHidden.style.opacity = '1';
+      }, 50); // Small delay to allow for dropdown animations
+      
     } catch (e) {
-      // Fallback if calculation fails
+      // Robust fallback if calculation fails
       console.warn('Dynamic height calculation failed:', e);
-      this.elements.menu.style.height = '400px';
+      const fallbackHeight = Math.min(500, window.innerHeight * 0.8);
+      this.elements.menu.style.height = `${fallbackHeight}px`;
       this.elements.menuHidden.style.opacity = '1';
+      this.elements.menuHidden.style.maxHeight = 'none';
+      this.elements.menuHidden.style.overflowY = 'visible';
     }
   },
 

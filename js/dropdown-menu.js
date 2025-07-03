@@ -257,11 +257,11 @@ const DropdownMenu = {
         this.showMobileDropdown(dropdown, content);
       }
       
-      // Update mobile menu height after dropdown state change with longer delay
+      // Update mobile menu height after dropdown state change
       setTimeout(() => {
         console.log('Delayed mobile menu height update');
         this.updateMobileMenuHeight();
-      }, 200); // Longer delay to ensure dropdown animation completes
+      }, 100); // Shorter delay, then let the mobile menu handle its own timing
     };
 
     // Handle touch events first
@@ -304,9 +304,9 @@ const DropdownMenu = {
     // Force mobile menu height recalculation when dropdowns change
     console.log('Updating mobile menu height due to dropdown change');
     if (typeof MobileMenu !== 'undefined') {
-      // If mobile menu is open, update its height
-      if (MobileMenu.state && MobileMenu.state.isOpen && MobileMenu.calculateAndSetHeight) {
-        console.log('Mobile menu is open, recalculating height');
+      // Always recalculate height when dropdowns change state
+      if (MobileMenu.calculateAndSetHeight) {
+        console.log('Recalculating mobile menu height for dropdown change');
         MobileMenu.calculateAndSetHeight();
       } else if (MobileMenu.updateHeight) {
         console.log('Calling mobile menu updateHeight');
@@ -409,7 +409,7 @@ const DropdownMenu = {
           // Set to auto after animation for responsiveness
           gsap.set(content, { height: 'auto' });
           console.log('Dropdown animation complete, updating mobile menu height');
-          setTimeout(() => this.updateMobileMenuHeight(), 50);
+          this.updateMobileMenuHeight();
         }
       });
     } else {
