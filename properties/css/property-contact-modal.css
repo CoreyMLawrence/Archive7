@@ -12,7 +12,7 @@
   backdrop-filter: blur(12px) brightness(2);
   -webkit-backdrop-filter: blur(12px) brightness(2);
   z-index: 9999;
-  display: flex;
+  display: none; /* Initially hidden to prevent flash */
   justify-content: center;
   align-items: center;
   opacity: 0;
@@ -24,6 +24,7 @@
 }
 
 .property-contact-modal-overlay.active {
+  display: flex; /* Show as flex when active */
   opacity: 1;
   visibility: visible;
 }
@@ -36,7 +37,8 @@
   border: 3px solid rgba(255, 255, 255, 0.15);
   width: 90%;
   max-width: 900px;
-  max-height: 90vh;
+  max-height: 95vh; /* Increased from 90vh to 95vh for more vertical space */
+  height: 95vh; /* Set explicit height to maximize vertical usage */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -57,8 +59,8 @@
 .property-contact-modal-content {
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(90vh - 6rem);
-  padding: 3.5rem;
+  flex: 1; /* Take up all available space in the modal */
+  padding: 3rem 3.5rem; /* Reduced top/bottom padding to maximize space */
   position: relative;
   z-index: 2;
 }
@@ -491,6 +493,16 @@
 }
 
 @media (max-width: 768px) {
+  .property-contact-modal {
+    width: 95%;
+    height: 98vh; /* Even more vertical space on mobile */
+    max-height: 98vh;
+  }
+  
+  .property-contact-modal-content {
+    padding: 2rem 1.5rem; /* Reduced padding for mobile */
+  }
+
   .property-contact-modal .form-grid {
     grid-template-columns: 1fr;
   }
@@ -504,11 +516,8 @@
     flex-direction: column;
   }
 
-  .property-contact-modal {
-    padding: 1.5rem;
-  }
-
   .property-contact-modal-title {
     font-size: 1.75rem;
+    margin-bottom: 1rem; /* Reduced margin */
   }
 }
