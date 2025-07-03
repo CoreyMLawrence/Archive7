@@ -181,35 +181,47 @@
   }
 
   .mobile-dropdown-trigger {
+    /* Match the styling of regular mobile menu items exactly */
+    color: var(--white);
+    font-family: var(--font-primary);
+    font-size: 1rem !important;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
-    padding: 0.4rem 0.8rem;
-    color: var(--white);
-    font-family: var(--font-primary);
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    border-radius: 100px;
+    width: fit-content; /* Only as wide as content */
+    border-radius: 100px; /* Pill shape for hover effect */
     transition: all 0.3s ease;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    white-space: nowrap;
+    margin-bottom: 8px; /* Match the li padding-bottom */
+    pointer-events: auto;
   }
 
   .mobile-dropdown-trigger:hover {
     color: var(--gradient-blue);
-    background: rgba(66, 133, 244, 0.15);
-  }
-
-  .mobile-nav-text {
-    flex: 1;
+    background: rgba(66, 133, 244, 0.15); /* Match regular menu item hover */
   }
 
   .mobile-dropdown-arrow {
     transition: transform 0.3s ease;
     opacity: 0.7;
     margin-left: 0.5rem;
+    width: 12px;
+    height: 8px;
+    flex-shrink: 0;
   }
 
   .mobile-nav-item.has-dropdown.dropdown-open .mobile-dropdown-arrow {
@@ -229,7 +241,8 @@
   }
 
   .mobile-nav-item.has-dropdown.dropdown-open .mobile-dropdown-content {
-    max-height: 300px; /* Adjust based on content */
+    max-height: none; /* Allow unlimited height */
+    height: auto; /* Natural height */
     opacity: 1;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;

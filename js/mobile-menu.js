@@ -85,7 +85,7 @@ const MobileMenu = {
   },
 
   setupListItemClickHandlers() {
-    // Close the menu when regular links are clicked
+    // Close the menu when regular links are clicked (but not dropdown triggers)
     const menuItems = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
     menuItems.forEach((item) => {
       // Skip if this is part of a dropdown (handled by dropdown-menu.js)
@@ -114,6 +114,8 @@ const MobileMenu = {
 
     // Add click handler for the entire visible menu area to toggle menu
     this.elements.menu.addEventListener('click', (e) => {
+      console.log('Mobile menu clicked', e.target);
+      
       // Prevent toggling when clicking contact button
       if (
         e.target.classList.contains('cta-mobile') ||
@@ -123,7 +125,18 @@ const MobileMenu = {
         return;
       }
 
+      // Prevent toggling when clicking dropdown triggers or dropdown content
+      if (
+        e.target.closest('.mobile-dropdown-trigger') ||
+        e.target.closest('.mobile-dropdown-content') ||
+        e.target.classList.contains('mobile-dropdown-trigger')
+      ) {
+        console.log('Dropdown area clicked, not toggling menu');
+        return;
+      }
+
       // For any other clicks on the menu, toggle it
+      console.log('Toggling menu');
       this.toggleMenu();
     });
 
@@ -163,28 +176,7 @@ const MobileMenu = {
 
       // Attempt dynamic height calculation after DOM update
       setTimeout(() => {
-        try {
-          // Get content and viewport measurements
-          const contentHeight = this.elements.menuHidden.scrollHeight;
-          const viewportHeight = window.innerHeight;
-
-          // Set height based on content, with constraints
-          if (contentHeight > 0) {
-            const dynamicHeight = Math.min(
-              Math.max(contentHeight + 60, 350), // At least 350px or content + padding
-              550, // Maximum 550px
-              viewportHeight * 0.8 // Max 80% of viewport
-            );
-            this.elements.menu.style.height = `${dynamicHeight}px`;
-          }
-
-          // Fade in the content
-          this.elements.menuHidden.style.opacity = '1';
-        } catch (e) {
-          // Fallback if calculation fails
-          console.warn('Dynamic height calculation failed:', e);
-          this.elements.menuHidden.style.opacity = '1';
-        }
+        this.calculateAndSetHeight();
       }, 10);
 
       this.timeline.play();
@@ -206,6 +198,53 @@ const MobileMenu = {
     }
   },
 
+  calculateAndSetHeight() {
+    try {
+      // Force a reflow to get accurate measurements
+      this.elements.menuHidden.style.height = 'auto';
+      this.elements.menuHidden.offsetHeight; // Force reflow
+      
+      // Get content and viewport measurements
+      const contentHeight = this.elements.menuHidden.scrollHeight;
+      const viewportHeight = window.innerHeight;
+      const baseHeight = 60; // Base menu bar height
+      const maxAllowedHeight = viewportHeight * 0.9; // Max 90% of viewport
+
+      console.log(`Content height: ${contentHeight}px, Viewport: ${viewportHeight}px`);
+
+      // Calculate dynamic height with no arbitrary limits on dropdown content
+      if (contentHeight > 0) {
+        const totalHeight = baseHeight + contentHeight + 40; // Base + content + padding
+        const finalHeight = Math.min(totalHeight, maxAllowedHeight);
+        
+        this.elements.menu.style.height = `${finalHeight}px`;
+        console.log(`Mobile menu height set to: ${finalHeight}px (total calculated: ${totalHeight}px)`);
+        
+        // If content exceeds viewport, allow scrolling within the menu content area
+        if (totalHeight > maxAllowedHeight) {
+          this.elements.menuHidden.style.maxHeight = `${maxAllowedHeight - baseHeight - 40}px`;
+          this.elements.menuHidden.style.overflowY = 'auto';
+          console.log('Content too tall for viewport, enabling internal scrolling');
+        } else {
+          this.elements.menuHidden.style.maxHeight = 'none';
+          this.elements.menuHidden.style.overflowY = 'visible';
+        }
+      } else {
+        // Fallback if content height can't be measured
+        this.elements.menu.style.height = '400px';
+        console.log('Using fallback height: 400px');
+      }
+
+      // Fade in the content
+      this.elements.menuHidden.style.opacity = '1';
+    } catch (e) {
+      // Fallback if calculation fails
+      console.warn('Dynamic height calculation failed:', e);
+      this.elements.menu.style.height = '400px';
+      this.elements.menuHidden.style.opacity = '1';
+    }
+  },
+
   handleClickOutside(event) {
     if (
       this.state.isOpen &&
@@ -219,6 +258,19 @@ const MobileMenu = {
   handleScroll() {
     if (this.state.isOpen) {
       this.toggleMenu(false);
+    }
+  },
+
+  // Method called by dropdown menu when dropdowns open/close
+  updateHeight() {
+    console.log('MobileMenu.updateHeight called, isOpen:', this.state.isOpen);
+    if (this.state.isOpen) {
+      setTimeout(() => {
+        console.log('Recalculating mobile menu height');
+        this.calculateAndSetHeight();
+      }, 100); // Increased delay to ensure dropdown animation is complete
+    } else {
+      console.log('Mobile menu not open, height update skipped');
     }
   },
 };
