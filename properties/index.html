@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -32,8 +32,15 @@
     <style>
       /* Font fallbacks to prevent layout shifts */
       body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-          Roboto, Helvetica, Arial, sans-serif;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
         font-display: swap;
       }
       h1,
@@ -42,8 +49,15 @@
       h4,
       h5,
       h6 {
-        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-          Roboto, Helvetica, Arial, sans-serif;
+        font-family:
+          'Poppins',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
         font-display: swap;
       }
       /* Hide content until fonts are loaded or timeout occurs */
@@ -96,72 +110,10 @@
   </head>
   <body>
     <!-- Main header -->
-    <header
-      style="
-        background-color: black;
-        height: 3rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      "
-    >
-      <div class="container">
-        <div class="logo">
-          <a href="/"
-            ><img
-              src="../images/AG-Horizontal-Logo-White.png"
-              alt="Ashton Gray Logo"
-          /></a>
-        </div>
-        <nav>
-          <ul>
-            <li><a href="../#solution">OUR APPROACH</a></li>
-            <li><a href="../#partners">OUR PARTNERS</a></li>
-            <li><a href="../#services">SERVICES</a></li>
-            <li><a href="../#properties" class="active">PROPERTIES</a></li>
-            <li><a href="../#contact" class="btn-contact">CONTACT US</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <header id="header-placeholder" class="below-hero"></header>
 
-    <!-- Mobile Menu -->
-    <header id="mobile-menu">
-      <nav>
-        <div id="menu-visible">
-          <div class="logo">
-            <img
-              src="../images/AG-Horizontal-Logo-White.png"
-              alt="Ashton Gray Logo"
-            />
-          </div>
-          <div class="menu-actions">
-            <img
-              id="menu-indicator-down"
-              src="../images/icons/down.svg"
-              alt="Menu Toggle"
-            />
-            <div class="email-button-container">
-              <a href="../#contact" class="cta-mobile">CONTACT</a>
-            </div>
-          </div>
-        </div>
-        <div id="menu-hidden">
-          <ul>
-            <li><a class="full-width" href="../">HOME</a></li>
-            <li>
-              <a class="full-width" href="../#solution">OUR APPROACH</a>
-            </li>
-            <li>
-              <a class="full-width" href="../#partners">OUR PARTNERS</a>
-            </li>
-            <li><a class="full-width" href="../#services">SERVICES</a></li>
-            <li>
-              <a class="full-width" href="../#properties">PROPERTIES</a>
-            </li>
-            <li><a class="full-width" href="../#contact">CONTACT US</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <!-- Mobile Menu Placeholder -->
+    <header id="mobile-menu"></header>
     <!-- Hero Section -->
     <section class="properties-hero">
       <div class="container">
@@ -332,6 +284,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
     <script src="../js/header.js"></script>
     <script src="../js/dropdown-menu.js"></script>
+    <script src="../js/load-header.js"></script>
     <script src="../js/footer.js"></script>
     <script src="../js/mobile-menu.js"></script>
 
