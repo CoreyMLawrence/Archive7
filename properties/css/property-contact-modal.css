@@ -29,12 +29,14 @@
 }
 
 .property-contact-modal {
-  background: rgba(18, 18, 18, 0.92);
-  border-radius: 1.5rem;
+  background-color: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
   width: 90%;
-  max-width: 45rem;
+  max-width: 900px;
   max-height: 90vh;
-  box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.5);
   overflow: auto;
   display: flex;
   flex-direction: column;
@@ -45,8 +47,71 @@
     transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform, opacity;
-  border: solid 1px rgba(255, 255, 255, 0.1);
-  padding: 2rem;
+  padding: 3.5rem;
+  
+  /* Custom scrollbar styling - matches site style */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* Webkit scrollbar styling (Chrome, Safari, Edge) */
+.property-contact-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.property-contact-modal::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 0;
+}
+
+.property-contact-modal::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.property-contact-modal::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Form panel layered glow system - matches homepage */
+.property-contact-modal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 0.5rem);
+  height: calc(100% + 0.5rem);
+  background: linear-gradient(
+    60deg,
+    var(--gradient-blue) 0%,
+    var(--gradient-purple) 33%,
+    var(--gradient-pink) 66%,
+    var(--gradient-orange) 100%
+  );
+  opacity: 1;
+  filter: blur(15px);
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 28px;
+}
+
+/* Background panel to keep content from being affected by glow */
+.property-contact-modal::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 0.5rem);
+  height: calc(100% - 0.5rem);
+  background: rgb(21, 21, 21);
+  border-radius: 24px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(3px);
 }
 
 .property-contact-modal-overlay.active .property-contact-modal {
@@ -86,114 +151,231 @@
 
 /* Modal Header */
 .property-contact-modal-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
   text-align: center;
 }
 
 .property-contact-modal-title {
-  font-size: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
   color: var(--white);
   margin: 0;
   padding: 0;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Contact Form Styling */
-.property-contact-form {
-  display: flex;
-  flex-direction: column;
+/* Form Grid Layout - exactly matches homepage */
+.property-contact-modal .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+}
+
+.property-contact-modal .form-grid-full {
+  grid-column: span 2;
+}
+
+.property-contact-modal .form-row {
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.property-contact-modal .contact-form-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
   width: 100%;
 }
 
-.form-row {
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
+.property-contact-modal .contact-form-row .form-field-group {
   flex: 1;
 }
 
-.form-label {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.375rem;
+.property-contact-modal .contact-form-row .state-field {
+  flex: 0.48;
 }
 
-.form-input {
-  background: rgba(30, 30, 30, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.5rem;
-  color: white;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  width: 100%;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+.property-contact-modal .contact-form-row .phone-field {
+  flex: 0.48;
 }
 
-.form-input:focus {
-  border-color: rgba(17, 196, 212, 0.7);
-  background-color: rgba(40, 40, 40, 0.6);
-  outline: none;
+.property-contact-modal .name-field {
+  flex: 1;
+  position: relative;
 }
 
-.form-textarea {
-  min-height: 6rem;
-  resize: vertical;
-}
-
-/* Form Error Styling */
-.form-error {
-  color: rgba(255, 100, 100, 0.9);
-  font-size: 0.8125rem;
-  margin-top: 0.25rem;
-  height: 0;
-  opacity: 0;
-  transition: all 0.3s ease;
-  overflow: hidden;
-}
-
-.form-error.visible {
-  height: auto;
-  opacity: 1;
-  margin-top: 0.375rem;
-}
-
-/* Submit Button */
-.form-submit-wrapper {
+.property-contact-modal .name-row-container {
   display: flex;
-  justify-content: center;
-  margin-top: 1rem;
+  gap: 16px;
+  flex-direction: row;
 }
 
-.form-submit {
-  background: linear-gradient(45deg, rgba(17, 196, 212, 0.9), rgba(53, 140, 242, 0.9));
-  color: white;
-  border: none;
-  border-radius: 2rem;
-  padding: 0.75rem 2.5rem;
-  font-size: 1rem;
-  font-weight: 500;
+.property-contact-modal .form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--light-gray);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Form Input Styling - matches homepage exactly */
+.property-contact-modal .form-input {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: var(--white) !important;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+}
+
+.property-contact-modal .form-input:focus {
+  outline: none;
+  border-color: var(--gradient-blue) !important;
+  background-color: rgba(66, 133, 244, 0.1) !important;
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.2) !important;
+}
+
+.property-contact-modal .form-input:not(:placeholder-shown),
+.property-contact-modal .form-input:-webkit-autofill,
+.property-contact-modal .form-input:-webkit-autofill:hover,
+.property-contact-modal .form-input:-webkit-autofill:focus,
+.property-contact-modal .form-input:-webkit-autofill:active {
+  background-color: rgba(40, 40, 40, 0.8) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  -webkit-text-fill-color: var(--white) !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(40, 40, 40, 0.8) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.property-contact-modal .form-input.error {
+  border-color: rgba(255, 60, 60, 0.9) !important;
+}
+
+/* Enhanced state dropdown styling - matches homepage */
+.property-contact-modal select.form-input {
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 1rem) center;
+  padding-right: 2.5rem;
+}
+
+.property-contact-modal select.form-input::-ms-expand {
+  display: none;
+}
+
+/* Custom scrollbar for state dropdown */
+.property-contact-modal select.form-input::-webkit-scrollbar {
+  width: 0.75rem;
+}
+
+.property-contact-modal select.form-input::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0.75rem;
+}
+
+.property-contact-modal select.form-input::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+}
+
+.property-contact-modal select.form-input option {
+  background-color: rgb(30, 30, 30);
+  color: var(--white);
+  padding: 0.5rem;
+}
+
+/* Form Error Styling - matches homepage */
+.property-contact-modal .form-error {
+  display: none;
+  color: rgba(255, 80, 80, 0.9);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  transform: translateY(-5px);
+  opacity: 0;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.property-contact-modal .form-error.visible {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  animation: errorEntrance 0.3s ease forwards;
+}
+
+@keyframes errorEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success indicator styling - matches homepage */
+.property-contact-modal .success-indicator {
+  color: var(--gradient-blue);
+}
+
+/* Submit Button - matches homepage */
+.property-contact-modal .form-submit-wrapper {
+  text-align: right;
+  margin-top: 0;
+  margin-bottom: 3rem;
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.property-contact-modal .form-submit {
+  border: none;
+  color: var(--white);
+  padding: 0.8rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: pointer;
+  width: auto;
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.3s ease;
+  visibility: visible;
+  opacity: 1;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 100px;
+  max-width: 160px;
+  white-space: nowrap;
 }
 
-.form-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(17, 196, 212, 0.2);
-}
-
-.form-submit:active {
-  transform: translateY(0);
-  box-shadow: 0 3px 6px rgba(17, 196, 212, 0.15);
+.property-contact-modal .investors-submit {
+  background-color: rgba(66, 133, 244, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.1) !important;
+  color: var(--gradient-blue) !important;
+  border: 1px solid rgba(66, 133, 244, 0.3) !important;
 }
 
 /* Success Message */
@@ -211,8 +393,15 @@
 
 .thank-you-icon {
   font-size: 3rem;
-  color: rgba(17, 196, 212, 0.9);
+  color: var(--gradient-blue);
   margin-bottom: 1rem;
+  animation: pulseIcon 2s infinite ease-in-out;
+}
+
+@keyframes pulseIcon {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
 }
 
 .thank-you-title {
@@ -260,7 +449,7 @@
 }
 
 .alt-method:hover {
-  color: rgba(17, 196, 212, 0.9);
+  color: var(--gradient-blue);
 }
 
 .alt-method i {
@@ -275,68 +464,38 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* Honeypot field */
-.honeypot-field {
+/* Screen reader only class */
+.sr-only {
   position: absolute;
-  left: -9999px;
-  top: -9999px;
-  height: 0;
-  width: 0;
-  visibility: hidden;
-  opacity: 0;
-}
-
-/* Toggle button */
-.property-contact-btn {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  background: linear-gradient(45deg, rgba(17, 196, 212, 0.9), rgba(53, 140, 242, 0.9));
-  color: white;
-  border: none;
-  border-radius: 2rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.property-contact-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-}
-
-.property-contact-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-}
-
-.property-contact-btn i {
-  font-size: 1rem;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 768px) {
-  .form-row {
+  .property-contact-modal .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-contact-modal .form-grid-full {
+    grid-column: span 1;
+  }
+
+  .property-contact-modal .name-row-container,
+  .property-contact-modal .contact-form-row {
     flex-direction: column;
   }
-  
+
   .property-contact-modal {
     padding: 1.5rem;
   }
-  
+
   .property-contact-modal-title {
-    font-size: 1.5rem;
-  }
-  
-  .property-contact-btn {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    padding: 0.625rem 1.25rem;
+    font-size: 1.75rem;
   }
 }

@@ -106,12 +106,12 @@
               • Excellent AHHI exceeding $115,000 near multiple residential communities<br />• Highly desirable retail frontage in Potranco Rd Corridor (28,000+ VPD)<br />• Located adjacent to brand new Chick-fil-A, HEB, and QuickTrip
             </p>
             <div class="property-modal-buttons">
-              <button class="modal-btn modal-btn-secondary" onclick="window.location.href='../../#contact'">
+              <button class="modal-btn modal-btn-secondary" id="contact-modal-trigger">
                 Contact Us
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
               
-              <button class="modal-btn modal-btn-primary">
+              <button class="modal-btn modal-btn-primary" id="download-brochure-btn" data-brochure="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 Download Brochure
               </button>
@@ -124,15 +124,15 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   
                   <div class="carousel-slide">
-                    <img src="./1.webp?updated=20250703111825" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
+                    <img src="./1.webp?updated=20250703144046" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./2.webp?updated=20250703111825" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
+                    <img src="./2.webp?updated=20250703144046" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./3.webp?updated=20250703111825" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
+                    <img src="./3.webp?updated=20250703144046" alt="Potranco Rd - San Antonio, TX" loading="lazy" />
                   </div>
                   
                 </div>
@@ -200,56 +200,171 @@
           </div>
           
           <!-- Contact Form -->
-          <form id="property-contact-form" class="property-contact-form">
-            <!-- Name Row -->
-            <div class="form-row">
-              <div class="form-field">
-                <label class="form-label" for="property-first-name">First Name</label>
-                <input type="text" class="form-input" id="property-first-name" name="first-name" placeholder="Enter your first name" required>
-                <div class="form-error"></div>
+          <form id="property-contact-form" class="contact-form-element" method="POST" data-audience="realestate">
+            <div class="form-grid">
+              <!-- Row 1: Name Fields -->
+              <div class="form-row form-grid-full">
+                <div class="name-row-container">
+                  <div class="name-field first-name-field">
+                    <label class="form-label" for="property-first-name">First Name</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      id="property-first-name"
+                      name="first-name"
+                      data-type="first-name"
+                      placeholder="Enter your first name"
+                      required
+                      aria-required="true"
+                    />
+                    <div class="form-error" role="alert"></div>
+                  </div>
+                  <div class="name-field last-name-field">
+                    <label class="form-label" for="property-last-name">Last Name</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      id="property-last-name"
+                      name="last-name"
+                      data-type="last-name"
+                      placeholder="Enter your last name"
+                      required
+                      aria-required="true"
+                    />
+                    <div class="form-error" role="alert"></div>
+                  </div>
+                </div>
               </div>
-              
-              <div class="form-field">
-                <label class="form-label" for="property-last-name">Last Name</label>
-                <input type="text" class="form-input" id="property-last-name" name="last-name" placeholder="Enter your last name" required>
-                <div class="form-error"></div>
+
+              <!-- Row 2: Email, Phone, State -->
+              <div class="form-row contact-form-row form-grid-full">
+                <div class="form-field-group email-field">
+                  <label class="form-label" for="property-email">Email</label>
+                  <input
+                    type="email"
+                    class="form-input"
+                    id="property-email"
+                    name="email"
+                    data-type="email"
+                    placeholder="Enter your email address"
+                    required
+                    aria-required="true"
+                  />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-field-group phone-field">
+                  <label class="form-label" for="property-phone">Phone
+                    <span style="font-size: 0.75em; color: #aaa">(optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-input"
+                    id="property-phone"
+                    name="phone"
+                    data-type="phone"
+                    placeholder="Enter your number"
+                    aria-required="false"
+                  />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-field-group state-field">
+                  <label class="form-label" for="property-state">State
+                    <span style="font-size: 0.75em; color: #aaa">(optional)</span>
+                  </label>
+                  <select
+                    class="form-input"
+                    id="property-state"
+                    name="state"
+                    data-type="state"
+                    aria-required="false"
+                    placeholder="State"
+                  >
+                    <option value="" selected disabled hidden>State</option>
+                    <option value="AL">Alabama</option>
+                    <option value="AK">Alaska</option>
+                    <option value="AZ">Arizona</option>
+                    <option value="AR">Arkansas</option>
+                    <option value="CA">California</option>
+                    <option value="CO">Colorado</option>
+                    <option value="CT">Connecticut</option>
+                    <option value="DE">Delaware</option>
+                    <option value="FL">Florida</option>
+                    <option value="GA">Georgia</option>
+                    <option value="HI">Hawaii</option>
+                    <option value="ID">Idaho</option>
+                    <option value="IL">Illinois</option>
+                    <option value="IN">Indiana</option>
+                    <option value="IA">Iowa</option>
+                    <option value="KS">Kansas</option>
+                    <option value="KY">Kentucky</option>
+                    <option value="LA">Louisiana</option>
+                    <option value="ME">Maine</option>
+                    <option value="MD">Maryland</option>
+                    <option value="MA">Massachusetts</option>
+                    <option value="MI">Michigan</option>
+                    <option value="MN">Minnesota</option>
+                    <option value="MS">Mississippi</option>
+                    <option value="MO">Missouri</option>
+                    <option value="MT">Montana</option>
+                    <option value="NE">Nebraska</option>
+                    <option value="NV">Nevada</option>
+                    <option value="NH">New Hampshire</option>
+                    <option value="NJ">New Jersey</option>
+                    <option value="NM">New Mexico</option>
+                    <option value="NY">New York</option>
+                    <option value="NC">North Carolina</option>
+                    <option value="ND">North Dakota</option>
+                    <option value="OH">Ohio</option>
+                    <option value="OK">Oklahoma</option>
+                    <option value="OR">Oregon</option>
+                    <option value="PA">Pennsylvania</option>
+                    <option value="RI">Rhode Island</option>
+                    <option value="SC">South Carolina</option>
+                    <option value="SD">South Dakota</option>
+                    <option value="TN">Tennessee</option>
+                    <option value="TX">Texas</option>
+                    <option value="UT">Utah</option>
+                    <option value="VT">Vermont</option>
+                    <option value="VA">Virginia</option>
+                    <option value="WA">Washington</option>
+                    <option value="WV">West Virginia</option>
+                    <option value="WI">Wisconsin</option>
+                    <option value="WY">Wyoming</option>
+                    <option value="DC">District of Columbia</option>
+                  </select>
+                  <div class="form-error" role="alert"></div>
+                </div>
               </div>
-            </div>
-            
-            <!-- Email Row -->
-            <div class="form-row">
-              <div class="form-field">
-                <label class="form-label" for="property-email">Email</label>
-                <input type="email" class="form-input" id="property-email" name="email" placeholder="Enter your email address" required>
-                <div class="form-error"></div>
+
+              <!-- Row 3: Message -->
+              <div class="form-row form-grid-full">
+                <label class="form-label" for="property-message">Message
+                  <span style="font-size: 0.75em; color: #aaa">(optional)</span>
+                </label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="property-message"
+                  name="message"
+                  data-type="message"
+                  required
+                  aria-required="true"
+                  rows="4"
+                >I'm interested in Potranco Rd - San Antonio, TX and would like more information.</textarea>
+                <div class="form-error" role="alert"></div>
               </div>
-              
-              <div class="form-field">
-                <label class="form-label" for="property-phone">Phone <span style="font-size: 0.75em; color: #aaa">(optional)</span></label>
-                <input type="tel" class="form-input" id="property-phone" name="phone" placeholder="Enter your number">
-                <div class="form-error"></div>
+
+              <!-- Submit Button Row -->
+              <div class="form-row form-grid-full">
+                <div class="form-submit-wrapper">
+                  <button
+                    type="submit"
+                    class="form-submit investors-submit"
+                    aria-label="Submit Property Inquiry Form"
+                  >
+                    Send Message
+                  </button>
+                </div>
               </div>
-            </div>
-            
-            <!-- Message Row -->
-            <div class="form-row">
-              <div class="form-field">
-                <label class="form-label" for="property-message">Message</label>
-                <textarea class="form-input form-textarea" id="property-message" name="message" rows="4" required>I'm interested in Potranco Rd - San Antonio, TX and would like more information.</textarea>
-                <div class="form-error"></div>
-              </div>
-            </div>
-            
-            <!-- Honeypot for spam protection -->
-            <div class="form-row honeypot-field">
-              <input type="text" class="honeypot" name="website" tabindex="-1">
-            </div>
-            
-            <!-- Submit Button -->
-            <div class="form-submit-wrapper">
-              <button type="submit" class="form-submit">
-                Send Inquiry
-              </button>
             </div>
           </form>
           
