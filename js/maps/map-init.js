@@ -15,8 +15,8 @@ const API_KEY = 'AIzaSyB6b_HBB73DUmJqonbaJXi77iIK28Q3ums';
 // Cache configuration
 const CACHE_KEY = 'ag_map_data';
 const CACHE_VERSION = 1;
-const CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 24 hours
-const ENABLE_CACHE = false; // Set to false to disable cache for debugging
+const CACHE_EXPIRY = 5 * 60 * 1000; // 5 minutes
+const ENABLE_CACHE = true; // Set to false to disable cache for debugging
 
 // Updated center point to show United States centered horizontally
 // and positioned vertically to show more of the southern US

@@ -147,6 +147,19 @@ class PropertyManager {
   }
 
   /**
+   * Gets a property by its ID
+   * @param {string} propertyId - The property ID to search for
+   * @returns {Object|null} The property object or null if not found
+   */
+  getPropertyById(propertyId) {
+    return (
+      this._properties.find(
+        (property) => property.id === propertyId || property.slug === propertyId
+      ) || null
+    );
+  }
+
+  /**
    * Subscribe to changes in the active property
    * @param {Function} listener - Callback that receives active property
    * @returns {Function} Unsubscribe function
@@ -314,8 +327,8 @@ function createPropertyData(prop, position, index) {
   const status = avail.includes('completed')
     ? 'completed'
     : /available/i.test(avail)
-    ? 'available'
-    : 'in development';
+      ? 'available'
+      : 'in development';
   result.status = status;
 
   // available_space fallback
@@ -324,8 +337,8 @@ function createPropertyData(prop, position, index) {
       status === 'available'
         ? prop.size || 'Contact for details'
         : status === 'development'
-        ? 'In Development'
-        : 'None Available';
+          ? 'In Development'
+          : 'None Available';
   }
 
   // co_tenants fallback
@@ -334,8 +347,8 @@ function createPropertyData(prop, position, index) {
       status === 'completed'
         ? 'Current Tenant Info Available'
         : status === 'development'
-        ? 'Pre-Leasing - No Current Tenants'
-        : 'No Current Tenants';
+          ? 'Pre-Leasing - No Current Tenants'
+          : 'No Current Tenants';
   }
 
   // Ensure raw availability remains

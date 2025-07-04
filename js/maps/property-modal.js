@@ -81,6 +81,32 @@ export function initializePropertyModal() {
 }
 
 /**
+ * Cache current state for seamless return navigation
+ * @param {Object} property - The property object to cache
+ */
+function cacheCurrentState(property) {
+  try {
+    // Create comprehensive cache object
+    const cache = {
+      scrollPosition: window.pageYOffset || document.documentElement.scrollTop,
+      propertyId: property.id,
+      propertyName: property.name,
+      timestamp: Date.now(),
+      modalWasOpen: true, // We know it's open when caching
+      referrerUrl: window.location.href,
+      pageTitle: document.title,
+    };
+
+    console.log('Caching property state:', property.name, property.id);
+
+    // Store in sessionStorage (persists for the browser session)
+    sessionStorage.setItem('propertyModalCache', JSON.stringify(cache));
+  } catch (error) {
+    console.warn('Error caching property state:', error);
+  }
+}
+
+/**
  * Sets up event listeners for the modal
  */
 function setupModalEvents() {
@@ -128,6 +154,9 @@ function setupModalEvents() {
   contactBtn.addEventListener('click', () => {
     const property = getActiveProperty();
     if (property && property.id) {
+      // Cache current state for seamless return navigation
+      cacheCurrentState(property);
+
       // Navigate to the property page with contact modal trigger
       const propertyUrl = `/properties/${property.id}/?contact=true`;
       window.location.href = propertyUrl;
@@ -381,6 +410,128 @@ function closePropertyModal(updateHistory = true, byNavigation = false) {
   );
 }
 
+/**
+ * Restore cached state when returning to the page
+ * @param {boolean} force - Whether to force restoration even if not triggered by navigation
+ */
+function restoreCachedState(force = false) {
+  const cached = sessionStorage.getItem('propertyModalCache');
+  if (!cached) return false;
+
+  try {
+    const cache = JSON.parse(cached);
+
+    // Only restore if cache is recent (within 5 minutes)
+    const isRecent = Date.now() - cache.timestamp < 300000; // 5 minutes
+
+    if (!isRecent) {
+      console.log('Cache expired, removing');
+      sessionStorage.removeItem('propertyModalCache');
+      return false;
+    }
+
+    if (!cache.propertyId || !cache.modalWasOpen) {
+      console.log('Invalid cache data, removing');
+      sessionStorage.removeItem('propertyModalCache');
+      return false;
+    }
+
+    console.log(
+      'Restoring cached property modal state:',
+      cache.propertyId,
+      cache.propertyName
+    );
+
+    // Restore scroll position first (with verification)
+    if (typeof cache.scrollPosition === 'number') {
+      console.log('Restoring scroll position:', cache.scrollPosition);
+      window.scrollTo(0, cache.scrollPosition);
+    }
+
+    // Define function to open the cached property modal
+    const openCachedModal = () => {
+      // Try finding the property using propertyManager methods
+      let property = null;
+
+      // Use getPropertyById if available
+      if (typeof propertyManager.getPropertyById === 'function') {
+        property = propertyManager.getPropertyById(cache.propertyId);
+      }
+
+      // Fallback: find property in the properties array
+      if (!property && propertyManager.properties) {
+        property = propertyManager.properties.find(
+          (p) => p.id === cache.propertyId || p.slug === cache.propertyId
+        );
+      }
+
+      if (property) {
+        console.log('Found cached property, opening modal:', property.name);
+        // Set as active property
+        propertyManager.setActiveProperty(property);
+
+        // Ensure we're not in a closing state
+        isPropertyModalOpen = false;
+        isClosingPropertyModal = false;
+
+        // Reset any DOM classes that might prevent opening
+        const modalOverlay = document.querySelector('.property-modal-overlay');
+        if (modalOverlay) {
+          modalOverlay.classList.remove('closing', 'closing-by-navigation');
+          modalOverlay.style.opacity = '';
+          modalOverlay.style.visibility = '';
+        }
+
+        // Open the modal
+        setTimeout(() => {
+          openPropertyModal();
+          // Clear the cache after successful restoration
+          sessionStorage.removeItem('propertyModalCache');
+        }, 50);
+
+        return true;
+      } else {
+        console.warn('Property not found for ID:', cache.propertyId);
+        sessionStorage.removeItem('propertyModalCache');
+        return false;
+      }
+    };
+
+    // Attempt immediate restoration if properties are loaded
+    if (propertyManager.properties && propertyManager.properties.length > 0) {
+      return openCachedModal();
+    } else {
+      // Wait for properties to load with a more reliable approach
+      console.log('Waiting for properties to load before restoring modal');
+
+      let attempts = 0;
+      const maxAttempts = 50; // 5 seconds max (100ms intervals)
+
+      const checkInterval = setInterval(() => {
+        attempts++;
+
+        if (
+          propertyManager.properties &&
+          propertyManager.properties.length > 0
+        ) {
+          clearInterval(checkInterval);
+          openCachedModal();
+        } else if (attempts >= maxAttempts) {
+          console.warn('Gave up waiting for properties to load');
+          clearInterval(checkInterval);
+          sessionStorage.removeItem('propertyModalCache');
+        }
+      }, 100);
+
+      return true; // Indicate we're attempting restoration
+    }
+  } catch (error) {
+    console.warn('Error restoring cached state:', error);
+    sessionStorage.removeItem('propertyModalCache');
+    return false;
+  }
+}
+
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
   // Setup resize handler
@@ -434,6 +585,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+
+  // Restore cached state if available
+  restoreCachedState();
+
+  // Add visibility change listener to restore state when page becomes visible
+  document.addEventListener('visibilitychange', () => {
+    // Only try to restore when page becomes visible again
+    if (document.visibilityState === 'visible') {
+      console.log(
+        'Page visibility changed to visible, checking for cached state'
+      );
+
+      // Don't restore if modal is already open
+      const modalOverlay = document.querySelector('.property-modal-overlay');
+      if (modalOverlay && modalOverlay.classList.contains('active')) {
+        console.log('Modal already open, skipping restoration');
+        return;
+      }
+
+      // Attempt to restore cached state
+      restoreCachedState(true);
+    }
+  });
 });
 
 // Expose functions globally for external access
@@ -441,12 +615,19 @@ window.showPropertyModal = openPropertyModal;
 window.changeCarouselSlide = showCarouselSlide; // Updated to use imported function
 window.closePropertyModal = closePropertyModal; // Expose for external access
 
-// Add popstate event listener to handle browser back button
+// Enhanced popstate event handler
 window.addEventListener('popstate', (event) => {
-  // Close the modal if it's visually open, regardless of internal tracking state
   const modalOverlay = document.querySelector('.property-modal-overlay');
+
+  // Handle modal closing if it's open
   if (modalOverlay && modalOverlay.classList.contains('active')) {
+    console.log('Modal open during popstate, closing it');
     closePropertyModal(false, true); // Close without updating history, mark as navigation-triggered
+  }
+  // Check for cached state when navigating back to the page
+  else {
+    console.log('Checking for cached modal state during popstate');
+    setTimeout(() => restoreCachedState(true), 50);
   }
 });
 

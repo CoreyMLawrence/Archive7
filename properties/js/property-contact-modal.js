@@ -576,7 +576,7 @@ function checkAndOpenContactModal() {
     setTimeout(() => {
       if (typeof window.openPropertyContactModal === 'function') {
         window.openPropertyContactModal();
-        
+
         // Clean up URL parameter
         const newUrl = window.location.pathname;
         window.history.replaceState({}, document.title, newUrl);
@@ -584,3 +584,37 @@ function checkAndOpenContactModal() {
     }, 500);
   }
 }
+
+/**
+ * Handle browser back button to return to cached state
+ */
+function handleBackNavigation() {
+  // Check if this is a back navigation to the main page with cached state
+  const cached = sessionStorage.getItem('propertyModalCache');
+  if (cached) {
+    try {
+      const cache = JSON.parse(cached);
+      const isRecent = Date.now() - cache.timestamp < 300000; // 5 minutes
+
+      if (
+        isRecent &&
+        cache.propertyId &&
+        cache.modalWasOpen &&
+        cache.referrerUrl
+      ) {
+        // Navigate back to the main page and restore state
+        window.location.href = cache.referrerUrl;
+        return;
+      }
+    } catch (error) {
+      console.warn('Error handling back navigation:', error);
+      sessionStorage.removeItem('propertyModalCache');
+    }
+  }
+}
+
+// Add back button listener for property pages
+document.addEventListener('DOMContentLoaded', function () {
+  // Add a custom back button or handle browser back button
+  window.addEventListener('popstate', handleBackNavigation);
+});
