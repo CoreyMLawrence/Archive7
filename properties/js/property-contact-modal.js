@@ -94,6 +94,22 @@ function initPropertyContactModal() {
    * Open the modal with animation
    */
   function openModal() {
+    // Reset modal state - show form and header, hide thank you message
+    const form = document.getElementById('property-contact-form');
+    const modalHeader = document.querySelector('.property-contact-modal-header');
+    const thankYouMessage = document.querySelector('.thank-you-message');
+    const submitButton = form?.querySelector('.form-submit');
+    
+    if (form) form.style.display = '';
+    if (modalHeader) modalHeader.style.display = '';
+    if (thankYouMessage) thankYouMessage.classList.remove('visible');
+    
+    // Reset submit button to original state
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send Message';
+    }
+    
     modalOverlay.style.display = 'flex';
     setTimeout(() => {
       modalOverlay.classList.add('active');
@@ -302,20 +318,69 @@ function handleFormSubmit(e) {
   })
     .then((response) => {
       if (response.ok) {
-        // Show success message
-        form.style.display = 'none';
-        const thankYouMessage = document.querySelector('.thank-you-message');
-        if (thankYouMessage) {
-          thankYouMessage.classList.add('visible');
-        }
+        // Add a minimum 500ms delay before showing success
+        setTimeout(() => {
+          // Hide form and header
+          form.style.display = 'none';
+          const modalHeader = document.querySelector('.property-contact-modal-header');
+          if (modalHeader) {
+            modalHeader.style.display = 'none';
+          }
+          
+          // Show success message with GSAP animation
+          const thankYouMessage = document.querySelector('.thank-you-message');
+          if (thankYouMessage) {
+            thankYouMessage.classList.add('visible');
+            
+            // GSAP animation for thank you message
+            gsap.fromTo(thankYouMessage, 
+              {
+                opacity: 0,
+                y: 30,
+                scale: 0.9
+              },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.6,
+                ease: "back.out(1.7)"
+              }
+            );
+            
+            // Animate the icon with a slight delay
+            const thankYouIcon = thankYouMessage.querySelector('.thank-you-icon');
+            if (thankYouIcon) {
+              gsap.fromTo(thankYouIcon,
+                {
+                  scale: 0,
+                  rotation: -180
+                },
+                {
+                  scale: 1,
+                  rotation: 0,
+                  duration: 0.5,
+                  delay: 0.2,
+                  ease: "back.out(1.7)"
+                }
+              );
+            }
+          }
 
-        // Reset form
-        form.reset();
+          // Reset form
+          form.reset();
+          
+          // Reset button
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Send Message';
+          }
 
-        // Remove success indicators
-        document.querySelectorAll('.success-indicator').forEach((indicator) => {
-          indicator.remove();
-        });
+          // Remove success indicators
+          document.querySelectorAll('.success-indicator').forEach((indicator) => {
+            indicator.remove();
+          });
+        }, 500); // 500ms delay
       } else {
         throw new Error('Form submission failed');
       }
@@ -323,14 +388,17 @@ function handleFormSubmit(e) {
     .catch((error) => {
       console.error('Form submission error:', error);
 
-      // Reset button
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = 'Try Again';
-      }
+      // Add minimum delay for consistency
+      setTimeout(() => {
+        // Reset button
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = 'Try Again';
+        }
 
-      // Show error message
-      alert('There was an error submitting your form. Please try again later.');
+        // Show error message
+        alert('There was an error submitting your form. Please try again later.');
+      }, 500);
     });
 }
 
