@@ -112,8 +112,13 @@ function initPropertyContactModal() {
       submitButton.innerHTML = 'Send Message';
     }
 
-    // Add placeholder to prevent layout shifts
-    document.body.style.paddingRight = '15px';
+    // Add placeholder to prevent layout shifts only for non-mobile devices
+    if (window.innerWidth > 768) {
+      const scrollbarWidth = getScrollbarWidth();
+      document.body.style.transition = 'padding-right 0.2s ease';
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
     modalOverlay.style.display = 'flex';
     setTimeout(() => {
       modalOverlay.classList.add('active');
@@ -131,8 +136,17 @@ function initPropertyContactModal() {
     setTimeout(() => {
       modalOverlay.style.display = 'none';
       document.body.style.overflow = '';
-      // Remove placeholder
-      document.body.style.paddingRight = '';
+
+      // Remove placeholder only for non-mobile devices
+      if (window.innerWidth > 768) {
+        document.body.style.transition = 'padding-right 0.2s ease';
+        document.body.style.paddingRight = '';
+
+        // Remove transition after animation completes
+        setTimeout(() => {
+          document.body.style.transition = '';
+        }, 200);
+      }
     }, 350); // Match transition duration
   }
 }
@@ -433,4 +447,33 @@ function validatePhone(phone) {
   // Allow various formats but require at least 10 digits
   const digitsOnly = phone.replace(/\D/g, '');
   return digitsOnly.length >= 10;
+}
+
+/**
+ * Get the scrollbar width
+ * Source: https://stackoverflow.com/a/13382818/477568
+ */
+function getScrollbarWidth() {
+  // Creating invisible container
+  const outer = document.createElement('div');
+  outer.style.visibility = 'hidden';
+  outer.style.overflow = 'scroll'; // forcing scrollbar to appear
+  outer.style.position = 'absolute';
+  outer.style.width = '100px';
+  outer.style.height = '100px';
+  document.body.appendChild(outer);
+
+  // Creating inner element and placing in the container
+  const inner = document.createElement('div');
+  inner.style.width = '100%';
+  inner.style.height = '100%';
+  outer.appendChild(inner);
+
+  // Calculating the difference between container's full width and the child's width
+  const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+
+  // Removing the elements
+  outer.parentNode.removeChild(outer);
+
+  return scrollbarWidth;
 }
