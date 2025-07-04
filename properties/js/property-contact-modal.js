@@ -312,7 +312,7 @@ function handleFormSubmit(e) {
   formData.append('Property ID', propertyId);
 
   // Formspree endpoint
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq';
 
   // Submit to Formspree
   fetch(FORMSPREE_ENDPOINT, {
