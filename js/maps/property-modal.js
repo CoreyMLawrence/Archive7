@@ -124,14 +124,22 @@ function setupModalEvents() {
     }
   });
 
-  // Contact button - scroll to contact section
+  // Contact button - navigate to property page and open contact modal
   contactBtn.addEventListener('click', () => {
-    closePropertyModal(true);
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      setTimeout(() => {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }, 400);
+    const property = getActiveProperty();
+    if (property && property.id) {
+      // Navigate to the property page with contact modal trigger
+      const propertyUrl = `/properties/${property.id}/?contact=true`;
+      window.location.href = propertyUrl;
+    } else {
+      // Fallback to contact section if no property is active
+      closePropertyModal(true);
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        setTimeout(() => {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        }, 400);
+      }
     }
   });
 

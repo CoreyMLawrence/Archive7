@@ -5,6 +5,9 @@
 
 document.addEventListener('DOMContentLoaded', function () {
   initPropertyContactModal();
+
+  // Check if contact modal should be opened via URL parameter
+  checkAndOpenContactModal();
 });
 
 /**
@@ -25,6 +28,88 @@ function initPropertyContactModal() {
     console.error('Property contact modal elements not found');
     return;
   }
+
+  /**
+   * Get scrollbar width for layout shift prevention
+   */
+  function getScrollbarWidth() {
+    const outer = document.createElement('div');
+    outer.style.visibility = 'hidden';
+    outer.style.overflow = 'scroll';
+    outer.style.msOverflowStyle = 'scrollbar';
+    document.body.appendChild(outer);
+
+    const inner = document.createElement('div');
+    outer.appendChild(inner);
+
+    const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+    outer.parentNode.removeChild(outer);
+
+    return scrollbarWidth;
+  }
+
+  /**
+   * Open the modal with animation
+   */
+  function openModal() {
+    // Reset modal state - show form and header, hide thank you message
+    const form = document.getElementById('property-contact-form');
+    const modalHeader = document.querySelector(
+      '.property-contact-modal-header'
+    );
+    const thankYouMessage = document.querySelector('.thank-you-message');
+    const submitButton = form?.querySelector('.form-submit');
+
+    if (form) form.style.display = '';
+    if (modalHeader) modalHeader.style.display = '';
+    if (thankYouMessage) thankYouMessage.classList.remove('visible');
+
+    // Reset submit button to original state
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send Message';
+    }
+
+    // Add placeholder to prevent layout shifts only for non-mobile devices
+    if (window.innerWidth > 768) {
+      const scrollbarWidth = getScrollbarWidth();
+      document.body.style.transition = 'padding-right 0.2s ease';
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => {
+      modalOverlay.classList.add('active');
+    }, 10);
+
+    document.body.style.overflow = 'hidden';
+  }
+
+  /**
+   * Close the modal with animation
+   */
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+
+    setTimeout(() => {
+      modalOverlay.style.display = 'none';
+      document.body.style.overflow = '';
+
+      // Remove placeholder only for non-mobile devices
+      if (window.innerWidth > 768) {
+        document.body.style.transition = 'padding-right 0.2s ease';
+        document.body.style.paddingRight = '';
+
+        // Remove transition after animation completes
+        setTimeout(() => {
+          document.body.style.transition = '';
+        }, 200);
+      }
+    }, 350); // Match transition duration
+  }
+
+  // Make openModal available globally for URL parameter triggering
+  window.openPropertyContactModal = openModal;
 
   // Open modal when Contact Us button is clicked
   if (contactModalTrigger) {
@@ -150,6 +235,9 @@ function initPropertyContactModal() {
     }, 350); // Match transition duration
   }
 }
+
+// Make the init function available globally
+window.initPropertyContactModal = initPropertyContactModal;
 
 /**
  * Set up form validation
@@ -476,4 +564,23 @@ function getScrollbarWidth() {
   outer.parentNode.removeChild(outer);
 
   return scrollbarWidth;
+}
+
+/**
+ * Check URL parameters and open contact modal if requested
+ */
+function checkAndOpenContactModal() {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('contact') === 'true') {
+    // Wait a bit for the page to fully load, then open the modal
+    setTimeout(() => {
+      if (typeof window.openPropertyContactModal === 'function') {
+        window.openPropertyContactModal();
+        
+        // Clean up URL parameter
+        const newUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, newUrl);
+      }
+    }, 500);
+  }
 }
