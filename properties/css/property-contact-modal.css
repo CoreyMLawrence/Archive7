@@ -151,9 +151,7 @@
   letter-spacing: 0.01em;
   line-height: 1.5;
   opacity: 0.9;
-  max-width: 450px; /* Comfortable reading width */
-  margin-left: auto;
-  margin-right: auto;
+  width: 100% !important;
 }
 
 /* Form Grid Layout - exactly matches homepage */
@@ -493,28 +491,36 @@
   border: 0;
 }
 
-@media (max-width: 768px) {
+/* Mobile & Tablet (≤1050px) - Match property-modal positioning */
+@media (max-width: 1050px) {
   .property-contact-modal-overlay {
-    padding: 1rem; /* Add padding to prevent cutoff */
-    align-items: flex-start; /* Align to top instead of center */
-    padding-top: 2rem; /* Give some top space */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh !important;
   }
 
   .property-contact-modal {
-    width: 100%;
-    height: auto; /* Let content determine height */
-    max-height: calc(
-      100svh - 4rem
-    ); /* Use svh for better mobile viewport handling */
-    min-height: auto; /* Remove fixed height constraints */
-    margin: 0; /* Remove any margins */
+    width: 95%;
+    min-height: 96dvh;
+    max-height: 94dvh; /* Use dvh instead of vh for better mobile support */
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 1rem !important;
+    height: auto; /* Allow content to determine height within constraints */
   }
 
   .property-contact-modal-content {
-    padding: 1.5rem 1.25rem; /* Reduced padding for mobile */
-    max-height: calc(
-      100svh - 8rem
-    ); /* Use svh and ensure scrollable area fits */
+    padding: 2rem 2rem; /* Reduced padding for mobile */
+  }
+}
+
+/* Additional mobile-specific adjustments for smaller screens */
+@media (max-width: 768px) {
+  .property-contact-modal {
+    width: 95%; /* Full width on small mobile */
   }
 
   .property-contact-modal-header {
@@ -527,13 +533,6 @@
     margin-bottom: 0.75rem; /* Space for subtitle */
     line-height: 1.1;
     max-width: 320px; /* Adjust for mobile */
-  }
-
-  .property-contact-modal-subtitle {
-    font-size: 1rem; /* Slightly smaller on mobile */
-    margin: 0;
-    max-width: 300px; /* Narrower on mobile */
-    line-height: 1.4;
   }
 
   .property-contact-modal .form-grid {
@@ -596,6 +595,7 @@
   .alt-methods {
     flex-direction: column;
     gap: 0.75rem;
+    align-items: center;
   }
 
   .privacy-notice {
@@ -610,33 +610,15 @@
   }
 }
 
-/* Tablet optimizations */
-@media (max-width: 1024px) and (min-width: 769px) {
-  .property-contact-modal {
-    width: 95%;
-    max-width: 700px;
-    height: auto;
-    max-height: 90svh; /* Use svh for better viewport handling */
-  }
-
-  .property-contact-modal-content {
-    padding: 2.5rem 2rem;
-  }
-
-  .property-contact-modal-title {
-    font-size: 3rem; /* Scaled appropriately for tablet */
-    max-width: 500px;
-    margin-bottom: 0.875rem;
-  }
-
-  .property-contact-modal-subtitle {
-    font-size: 1.0625rem; /* 17px */
-    max-width: 380px;
-  }
-}
-
 /* Textarea specific styling - matches homepage */
 .property-contact-modal .form-textarea {
   min-height: 150px;
   resize: vertical;
+}
+
+/* Safe-area fallback for iOS notches and mobile address bars */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .property-contact-modal-content {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
 }
