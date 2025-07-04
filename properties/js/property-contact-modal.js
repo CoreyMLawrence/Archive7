@@ -112,6 +112,8 @@ function initPropertyContactModal() {
       submitButton.innerHTML = 'Send Message';
     }
 
+    // Add placeholder to prevent layout shifts
+    document.body.style.paddingRight = '15px';
     modalOverlay.style.display = 'flex';
     setTimeout(() => {
       modalOverlay.classList.add('active');
@@ -129,6 +131,8 @@ function initPropertyContactModal() {
     setTimeout(() => {
       modalOverlay.style.display = 'none';
       document.body.style.overflow = '';
+      // Remove placeholder
+      document.body.style.paddingRight = '';
     }, 350); // Match transition duration
   }
 }
