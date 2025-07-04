@@ -89,11 +89,11 @@
   opacity: 1;
 }
 
-/* Modal Close Button */
+/* Modal Close Button - moved further from header */
 .property-contact-modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 1.5rem; /* Increased from 1rem for more spacing */
+  right: 1.5rem; /* Increased from 1rem for more spacing */
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
@@ -119,23 +119,41 @@
   stroke-width: 2;
 }
 
-/* Modal Header */
+/* Modal Header - Apple-style hierarchy */
 .property-contact-modal-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.8rem; /* Increased spacing */
   text-align: center;
 }
 
 .property-contact-modal-title {
-  font-size: 2.5rem;
+  font-size: 3.5rem; /* Large Apple-style main title */
   font-weight: 700;
   color: var(--white);
-  margin: 0;
+  margin: 0 0 1rem 0; /* Add bottom margin for subtitle */
   padding: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em; /* Tighter letter spacing for Apple feel */
+  line-height: 1.05; /* Very tight line height for impact */
   background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  max-width: 600px; /* Wider for larger text */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.property-contact-modal-subtitle {
+  font-size: 1.125rem; /* 18px - elegant subtitle */
+  font-weight: 400; /* Lighter weight for subtitle */
+  color: var(--gradient-blue);
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  opacity: 0.9;
+  max-width: 450px; /* Comfortable reading width */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Form Grid Layout - exactly matches homepage */
@@ -451,6 +469,7 @@
 
 .alt-method i {
   font-size: 1rem;
+  color: var(--gradient-blue); /* Icons are always gradient blue */
 }
 
 /* Privacy notice */
@@ -484,24 +503,37 @@
   .property-contact-modal {
     width: 100%;
     height: auto; /* Let content determine height */
-    max-height: calc(100svh - 4rem); /* Use svh for better mobile viewport handling */
+    max-height: calc(
+      100svh - 4rem
+    ); /* Use svh for better mobile viewport handling */
     min-height: auto; /* Remove fixed height constraints */
     margin: 0; /* Remove any margins */
   }
 
   .property-contact-modal-content {
     padding: 1.5rem 1.25rem; /* Reduced padding for mobile */
-    max-height: calc(100svh - 8rem); /* Use svh and ensure scrollable area fits */
+    max-height: calc(
+      100svh - 8rem
+    ); /* Use svh and ensure scrollable area fits */
   }
 
   .property-contact-modal-header {
-    margin-bottom: 1.5rem; /* Reduced margin */
+    margin-bottom: 2rem; /* Reduced margin for mobile */
+    padding-top: 1.5rem; /* Reduced top padding */
   }
 
   .property-contact-modal-title {
-    font-size: 1.5rem; /* Smaller title on mobile */
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
+    font-size: 2.5rem; /* Scaled down but still impactful */
+    margin-bottom: 0.75rem; /* Space for subtitle */
+    line-height: 1.1;
+    max-width: 320px; /* Adjust for mobile */
+  }
+
+  .property-contact-modal-subtitle {
+    font-size: 1rem; /* Slightly smaller on mobile */
+    margin: 0;
+    max-width: 300px; /* Narrower on mobile */
+    line-height: 1.4;
   }
 
   .property-contact-modal .form-grid {
@@ -592,7 +624,14 @@
   }
 
   .property-contact-modal-title {
-    font-size: 2rem;
+    font-size: 3rem; /* Scaled appropriately for tablet */
+    max-width: 500px;
+    margin-bottom: 0.875rem;
+  }
+
+  .property-contact-modal-subtitle {
+    font-size: 1.0625rem; /* 17px */
+    max-width: 380px;
   }
 }
 
