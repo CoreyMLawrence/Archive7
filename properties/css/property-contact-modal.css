@@ -307,6 +307,11 @@
   animation: errorEntrance 0.3s ease forwards;
 }
 
+body.hide-scrollbar::-webkit-scrollbar {
+  opacity: 0 !important;
+  transition: opacity 0.5s ease !important;
+}
+
 @keyframes errorEntrance {
   0% {
     opacity: 0;

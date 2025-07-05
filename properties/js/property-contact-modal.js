@@ -30,25 +30,6 @@ function initPropertyContactModal() {
   }
 
   /**
-   * Get scrollbar width for layout shift prevention
-   */
-  function getScrollbarWidth() {
-    const outer = document.createElement('div');
-    outer.style.visibility = 'hidden';
-    outer.style.overflow = 'scroll';
-    outer.style.msOverflowStyle = 'scrollbar';
-    document.body.appendChild(outer);
-
-    const inner = document.createElement('div');
-    outer.appendChild(inner);
-
-    const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
-    outer.parentNode.removeChild(outer);
-
-    return scrollbarWidth;
-  }
-
-  /**
    * Open the modal with animation
    */
   function openModal() {
@@ -70,19 +51,13 @@ function initPropertyContactModal() {
       submitButton.innerHTML = 'Send Message';
     }
 
-    // Add placeholder to prevent layout shifts only for non-mobile devices
-    if (window.innerWidth > 768) {
-      const scrollbarWidth = getScrollbarWidth();
-      document.body.style.transition = 'padding-right 0.2s ease';
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
     modalOverlay.style.display = 'flex';
     setTimeout(() => {
       modalOverlay.classList.add('active');
     }, 10);
 
-    document.body.style.overflow = 'hidden';
+    // Hide scrollbar using a CSS class
+    document.body.classList.add('hide-scrollbar');
   }
 
   /**
@@ -93,18 +68,8 @@ function initPropertyContactModal() {
 
     setTimeout(() => {
       modalOverlay.style.display = 'none';
-      document.body.style.overflow = '';
-
-      // Remove placeholder only for non-mobile devices
-      if (window.innerWidth > 768) {
-        document.body.style.transition = 'padding-right 0.2s ease';
-        document.body.style.paddingRight = '';
-
-        // Remove transition after animation completes
-        setTimeout(() => {
-          document.body.style.transition = '';
-        }, 200);
-      }
+      // Restore scrollbar
+      document.body.classList.remove('hide-scrollbar');
     }, 350); // Match transition duration
   }
 
@@ -197,19 +162,13 @@ function initPropertyContactModal() {
       submitButton.innerHTML = 'Send Message';
     }
 
-    // Add placeholder to prevent layout shifts only for non-mobile devices
-    if (window.innerWidth > 768) {
-      const scrollbarWidth = getScrollbarWidth();
-      document.body.style.transition = 'padding-right 0.2s ease';
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
     modalOverlay.style.display = 'flex';
     setTimeout(() => {
       modalOverlay.classList.add('active');
     }, 10);
 
-    document.body.style.overflow = 'hidden';
+    // Hide scrollbar using a CSS class
+    document.body.classList.add('hide-scrollbar');
   }
 
   /**
@@ -220,18 +179,8 @@ function initPropertyContactModal() {
 
     setTimeout(() => {
       modalOverlay.style.display = 'none';
-      document.body.style.overflow = '';
-
-      // Remove placeholder only for non-mobile devices
-      if (window.innerWidth > 768) {
-        document.body.style.transition = 'padding-right 0.2s ease';
-        document.body.style.paddingRight = '';
-
-        // Remove transition after animation completes
-        setTimeout(() => {
-          document.body.style.transition = '';
-        }, 200);
-      }
+      // Restore scrollbar
+      document.body.classList.remove('hide-scrollbar');
     }, 350); // Match transition duration
   }
 }
