@@ -223,6 +223,12 @@
   display: none !important;
 }
 
+/* Hide Street View and Fullscreen controls */
+.gm-svpc,
+.gm-fullscreen-control {
+  display: none !important;
+}
+
 /* Compass specific styles */
 .gm-compass-needle {
   transform-origin: center center !important;
