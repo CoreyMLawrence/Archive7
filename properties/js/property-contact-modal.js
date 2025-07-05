@@ -581,7 +581,7 @@ function checkAndOpenContactModal() {
         const newUrl = window.location.pathname;
         window.history.replaceState({}, document.title, newUrl);
       }
-    }, 500);
+    }, 0);
   }
 }
 
