@@ -223,10 +223,10 @@
   }
 
   .map-legend-button {
-    padding: 0.5rem 1rem;
+    padding: 0.8rem 2rem;
     font-size: 1rem;
   }
-  /* Add checkbox style indicator */
+  /* Keep checkbox style indicator hidden */
   .map-legend-button::before {
     display: none;
   }
@@ -238,15 +238,13 @@
   }
 
   .map-legend-button {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.9rem;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
     margin: 0 0.2rem;
   }
 
   .map-legend-button::before {
-    width: 16px;
-    height: 16px;
-    margin-right: 6px;
+    display: none;
   }
 }
 
