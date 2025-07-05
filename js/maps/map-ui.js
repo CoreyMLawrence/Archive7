@@ -217,36 +217,42 @@ function setupInfoWindowDomEvents(infoWindow) {
  * Sets up marker interaction handlers
  */
 function setupMarkerInteractions(marker, infoWindow, map) {
-  // Hover handlers
-  marker.addListener('mouseover', () => {
-    if (!mapState.lockedInfoWindow) {
+  const isTouchScreen =
+    'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const isSmallScreen = window.innerWidth <= 1050;
+
+  // Hover handlers (disabled for touch screens or small screens)
+  if (!isTouchScreen && !isSmallScreen) {
+    marker.addListener('mouseover', () => {
+      if (!mapState.lockedInfoWindow) {
+        clearTimeout(mapState.hoverTimeout);
+        clearTimeout(mapState.closeTimeout);
+
+        mapState.hoverTimeout = setTimeout(() => {
+          closeNonLockedInfoWindows();
+          mapState.activeInfoWindow = infoWindow;
+          infoWindow.open(map, marker);
+          mapState.infoWindows.add(infoWindow);
+        }, 300);
+      }
+    });
+
+    marker.addListener('mouseout', () => {
       clearTimeout(mapState.hoverTimeout);
-      clearTimeout(mapState.closeTimeout);
 
-      mapState.hoverTimeout = setTimeout(() => {
-        closeNonLockedInfoWindows();
-        mapState.activeInfoWindow = infoWindow;
-        infoWindow.open(map, marker);
-        mapState.infoWindows.add(infoWindow);
-      }, 300);
-    }
-  });
-
-  marker.addListener('mouseout', () => {
-    clearTimeout(mapState.hoverTimeout);
-
-    if (
-      mapState.activeInfoWindow === infoWindow &&
-      infoWindow !== mapState.lockedInfoWindow
-    ) {
-      mapState.closeTimeout = setTimeout(() => {
-        if (mapState.activeInfoWindow === infoWindow) {
-          infoWindow.close();
-          mapState.activeInfoWindow = null;
-        }
-      }, 1500);
-    }
-  });
+      if (
+        mapState.activeInfoWindow === infoWindow &&
+        infoWindow !== mapState.lockedInfoWindow
+      ) {
+        mapState.closeTimeout = setTimeout(() => {
+          if (mapState.activeInfoWindow === infoWindow) {
+            infoWindow.close();
+            mapState.activeInfoWindow = null;
+          }
+        }, 1500);
+      }
+    });
+  }
 
   // Click handler
   marker.addListener('click', () => {
