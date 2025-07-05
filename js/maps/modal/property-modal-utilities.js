@@ -140,11 +140,13 @@ export function adjustDetailValueFontSizes() {
     wordTestSpan.textContent = longestWord;
     document.body.appendChild(wordTestSpan);
 
-    // Find optimal font size
-    let fontSize = 1.1;
+    // Find optimal font size - larger starting size for mobile
+    const isMobile = window.innerWidth <= 1050;
+    let fontSize = isMobile ? 1.2 : 1;
+    const minFontSize = isMobile ? 0.9 : 0.8;
     let foundSize = false;
 
-    while (!foundSize && fontSize >= 0.7) {
+    while (!foundSize && fontSize >= minFontSize) {
       wordTestSpan.style.fontSize = `${fontSize}rem`;
       testDiv.style.fontSize = `${fontSize}rem`;
       testDiv.style.lineHeight = '1.2';

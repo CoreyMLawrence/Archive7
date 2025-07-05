@@ -88,10 +88,6 @@ export function getPropertyModalTemplate() {
                 <span class="detail-value" id="property-available-space">TBD</span>
               </div>
               <div class="detail-item">
-                <span class="detail-label">Co-Tenants</span>
-                <span class="detail-value" id="property-co-tenants">TBD</span>
-              </div>
-              <div class="detail-item">
                 <span class="detail-label">Property Status</span>
                 <span class="detail-value" id="property-status">TBD</span>
               </div>

@@ -296,14 +296,8 @@ function renderPropertyManually(property) {
     '#property-available-space'
   );
   if (availableSpaceElement) {
-    availableSpaceElement.textContent =
-      property.availableSpace || property.available_space || 'TBD';
-  }
-
-  const coTenantsElement = document.querySelector('#property-co-tenants');
-  if (coTenantsElement) {
-    coTenantsElement.textContent =
-      property.coTenants || property.co_tenants || 'TBD';
+    const availableSpace = property.availableSpace || property.available_space || 'TBD';
+    availableSpaceElement.textContent = `± ${availableSpace}`;
   }
 
   const statusElement = document.querySelector('#property-status');

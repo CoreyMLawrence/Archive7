@@ -41,7 +41,6 @@ export async function renderStandardProperty(property) {
   const availableSpaceElement = document.getElementById(
     'property-available-space'
   );
-  const coTenantsElement = document.getElementById('property-co-tenants');
   const propertyStatusElement = document.getElementById('property-status');
 
   const modalDescription = document.querySelector('.property-description');
@@ -82,14 +81,8 @@ export async function renderStandardProperty(property) {
 
   // Available Space - explicitly use the available_space field
   if (availableSpaceElement) {
-    availableSpaceElement.textContent =
-      fixedProperty.available_space || fixedProperty.availableSpace || 'TBD';
-  }
-
-  // Co-Tenants - explicitly use the co_tenants field
-  if (coTenantsElement) {
-    coTenantsElement.textContent =
-      fixedProperty.co_tenants || fixedProperty.coTenants || 'TBD';
+    const availableSpace = fixedProperty.available_space || fixedProperty.availableSpace || 'TBD';
+    availableSpaceElement.textContent = `± ${availableSpace}`;
   }
 
   // Property Status - custom formatting for "available"
