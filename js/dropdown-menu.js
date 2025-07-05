@@ -1,6 +1,6 @@
 /**
  * Dropdown Menu Functionality
- * 
+ *
  * Handles desktop hover dropdowns and mobile click/tap dropdowns
  * with beautiful GSAP animations that integrate seamlessly with the site.
  */
@@ -15,8 +15,8 @@ const DropdownMenu = {
   // Configuration
   config: {
     desktopHoverDelay: 100, // Delay before showing dropdown on hover
-    desktopHideDelay: 200,  // Delay before hiding dropdown when not hovering
-    animationDuration: 0.3,  // Duration for GSAP animations
+    desktopHideDelay: 200, // Delay before hiding dropdown when not hovering
+    animationDuration: 0.3, // Duration for GSAP animations
     mobileAnimationDuration: 0.4, // Duration for mobile animations
   },
 
@@ -38,14 +38,19 @@ const DropdownMenu = {
 
     // Check if GSAP is available
     if (typeof gsap === 'undefined') {
-      console.warn('GSAP not found - dropdown animations will use CSS fallbacks');
+      console.warn(
+        'GSAP not found - dropdown animations will use CSS fallbacks'
+      );
     }
 
     // Cache DOM elements
     this.cacheElements();
-    
+
     // Only proceed if we have dropdown elements
-    if (this.elements.desktopDropdowns.length === 0 && this.elements.mobileDropdowns.length === 0) {
+    if (
+      this.elements.desktopDropdowns.length === 0 &&
+      this.elements.mobileDropdowns.length === 0
+    ) {
       console.log('No dropdown elements found');
       return;
     }
@@ -55,23 +60,33 @@ const DropdownMenu = {
 
     // Initialize desktop dropdowns
     this.initDesktopDropdowns();
-    
+
     // Initialize mobile dropdowns
     this.initMobileDropdowns();
 
-    console.log(`Dropdown menu initialized with ${this.elements.desktopDropdowns.length} desktop and ${this.elements.mobileDropdowns.length} mobile dropdowns`);
+    console.log(
+      `Dropdown menu initialized with ${this.elements.desktopDropdowns.length} desktop and ${this.elements.mobileDropdowns.length} mobile dropdowns`
+    );
   },
 
   cacheElements() {
     // Desktop dropdowns (visible on larger screens)
-    this.elements.desktopDropdowns = Array.from(document.querySelectorAll('.nav-item.has-dropdown'));
-    
+    this.elements.desktopDropdowns = Array.from(
+      document.querySelectorAll('.nav-item.has-dropdown')
+    );
+
     // Mobile dropdowns (visible on smaller screens)
-    this.elements.mobileDropdowns = Array.from(document.querySelectorAll('.mobile-nav-item.has-dropdown'));
-    
+    this.elements.mobileDropdowns = Array.from(
+      document.querySelectorAll('.mobile-nav-item.has-dropdown')
+    );
+
     console.log('Caching dropdown elements:');
-    console.log(`  - Desktop dropdowns found: ${this.elements.desktopDropdowns.length}`);
-    console.log(`  - Mobile dropdowns found: ${this.elements.mobileDropdowns.length}`);
+    console.log(
+      `  - Desktop dropdowns found: ${this.elements.desktopDropdowns.length}`
+    );
+    console.log(
+      `  - Mobile dropdowns found: ${this.elements.mobileDropdowns.length}`
+    );
     console.log('  - Desktop elements:', this.elements.desktopDropdowns);
     console.log('  - Mobile elements:', this.elements.mobileDropdowns);
   },
@@ -81,7 +96,7 @@ const DropdownMenu = {
       const trigger = dropdown.querySelector('.dropdown-trigger');
       const menu = dropdown.querySelector('.dropdown-menu');
       const content = dropdown.querySelector('.dropdown-content');
-      
+
       if (!trigger || !menu || !content) {
         console.warn(`Desktop dropdown ${index} missing required elements`);
         return;
@@ -96,40 +111,47 @@ const DropdownMenu = {
   },
 
   initMobileDropdowns() {
-    console.log(`Found ${this.elements.mobileDropdowns.length} mobile dropdowns`);
+    console.log(
+      `Found ${this.elements.mobileDropdowns.length} mobile dropdowns`
+    );
     this.elements.mobileDropdowns.forEach((dropdown, index) => {
       console.log(`Processing mobile dropdown ${index}:`, dropdown);
-      
+
       const trigger = dropdown.querySelector('.mobile-dropdown-trigger');
       let content = dropdown.querySelector('.mobile-dropdown-content');
-      
+
       // Fallback: If content is not found, it might be due to live-server DOM corruption
       // Try to find it in the parent or recreate it
       if (!content && trigger) {
-        console.log(`Content not found for dropdown ${index}, checking for DOM corruption...`);
-        
+        console.log(
+          `Content not found for dropdown ${index}, checking for DOM corruption...`
+        );
+
         // Check if the content div was lost due to live-server injection
         // Look for it in the entire document as a fallback
-        const allDropdownContents = document.querySelectorAll('.mobile-dropdown-content');
+        const allDropdownContents = document.querySelectorAll(
+          '.mobile-dropdown-content'
+        );
         if (allDropdownContents.length > 0) {
           // Find the one that logically belongs to this dropdown
           content = allDropdownContents[index] || allDropdownContents[0];
           console.log(`Found fallback content:`, content);
         }
-        
+
         // If still not found, create a placeholder div to prevent errors
         if (!content) {
           console.log(`Creating fallback content div for dropdown ${index}`);
           content = document.createElement('div');
           content.className = 'mobile-dropdown-content';
-          content.innerHTML = '<a href="/#properties" class="mobile-dropdown-item"><span class="mobile-dropdown-item-text">Map</span></a><a href="/properties" class="mobile-dropdown-item"><span class="mobile-dropdown-item-text">All Properties</span></a>';
+          content.innerHTML =
+            '<a href="/#properties" class="mobile-dropdown-item"><span class="mobile-dropdown-item-text">Map</span></a><a href="/properties" class="mobile-dropdown-item"><span class="mobile-dropdown-item-text">All Properties</span></a>';
           dropdown.appendChild(content);
         }
       }
-      
+
       console.log(`  - Trigger found:`, trigger);
       console.log(`  - Content found:`, content);
-      
+
       if (!trigger || !content) {
         console.warn(`Mobile dropdown ${index} missing required elements`);
         console.warn(`  - Missing trigger:`, !trigger);
@@ -142,41 +164,43 @@ const DropdownMenu = {
 
       // Bind click events
       this.bindMobileDropdownEvents(dropdown, trigger, content);
-      
+
       console.log(`Mobile dropdown ${index} initialized successfully`);
     });
   },
 
   setDesktopDropdownInitialState(menu, content) {
     if (typeof gsap !== 'undefined') {
-      // Use GSAP for initial state - set blur immediately for smooth transition
-      gsap.set(menu, { 
-        opacity: 0, 
+      // Use GSAP for initial state
+      gsap.set(menu, {
+        opacity: 0,
         visibility: 'hidden',
         pointerEvents: 'none',
-        filter: 'blur(5px)' // Start with blur
       });
-      gsap.set(content, { 
-        y: -15, 
-        scale: 0.9,
-        opacity: 0.7,
-        transformOrigin: 'top center'
+      gsap.set(content, {
+        y: -20,
+        scale: 0.85,
+        opacity: 0,
+        filter: 'blur(8px)', // Use regular filter for content blur
+        transformOrigin: 'top center',
       });
     } else {
       // CSS fallback
       menu.style.opacity = '0';
       menu.style.visibility = 'hidden';
       menu.style.pointerEvents = 'none';
+      content.style.filter = 'blur(8px)';
+      content.style.opacity = '0';
     }
   },
 
   setMobileDropdownInitialState(content) {
     if (typeof gsap !== 'undefined') {
       // Use GSAP for initial state
-      gsap.set(content, { 
+      gsap.set(content, {
         height: 0,
         opacity: 0,
-        overflow: 'hidden'
+        overflow: 'hidden',
       });
     } else {
       // CSS fallback
@@ -186,46 +210,67 @@ const DropdownMenu = {
   },
 
   bindDesktopDropdownEvents(dropdown, trigger, menu, content) {
-    let hoverTimeout;
-
     // Mouse enter
     dropdown.addEventListener('mouseenter', () => {
-      // Clear any pending hide timeout
-      if (hoverTimeout) {
-        clearTimeout(hoverTimeout);
+      // Clear any existing timeout for this dropdown
+      const existingTimeout = this.state.hoverTimeouts.get(dropdown);
+      if (existingTimeout) {
+        clearTimeout(existingTimeout);
+        this.state.hoverTimeouts.delete(dropdown);
       }
 
-      // Close any other open dropdown
-      if (this.state.activeDesktopDropdown && this.state.activeDesktopDropdown !== dropdown) {
+      // Close any other open dropdown immediately to prevent conflicts
+      if (
+        this.state.activeDesktopDropdown &&
+        this.state.activeDesktopDropdown !== dropdown
+      ) {
+        // Clear timeout for the other dropdown too
+        const otherTimeout = this.state.hoverTimeouts.get(
+          this.state.activeDesktopDropdown
+        );
+        if (otherTimeout) {
+          clearTimeout(otherTimeout);
+          this.state.hoverTimeouts.delete(this.state.activeDesktopDropdown);
+        }
         this.hideDesktopDropdown(this.state.activeDesktopDropdown);
       }
 
       // Show this dropdown after a short delay
-      hoverTimeout = setTimeout(() => {
-        this.showDesktopDropdown(dropdown, menu, content);
+      const showTimeout = setTimeout(() => {
+        // Double-check that this timeout is still valid (not cleared by another event)
+        if (this.state.hoverTimeouts.get(dropdown) === showTimeout) {
+          this.showDesktopDropdown(dropdown, menu, content);
+          this.state.hoverTimeouts.delete(dropdown);
+        }
       }, this.config.desktopHoverDelay);
 
-      this.state.hoverTimeouts.set(dropdown, hoverTimeout);
+      this.state.hoverTimeouts.set(dropdown, showTimeout);
     });
 
     // Mouse leave
     dropdown.addEventListener('mouseleave', () => {
-      // Clear any pending show timeout
-      if (hoverTimeout) {
-        clearTimeout(hoverTimeout);
+      // Clear any existing timeout for this dropdown
+      const existingTimeout = this.state.hoverTimeouts.get(dropdown);
+      if (existingTimeout) {
+        clearTimeout(existingTimeout);
+        this.state.hoverTimeouts.delete(dropdown);
       }
 
       // Hide dropdown after a delay
-      hoverTimeout = setTimeout(() => {
-        this.hideDesktopDropdown(dropdown, menu, content);
+      const hideTimeout = setTimeout(() => {
+        // Double-check that this timeout is still valid (not cleared by another event)
+        if (this.state.hoverTimeouts.get(dropdown) === hideTimeout) {
+          this.hideDesktopDropdown(dropdown, menu, content);
+          this.state.hoverTimeouts.delete(dropdown);
+        }
       }, this.config.desktopHideDelay);
 
-      this.state.hoverTimeouts.set(dropdown, hoverTimeout);
+      this.state.hoverTimeouts.set(dropdown, hideTimeout);
     });
 
     // Handle clicks on dropdown items (close dropdown)
     const dropdownItems = dropdown.querySelectorAll('.dropdown-item');
-    dropdownItems.forEach(item => {
+    dropdownItems.forEach((item) => {
       item.addEventListener('click', () => {
         this.hideDesktopDropdown(dropdown, menu, content);
       });
@@ -234,23 +279,28 @@ const DropdownMenu = {
 
   bindMobileDropdownEvents(dropdown, trigger, content) {
     let touchHandled = false;
-    
+
     // Function to handle dropdown toggle
     const handleDropdownToggle = (e) => {
       e.preventDefault();
       e.stopPropagation();
-      
-      console.log('Mobile dropdown triggered via', e.type, 'touchHandled:', touchHandled);
-      
+
+      console.log(
+        'Mobile dropdown triggered via',
+        e.type,
+        'touchHandled:',
+        touchHandled
+      );
+
       // Prevent double handling of touch events
       if (e.type === 'click' && touchHandled) {
         console.log('Ignoring click event after touch');
         touchHandled = false;
         return;
       }
-      
+
       const isOpen = this.state.activeMobileDropdowns.has(dropdown);
-      
+
       if (isOpen) {
         console.log('Closing dropdown');
         this.hideMobileDropdown(dropdown, content);
@@ -258,7 +308,7 @@ const DropdownMenu = {
         console.log('Opening dropdown');
         this.showMobileDropdown(dropdown, content);
       }
-      
+
       // Update mobile menu height after dropdown state change
       setTimeout(() => {
         console.log('Delayed mobile menu height update');
@@ -267,16 +317,20 @@ const DropdownMenu = {
     };
 
     // Handle touch events first
-    trigger.addEventListener('touchstart', (e) => {
-      console.log('Touch start on dropdown trigger');
-      touchHandled = false;
-    }, { passive: true });
-    
+    trigger.addEventListener(
+      'touchstart',
+      (e) => {
+        console.log('Touch start on dropdown trigger');
+        touchHandled = false;
+      },
+      { passive: true }
+    );
+
     trigger.addEventListener('touchend', (e) => {
       console.log('Touch end on dropdown trigger');
       touchHandled = true;
       handleDropdownToggle(e);
-      
+
       // Reset touch flag after a short delay
       setTimeout(() => {
         touchHandled = false;
@@ -288,25 +342,25 @@ const DropdownMenu = {
 
     // Handle clicks on dropdown items (close dropdown and close mobile menu)
     const dropdownItems = dropdown.querySelectorAll('.mobile-dropdown-item');
-    dropdownItems.forEach(item => {
+    dropdownItems.forEach((item) => {
       item.addEventListener('click', (e) => {
         console.log('Dropdown item clicked, closing dropdown and menu');
-        
+
         // Always close the dropdown first
         this.hideMobileDropdown(dropdown, content);
-        
+
         // Force close the mobile menu immediately and prevent reopening
         if (typeof MobileMenu !== 'undefined') {
           console.log('Force closing mobile menu from dropdown item click');
           MobileMenu.toggleMenu(false);
-          
+
           // Add a flag to prevent immediate reopening
           MobileMenu.preventReopen = true;
           setTimeout(() => {
             MobileMenu.preventReopen = false;
           }, 1000); // Prevent reopening for 1 second
         }
-        
+
         // Don't prevent default - allow navigation to proceed
       });
     });
@@ -327,34 +381,44 @@ const DropdownMenu = {
     this.state.activeDesktopDropdown = dropdown;
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation with elegant entrance
+      // GSAP animation with elegant entrance and smooth blur removal
       const tl = gsap.timeline();
-      
-      // First, make the menu visible but maintain blur
-      tl.set(menu, { 
+
+      // First, make the menu visible
+      tl.set(menu, {
         visibility: 'visible',
-        pointerEvents: 'all'
+        pointerEvents: 'all',
       })
-      // Animate opacity and remove blur simultaneously for smooth effect
-      .to(menu, {
-        opacity: 1,
-        filter: 'blur(0px)', // Remove blur as it becomes visible
-        duration: this.config.animationDuration,
-        ease: 'power2.out'
-      }, 0)
-      // Animate content with more elegant motion
-      .to(content, {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: this.config.animationDuration,
-        ease: 'back.out(1.2)' // Gentler bounce
-      }, 0.05); // Slight delay for layered effect
+        // Animate menu opacity
+        .to(
+          menu,
+          {
+            opacity: 1,
+            duration: this.config.animationDuration * 0.6,
+            ease: 'power2.out',
+          },
+          0
+        )
+        // Animate content with smooth blur removal and elegant motion
+        .to(
+          content,
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            filter: 'blur(0px)', // Smooth blur removal on content
+            duration: this.config.animationDuration * 1.2, // Slightly longer for smooth blur
+            ease: 'power3.out', // Smoother easing for the blur effect
+          },
+          0.1
+        ); // Slight delay for layered effect
     } else {
       // CSS fallback
       menu.style.visibility = 'visible';
       menu.style.pointerEvents = 'all';
       menu.style.opacity = '1';
+      content.style.filter = 'blur(0px)';
+      content.style.opacity = '1';
     }
   },
 
@@ -365,39 +429,57 @@ const DropdownMenu = {
       content = dropdown.querySelector('.dropdown-content');
     }
 
+    // Clear any pending timeout for this dropdown
+    const existingTimeout = this.state.hoverTimeouts.get(dropdown);
+    if (existingTimeout) {
+      clearTimeout(existingTimeout);
+      this.state.hoverTimeouts.delete(dropdown);
+    }
+
     dropdown.classList.remove('dropdown-open');
-    
+
     if (this.state.activeDesktopDropdown === dropdown) {
       this.state.activeDesktopDropdown = null;
     }
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation with elegant exit
+      // GSAP animation with elegant exit and smooth blur application
       const tl = gsap.timeline();
-      
-      // Animate content and menu together for smooth exit
-      tl.to(content, {
-        y: -15,
-        scale: 0.9,
-        opacity: 0.7,
-        duration: this.config.animationDuration * 0.8,
-        ease: 'power2.in'
-      }, 0)
-      .to(menu, {
-        opacity: 0,
-        filter: 'blur(5px)', // Add blur as it fades out
-        duration: this.config.animationDuration * 0.8,
-        ease: 'power2.in'
-      }, 0)
-      .set(menu, { 
-        visibility: 'hidden',
-        pointerEvents: 'none'
-      });
+
+      // Animate content with smooth blur application and elegant motion
+      tl.to(
+        content,
+        {
+          y: -20,
+          scale: 0.85,
+          opacity: 0,
+          filter: 'blur(8px)', // Apply blur as it fades out
+          duration: this.config.animationDuration * 1.1, // Slightly longer for smooth blur
+          ease: 'power3.in', // Smooth easing for blur effect
+        },
+        0
+      )
+        // Animate menu opacity
+        .to(
+          menu,
+          {
+            opacity: 0,
+            duration: this.config.animationDuration * 0.8,
+            ease: 'power2.in',
+          },
+          0.1
+        ) // Start menu fade slightly after content starts moving
+        .set(menu, {
+          visibility: 'hidden',
+          pointerEvents: 'none',
+        });
     } else {
       // CSS fallback
       menu.style.opacity = '0';
       menu.style.visibility = 'hidden';
       menu.style.pointerEvents = 'none';
+      content.style.filter = 'blur(8px)';
+      content.style.opacity = '0';
     }
   },
 
@@ -411,9 +493,9 @@ const DropdownMenu = {
       gsap.set(content, { height: 'auto', opacity: 0 });
       const naturalHeight = content.scrollHeight;
       gsap.set(content, { height: 0, opacity: 0 });
-      
+
       console.log(`Animating dropdown to height: ${naturalHeight}px`);
-      
+
       // Animate to the natural height
       gsap.to(content, {
         height: naturalHeight,
@@ -423,9 +505,11 @@ const DropdownMenu = {
         onComplete: () => {
           // Set to auto after animation for responsiveness
           gsap.set(content, { height: 'auto' });
-          console.log('Dropdown animation complete, updating mobile menu height');
+          console.log(
+            'Dropdown animation complete, updating mobile menu height'
+          );
           this.updateMobileMenuHeight();
-        }
+        },
       });
     } else {
       console.log('No GSAP, using CSS fallback');
@@ -453,7 +537,7 @@ const DropdownMenu = {
         ease: 'power2.in',
         onComplete: () => {
           this.updateMobileMenuHeight();
-        }
+        },
       });
     } else {
       // CSS fallback
@@ -466,13 +550,19 @@ const DropdownMenu = {
 
   // Close all open dropdowns
   closeAllDropdowns() {
+    // Clear all pending timeouts first
+    this.state.hoverTimeouts.forEach((timeout, dropdown) => {
+      clearTimeout(timeout);
+    });
+    this.state.hoverTimeouts.clear();
+
     // Close desktop dropdown
     if (this.state.activeDesktopDropdown) {
       this.hideDesktopDropdown(this.state.activeDesktopDropdown);
     }
 
     // Close mobile dropdowns
-    this.state.activeMobileDropdowns.forEach(dropdown => {
+    this.state.activeMobileDropdowns.forEach((dropdown) => {
       const content = dropdown.querySelector('.mobile-dropdown-content');
       if (content) {
         this.hideMobileDropdown(dropdown, content);
@@ -484,7 +574,7 @@ const DropdownMenu = {
   refresh() {
     this.isInitialized = false;
     this.init();
-  }
+  },
 };
 
 // Track initialization to prevent double-initialization
@@ -496,9 +586,9 @@ function initializeDropdownMenu() {
     console.log('Dropdown menu already initialized, skipping...');
     return;
   }
-  
+
   const hasDropdowns = document.querySelector('.has-dropdown');
-  
+
   if (hasDropdowns) {
     console.log('Initializing dropdown menu...');
     DropdownMenu.init();
@@ -530,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Close dropdowns when clicking outside
 document.addEventListener('click', (e) => {
   if (!dropdownMenuInitialized) return;
-  
+
   const isDropdownClick = e.target.closest('.has-dropdown');
   if (!isDropdownClick) {
     DropdownMenu.closeAllDropdowns();
@@ -540,7 +630,7 @@ document.addEventListener('click', (e) => {
 // Close dropdowns on escape key
 document.addEventListener('keydown', (e) => {
   if (!dropdownMenuInitialized) return;
-  
+
   if (e.key === 'Escape') {
     DropdownMenu.closeAllDropdowns();
   }
@@ -549,7 +639,11 @@ document.addEventListener('keydown', (e) => {
 // Close mobile menu when hash changes (for same-page navigation)
 window.addEventListener('hashchange', () => {
   console.log('Hash change detected, closing mobile menu');
-  if (typeof MobileMenu !== 'undefined' && MobileMenu.state && MobileMenu.state.isOpen) {
+  if (
+    typeof MobileMenu !== 'undefined' &&
+    MobileMenu.state &&
+    MobileMenu.state.isOpen
+  ) {
     console.log('Closing mobile menu due to hash change');
     MobileMenu.toggleMenu(false);
   }

@@ -62,10 +62,6 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 1000;
-  /* Remove CSS transitions since GSAP handles all animations */
-  /* transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease; */
 }
 
 /* Remove CSS hover states since GSAP handles all animations */
@@ -120,7 +116,7 @@
 /* Dropdown Items */
 .dropdown-item {
   width: 95%;
-  margin-left: 2.5%;
+  margin: 5px 0 5px 2.5%;
   display: block;
   padding: 0.25rem 1.25rem;
   color: var(--white);
@@ -146,7 +142,7 @@
 }
 
 .dropdown-item:hover {
-  border-left: solid 4px var(--gradient-blue);
+  border-left: solid 4px rgba(66, 133, 244, 0.5);
   color: var(--gradient-blue);
   padding-left: 1.5rem;
   border-radius: 5rem !important;
