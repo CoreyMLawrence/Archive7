@@ -12,7 +12,8 @@
         scrollThreshold: 25, // Percentage increments to track
         timeThreshold: 5000, // Minimum time to count as engagement (5 seconds)
         storageKey: 'ag_user_metrics',
-        userIdKey: 'ag_user_id'
+        userIdKey: 'ag_user_id',
+        sessionKey: 'ag_current_session'
     };
 
     // Global tracking object
@@ -64,7 +65,7 @@
         UserMetrics.userId = localStorage.getItem(CONFIG.userIdKey);
         
         if (!UserMetrics.userId) {
-            UserMetrics.userId = generateUniqueId();
+            UserMetrics.userId = generateUserFriendlyId();
             localStorage.setItem(CONFIG.userIdKey, UserMetrics.userId);
         }
 
@@ -84,9 +85,47 @@
      * Create a new session
      */
     function createSession() {
-        UserMetrics.sessionId = generateUniqueId();
-        UserMetrics.startTime = new Date();
-        UserMetrics.lastActivity = new Date();
+        // Check if we have a recent session
+        const lastSession = sessionStorage.getItem(CONFIG.sessionKey);
+        const now = new Date();
+        
+        if (lastSession) {
+            try {
+                const sessionData = JSON.parse(lastSession);
+                const lastActivity = new Date(sessionData.lastActivity);
+                const timeDiff = now - lastActivity;
+                
+                // If last activity was within session timeout, continue the session
+                if (timeDiff < CONFIG.sessionTimeout) {
+                    UserMetrics.sessionId = sessionData.sessionId;
+                    UserMetrics.startTime = new Date(sessionData.startTime);
+                    UserMetrics.lastActivity = now;
+                    
+                    // Update session storage
+                    sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify({
+                        sessionId: UserMetrics.sessionId,
+                        startTime: UserMetrics.startTime.toISOString(),
+                        lastActivity: now.toISOString()
+                    }));
+                    
+                    return; // Don't create a new session
+                }
+            } catch (e) {
+                console.warn('Failed to parse session data');
+            }
+        }
+        
+        // Create new session
+        UserMetrics.sessionId = generateSessionId();
+        UserMetrics.startTime = now;
+        UserMetrics.lastActivity = now;
+
+        // Store session in sessionStorage
+        sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify({
+            sessionId: UserMetrics.sessionId,
+            startTime: UserMetrics.startTime.toISOString(),
+            lastActivity: now.toISOString()
+        }));
 
         const session = {
             id: UserMetrics.sessionId,
@@ -131,7 +170,7 @@
             userAgent: ua,
             language: navigator.language,
             languages: navigator.languages,
-            platform: navigator.platform,
+            platform: getOperatingSystem(),
             cookieEnabled: navigator.cookieEnabled,
             onLine: navigator.onLine,
             vendor: navigator.vendor || 'Unknown',
@@ -161,14 +200,44 @@
     function getConnectionInfo() {
         const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         if (connection) {
+            let connectionType = connection.effectiveType;
+            let connectionSpeed = connection.downlink; // Mbps
+            
+            // Make educated guesses based on speed and type
+            let estimatedConnection = 'Internet Connection';
+            
+            if (connectionType === 'slow-2g' || connectionType === '2g') {
+                estimatedConnection = 'Mobile Data (Slow)';
+            } else if (connectionType === '3g') {
+                estimatedConnection = 'Mobile Data (3G)';
+            } else if (connectionType === '4g') {
+                // 4G could be mobile or WiFi, use speed to guess
+                if (connectionSpeed && connectionSpeed > 10) {
+                    estimatedConnection = 'WiFi or High-Speed Mobile';
+                } else {
+                    estimatedConnection = 'Mobile Data (4G)';
+                }
+            } else if (connectionType === '5g') {
+                estimatedConnection = 'Mobile Data (5G)';
+            } else {
+                // Unknown type, use speed to estimate
+                if (connectionSpeed) {
+                    if (connectionSpeed > 25) {
+                        estimatedConnection = 'WiFi or Ethernet (Fast)';
+                    } else if (connectionSpeed > 10) {
+                        estimatedConnection = 'WiFi (Standard)';
+                    } else {
+                        estimatedConnection = 'Mobile Data or WiFi (Slow)';
+                    }
+                }
+            }
+            
             return {
-                effectiveType: connection.effectiveType,
-                downlink: connection.downlink,
-                rtt: connection.rtt,
-                saveData: connection.saveData
+                effectiveType: estimatedConnection,
+                speed: connectionSpeed ? `${connectionSpeed} Mbps` : null
             };
         }
-        return { available: false };
+        return { effectiveType: 'Internet Connection' };
     }
 
     /**
@@ -219,7 +288,7 @@
             path: window.location.pathname,
             hash: window.location.hash,
             search: window.location.search,
-            enterTime: new Date().toISOString(),
+            enterTime: new Date(),
             referrer: document.referrer || 'Direct'
         };
     }
@@ -241,13 +310,112 @@
         // Form tracking
         document.addEventListener('submit', trackFormSubmission);
 
-        // Download tracking
+        // Download tracking - Enhanced to catch multiple scenarios
         document.addEventListener('click', function(e) {
             const link = e.target.closest('a');
             if (link && isDownloadLink(link)) {
                 trackDownload(link);
             }
         });
+
+        // Track downloads triggered by buttons with data attributes or specific IDs
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('button');
+            if (button) {
+                // Check for brochure download buttons
+                if (button.id === 'download-brochure-btn' || button.hasAttribute('data-brochure')) {
+                    const brochureUrl = button.getAttribute('data-brochure');
+                    if (brochureUrl) {
+                        trackDownload({
+                            href: brochureUrl,
+                            textContent: button.textContent.trim()
+                        });
+                    }
+                }
+                
+                // Check for any button that might trigger a download based on text content
+                const buttonText = button.textContent.toLowerCase().trim();
+                if (buttonText.includes('download') || buttonText.includes('brochure') || 
+                    buttonText.includes('pdf') || buttonText.includes('flyer')) {
+                    // Look for data attributes that might contain URLs
+                    const possibleUrls = [
+                        button.getAttribute('data-url'),
+                        button.getAttribute('data-href'),
+                        button.getAttribute('data-file'),
+                        button.getAttribute('data-download'),
+                        button.getAttribute('data-brochure')
+                    ].filter(Boolean);
+                    
+                    if (possibleUrls.length > 0) {
+                        possibleUrls.forEach(url => {
+                            if (url && (url.includes('.pdf') || url.includes('download'))) {
+                                trackDownload({
+                                    href: url,
+                                    textContent: button.textContent.trim()
+                                });
+                            }
+                        });
+                    }
+                }
+            }
+        });
+
+        // Monitor for programmatic downloads (when window.open is called with download intent)
+        const originalWindowOpen = window.open;
+        window.open = function(url, target, features) {
+            if (url && (url.includes('.pdf') || url.includes('download') || 
+                       (target && target.includes('download')))) {
+                trackDownload({
+                    href: url,
+                    textContent: 'Programmatic Download'
+                });
+            }
+            return originalWindowOpen.call(this, url, target, features);
+        };
+
+        // Monitor for anchor downloads created dynamically
+        const originalCreateElement = document.createElement;
+        document.createElement = function(tagName) {
+            const element = originalCreateElement.call(this, tagName);
+            if (tagName.toLowerCase() === 'a') {
+                // Override click to catch dynamic download links
+                const originalClick = element.click;
+                element.click = function() {
+                    if (isDownloadLink(this)) {
+                        trackDownload(this);
+                    }
+                    return originalClick.call(this);
+                };
+            }
+            return element;
+        };
+
+        // Monitor for blob downloads (for dynamically generated files)
+        const originalCreateObjectURL = URL.createObjectURL;
+        URL.createObjectURL = function(blob) {
+            const url = originalCreateObjectURL.call(this, blob);
+            
+            // Set up a listener for when this blob URL might be used for download
+            setTimeout(() => {
+                const links = document.querySelectorAll(`a[href="${url}"]`);
+                links.forEach(link => {
+                    if (link.download || isDownloadLink(link)) {
+                        // Track potential blob download
+                        const observer = new MutationObserver(() => {
+                            if (link.click.toString() !== 'function click() { [native code] }') {
+                                trackDownload({
+                                    href: url,
+                                    textContent: link.textContent || 'Generated File'
+                                });
+                            }
+                        });
+                        observer.observe(link, { attributes: true });
+                    }
+                });
+            }, 100);
+            
+            return url;
+        };
 
         // Visibility change
         document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -276,6 +444,7 @@
     function trackPageView() {
         const pageView = {
             ...UserMetrics.currentPage,
+            enterTime: UserMetrics.currentPage.enterTime.toISOString(),
             sessionId: UserMetrics.sessionId,
             timestamp: new Date().toISOString(),
             pageLoadTime: performance.timing ? 
@@ -393,20 +562,37 @@
      * Track downloads
      */
     function trackDownload(link) {
+        // Handle both real DOM links and synthetic link objects
+        const url = link.href || link.url;
+        const linkText = link.textContent ? link.textContent.trim() : 
+                        link.text ? link.text.trim() : 'Unknown';
+        
         const download = {
             type: 'download',
             timestamp: new Date().toISOString(),
             sessionId: UserMetrics.sessionId,
             page: UserMetrics.currentPage.url,
-            url: link.href,
-            filename: getFilenameFromUrl(link.href),
-            linkText: link.textContent.trim(),
-            fileType: getFileExtension(link.href)
+            url: url,
+            filename: getFilenameFromUrl(url),
+            linkText: linkText,
+            fileType: getFileExtension(url),
+            downloadMethod: link.download !== undefined ? 'explicit' : 
+                          link.href ? 'link' : 'programmatic'
         };
 
-        UserMetrics.data.downloads.push(download);
-        updateActivity('download');
-        saveData();
+        // Avoid duplicate downloads within a short time frame
+        const recentDownloads = UserMetrics.data.downloads.filter(d => {
+            const timeDiff = new Date() - new Date(d.timestamp);
+            return timeDiff < 2000 && d.url === url; // 2 second window
+        });
+        
+        if (recentDownloads.length === 0) {
+            UserMetrics.data.downloads.push(download);
+            updateActivity('download');
+            saveData();
+            
+            console.debug('Download tracked:', download.filename, 'from', download.page);
+        }
     }
 
     /**
@@ -457,7 +643,7 @@
      */
     function handlePageExit() {
         // Calculate time on page
-        const timeOnPage = new Date() - new Date(UserMetrics.currentPage.enterTime);
+        const timeOnPage = new Date() - UserMetrics.currentPage.enterTime;
         
         // Update current page data
         const pageIndex = UserMetrics.data.pages.findIndex(p => 
@@ -474,6 +660,13 @@
             timeOnPage: timeOnPage,
             maxScrollDepth: UserMetrics.maxScrollDepth
         });
+
+        // Update session storage
+        if (sessionStorage.getItem(CONFIG.sessionKey)) {
+            const sessionData = JSON.parse(sessionStorage.getItem(CONFIG.sessionKey));
+            sessionData.lastActivity = new Date().toISOString();
+            sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify(sessionData));
+        }
 
         saveData();
     }
@@ -495,6 +688,13 @@
     function updateActivity(action) {
         UserMetrics.lastActivity = new Date();
         UserMetrics.isActive = true;
+        
+        // Update session storage
+        if (sessionStorage.getItem(CONFIG.sessionKey)) {
+            const sessionData = JSON.parse(sessionStorage.getItem(CONFIG.sessionKey));
+            sessionData.lastActivity = UserMetrics.lastActivity.toISOString();
+            sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify(sessionData));
+        }
     }
 
     /**
@@ -513,6 +713,47 @@
      */
     function generateUniqueId() {
         return 'ag_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    /**
+     * Generate user-friendly ID
+     */
+    function generateUserFriendlyId() {
+        const adjectives = ['Swift', 'Bold', 'Bright', 'Quick', 'Smart', 'Cool', 'Fast', 'Wise', 'Sharp', 'Strong'];
+        const nouns = ['Eagle', 'Tiger', 'Wolf', 'Bear', 'Fox', 'Lion', 'Hawk', 'Shark', 'Falcon', 'Panther'];
+        const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const noun = nouns[Math.floor(Math.random() * nouns.length)];
+        const num = Math.floor(Math.random() * 1000);
+        return `${adj}${noun}${num}`;
+    }
+
+    /**
+     * Generate session ID
+     */
+    function generateSessionId() {
+        const now = new Date();
+        const dateStr = now.getFullYear().toString().slice(-2) + 
+                       String(now.getMonth() + 1).padStart(2, '0') + 
+                       String(now.getDate()).padStart(2, '0');
+        const timeStr = String(now.getHours()).padStart(2, '0') + 
+                       String(now.getMinutes()).padStart(2, '0');
+        return `S${dateStr}-${timeStr}`;
+    }
+
+    /**
+     * Get operating system in user-friendly format
+     */
+    function getOperatingSystem() {
+        const platform = navigator.platform.toLowerCase();
+        const userAgent = navigator.userAgent.toLowerCase();
+        
+        if (platform.includes('win')) return 'Windows';
+        if (platform.includes('mac')) return 'macOS';
+        if (platform.includes('linux')) return 'Linux';
+        if (platform.includes('iphone') || platform.includes('ipad')) return 'iOS';
+        if (userAgent.includes('android')) return 'Android';
+        
+        return 'Unknown';
     }
 
     /**
@@ -539,32 +780,87 @@
      * Check if link is a download
      */
     function isDownloadLink(link) {
-        if (link.download !== undefined) return true;
+        // Check for explicit download attribute
+        if (link.download !== undefined && link.download !== '') return true;
         
+        // Get the href and check if it's a real file download
+        const href = link.href;
+        if (!href) return false;
+        
+        // Convert to lowercase for case-insensitive matching
+        const lowerHref = href.toLowerCase();
+        
+        // Check for PDF specifically (high priority for this website)
+        if (lowerHref.includes('.pdf')) return true;
+        
+        // Check for common download indicators in the URL
+        if (lowerHref.includes('download') || lowerHref.includes('attachment')) return true;
+        
+        // Skip if it's a navigation link (same domain, no file extension, or has hash/query params for navigation)
+        const currentDomain = window.location.hostname;
+        const linkUrl = new URL(href, window.location.origin);
+        
+        // If it's same domain and looks like a page navigation, skip it
+        if (linkUrl.hostname === currentDomain) {
+            const pathname = linkUrl.pathname;
+            // Skip if it ends with / (directory) or has no extension and no explicit download
+            if (pathname.endsWith('/') || (!pathname.includes('.') && !link.download)) {
+                return false;
+            }
+        }
+        
+        // Check for actual file extensions that indicate downloads
         const downloadExtensions = [
             'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx',
             'zip', 'rar', '7z', 'tar', 'gz',
-            'jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg',
-            'mp3', 'wav', 'mp4', 'avi', 'mov',
-            'txt', 'csv', 'json', 'xml'
+            'mp3', 'wav', 'mp4', 'avi', 'mov', 'wmv',
+            'txt', 'csv', 'json', 'xml',
+            'exe', 'msi', 'dmg', 'pkg', 'jpg', 'jpeg', 'png', 'gif'
         ];
         
-        const extension = getFileExtension(link.href);
-        return downloadExtensions.includes(extension.toLowerCase());
+        const extension = getFileExtension(href);
+        if (downloadExtensions.includes(extension.toLowerCase())) return true;
+        
+        // Check link text for download indicators
+        const linkText = link.textContent ? link.textContent.toLowerCase() : '';
+        if (linkText.includes('download') || linkText.includes('brochure') || 
+            linkText.includes('pdf') || linkText.includes('flyer')) {
+            return true;
+        }
+        
+        // Check for data attributes that suggest download
+        const dataAttrs = ['data-download', 'data-file', 'data-brochure'];
+        for (const attr of dataAttrs) {
+            if (link.hasAttribute(attr)) return true;
+        }
+        
+        return false;
     }
 
     /**
      * Get file extension from URL
      */
     function getFileExtension(url) {
-        return url.split('.').pop().split('?')[0].split('#')[0];
+        if (!url) return '';
+        try {
+            const pathname = new URL(url, window.location.origin).pathname;
+            return pathname.split('.').pop().split('?')[0].split('#')[0];
+        } catch (e) {
+            return url.split('.').pop().split('?')[0].split('#')[0];
+        }
     }
 
     /**
      * Get filename from URL
      */
     function getFilenameFromUrl(url) {
-        return url.split('/').pop().split('?')[0].split('#')[0];
+        if (!url) return 'Unknown File';
+        try {
+            const pathname = new URL(url, window.location.origin).pathname;
+            return pathname.split('/').pop().split('?')[0].split('#')[0] || 'Unknown File';
+        } catch (e) {
+            return url.split('/').pop().split('?')[0].split('#')[0] || 'Unknown File';
+        }
     }
 
     /**
@@ -615,10 +911,16 @@
         report.push(`User ID: ${UserMetrics.userId}`);
         report.push(`Current Session: ${UserMetrics.sessionId}`);
         report.push(`Report Generated: ${new Date().toLocaleString()}`);
+        
+        // Count only current session data
+        const currentSessionPages = data.pages.filter(p => p.sessionId === UserMetrics.sessionId);
+        const currentSessionInteractions = data.interactions.filter(i => i.sessionId === UserMetrics.sessionId);
+        const currentSessionDownloads = data.downloads.filter(d => d.sessionId === UserMetrics.sessionId);
+        
         report.push(`Total Sessions: ${data.sessions.length}`);
-        report.push(`Total Page Views: ${data.pages.length}`);
-        report.push(`Total Interactions: ${data.interactions.length}`);
-        report.push(`Total Downloads: ${data.downloads.length}`);
+        report.push(`Current Session Pages: ${currentSessionPages.length}`);
+        report.push(`Current Session Interactions: ${currentSessionInteractions.length}`);
+        report.push(`Current Session Downloads: ${currentSessionDownloads.length}`);
         report.push('');
 
         // Technical Profile
@@ -626,15 +928,12 @@
         report.push('-'.repeat(20));
         const tech = data.technical;
         report.push(`Browser: ${tech.browser.browserName} ${tech.browser.browserVersion}`);
-        report.push(`Platform: ${tech.browser.platform}`);
+        report.push(`Operating System: ${tech.browser.platform}`);
         report.push(`Device Type: ${tech.device.isMobile ? 'Mobile' : tech.device.isTablet ? 'Tablet' : 'Desktop'}`);
-        report.push(`Screen Resolution: ${currentSession.screen.width}x${currentSession.screen.height}`);
-        report.push(`Viewport: ${currentSession.viewport.width}x${currentSession.viewport.height}`);
+        report.push(`Screen Size: ${currentSession.screen.width}x${currentSession.screen.height}`);
+        report.push(`Window Size: ${currentSession.viewport.width}x${currentSession.viewport.height}`);
         report.push(`Language: ${tech.browser.language}`);
-        report.push(`Timezone: ${tech.location.timezone}`);
-        if (tech.connection.available !== false) {
-            report.push(`Connection: ${tech.connection.effectiveType || 'Unknown'}`);
-        }
+        report.push(`Location: ${tech.location.timezone}`);
         report.push('');
 
         // Current Session
@@ -643,6 +942,10 @@
         report.push(`Started: ${new Date(currentSession.startTime).toLocaleString()}`);
         report.push(`Landing Page: ${currentSession.landingPage}`);
         report.push(`Referrer: ${currentSession.referrer}`);
+        
+        // Calculate session duration
+        const sessionDuration = new Date() - new Date(currentSession.startTime);
+        report.push(`Session Duration: ${formatDuration(sessionDuration)}`);
         report.push('');
 
         // User Journey
@@ -653,20 +956,55 @@
         sessionPages.forEach((page, index) => {
             report.push(`${index + 1}. ${page.title || 'Untitled Page'}`);
             report.push(`   URL: ${page.url}`);
-            report.push(`   Visited: ${new Date(page.timestamp).toLocaleString()}`);
+            report.push(`   Visited: ${new Date(page.enterTime).toLocaleString()}`);
             if (page.timeOnPage) {
                 report.push(`   Time on Page: ${formatDuration(page.timeOnPage)}`);
+            } else if (index === sessionPages.length - 1) {
+                // Calculate current page time
+                const currentPageTime = new Date() - UserMetrics.currentPage.enterTime;
+                report.push(`   Time on Page: ${formatDuration(currentPageTime)} (ongoing)`);
             }
             if (page.maxScrollDepth) {
                 report.push(`   Max Scroll: ${page.maxScrollDepth}%`);
+            } else if (index === sessionPages.length - 1) {
+                report.push(`   Max Scroll: ${UserMetrics.maxScrollDepth}%`);
             }
+            
+            // Add scroll milestones for this page
+            const pageScrollMilestones = data.interactions.filter(i => 
+                i.type === 'scroll_milestone' && 
+                i.sessionId === UserMetrics.sessionId && 
+                i.page === page.url
+            );
+            
+            if (pageScrollMilestones.length > 0) {
+                const milestones = pageScrollMilestones
+                    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
+                    .map(m => `${m.depth}% at ${new Date(m.timestamp).toLocaleTimeString()}`)
+                    .join(', ');
+                report.push(`   Scroll Progress: ${milestones}`);
+            }
+            
+            // Add downloads for this page
+            const pageDownloads = data.downloads.filter(d => 
+                d.sessionId === UserMetrics.sessionId && 
+                d.page === page.url
+            );
+            
+            if (pageDownloads.length > 0) {
+                const downloadList = pageDownloads
+                    .map(d => `${d.filename || 'Unknown File'} (${new Date(d.timestamp).toLocaleTimeString()})`)
+                    .join(', ');
+                report.push(`   Downloads: ${downloadList}`);
+            }
+            
             report.push('');
         });
 
-        // Key Interactions
+        // Key Interactions (excluding scroll milestones since they're now in user journey)
         const keyInteractions = data.interactions.filter(i => 
             i.sessionId === UserMetrics.sessionId && 
-            ['form_submission', 'download', 'scroll_milestone'].includes(i.type)
+            ['form_submission', 'download'].includes(i.type)
         );
         
         if (keyInteractions.length > 0) {
@@ -684,9 +1022,12 @@
             report.push('DOWNLOADS');
             report.push('-'.repeat(20));
             sessionDownloads.forEach(download => {
-                report.push(`• ${download.filename} (${download.fileType})`);
+                report.push(`• ${download.filename || 'Unknown File'}`);
                 report.push(`  Downloaded: ${new Date(download.timestamp).toLocaleString()}`);
                 report.push(`  From Page: ${download.page}`);
+                if (download.linkText) {
+                    report.push(`  Link Text: "${download.linkText}"`);
+                }
                 report.push('');
             });
         }
@@ -694,12 +1035,25 @@
         // Engagement Summary
         report.push('ENGAGEMENT SUMMARY');
         report.push('-'.repeat(20));
-        const totalTime = sessionPages.reduce((sum, page) => sum + (page.timeOnPage || 0), 0);
+        
+        // Calculate total time including current page
+        let totalTime = sessionPages.reduce((sum, page) => sum + (page.timeOnPage || 0), 0);
+        if (sessionPages.length > 0) {
+            // Add current page time
+            const currentPageTime = new Date() - UserMetrics.currentPage.enterTime;
+            totalTime += currentPageTime;
+        }
+        
         report.push(`Total Session Time: ${formatDuration(totalTime)}`);
         report.push(`Pages Visited: ${sessionPages.length}`);
-        report.push(`Average Time per Page: ${formatDuration(totalTime / sessionPages.length)}`);
+        if (sessionPages.length > 0) {
+            report.push(`Average Time per Page: ${formatDuration(totalTime / sessionPages.length)}`);
+        }
         
-        const avgScroll = sessionPages.reduce((sum, page) => sum + (page.maxScrollDepth || 0), 0) / sessionPages.length;
+        // Calculate average scroll depth including current page
+        let totalScroll = sessionPages.reduce((sum, page) => sum + (page.maxScrollDepth || 0), 0);
+        totalScroll += UserMetrics.maxScrollDepth;
+        const avgScroll = totalScroll / (sessionPages.length || 1);
         report.push(`Average Scroll Depth: ${Math.round(avgScroll)}%`);
         
         const clicks = data.interactions.filter(i => i.type === 'click' && i.sessionId === UserMetrics.sessionId);
@@ -771,7 +1125,28 @@
     window.clearUserMetrics = function() {
         localStorage.removeItem(CONFIG.storageKey);
         localStorage.removeItem(CONFIG.userIdKey);
+        sessionStorage.removeItem(CONFIG.sessionKey);
         console.log('User metrics data cleared');
+    };
+
+    /**
+     * Clear only current session data
+     */
+    window.clearCurrentSession = function() {
+        const userId = UserMetrics.userId;
+        const userData = UserMetrics.data;
+        
+        // Remove current session data
+        userData.sessions = userData.sessions.filter(s => s.id !== UserMetrics.sessionId);
+        userData.pages = userData.pages.filter(p => p.sessionId !== UserMetrics.sessionId);
+        userData.interactions = userData.interactions.filter(i => i.sessionId !== UserMetrics.sessionId);
+        userData.downloads = userData.downloads.filter(d => d.sessionId !== UserMetrics.sessionId);
+        
+        // Save updated data
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(userData));
+        sessionStorage.removeItem(CONFIG.sessionKey);
+        
+        console.log('Current session data cleared');
     };
 
     // Initialize when DOM is ready
