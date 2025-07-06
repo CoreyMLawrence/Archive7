@@ -167,6 +167,16 @@ export function handleFormSubmit(e) {
   // Add audience type as additional data with proper capitalization
   formData.append('Audience Type', audienceType);
 
+  // Add user metrics report if available
+  if (typeof getUserMetricsReport === 'function') {
+    try {
+      const metricsReport = getUserMetricsReport();
+      formData.append('User Activity Report', metricsReport);
+    } catch (error) {
+      console.warn('Failed to generate user metrics report:', error);
+    }
+  }
+
   // Process all input fields with proper naming
   form.querySelectorAll('input, textarea, select').forEach((field) => {
     if (field.classList.contains('honeypot')) return; // Skip honeypot fields

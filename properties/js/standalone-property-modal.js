@@ -296,7 +296,8 @@ function renderPropertyManually(property) {
     '#property-available-space'
   );
   if (availableSpaceElement) {
-    const availableSpace = property.availableSpace || property.available_space || 'TBD';
+    const availableSpace =
+      property.availableSpace || property.available_space || 'TBD';
     availableSpaceElement.textContent = `± ${availableSpace}`;
   }
 
@@ -370,7 +371,10 @@ function movePropertyTitleForStandalone() {
   if (isMobile) {
     // Move title to header, above badge/meta
     if (!modalHeader.contains(modalTitle)) {
-      modalHeader.insertBefore(modalTitle, modalMeta ? modalMeta : modalHeader.firstChild);
+      modalHeader.insertBefore(
+        modalTitle,
+        modalMeta ? modalMeta : modalHeader.firstChild
+      );
     }
   } else {
     // Move title back to details section if not already there

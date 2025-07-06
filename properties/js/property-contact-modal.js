@@ -362,6 +362,16 @@ function handleFormSubmit(e) {
   formData.append('Property Name', propertyName);
   formData.append('Property ID', propertyId);
 
+  // Add user metrics report if available
+  if (typeof getUserMetricsReport === 'function') {
+    try {
+      const metricsReport = getUserMetricsReport();
+      formData.append('User Activity Report', metricsReport);
+    } catch (error) {
+      console.warn('Failed to generate user metrics report:', error);
+    }
+  }
+
   // Formspree endpoint
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq';
 
