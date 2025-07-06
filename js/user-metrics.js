@@ -53,6 +53,12 @@
             startActivityMonitoring();
             
             console.debug('User Metrics initialized');
+            
+            // Collect approximate location data asynchronously (last to avoid interference)
+            setTimeout(() => {
+                collectApproximateLocation();
+            }, 1000); // Delay 1 second to ensure everything else is set up first
+            
         } catch (error) {
             console.error('Failed to initialize User Metrics:', error);
         }
@@ -159,6 +165,52 @@
             preferences: getUserPreferences(),
             capabilities: getCapabilities()
         };
+
+        // Check if we already have cached location data
+        const cachedLocation = getCachedLocation();
+        if (cachedLocation) {
+            UserMetrics.data.technical.approximateLocation = cachedLocation;
+            console.log('✅ Using cached location data:', cachedLocation);
+        } else {
+            // Start IP geolocation in the background only if we don't have cached data
+            collectApproximateLocation();
+        }
+    }
+
+    /**
+     * Get cached location data if available
+     */
+    function getCachedLocation() {
+        // Check session cache first (higher priority)
+        const sessionLocation = sessionStorage.getItem('ag_session_location');
+        if (sessionLocation) {
+            try {
+                const locationData = JSON.parse(sessionLocation);
+                console.log('📋 Found session location cache');
+                return locationData;
+            } catch (e) {
+                console.warn('Failed to parse session location data');
+            }
+        }
+        
+        // Check long-term cache
+        const cachedLocation = localStorage.getItem('ag_location_cache');
+        if (cachedLocation) {
+            try {
+                const locationData = JSON.parse(cachedLocation);
+                const cacheAge = new Date() - new Date(locationData.timestamp);
+                
+                // Use cached data if it's less than 24 hours old
+                if (cacheAge < 24 * 60 * 60 * 1000) {
+                    console.log('📋 Found location cache (age: ' + Math.round(cacheAge / (60 * 60 * 1000)) + ' hours)');
+                    return locationData.location;
+                }
+            } catch (e) {
+                console.warn('Failed to parse cached location data');
+            }
+        }
+        
+        return null;
     }
 
     /**
@@ -276,6 +328,213 @@
             serviceWorker: 'serviceWorker' in navigator,
             webWorker: typeof(Worker) !== 'undefined'
         };
+    }
+
+    /**
+     * Collect approximate location using IP-based geolocation
+     * This runs asynchronously and updates the technical data when complete
+     * Uses caching to avoid redundant requests
+     */
+    function collectApproximateLocation() {
+        // Check if we already have location data cached
+        const cachedLocation = localStorage.getItem('ag_location_cache');
+        const sessionLocation = sessionStorage.getItem('ag_session_location');
+        
+        if (cachedLocation) {
+            try {
+                const locationData = JSON.parse(cachedLocation);
+                const cacheAge = new Date() - new Date(locationData.timestamp);
+                
+                // Use cached data if it's less than 24 hours old
+                if (cacheAge < 24 * 60 * 60 * 1000) {
+                    console.log('📋 Using cached location data (age: ' + Math.round(cacheAge / (60 * 60 * 1000)) + ' hours)');
+                    UserMetrics.data.technical.approximateLocation = locationData.location;
+                    saveData();
+                    return;
+                }
+            } catch (e) {
+                console.warn('Failed to parse cached location data');
+            }
+        }
+        
+        // Check session cache (higher priority, fresher data)
+        if (sessionLocation) {
+            try {
+                const locationData = JSON.parse(sessionLocation);
+                console.log('📋 Using session location data');
+                UserMetrics.data.technical.approximateLocation = locationData;
+                saveData();
+                return;
+            } catch (e) {
+                console.warn('Failed to parse session location data');
+            }
+        }
+        
+        console.log('🌍 Starting fresh IP geolocation request to ip-api.com...');
+        
+        // Use ip-api.com (free, CORS-enabled, no API key required)
+        fetch('http://ip-api.com/json/')
+            .then(response => {
+                console.log('📡 ip-api.com response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('📍 ip-api.com response data:', data);
+                
+                if (data && data.status === 'success') {
+                    const locationData = {
+                        city: data.city || 'Unknown',
+                        region: data.regionName || 'Unknown',
+                        country: data.country || 'Unknown',
+                        countryCode: data.countryCode || 'Unknown',
+                        timezone: data.timezone || 'Unknown',
+                        isp: data.isp || 'Unknown',
+                        source: 'IP Geolocation'
+                    };
+                    
+                    // Cache the location data
+                    cacheLocationData(locationData);
+                    
+                    // Add to technical data
+                    UserMetrics.data.technical.approximateLocation = locationData;
+                    saveData();
+                    console.log('✅ Fresh location collected and cached:', locationData);
+                } else {
+                    console.warn('⚠️ ip-api.com returned error or invalid data:', data);
+                    // Try HTTPS version if HTTP failed
+                    tryHTTPSLocation();
+                }
+            })
+            .catch(error => {
+                console.warn('❌ ip-api.com (HTTP) failed:', error);
+                console.log('🔄 Trying HTTPS version...');
+                tryHTTPSLocation();
+            });
+    }
+
+    /**
+     * Cache location data for future use
+     */
+    function cacheLocationData(locationData) {
+        try {
+            // Save to session cache (lasts for current session)
+            sessionStorage.setItem('ag_session_location', JSON.stringify(locationData));
+            
+            // Save to long-term cache with timestamp (24-hour expiry)
+            const cacheData = {
+                location: locationData,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('ag_location_cache', JSON.stringify(cacheData));
+            
+            console.log('💾 Location data cached for future use');
+        } catch (error) {
+            console.warn('Failed to cache location data:', error);
+        }
+    }
+
+    /**
+     * Try HTTPS geolocation service
+     */
+    function tryHTTPSLocation() {
+        fetch('https://ipapi.co/json/')
+            .then(response => {
+                console.log('📡 ipapi.co (HTTPS) response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('📍 ipapi.co (HTTPS) response data:', data);
+                
+                if (data && !data.error) {
+                    const locationData = {
+                        city: data.city || 'Unknown',
+                        region: data.region || 'Unknown',
+                        country: data.country_name || 'Unknown',
+                        countryCode: data.country_code || 'Unknown',
+                        timezone: data.timezone || 'Unknown',
+                        isp: data.org || 'Unknown',
+                        source: 'IP Geolocation (HTTPS)'
+                    };
+                    
+                    // Cache the location data
+                    cacheLocationData(locationData);
+                    
+                    UserMetrics.data.technical.approximateLocation = locationData;
+                    saveData();
+                    console.log('✅ HTTPS location collected and cached:', locationData);
+                } else {
+                    console.warn('⚠️ ipapi.co (HTTPS) returned error:', data);
+                    tryFallbackLocation();
+                }
+            })
+            .catch(error => {
+                console.warn('❌ HTTPS geolocation failed:', error);
+                tryFallbackLocation();
+            });
+    }
+
+    /**
+     * Final fallback - just get IP
+     */
+    function tryFallbackLocation() {
+        console.log('🔄 Trying final fallback: api.ipify.org...');
+        
+        fetch('https://api.ipify.org?format=json')
+            .then(response => {
+                console.log('📡 ipify.org response status:', response.status);
+                return response.json();
+            })
+            .then(ipData => {
+                console.log('📍 ipify.org response data:', ipData);
+                
+                if (ipData && ipData.ip) {
+                    const locationData = {
+                        city: 'Unknown',
+                        region: 'Unknown', 
+                        country: 'Unknown',
+                        countryCode: 'Unknown',
+                        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                        isp: 'Unknown',
+                        ip: ipData.ip,
+                        source: 'IP Only'
+                    };
+                    
+                    // Cache the location data
+                    cacheLocationData(locationData);
+                    
+                    UserMetrics.data.technical.approximateLocation = locationData;
+                    saveData();
+                    console.log('✅ Fallback location data collected and cached:', locationData);
+                } else {
+                    setBrowserOnlyLocation();
+                }
+            })
+            .catch(fallbackError => {
+                console.error('❌ All IP services failed:', fallbackError);
+                setBrowserOnlyLocation();
+            });
+    }
+
+    /**
+     * Set browser-only location data
+     */
+    function setBrowserOnlyLocation() {
+        const locationData = {
+            city: 'Unknown',
+            region: 'Unknown',
+            country: 'Unknown', 
+            countryCode: 'Unknown',
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            isp: 'Unknown',
+            source: 'Browser Timezone Only'
+        };
+        
+        // Cache the location data
+        cacheLocationData(locationData);
+        
+        UserMetrics.data.technical.approximateLocation = locationData;
+        saveData();
+        console.log('🔧 Browser-only location data saved:', UserMetrics.data.technical.approximateLocation);
     }
 
     /**
@@ -897,6 +1156,11 @@
         const data = UserMetrics.data;
         const currentSession = data.sessions[data.sessions.length - 1];
         
+        // Ensure we have valid data before generating report
+        if (!data || !UserMetrics.userId) {
+            return 'User Metrics: No data available. Please wait for initialization to complete.';
+        }
+        
         let report = [];
         
         // Header
@@ -927,25 +1191,52 @@
         report.push('TECHNICAL PROFILE');
         report.push('-'.repeat(20));
         const tech = data.technical;
-        report.push(`Browser: ${tech.browser.browserName} ${tech.browser.browserVersion}`);
-        report.push(`Operating System: ${tech.browser.platform}`);
-        report.push(`Device Type: ${tech.device.isMobile ? 'Mobile' : tech.device.isTablet ? 'Tablet' : 'Desktop'}`);
-        report.push(`Screen Size: ${currentSession.screen.width}x${currentSession.screen.height}`);
-        report.push(`Window Size: ${currentSession.viewport.width}x${currentSession.viewport.height}`);
-        report.push(`Language: ${tech.browser.language}`);
-        report.push(`Location: ${tech.location.timezone}`);
+        if (tech && tech.browser) {
+            report.push(`Browser: ${tech.browser.browserName || 'Unknown'} ${tech.browser.browserVersion || ''}`);
+            report.push(`Operating System: ${tech.browser.platform || 'Unknown'}`);
+            report.push(`Language: ${tech.browser.language || 'Unknown'}`);
+        }
+        if (tech && tech.device) {
+            report.push(`Device Type: ${tech.device.isMobile ? 'Mobile' : tech.device.isTablet ? 'Tablet' : 'Desktop'}`);
+        }
+        if (currentSession && currentSession.screen) {
+            report.push(`Screen Size: ${currentSession.screen.width}x${currentSession.screen.height}`);
+        }
+        if (currentSession && currentSession.viewport) {
+            report.push(`Window Size: ${currentSession.viewport.width}x${currentSession.viewport.height}`);
+        }
+        if (tech && tech.location) {
+            report.push(`Location: ${tech.location.timezone || 'Unknown'}`);
+        }
+        
+        // Add approximate location if available
+        if (tech.approximateLocation) {
+            const loc = tech.approximateLocation;
+            if (loc.city !== 'Unknown' && loc.region !== 'Unknown') {
+                report.push(`Approximate Location: ${loc.city}, ${loc.region}, ${loc.country}`);
+            } else if (loc.country !== 'Unknown') {
+                report.push(`Approximate Location: ${loc.country}`);
+            } else {
+                report.push(`Approximate Location: Unknown`);
+            }
+        }
+        
         report.push('');
 
         // Current Session
         report.push('CURRENT SESSION');
         report.push('-'.repeat(20));
-        report.push(`Started: ${new Date(currentSession.startTime).toLocaleString()}`);
-        report.push(`Landing Page: ${currentSession.landingPage}`);
-        report.push(`Referrer: ${currentSession.referrer}`);
-        
-        // Calculate session duration
-        const sessionDuration = new Date() - new Date(currentSession.startTime);
-        report.push(`Session Duration: ${formatDuration(sessionDuration)}`);
+        if (currentSession) {
+            report.push(`Started: ${new Date(currentSession.startTime).toLocaleString()}`);
+            report.push(`Landing Page: ${currentSession.landingPage || 'Unknown'}`);
+            report.push(`Referrer: ${currentSession.referrer || 'Unknown'}`);
+            
+            // Calculate session duration
+            const sessionDuration = new Date() - new Date(currentSession.startTime);
+            report.push(`Session Duration: ${formatDuration(sessionDuration)}`);
+        } else {
+            report.push('Session information not available');
+        }
         report.push('');
 
         // User Journey
@@ -959,7 +1250,7 @@
             report.push(`   Visited: ${new Date(page.enterTime).toLocaleString()}`);
             if (page.timeOnPage) {
                 report.push(`   Time on Page: ${formatDuration(page.timeOnPage)}`);
-            } else if (index === sessionPages.length - 1) {
+            } else if (index === sessionPages.length - 1 && UserMetrics.currentPage && UserMetrics.currentPage.enterTime) {
                 // Calculate current page time
                 const currentPageTime = new Date() - UserMetrics.currentPage.enterTime;
                 report.push(`   Time on Page: ${formatDuration(currentPageTime)} (ongoing)`);
@@ -1038,7 +1329,7 @@
         
         // Calculate total time including current page
         let totalTime = sessionPages.reduce((sum, page) => sum + (page.timeOnPage || 0), 0);
-        if (sessionPages.length > 0) {
+        if (sessionPages.length > 0 && UserMetrics.currentPage && UserMetrics.currentPage.enterTime) {
             // Add current page time
             const currentPageTime = new Date() - UserMetrics.currentPage.enterTime;
             totalTime += currentPageTime;
