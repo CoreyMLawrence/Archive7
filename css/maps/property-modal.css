@@ -243,6 +243,7 @@
   flex: 1; /* 1 part of 4 total = 25% */
   min-height: 0; /* Allows proper flex shrinking */
   max-width: 100%;
+  max-height: 8rem;
 }
 
 .detail-item {
@@ -902,6 +903,8 @@
     gap: 1rem;
     width: 100%;
     margin-top: 1rem;
+    max-height: none;
+    min-height: max-content;
   }
 
   .detail-item {
@@ -910,7 +913,7 @@
     justify-content: center;
     align-items: flex-start;
     padding: 1rem 1.25rem;
-    min-height: auto;
+    min-height: 80px;
     max-height: none;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
