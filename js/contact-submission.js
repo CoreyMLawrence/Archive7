@@ -6,7 +6,8 @@
 import { validateEmail, showFieldError } from './contact-validation.js';
 
 // Formspree endpoint
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
+// const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy';
 
 /**
  * Handle form submission with validation and animations
@@ -28,8 +29,8 @@ export function handleFormSubmit(e) {
     e.target instanceof HTMLFormElement
       ? e.target
       : e.currentTarget instanceof HTMLFormElement
-      ? e.currentTarget
-      : null;
+        ? e.currentTarget
+        : null;
 
   if (!form) {
     console.error('No valid form found in submission event');
@@ -164,20 +165,7 @@ export function handleFormSubmit(e) {
   // Create FormData object manually to ensure all fields are properly named
   const formData = new FormData();
 
-  // Add audience type as additional data with proper capitalization
-  formData.append('Audience Type', audienceType);
-
-  // Add user metrics report if available
-  if (typeof getUserMetricsReport === 'function') {
-    try {
-      const metricsReport = getUserMetricsReport();
-      formData.append('User Activity Report', metricsReport);
-    } catch (error) {
-      console.warn('Failed to generate user metrics report:', error);
-    }
-  }
-
-  // Process all input fields with proper naming
+  // Process all input fields with proper naming first
   form.querySelectorAll('input, textarea, select').forEach((field) => {
     if (field.classList.contains('honeypot')) return; // Skip honeypot fields
 
@@ -231,6 +219,19 @@ export function handleFormSubmit(e) {
       formData.append(fieldName, field.value);
     }
   });
+
+  // Add audience type as additional data with proper capitalization
+  formData.append('Audience Type', audienceType);
+
+  // Add user metrics report at the end
+  if (typeof getUserMetricsReport === 'function') {
+    try {
+      const metricsReport = getUserMetricsReport();
+      formData.append('User Activity Report', metricsReport);
+    } catch (error) {
+      console.warn('Failed to generate user metrics report:', error);
+    }
+  }
 
   // Log form data being sent (for debugging)
   // console.log('Submitting form data to Formspree:');

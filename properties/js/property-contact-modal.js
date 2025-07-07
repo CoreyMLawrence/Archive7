@@ -335,14 +335,23 @@ function handleFormSubmit(e) {
   }
 
   // Form is valid, proceed with submission
-  if (submitButton) {
-    // Save original button text
-    const buttonText = submitButton.innerHTML;
-    submitButton.disabled = true;
+  if (!submitButton) {
+    console.error('Submit button not found');
+    return;
+  }
 
-    // Animate button to loading state
-    submitButton.innerHTML =
-      '<i class="fas fa-circle-notch fa-spin" style="margin-right: 8px;"></i> Sending...';
+  // Save original button text
+  const buttonText = submitButton.innerHTML;
+  submitButton.disabled = true;
+
+  // Animate button to loading state
+  submitButton.innerHTML =
+    '<i class="fas fa-circle-notch fa-spin" style="margin-right: 8px;"></i> Sending...';
+
+  // Update status for screen readers
+  const statusEl = form.querySelector('.form-status');
+  if (statusEl) {
+    statusEl.textContent = 'Form submitting, please wait...';
   }
 
   // Get property name from URL or page title
@@ -357,12 +366,59 @@ function handleFormSubmit(e) {
     propertyName = titleParts[0] || '';
   }
 
-  // Create FormData
-  const formData = new FormData(form);
+  // Create FormData object manually to ensure all fields are properly named
+  const formData = new FormData();
+
+  // Process all input fields with proper naming first
+  form.querySelectorAll('input, textarea, select').forEach((field) => {
+    if (field.classList.contains('honeypot')) return; // Skip honeypot fields
+
+    // Get field ID and determine proper field name for Formspree
+    const fieldId = field.id;
+    let fieldName = '';
+
+    // Map of field IDs to human-readable field names for Formspree
+    const fieldNameMap = {
+      // Property contact form field mapping
+      'property-name': 'Name',
+      'property-email': 'Email',
+      'property-phone': 'Phone',
+      'property-company': 'Company',
+      'property-message': 'Message',
+      // Add other property form field mappings as needed
+    };
+
+    if (fieldId && fieldNameMap[fieldId]) {
+      // Use the mapped name if available
+      fieldName = fieldNameMap[fieldId];
+    } else if (fieldId) {
+      // Fallback to extracting from ID
+      const parts = fieldId.split('-');
+      if (parts.length > 1) {
+        fieldName = parts.slice(1).join(' '); // Get all parts after the first one
+        // Capitalize first letter of each word
+        fieldName = fieldName.replace(/\b\w/g, (l) => l.toUpperCase());
+      } else {
+        fieldName = fieldId; // Use the whole ID if no dash
+      }
+    }
+
+    // Skip empty fields that aren't required
+    if (!field.hasAttribute('required') && !field.value.trim()) {
+      return;
+    }
+
+    // Append the value to the FormData
+    if (fieldName) {
+      formData.append(fieldName, field.value);
+    }
+  });
+
+  // Add property information after form fields
   formData.append('Property Name', propertyName);
   formData.append('Property ID', propertyId);
 
-  // Add user metrics report if available
+  // Add user metrics report at the end
   if (typeof getUserMetricsReport === 'function') {
     try {
       const metricsReport = getUserMetricsReport();
@@ -373,7 +429,8 @@ function handleFormSubmit(e) {
   }
 
   // Formspree endpoint
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq';
+  // const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy';
 
   // Submit to Formspree
   fetch(FORMSPREE_ENDPOINT, {
@@ -439,8 +496,21 @@ function handleFormSubmit(e) {
             }
           }
 
+          // Update status for screen readers
+          if (statusEl) {
+            statusEl.textContent = 'Form submitted successfully. Thank you!';
+          }
+
           // Reset form
           form.reset();
+
+          // Clear any visible error messages
+          if (statusEl) {
+            statusEl.textContent = '';
+            statusEl.removeAttribute('role');
+            statusEl.style.color = '';
+            statusEl.classList.remove('visible');
+          }
 
           // Reset button
           if (submitButton) {
@@ -456,25 +526,51 @@ function handleFormSubmit(e) {
             });
         }, 500); // 500ms delay
       } else {
-        throw new Error('Form submission failed');
+        // Handle error from Formspree
+        return response.json().then((data) => {
+          let errorMessage = 'Oops! There was a problem submitting your form.';
+          if (data.errors) {
+            errorMessage = data.errors.map((error) => error.message).join(', ');
+          }
+
+          // Show error message
+          if (statusEl) {
+            statusEl.textContent = errorMessage;
+            statusEl.setAttribute('role', 'alert');
+            statusEl.style.color = 'rgba(255, 60, 60, 0.8)';
+            statusEl.classList.add('visible');
+          } else {
+            console.error('Form submission error:', errorMessage);
+            alert('Form submission error: ' + errorMessage);
+          }
+
+          // Reset button state
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = buttonText;
+          }
+        });
       }
     })
     .catch((error) => {
       console.error('Form submission error:', error);
 
-      // Add minimum delay for consistency
-      setTimeout(() => {
-        // Reset button
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.innerHTML = 'Try Again';
-        }
+      // Show error message
+      if (statusEl) {
+        statusEl.textContent =
+          'Oops! There was a problem submitting your form. Please try again.';
+        statusEl.setAttribute('role', 'alert');
+        statusEl.style.color = 'rgba(255, 60, 60, 0.8)';
+        statusEl.classList.add('visible');
+      } else {
+        alert('Form submission error. Please try again.');
+      }
 
-        // Show error message
-        alert(
-          'There was an error submitting your form. Please try again later.'
-        );
-      }, 500);
+      // Reset button state
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = buttonText;
+      }
     });
 }
 
