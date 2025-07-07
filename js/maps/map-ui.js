@@ -231,9 +231,13 @@ function setupMarkerInteractions(marker, infoWindow, map) {
         mapState.hoverTimeout = setTimeout(() => {
           closeNonLockedInfoWindows();
           mapState.activeInfoWindow = infoWindow;
-          infoWindow.open(map, marker);
-          mapState.infoWindows.add(infoWindow);
-        }, 300);
+
+          // Add 500ms delay before opening InfoWindow (which moves viewport)
+          setTimeout(() => {
+            infoWindow.open(map, marker);
+            mapState.infoWindows.add(infoWindow);
+          }, 300);
+        }, 400);
       }
     });
 
