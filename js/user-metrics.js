@@ -1431,14 +1431,13 @@
       );
 
       if (pageScrollMilestones.length > 0) {
+        report.push(`   Scroll Progress:`);
         const milestones = pageScrollMilestones
-          .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
-          .map(
-            (m) =>
-              `${m.depth}% at ${new Date(m.timestamp).toLocaleTimeString()}`
-          )
-          .join(', ');
-        report.push(`   Scroll Progress: ${milestones}`);
+          .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        
+        milestones.forEach((m) => {
+          report.push(`     • ${m.depth}% at ${new Date(m.timestamp).toLocaleTimeString()}`);
+        });
       }
 
       // Add downloads for this page
