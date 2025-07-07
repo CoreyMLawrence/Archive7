@@ -165,47 +165,51 @@ export function handleFormSubmit(e) {
   // Create FormData object manually to ensure all fields are properly named
   const formData = new FormData();
 
-  // Process all input fields with proper naming first
+  // Process all input fields with proper naming first using numbered prefixes for ordering
   form.querySelectorAll('input, textarea, select').forEach((field) => {
     if (field.classList.contains('honeypot')) return; // Skip honeypot fields
 
     // Get field ID and determine proper field name for Formspree
     const fieldId = field.id;
     let fieldName = '';
+    let fieldNumber = '';
 
-    // Map of field IDs to human-readable field names for Formspree
+    // Map of field IDs to human-readable field names for Formspree with numbered prefixes
     const fieldNameMap = {
-      // Updated field mapping without the single name field
-      'realestate-first-name': 'First Name',
-      'realestate-last-name': 'Last Name',
-      'realestate-email': 'Email',
-      'realestate-phone': 'Phone',
-      'realestate-state': 'State',
-      'realestate-message': 'Message',
-      'investor-first-name': 'First Name',
-      'investor-last-name': 'Last Name',
-      'investor-email': 'Email',
-      'investor-phone': 'Phone',
-      'investor-state': 'State',
-      'investor-message': 'Message',
-      'rep-first-name': 'First Name',
-      'rep-last-name': 'Last Name',
-      'rep-email': 'Email',
-      'rep-phone': 'Phone',
-      'rep-company': 'Company',
-      'tenant-rep-message': 'Message',
+      // Real Estate form fields
+      'realestate-first-name': '01. First Name',
+      'realestate-last-name': '02. Last Name',
+      'realestate-email': '03. Email',
+      'realestate-phone': '04. Phone',
+      'realestate-state': '05. State',
+      'realestate-message': '06. Message',
+      // Investor form fields
+      'investor-first-name': '01. First Name',
+      'investor-last-name': '02. Last Name',
+      'investor-email': '03. Email',
+      'investor-phone': '04. Phone',
+      'investor-state': '05. State',
+      'investor-message': '06. Message',
+      // Rep form fields
+      'rep-first-name': '01. First Name',
+      'rep-last-name': '02. Last Name',
+      'rep-email': '03. Email',
+      'rep-phone': '04. Phone',
+      'rep-company': '05. Company',
+      'tenant-rep-message': '06. Message',
     };
 
     if (fieldId && fieldNameMap[fieldId]) {
       // Use the mapped name if available
       fieldName = fieldNameMap[fieldId];
     } else if (fieldId) {
-      // Fallback to extracting from ID
+      // Fallback to extracting from ID with numbered prefix
       const parts = fieldId.split('-');
       if (parts.length > 1) {
         fieldName = parts.slice(1).join(' '); // Get all parts after the first one
+        fieldName = `07. ${fieldName}`; // Add numbered prefix for other fields
       } else {
-        fieldName = fieldId; // Use the whole ID if no dash
+        fieldName = `07. ${fieldId}`; // Use the whole ID if no dash
       }
     }
 
@@ -221,13 +225,13 @@ export function handleFormSubmit(e) {
   });
 
   // Add audience type as additional data with proper capitalization
-  formData.append('Audience Type', audienceType);
+  formData.append('08. Audience Type', audienceType);
 
   // Add user metrics report at the end
   if (typeof getUserMetricsReport === 'function') {
     try {
       const metricsReport = getUserMetricsReport();
-      formData.append('User Activity Report', metricsReport);
+      formData.append('09. User Activity Report', metricsReport);
     } catch (error) {
       console.warn('Failed to generate user metrics report:', error);
     }

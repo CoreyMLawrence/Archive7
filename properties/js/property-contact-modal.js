@@ -369,60 +369,55 @@ function handleFormSubmit(e) {
   // Create FormData object manually to ensure all fields are properly named
   const formData = new FormData();
 
-  // Process all input fields with proper naming first
+  // Process form fields in the exact specified order using numbered prefixes
+  // This forces Formspree to display them in the correct order since it alphabetizes field names
+  const fieldOrder = [
+    { id: 'property-first-name', label: '01. First Name' },
+    { id: 'property-last-name', label: '02. Last Name' },
+    { id: 'property-email', label: '03. Email' },
+    { id: 'property-phone', label: '04. Phone' },
+    { id: 'property-state', label: '05. State' },
+    { id: 'property-message', label: '06. Message' },
+  ];
+
+  // Add form fields in specified order
+  fieldOrder.forEach((fieldInfo) => {
+    const field = form.querySelector(`#${fieldInfo.id}`);
+    if (field && field.value.trim()) {
+      formData.append(fieldInfo.label, field.value);
+    }
+  });
+
+  // Add any other form fields not in the specified order
+  const processedFieldIds = fieldOrder.map((f) => f.id);
   form.querySelectorAll('input, textarea, select').forEach((field) => {
     if (field.classList.contains('honeypot')) return; // Skip honeypot fields
 
-    // Get field ID and determine proper field name for Formspree
-    const fieldId = field.id;
-    let fieldName = '';
-
-    // Map of field IDs to human-readable field names for Formspree
-    const fieldNameMap = {
-      // Property contact form field mapping
-      'property-name': 'Name',
-      'property-email': 'Email',
-      'property-phone': 'Phone',
-      'property-company': 'Company',
-      'property-message': 'Message',
-      // Add other property form field mappings as needed
-    };
-
-    if (fieldId && fieldNameMap[fieldId]) {
-      // Use the mapped name if available
-      fieldName = fieldNameMap[fieldId];
-    } else if (fieldId) {
-      // Fallback to extracting from ID
-      const parts = fieldId.split('-');
-      if (parts.length > 1) {
-        fieldName = parts.slice(1).join(' '); // Get all parts after the first one
-        // Capitalize first letter of each word
-        fieldName = fieldName.replace(/\b\w/g, (l) => l.toUpperCase());
-      } else {
-        fieldName = fieldId; // Use the whole ID if no dash
+    if (!processedFieldIds.includes(field.id) && field.value.trim()) {
+      let fieldName = '';
+      if (field.id) {
+        const parts = field.id.split('-');
+        if (parts.length > 1) {
+          fieldName = parts.slice(1).join(' '); // Get all parts after the first one
+          // Capitalize first letter of each word
+          fieldName = fieldName.replace(/\b\w/g, (l) => l.toUpperCase());
+        } else {
+          fieldName = field.id; // Use the whole ID if no dash
+        }
+        formData.append(`07. ${fieldName}`, field.value);
       }
-    }
-
-    // Skip empty fields that aren't required
-    if (!field.hasAttribute('required') && !field.value.trim()) {
-      return;
-    }
-
-    // Append the value to the FormData
-    if (fieldName) {
-      formData.append(fieldName, field.value);
     }
   });
 
   // Add property information after form fields
-  formData.append('Property Name', propertyName);
-  formData.append('Property ID', propertyId);
+  formData.append('08. Property Name', propertyName);
+  formData.append('09. Property ID', propertyId);
 
   // Add user metrics report at the end
   if (typeof getUserMetricsReport === 'function') {
     try {
       const metricsReport = getUserMetricsReport();
-      formData.append('User Activity Report', metricsReport);
+      formData.append('10. User Activity Report', metricsReport);
     } catch (error) {
       console.warn('Failed to generate user metrics report:', error);
     }
