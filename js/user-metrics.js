@@ -9,6 +9,7 @@
   // Configuration
   const CONFIG = {
     sessionTimeout: 30 * 60 * 1000, // 30 minutes
+    activityCheckInterval: 5 * 60 * 1000, // Check for session timeout every 5 minutes
     scrollThreshold: 25, // Percentage increments to track
     timeThreshold: 5000, // Minimum time to count as engagement (5 seconds)
     storageKey: 'ag_user_metrics',
@@ -27,6 +28,7 @@
     maxScrollDepth: 0,
     timeOnPage: 0,
     isActive: true,
+    sessionTimeoutInterval: null,
     data: {
       user: {},
       sessions: [],
@@ -51,6 +53,9 @@
 
       // Start activity monitoring
       startActivityMonitoring();
+
+      // Start session timeout monitoring
+      startSessionTimeoutCheck();
 
       console.debug('User Metrics initialized');
 
@@ -116,7 +121,11 @@
             })
           );
 
+          console.debug('Continuing existing session:', UserMetrics.sessionId);
           return; // Don't create a new session
+        } else {
+          console.debug('Session expired, creating new session. Time since last activity:', formatDuration(timeDiff));
+          endCurrentSession('timeout');
         }
       } catch (e) {
         console.warn('Failed to parse session data');
@@ -141,6 +150,9 @@
     const session = {
       id: UserMetrics.sessionId,
       startTime: UserMetrics.startTime.toISOString(),
+      endTime: null,
+      endReason: null,
+      duration: null,
       userAgent: navigator.userAgent,
       referrer: document.referrer || 'Direct',
       landingPage: window.location.href,
@@ -156,6 +168,7 @@
     };
 
     UserMetrics.data.sessions.push(session);
+    console.debug('New session created:', UserMetrics.sessionId);
   }
 
   /**
@@ -987,12 +1000,11 @@
       maxScrollDepth: UserMetrics.maxScrollDepth,
     });
 
-    // Update session storage
-    if (sessionStorage.getItem(CONFIG.sessionKey)) {
-      const sessionData = JSON.parse(sessionStorage.getItem(CONFIG.sessionKey));
-      sessionData.lastActivity = new Date().toISOString();
-      sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify(sessionData));
-    }
+    // Update session storage with final activity
+    updateActivity('page_exit');
+
+    // End session if user is leaving
+    endCurrentSession('page_exit');
 
     saveData();
   }
@@ -1596,6 +1608,9 @@
     const userId = UserMetrics.userId;
     const userData = UserMetrics.data;
 
+    // End current session properly
+    endCurrentSession('manual_clear');
+
     // Remove current session data
     userData.sessions = userData.sessions.filter(
       (s) => s.id !== UserMetrics.sessionId
@@ -1612,9 +1627,90 @@
 
     // Save updated data
     localStorage.setItem(CONFIG.storageKey, JSON.stringify(userData));
-    sessionStorage.removeItem(CONFIG.sessionKey);
 
     console.log('Current session data cleared');
+  };
+
+  /**
+   * Start session timeout monitoring
+   */
+  function startSessionTimeoutCheck() {
+    // Clear any existing interval
+    if (UserMetrics.sessionTimeoutInterval) {
+      clearInterval(UserMetrics.sessionTimeoutInterval);
+    }
+
+    UserMetrics.sessionTimeoutInterval = setInterval(() => {
+      checkSessionTimeout();
+    }, CONFIG.activityCheckInterval);
+  }
+
+  /**
+   * Check if session has timed out
+   */
+  function checkSessionTimeout() {
+    if (!UserMetrics.lastActivity || !UserMetrics.sessionId) return;
+
+    const now = new Date();
+    const timeSinceLastActivity = now - UserMetrics.lastActivity;
+
+    if (timeSinceLastActivity >= CONFIG.sessionTimeout) {
+      console.debug('Session timed out after', formatDuration(timeSinceLastActivity));
+      endCurrentSession('timeout');
+      createSession(); // Start a new session
+    }
+  }
+
+  /**
+   * End the current session
+   */
+  function endCurrentSession(reason = 'manual') {
+    if (!UserMetrics.sessionId) return;
+
+    const now = new Date();
+    const sessionIndex = UserMetrics.data.sessions.findIndex(s => s.id === UserMetrics.sessionId);
+    
+    if (sessionIndex !== -1) {
+      const session = UserMetrics.data.sessions[sessionIndex];
+      session.endTime = now.toISOString();
+      session.endReason = reason;
+      session.duration = now - new Date(session.startTime);
+      
+      console.debug(`Session ${UserMetrics.sessionId} ended due to ${reason}. Duration: ${formatDuration(session.duration)}`);
+    }
+
+    // Clear session storage
+    sessionStorage.removeItem(CONFIG.sessionKey);
+    
+    // Track session end interaction
+    trackInteraction('session_end', {
+      reason: reason,
+      sessionDuration: now - UserMetrics.startTime
+    });
+
+    saveData();
+  }
+
+  /**
+   * Get session status and timeout information
+   */
+  window.getSessionStatus = function () {
+    if (!UserMetrics.sessionId || !UserMetrics.lastActivity) {
+      return { active: false, timeUntilTimeout: 0 };
+    }
+
+    const now = new Date();
+    const timeSinceLastActivity = now - UserMetrics.lastActivity;
+    const timeUntilTimeout = CONFIG.sessionTimeout - timeSinceLastActivity;
+
+    return {
+      active: timeUntilTimeout > 0,
+      sessionId: UserMetrics.sessionId,
+      timeSinceLastActivity: formatDuration(timeSinceLastActivity),
+      timeUntilTimeout: timeUntilTimeout > 0 ? formatDuration(timeUntilTimeout) : '0 seconds',
+      sessionDuration: formatDuration(now - UserMetrics.startTime),
+      lastActivity: UserMetrics.lastActivity.toLocaleString()
+    };
   };
 
   // Initialize when DOM is ready
