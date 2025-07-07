@@ -7,6 +7,8 @@ import crypto from 'crypto';
 import nunjucks from 'nunjucks';
 import 'dotenv/config';
 import { generateTimestamp } from './image-timestamp-utils.js';
+import { SitemapGenerator } from './sitemap-generator.js';
+import { SEOEnhancer } from './seo-enhancer.js';
 
 // Create Sanity client
 const client = createClient({
@@ -368,6 +370,34 @@ async function buildProperties() {
     }
 
     console.log('\n🎉 Property build complete!');
+    
+    // Enhance SEO for properties index
+    console.log('\n🚀 Enhancing SEO...');
+    try {
+      const seoEnhancer = new SEOEnhancer();
+      const seoSuccess = await seoEnhancer.enhance();
+      if (seoSuccess) {
+        console.log('✅ SEO enhancement completed!');
+      } else {
+        console.warn('⚠️  SEO enhancement failed, but continuing...');
+      }
+    } catch (error) {
+      console.warn('⚠️  SEO enhancement error:', error.message);
+    }
+    
+    // Generate sitemap after properties are built
+    console.log('\n🗺️  Generating sitemap...');
+    try {
+      const sitemapGenerator = new SitemapGenerator();
+      const sitemapSuccess = await sitemapGenerator.generate();
+      if (sitemapSuccess) {
+        console.log('✅ Sitemap generated successfully!');
+      } else {
+        console.warn('⚠️  Sitemap generation failed, but continuing...');
+      }
+    } catch (error) {
+      console.warn('⚠️  Sitemap generation error:', error.message);
+    }
     
   } catch (error) {
     console.error('❌ Error building properties:', error);
