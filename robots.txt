@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://ashtongray.com/sitemap.xml
+
+# Block admin areas
+Disallow: /admin/
+Disallow: /_site/
+Disallow: /cms/
+Disallow: /build/
+Disallow: /automation/
+Disallow: /dev-server/
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Allow specific admin access for verification
+Allow: /admin/index.html
+
+# Crawl delay (be respectful)
+Crawl-delay: 1
+
+# Block specific file types
+Disallow: *.pdf$
+Disallow: *.docx$
+Disallow: *.xlsx$

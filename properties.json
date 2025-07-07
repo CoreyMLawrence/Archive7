@@ -127,20 +127,6 @@
       "description": "• Strong visibility to Fry Rd (25,000 VPD)\n• Cattycorner to Cy Springs High School (2,600 students)\n• Surrounded by residential communities such as Bridgeland, Canyon Lakes, and Canyon Village\n• Easy access west to Grand Pkwy"
     },
     {
-      "id": "ag-denton",
-      "name": "AG Denton",
-      "address": "0 SHERMAN DR, DENTON, TX 76207",
-      "lat": "33.257996",
-      "lng": "-97.111947",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "9,000 SF",
-      "available_space": "1,000 to 9,000 SF",
-      "co_tenants": "TBD",
-      "description": "• Retail center located off Hwy 288 in growing area of Denton\n• Directly across the highway from new high school\n• Emerging area directly connecting back to I-35 East"
-    },
-    {
       "id": "ag-dewey",
       "name": "AG Dewey",
       "address": "NE Washington Blvd, Bartlesville, OK 74006",
@@ -167,20 +153,6 @@
       "available_space": "1,000-5,000 SF",
       "co_tenants": "MB2 Dental, Jimmy John's",
       "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
-    },
-    {
-      "id": "ag-forney",
-      "name": "AG Forney",
-      "address": "LONESOME DOVE LN & FM 548, FORNEY, TX 75126",
-      "lat": "32.749808",
-      "lng": "-96.444323",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "7,200 SF",
-      "available_space": "1,000 - 7,200 SF",
-      "co_tenants": "TBD",
-      "description": "• Medtail center in the heart of Forney's retail corridor\n• Surrounded by national brands & large anchors\n• Located off Hwy 80 & Hwy 548"
     },
     {
       "id": "ag-freeport",
@@ -349,20 +321,6 @@
       "available_space": "0 SF",
       "co_tenants": "ReBalance Physical Therapy",
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
-    },
-    {
-      "id": "ag-melissa",
-      "name": "AG Melissa",
-      "address": "2530 SAM RAYBURN HWY, MELISSA, TX 75454",
-      "lat": "33.28130903359526",
-      "lng": "-96.5641798889608",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "8,500 SF",
-      "available_space": "1,000 - 8,500 SF",
-      "co_tenants": "TBD",
-      "description": "• Medtail center in emerging market of Melissa\n• One of the fastest growing suburbs in US\n• Located off of Sam Rayburn Hwy which serves as major thoroughfare through Dallas MSA"
     },
     {
       "id": "ag-mt-juliet",
