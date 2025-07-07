@@ -424,8 +424,8 @@ function handleFormSubmit(e) {
   }
 
   // Formspree endpoint
-  // const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq';
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkgbawvq'; //ASHTON GRAY - Properties
+  // const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy'; PERSONAL FOR TESTING
 
   // Submit to Formspree
   fetch(FORMSPREE_ENDPOINT, {

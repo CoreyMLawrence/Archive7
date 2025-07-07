@@ -6,8 +6,8 @@
 import { validateEmail, showFieldError } from './contact-validation.js';
 
 // Formspree endpoint
-// const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw';
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwpbeelw'; //ASHTON GRAY - Main
+// const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwpoaqjy'; //PERSONAL FOR TESTING
 
 /**
  * Handle form submission with validation and animations
