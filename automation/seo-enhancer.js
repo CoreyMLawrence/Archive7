@@ -21,7 +21,7 @@ class SEOEnhancer {
     try {
       console.log('📋 Fetching properties for SEO enhancement...');
       const query = `
-        *[_type == "property"] | order(name asc) {
+        *[_type == "property" && !(_id in path("drafts.**"))] | order(name asc) {
           _id,
           name,
           slug,

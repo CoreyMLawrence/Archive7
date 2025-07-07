@@ -35,7 +35,7 @@ async function importProperties() {
     console.log(`📊 Found ${properties.length} properties to import`);
 
     // Check if any properties already exist
-    const existingProperties = await client.fetch('*[_type == "property"]');
+    const existingProperties = await client.fetch('*[_type == "property" && !(_id in path("drafts.**"))]');
     console.log(`📥 Found ${existingProperties.length} existing properties in Sanity`);
 
     if (existingProperties.length > 0) {

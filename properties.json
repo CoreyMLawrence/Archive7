@@ -57,17 +57,6 @@
       "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
     },
     {
-      "id": "ag-bluemound-tx",
-      "name": "AG Blue Mound, TX",
-      "address": "Blue Mound Rd. & US HWY 287",
-      "lat": null,
-      "lng": null,
-      "lot_size": null,
-      "year_built": null,
-      "co_tenants": "TBD",
-      "description": ""
-    },
-    {
       "id": "ag-bradfordville",
       "name": "AG Bradfordville",
       "address": "3715 Bradfordville Rd., Tallahassee, FL 32309",
@@ -136,20 +125,6 @@
       "available_space": "1,000-10,500 SF",
       "co_tenants": "TBD",
       "description": "• Strong visibility to Fry Rd (25,000 VPD)\n• Cattycorner to Cy Springs High School (2,600 students)\n• Surrounded by residential communities such as Bridgeland, Canyon Lakes, and Canyon Village\n• Easy access west to Grand Pkwy"
-    },
-    {
-      "id": "ag-denton",
-      "name": "AG Denton",
-      "address": "0 SHERMAN DR, DENTON, TX 76207",
-      "lat": "33.257996",
-      "lng": "-97.111947",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "9,000 SF",
-      "available_space": "1,000 to 9,000 SF",
-      "co_tenants": "TBD",
-      "description": "• Retail center located off Hwy 288 in growing area of Denton\n• Directly across the highway from new high school\n• Emerging area directly connecting back to I-35 East"
     },
     {
       "id": "ag-dewey",
@@ -346,20 +321,6 @@
       "available_space": "0 SF",
       "co_tenants": "ReBalance Physical Therapy",
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
-    },
-    {
-      "id": "ag-melissa",
-      "name": "AG Melissa",
-      "address": "2530 SAM RAYBURN HWY, MELISSA, TX 75454",
-      "lat": "33.28130903359526",
-      "lng": "-96.5641798889608",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "8,500 SF",
-      "available_space": "1,000 - 8,500 SF",
-      "co_tenants": "TBD",
-      "description": "• Medtail center in emerging market of Melissa\n• One of the fastest growing suburbs in US\n• Located off of Sam Rayburn Hwy which serves as major thoroughfare through Dallas MSA"
     },
     {
       "id": "ag-mt-juliet",

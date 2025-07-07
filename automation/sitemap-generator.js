@@ -66,7 +66,7 @@ class SitemapGenerator {
     try {
       console.log('📋 Fetching properties from Sanity for sitemap...');
       const query = `
-        *[_type == "property"] | order(name asc) {
+        *[_type == "property" && !(_id in path("drafts.**"))] | order(name asc) {
           _id,
           name,
           slug,

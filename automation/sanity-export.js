@@ -370,7 +370,7 @@ async function exportContent() {
     console.log('📊 Running parallel queries for homepage and properties...');
     const [homepage, properties] = await Promise.all([
       client.fetch(`*[_type == "homepage"][0]`),
-      client.fetch(`*[_type == "property"] | order(name asc)`)
+      client.fetch(`*[_type == "property" && !(_id in path("drafts.**"))] | order(name asc)`)
     ]);
 
     console.log(

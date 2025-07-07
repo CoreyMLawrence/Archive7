@@ -42,6 +42,13 @@ async function exportPropertiesJson() {
     const uniqueProperties = new Map();
     properties.forEach((p) => {
       const id = sanitizePropertyId(p.slug?.current, p.name);
+      
+      // Skip properties with empty description
+      if (!p.description || p.description.trim() === '') {
+        console.warn(`⚠️  Property ${p.name} has empty description, skipping`);
+        return;
+      }
+      
       if (!uniqueProperties.has(id)) {
         uniqueProperties.set(id, {
           id,

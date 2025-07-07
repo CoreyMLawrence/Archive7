@@ -281,6 +281,13 @@ async function buildProperties() {
         console.warn(`⚠️  Property ${sanityProperty.name} has no id, skipping`);
         continue;
       }
+
+      // Check if property has necessary details for property.njk template
+      if (!sanityProperty.name || !sanityProperty.address || !sanityProperty.description) {
+        console.warn(`⚠️  Property ${propertyId} missing required fields (name, address, or description), skipping`);
+        continue;
+      }
+
       const propertyDir = join(propertiesDir, propertyId);
       processedDirs.add(propertyId);
 
