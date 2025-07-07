@@ -3,12 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Properties - Ashton Gray Development</title>
+    <title>Properties | Ashton Gray Development</title>
     <meta
       name="description"
-      content="Explore our portfolio of premium medical retail properties across multiple markets - Ashton Gray Development's strategic locations designed for healthcare professionals."
+      content="Explore our portfolio of premium medical retail properties across multiple markets. Strategic commercial real estate locations designed for healthcare professionals by Ashton Gray Development."
     />
-    <link rel="icon" href="../../images/favicon.png" type="image/png" />
+    <meta
+      name="keywords"
+      content="commercial real estate, medical retail, medtail properties, healthcare real estate, property development, medical office space, retail development, Ashton Gray"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ashtongray.com/properties/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Commercial Real Estate Properties | Ashton Gray Development"
+    />
+    <meta
+      property="og:description"
+      content="Explore our portfolio of premium medical retail properties across multiple markets. Strategic locations designed for healthcare professionals."
+    />
+    <meta
+      property="og:image"
+      content="https://ashtongray.com/images/og-properties.jpg"
+    />
+    <meta property="og:url" content="https://ashtongray.com/properties/" />
+    <meta property="og:site_name" content="Ashton Gray Development" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Commercial Real Estate Properties | Ashton Gray Development"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore our portfolio of premium medical retail properties across multiple markets."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ashtongray.com/images/og-properties.jpg"
+    />
+    <meta name="twitter:site" content="@ashtongray" />
+
+    <link rel="icon" href="../images/favicon-new.png" type="image/png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Commercial Real Estate Properties",
+        "description": "Premium medical retail properties across multiple markets by Ashton Gray Development",
+        "url": "https://ashtongray.com/properties/",
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Property Listings",
+          "description": "Commercial real estate properties available for lease"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://ashtongray.com/properties/?search={search_term}",
+          "query-input": "required name=search_term"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Ashton Gray Development",
+          "url": "https://ashtongray.com",
+          "telephone": "405-300-4003",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "12360 Market Drive",
+            "addressLocality": "Oklahoma City",
+            "addressRegion": "OK",
+            "postalCode": "73114",
+            "addressCountry": "US"
+          }
+        }
+      }
+    </script>
 
     <!-- Preload critical fonts to prevent flash of unstyled text -->
     <link
@@ -64,6 +139,18 @@
       .fonts-loading {
         visibility: hidden;
       }
+      /* Screen reader only content */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
     </style>
 
     <!-- Fonts -->
@@ -115,47 +202,84 @@
     <!-- Mobile Menu Placeholder -->
     <header id="mobile-menu"></header>
     <!-- Hero Section -->
-    <section class="properties-hero">
+    <section
+      class="properties-hero"
+      itemscope
+      itemtype="https://schema.org/WebPageElement"
+    >
       <div class="container">
-        <h1>Our Properties</h1>
+        <h1 itemprop="name">Our Properties</h1>
+        <meta
+          itemprop="description"
+          content="Browse our portfolio of commercial real estate properties"
+        />
         <!-- Search Legend Container - maintains height when legend becomes positioned -->
         <div class="search-legend-container">
           <!-- Search Legend Navigation -->
-          <div class="search-legend-navigation">
+          <nav
+            class="search-legend-navigation"
+            role="search"
+            aria-label="Property search and filters"
+          >
             <div class="search-legend-wrapper">
               <div class="filters-and-search">
                 <!-- Filter Dropdowns -->
                 <div class="filters-container">
                   <div class="filter-dropdown">
-                    <select id="state-filter" class="filter-select">
+                    <label for="state-filter" class="sr-only"
+                      >Filter by State</label
+                    >
+                    <select
+                      id="state-filter"
+                      class="filter-select"
+                      aria-label="Filter properties by state"
+                    >
                       <option value="">Sort by State</option>
                     </select>
-                    <i class="fas fa-chevron-down filter-arrow"></i>
+                    <i
+                      class="fas fa-chevron-down filter-arrow"
+                      aria-hidden="true"
+                    ></i>
                   </div>
                   <div class="filter-dropdown">
-                    <select id="status-filter" class="filter-select">
+                    <label for="status-filter" class="sr-only"
+                      >Filter by Status</label
+                    >
+                    <select
+                      id="status-filter"
+                      class="filter-select"
+                      aria-label="Filter properties by availability status"
+                    >
                       <option value="">All Properties</option>
                       <option value="Available">Available</option>
                       <option value="Completed">Completed</option>
                     </select>
-                    <i class="fas fa-chevron-down filter-arrow"></i>
+                    <i
+                      class="fas fa-chevron-down filter-arrow"
+                      aria-hidden="true"
+                    ></i>
                   </div>
                 </div>
 
                 <!-- Search Box -->
-                <div class="search-box">
-                  <i class="fas fa-search search-icon"></i>
+                <div class="search-box" role="search">
+                  <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                  <label for="property-search" class="sr-only"
+                    >Search Properties</label
+                  >
                   <input
                     type="text"
                     id="property-search"
-                    placeholder="Search"
+                    placeholder="Search properties..."
                     class="search-input"
                     autocomplete="off"
+                    aria-label="Search properties by name or location"
                   />
                   <button
                     class="search-clear"
                     id="search-clear"
                     style="display: none"
+                    aria-label="Clear search"
                   >
                     <i class="fas fa-times"></i>
                   </button>
@@ -163,18 +287,35 @@
               </div>
             </div>
             <!-- <div class="search-results-count" id="search-results-count"></div> -->
-          </div>
+          </nav>
         </div>
       </div>
     </section>
 
     <!-- Main content area -->
-    <main class="properties-container">
-      <div class="properties-grid" id="properties-grid">
-        <div class="loading-spinner">
+    <main
+      class="properties-container"
+      itemscope
+      itemtype="https://schema.org/ItemList"
+    >
+      <meta itemprop="name" content="Commercial Real Estate Properties" />
+      <meta
+        itemprop="description"
+        content="Premium medical retail properties available for lease"
+      />
+      <section
+        class="properties-grid"
+        id="properties-grid"
+        aria-label="Property listings"
+      >
+        <div
+          class="loading-spinner"
+          aria-live="polite"
+          aria-label="Loading properties"
+        >
           <div class="spinner"></div>
         </div>
-      </div>
+      </section>
     </main>
 
     <!-- Footer Section -->
