@@ -200,6 +200,7 @@ const DropdownMenu = {
       gsap.set(content, {
         height: 0,
         opacity: 0,
+        y: -10,
         overflow: 'hidden',
       });
     } else {
@@ -497,24 +498,33 @@ const DropdownMenu = {
       // Measure the natural height of the content
       gsap.set(content, { height: 'auto', opacity: 0 });
       const naturalHeight = content.scrollHeight;
-      gsap.set(content, { height: 0, opacity: 0 });
+      gsap.set(content, { height: 0, opacity: 0, y: -10 });
 
       console.log(`Animating dropdown to height: ${naturalHeight}px`);
 
-      // Animate to the natural height
-      gsap.to(content, {
+      // Create a timeline for more control
+      const tl = gsap.timeline();
+
+      // Animate height first, then content visibility
+      tl.to(content, {
         height: naturalHeight,
-        opacity: 1,
-        duration: this.config.mobileAnimationDuration,
+        duration: this.config.mobileAnimationDuration * 0.7,
         ease: 'power2.out',
-        onComplete: () => {
-          // Set to auto after animation for responsiveness
-          gsap.set(content, { height: 'auto' });
-          console.log(
-            'Dropdown animation complete, updating mobile menu height'
-          );
-          this.updateMobileMenuHeight();
-        },
+      })
+      // Animate opacity and y position faster and with a slight delay
+      .to(content, {
+        opacity: 1,
+        y: 0,
+        duration: this.config.mobileAnimationDuration * 0.4, // Much faster opacity
+        ease: 'power2.out',
+      }, 0.1) // Start opacity animation shortly after height starts
+      .call(() => {
+        // Set to auto after animation for responsiveness
+        gsap.set(content, { height: 'auto' });
+        console.log(
+          'Dropdown animation complete, updating mobile menu height'
+        );
+        this.updateMobileMenuHeight();
       });
     } else {
       console.log('No GSAP, using CSS fallback');
@@ -539,15 +549,24 @@ const DropdownMenu = {
     }
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation
-      gsap.to(content, {
-        height: 0,
+      // Create a timeline for more control
+      const tl = gsap.timeline();
+
+      // Animate content out first (faster)
+      tl.to(content, {
         opacity: 0,
-        duration: this.config.mobileAnimationDuration * 0.8,
+        y: -5,
+        duration: this.config.mobileAnimationDuration * 0.3, // Fast content fade
         ease: 'power2.in',
-        onComplete: () => {
-          this.updateMobileMenuHeight();
-        },
+      })
+      // Then animate height
+      .to(content, {
+        height: 0,
+        duration: this.config.mobileAnimationDuration * 0.6,
+        ease: 'power2.in',
+      }, 0.1) // Start height animation shortly after opacity starts
+      .call(() => {
+        this.updateMobileMenuHeight();
       });
     } else {
       // CSS fallback
