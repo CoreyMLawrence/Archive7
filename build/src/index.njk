@@ -274,10 +274,30 @@
       "url": "https://ashtongray.com",
       "logo": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}",
       "description": "{{ sanity.metaDescription or 'Ashton Gray - Medical Retail Development Reimagined. We build and own premier medical spaces so healthcare providers can focus on patients, not property.' }}",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "600 N. Robinson Ave, Suite 1000",
+          "addressLocality": "Oklahoma City",
+          "addressRegion": "OK",
+          "postalCode": "73102",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "3102 Maple Ave, Suite 260",
+          "addressLocality": "Dallas",
+          "addressRegion": "TX",
+          "postalCode": "75201",
+          "addressCountry": "US"
+        }
+      ],
       "serviceArea": {
         "@type": "Country",
         "name": "United States"
       },
+      "telephone": "+1-405-300-4003",
+      "email": "info@ashtongray.com",
       "makesOffer": [
         {
           "@type": "Offer",
@@ -423,33 +443,20 @@
       <h2>Service Areas</h2>
       <p>Ashton Gray Development serves clients across the United States, providing comprehensive medical retail development and healthcare real estate solutions nationwide.</p>
       
-      <!-- FAQ Section for SEO -->
+      <!-- FAQ Section for SEO (Text only, structured data handled separately) -->
       <h2>Frequently Asked Questions</h2>
-      <div itemscope itemtype="https://schema.org/FAQPage">
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">What is medical retail development?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Medical retail development involves creating mixed-use properties that combine healthcare facilities with retail spaces, providing convenient access to both medical services and retail amenities in one location.</p>
-          </div>
-        </div>
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">Where does Ashton Gray Development operate?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Ashton Gray Development operates across the United States, with offices in Oklahoma City, OK and Dallas, TX, serving clients nationwide with medical retail development and healthcare real estate solutions.</p>
-          </div>
-        </div>
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">What types of properties does Ashton Gray develop?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">We develop medical office buildings, retail healthcare facilities, mixed-use medical retail properties, and specialized healthcare real estate that combines medical services with retail convenience.</p>
-          </div>
-        </div>
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">How can I lease space in an Ashton Gray property?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">To lease space in one of our properties, you can contact our team through our website's contact form, call us directly, or view our available properties on our interactive property map.</p>
-          </div>
-        </div>
+      <div>
+        <h3>What is medical retail development?</h3>
+        <p>Medical retail development involves creating mixed-use properties that combine healthcare facilities with retail spaces, providing convenient access to both medical services and retail amenities in one location.</p>
+        
+        <h3>Where does Ashton Gray Development operate?</h3>
+        <p>Ashton Gray Development operates across the United States, with offices in Oklahoma City, OK and Dallas, TX, serving clients nationwide with medical retail development and healthcare real estate solutions.</p>
+        
+        <h3>What types of properties does Ashton Gray develop?</h3>
+        <p>We develop medical office buildings, retail healthcare facilities, mixed-use medical retail properties, and specialized healthcare real estate that combines medical services with retail convenience.</p>
+        
+        <h3>How can I lease space in an Ashton Gray property?</h3>
+        <p>To lease space in one of our properties, you can contact our team through our website's contact form, call us directly, or view our available properties on our interactive property map.</p>
       </div>
     </div>
     
