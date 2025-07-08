@@ -488,6 +488,11 @@ const DropdownMenu = {
     dropdown.classList.add('dropdown-open');
     this.state.activeMobileDropdowns.add(dropdown);
 
+    // Update hover state for mobile menu
+    if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHoverState) {
+      MobileMenu.updateHoverState(dropdown);
+    }
+
     if (typeof gsap !== 'undefined') {
       // Measure the natural height of the content
       gsap.set(content, { height: 'auto', opacity: 0 });
@@ -527,6 +532,11 @@ const DropdownMenu = {
   hideMobileDropdown(dropdown, content) {
     dropdown.classList.remove('dropdown-open');
     this.state.activeMobileDropdowns.delete(dropdown);
+
+    // Update hover state for mobile menu
+    if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHoverState) {
+      MobileMenu.updateHoverState(dropdown);
+    }
 
     if (typeof gsap !== 'undefined') {
       // GSAP animation

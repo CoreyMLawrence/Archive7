@@ -25,7 +25,9 @@
     left: 0;
     width: 100%;
     z-index: 996; /* Match closedZIndex in JS */
-    transition: background-color 0.5s, height 0.5s; /* Match transitionDuration in JS */
+    transition:
+      background-color 0.5s,
+      height 0.5s; /* Match transitionDuration in JS */
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -127,6 +129,11 @@
   background: rgba(66, 133, 244, 0.15); /* Pill background on hover */
 }
 
+.hover {
+  color: var(--gradient-blue) !important;
+  background: rgba(66, 133, 244, 0.15); /* Pill background on hover */
+}
+
 /* Prevent full-width hover effect on dropdown trigger parent li */
 #menu-hidden li.has-dropdown:hover {
   background: none; /* Don't apply background to the entire li for dropdowns */
@@ -184,7 +191,9 @@
   border-radius: 30px; /* Keep the same border radius */
   text-decoration: none;
   font-weight: 500;
-  transition: background-color 0.3s, transform 0.3s;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
   font-size: 1rem; /* Match example code */
   text-align: center;
   white-space: nowrap; /* Ensure no wrapping */
