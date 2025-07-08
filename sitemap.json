@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-08T04:08:10.043Z",
+  "generated": "2025-07-08T20:17:39.246Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 55,
   "urls": [
@@ -13,7 +13,7 @@
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-03",
+      "lastmod": "2025-07-08",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
@@ -125,7 +125,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-hwy-281-san-antonio",
-      "lastmod": "2025-07-07",
+      "lastmod": "2025-07-08",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -363,21 +363,21 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-06-15",
+      "lastmod": "2025-07-08",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-07",
+      "lastmod": "2025-07-08",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-07",
+      "lastmod": "2025-07-08",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
