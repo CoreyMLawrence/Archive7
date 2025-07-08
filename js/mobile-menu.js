@@ -49,12 +49,12 @@ const MobileMenu = {
       console.warn('Mobile menu: #mobile-menu element not found');
       return;
     }
-    
+
     if (!this.elements.menuHidden) {
       console.warn('Mobile menu: #menu-hidden element not found');
       return;
     }
-    
+
     if (!this.elements.indicatorDown) {
       console.warn('Mobile menu: #menu-indicator-down element not found');
       return;
@@ -87,15 +87,19 @@ const MobileMenu = {
   setupListItemClickHandlers() {
     // Debug: Check what menu items are found
     const allMenuItems = document.querySelectorAll('#menu-hidden li');
-    const menuLinks = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
-    
+    const menuLinks = document.querySelectorAll(
+      '#menu-hidden a:not(.mobile-dropdown-trigger)'
+    );
+
     console.log('Mobile menu setup - found menu items:', allMenuItems.length);
     console.log('Mobile menu setup - found menu links:', menuLinks.length);
-    
+
     // Check if CONTACT US button exists
-    const contactButton = document.querySelector('#menu-hidden a[href*="contact"]');
+    const contactButton = document.querySelector(
+      '#menu-hidden a[href*="contact"]'
+    );
     console.log('CONTACT US button found:', contactButton);
-    
+
     // If CONTACT US button is missing due to DOM corruption, add it
     if (!contactButton && this.elements.menuHidden) {
       console.log('CONTACT US button missing, adding fallback...');
@@ -103,20 +107,64 @@ const MobileMenu = {
       if (menuList) {
         const contactLi = document.createElement('li');
         contactLi.className = 'mobile-nav-item';
-        contactLi.innerHTML = '<a class="full-width" href="/#contact">CONTACT US</a>';
+        contactLi.innerHTML =
+          '<a class="full-width" href="/#contact">CONTACT US</a>';
         menuList.appendChild(contactLi);
         console.log('Added fallback CONTACT US button');
       }
     }
-    
+
+    // Make entire li clickable for non-dropdown items
+    const nonDropdownItems = document.querySelectorAll(
+      '#menu-hidden li:not(.has-dropdown)'
+    );
+    nonDropdownItems.forEach((li) => {
+      const link = li.querySelector('a');
+      if (link) {
+        li.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          // Trigger the link navigation
+          window.location.href = link.href;
+          // Close the mobile menu
+          this.toggleMenu(false);
+        });
+      }
+    });
+
+    // Make entire li clickable for dropdown items
+    const dropdownItems = document.querySelectorAll(
+      '#menu-hidden li.has-dropdown'
+    );
+    dropdownItems.forEach((li) => {
+      const dropdownTrigger = li.querySelector('.mobile-dropdown-trigger');
+      if (dropdownTrigger) {
+        li.addEventListener('click', (e) => {
+          // Only trigger if clicking on the li itself, not on dropdown content
+          if (
+            e.target === li ||
+            e.target === dropdownTrigger ||
+            dropdownTrigger.contains(e.target)
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            // Trigger the dropdown by clicking the trigger element
+            dropdownTrigger.click();
+          }
+        });
+      }
+    });
+
     // Close the menu when regular links are clicked (but not dropdown triggers)
-    const menuItems = document.querySelectorAll('#menu-hidden a:not(.mobile-dropdown-trigger)');
+    const menuItems = document.querySelectorAll(
+      '#menu-hidden a:not(.mobile-dropdown-trigger)'
+    );
     menuItems.forEach((item) => {
       // Skip if this is part of a dropdown (handled by dropdown-menu.js)
       if (item.closest('.mobile-nav-item.has-dropdown')) {
         return;
       }
-      
+
       item.addEventListener('click', (e) => {
         // Close the menu when any regular link is clicked
         this.toggleMenu(false);
@@ -127,7 +175,9 @@ const MobileMenu = {
   bindEvents() {
     // Validate that all required elements exist before binding events
     if (!this.elements.menu || !this.elements.menuHidden) {
-      console.warn('Mobile menu: Cannot bind events - required elements not found');
+      console.warn(
+        'Mobile menu: Cannot bind events - required elements not found'
+      );
       return;
     }
 
@@ -139,7 +189,7 @@ const MobileMenu = {
     // Add click handler for the entire visible menu area to toggle menu
     this.elements.menu.addEventListener('click', (e) => {
       console.log('Mobile menu clicked', e.target);
-      
+
       // Prevent toggling when clicking contact button
       if (
         e.target.classList.contains('cta-mobile') ||
@@ -171,13 +221,15 @@ const MobileMenu = {
     window.addEventListener('scroll', this.handleScroll);
 
     // Add menu item click handlers to close menu when link clicked
-    const menuItems = this.elements.menuHidden.querySelectorAll('a:not(.mobile-dropdown-trigger)');
+    const menuItems = this.elements.menuHidden.querySelectorAll(
+      'a:not(.mobile-dropdown-trigger)'
+    );
     menuItems.forEach((item) => {
       // Skip if this is part of a dropdown (handled by dropdown-menu.js)
       if (item.closest('.mobile-nav-item.has-dropdown')) {
         return;
       }
-      
+
       item.addEventListener('click', (e) => {
         e.stopPropagation(); // Prevent double-toggle
         this.toggleMenu(false);
@@ -228,10 +280,10 @@ const MobileMenu = {
       this.elements.menuHidden.style.height = 'auto';
       this.elements.menuHidden.style.maxHeight = 'none';
       this.elements.menuHidden.style.overflowY = 'visible';
-      
+
       // Force a reflow to ensure all content is rendered and measured
       this.elements.menuHidden.offsetHeight; // Force reflow
-      
+
       // Wait a moment for any animations to settle, then measure again
       setTimeout(() => {
         // Get accurate content measurements after any dropdown animations
@@ -240,26 +292,32 @@ const MobileMenu = {
         const baseHeight = 60; // Base menu bar height
         const padding = 40; // Extra padding for better spacing
         const maxAllowedHeight = viewportHeight * 0.95; // Max 95% of viewport for safety
-        
-        console.log(`Content height: ${contentHeight}px, Viewport: ${viewportHeight}px`);
-        
+
+        console.log(
+          `Content height: ${contentHeight}px, Viewport: ${viewportHeight}px`
+        );
+
         // Calculate dynamic height with generous space for all content
         if (contentHeight > 0) {
           const totalHeight = baseHeight + contentHeight + padding;
-          
+
           // Always prioritize showing all content over arbitrary size limits
           if (totalHeight <= maxAllowedHeight) {
             // Content fits comfortably, use natural height
             this.elements.menu.style.height = `${totalHeight}px`;
             this.elements.menuHidden.style.maxHeight = 'none';
             this.elements.menuHidden.style.overflowY = 'visible';
-            console.log(`Mobile menu height set to: ${totalHeight}px (content fits)`);
+            console.log(
+              `Mobile menu height set to: ${totalHeight}px (content fits)`
+            );
           } else {
             // Content is larger than viewport, enable scrolling
             this.elements.menu.style.height = `${maxAllowedHeight}px`;
             this.elements.menuHidden.style.maxHeight = `${maxAllowedHeight - baseHeight - 20}px`;
             this.elements.menuHidden.style.overflowY = 'auto';
-            console.log(`Mobile menu height set to: ${maxAllowedHeight}px with scrolling (content: ${contentHeight}px)`);
+            console.log(
+              `Mobile menu height set to: ${maxAllowedHeight}px with scrolling (content: ${contentHeight}px)`
+            );
           }
         } else {
           // Fallback if content height can't be measured
@@ -267,11 +325,10 @@ const MobileMenu = {
           this.elements.menu.style.height = `${fallbackHeight}px`;
           console.log(`Using fallback height: ${fallbackHeight}px`);
         }
-        
+
         // Ensure content is visible
         this.elements.menuHidden.style.opacity = '1';
       }, 50); // Small delay to allow for dropdown animations
-      
     } catch (e) {
       // Robust fallback if calculation fails
       console.warn('Dynamic height calculation failed:', e);
@@ -322,10 +379,10 @@ function initializeMobileMenu() {
     console.log('Mobile menu already initialized, skipping...');
     return;
   }
-  
+
   const mobileMenu = document.getElementById('mobile-menu');
   const menuHidden = document.getElementById('menu-hidden');
-  
+
   if (mobileMenu && menuHidden) {
     console.log('Initializing mobile menu...');
     MobileMenu.init();
