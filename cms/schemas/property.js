@@ -1,6 +1,6 @@
 export default {
   name: 'property',
-  title: 'Property',
+  title: 'Properties',
   type: 'document',
   fields: [
     {
