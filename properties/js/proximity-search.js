@@ -3,11 +3,9 @@
 
 class ProximitySearch {
   constructor() {
-    this.apiKey = 'AIzaSyB6b_HBB73DUmJqonbaJXi77iIK28Q3ums';
     this.defaultRadiusKm = 80; // 50 miles in kilometers
     this.geocodingCache = new Map(); // Cache geocoding results to reduce API calls
     this.useMockDataOnly = false; // Set to true to skip API calls entirely
-    this.apiCallsDisabled = false; // Auto-disable after repeated failures
   }
 
   /**
@@ -158,7 +156,7 @@ class ProximitySearch {
     const firstWord = normalizedAddress.split(' ')[0];
     const mockCoordinates = this.getMockCoordinates();
 
-    // Add more flexible variations for matching
+    // Try mock coordinates first (exact and flexible)
     const suffixes = [', tx', ', ok', ', fl', ', ar', ', az', ', al', ', tn'];
     let stripped = normalizedAddress;
     for (const suf of suffixes) {
@@ -166,108 +164,76 @@ class ProximitySearch {
         stripped = stripped.slice(0, -suf.length).trim();
       }
     }
-
     const variations = [
       normalizedAddress,
-      normalizedAddress.replace(/\s+/g, ''), // Remove spaces
-      normalizedAddress.replace(/[.,]/g, ''), // Remove punctuation
+      normalizedAddress.replace(/\s+/g, ''),
+      normalizedAddress.replace(/[.,]/g, ''),
       cityOnly,
       firstWord,
       stripped,
     ];
-
-    // Try exact matches first
     for (const variation of variations) {
       if (mockCoordinates[variation]) {
         const coords = mockCoordinates[variation];
         this.geocodingCache.set(normalizedAddress, coords);
-        console.log('Using exact match coordinates for:', address, coords);
         return coords;
       }
     }
 
-    // Partial matching: startsWith for any input length >= 1
-    if (normalizedAddress.length >= 1) {
-      for (const [city, coords] of Object.entries(mockCoordinates)) {
-        if (
-          city.startsWith(normalizedAddress) ||
-          city.startsWith(cityOnly) ||
-          city.startsWith(firstWord) ||
-          city.startsWith(stripped)
-        ) {
-          this.geocodingCache.set(normalizedAddress, coords);
-          console.log('Using partial match coordinates for:', address, coords);
-          return coords;
-        }
-      }
-    }
-
-    // For longer inputs (3+), allow contains matches as fallback
-    if (normalizedAddress.length >= 3) {
-      for (const [city, coords] of Object.entries(mockCoordinates)) {
-        if (
-          city.includes(normalizedAddress) ||
-          city.includes(cityOnly) ||
-          city.includes(firstWord) ||
-          city.includes(stripped)
-        ) {
-          this.geocodingCache.set(normalizedAddress, coords);
-          console.log('Using contains match coordinates for:', address, coords);
-          return coords;
-        }
-      }
-    }
-
-    // Skip API calls if disabled or if we're in mock-only mode
-    if (this.useMockDataOnly || this.apiCallsDisabled) {
-      console.log('API calls disabled, no coordinates found for:', address);
-      this.geocodingCache.set(normalizedAddress, null);
-      return null;
-    }
-
+    // Try Nominatim (OpenStreetMap)
     try {
-      // Google Maps Geocoding API call
-      const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${this.apiKey}`;
-
-      console.log('Geocoding request for:', address);
-
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      if (data.status === 'OK' && data.results && data.results.length > 0) {
-        const location = data.results[0].geometry.location;
-        const coords = { lat: location.lat, lng: location.lng };
-
-        // Cache the result
+      const coords = await this.geocodeWithNominatim(address);
+      if (coords) {
         this.geocodingCache.set(normalizedAddress, coords);
-        console.log('Geocoding successful:', coords);
-
         return coords;
-      } else {
-        console.warn('Geocoding failed:', data.status, data.error_message);
-
-        // If we get REQUEST_DENIED, disable API calls to avoid spam
-        if (data.status === 'REQUEST_DENIED') {
-          console.warn('API access denied - disabling further API calls');
-          this.apiCallsDisabled = true;
-        }
-
-        // Cache null result to avoid repeated failed requests
-        this.geocodingCache.set(normalizedAddress, null);
-        return null;
       }
-    } catch (error) {
-      console.error('Geocoding API error:', error);
-
-      // Cache null result to avoid repeated failed requests
-      this.geocodingCache.set(normalizedAddress, null);
-      return null;
+    } catch (e) {
+      // Continue to next provider
     }
+
+    // Try Geoapify (requires free API key, but can be left blank for fallback)
+    try {
+      const coords = await this.geocodeWithGeoapify(address);
+      if (coords) {
+        this.geocodingCache.set(normalizedAddress, coords);
+        return coords;
+      }
+    } catch (e) {
+      // Continue to fallback
+    }
+
+    // Fallback: return null (or could return a default location)
+    this.geocodingCache.set(normalizedAddress, null);
+    return null;
+  }
+
+  // Free geocoding using Nominatim (OpenStreetMap)
+  async geocodeWithNominatim(address) {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=1`;
+    const resp = await fetch(url, {
+      headers: { 'User-Agent': 'YourAppName/1.0 (your@email.com)' }
+    });
+    if (!resp.ok) throw new Error('Nominatim error');
+    const data = await resp.json();
+    if (data && data.length > 0) {
+      return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+    }
+    return null;
+  }
+
+  // Free geocoding using Geoapify (requires API key, but can be left blank for fallback)
+  async geocodeWithGeoapify(address) {
+    const apiKey = '';
+    if (!apiKey) return null;
+    const url = `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(address)}&apiKey=${apiKey}&limit=1`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('Geoapify error');
+    const data = await resp.json();
+    if (data && data.features && data.features.length > 0) {
+      const feat = data.features[0];
+      return { lat: feat.geometry.coordinates[1], lng: feat.geometry.coordinates[0] };
+    }
+    return null;
   }
 
   /**
