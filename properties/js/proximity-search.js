@@ -87,6 +87,8 @@ class ProximitySearch {
       'new braunfels, tx': { lat: 29.703, lng: -98.1245 },
       'san antonio': { lat: 29.4241, lng: -98.4936 },
       'san antonio, tx': { lat: 29.4241, lng: -98.4936 },
+      waco: { lat: 31.5493, lng: -97.1467 },
+      'waco, tx': { lat: 31.5493, lng: -97.1467 },
       atx: { lat: 30.2672, lng: -97.7431 },
       austin: { lat: 30.2672, lng: -97.7431 },
       houston: { lat: 29.7604, lng: -95.3698 },

@@ -10,6 +10,7 @@ class ProximityIntegration {
     this.lastProximityResults = [];
     this.proximityDebounceTimeout = null; // Add debounce timeout
     this.lastProximityAttempt = 0; // Track last proximity attempt time
+    this.searchInputUpdateTimeout = null; // Timeout for updating search input
 
     this.init();
   }
@@ -48,6 +49,12 @@ class ProximityIntegration {
     if (token !== this.propertySearch.searchToken) return;
 
     const trimmedQuery = query.trim();
+
+    // Cancel any pending search input update since user is still typing
+    if (this.searchInputUpdateTimeout) {
+      clearTimeout(this.searchInputUpdateTimeout);
+      this.searchInputUpdateTimeout = null;
+    }
 
     // Show/hide clear button
     this.propertySearch.toggleClearButton(trimmedQuery.length > 0);
@@ -190,6 +197,15 @@ class ProximityIntegration {
         this.lastProximityQuery = query;
         this.lastProximityResults = proximityResults;
         this.propertySearch.filteredProperties = proximityResults;
+
+        // Update search input with city and state for clarity (with delay to ensure user is done typing)
+        if (this.searchInputUpdateTimeout) {
+          clearTimeout(this.searchInputUpdateTimeout);
+        }
+        this.searchInputUpdateTimeout = setTimeout(() => {
+          this.updateSearchInputWithLocation(query);
+        }, 2000);
+
         this.propertySearch.updateResults();
         this.updateProximityResultsCount(proximityResults.length, query);
       } else {
@@ -894,6 +910,10 @@ class ProximityIntegration {
       clearTimeout(this.proximityDebounceTimeout);
       this.proximityDebounceTimeout = null;
     }
+    if (this.searchInputUpdateTimeout) {
+      clearTimeout(this.searchInputUpdateTimeout);
+      this.searchInputUpdateTimeout = null;
+    }
     this.lastProximityAttempt = 0;
   }
 
@@ -905,6 +925,224 @@ class ProximityIntegration {
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
     this.cleanup();
+  }
+
+  /**
+   * Update the search input with the full city and state for clarity
+   * @param {string} query - Original search query
+   */
+  updateSearchInputWithLocation(query) {
+    if (!this.propertySearch.searchInput) return;
+
+    const normalizedQuery = query.toLowerCase().trim();
+    const mockCoordinates = this.proximitySearch.getMockCoordinates();
+
+    // Find the best matching location from our known coordinates
+    let bestMatch = null;
+    let bestMatchKey = '';
+    let bestDistance = Infinity;
+
+    // First try exact match
+    if (mockCoordinates[normalizedQuery]) {
+      bestMatch = mockCoordinates[normalizedQuery];
+      bestMatchKey = normalizedQuery;
+      bestDistance = 0;
+      console.log(`📍 Exact match found for "${query}" -> "${bestMatchKey}"`);
+    } else {
+      // Try fuzzy matching with stricter rules
+      const keys = Object.keys(mockCoordinates);
+
+      for (const key of keys) {
+        const distance = this.levenshteinDistance(normalizedQuery, key);
+
+        // Much stricter matching rules
+        const maxAllowedDistance = Math.min(
+          2,
+          Math.floor(normalizedQuery.length * 0.25)
+        ); // Max 25% error, max 2 chars
+
+        if (distance < bestDistance && distance <= maxAllowedDistance) {
+          bestDistance = distance;
+          bestMatch = mockCoordinates[key];
+          bestMatchKey = key;
+        }
+      }
+
+      if (bestMatch) {
+        console.log(
+          `📍 Fuzzy match found for "${query}" -> "${bestMatchKey}" (distance: ${bestDistance})`
+        );
+      } else {
+        console.log(
+          `📍 No suitable match found for "${query}" (best distance was > ${Math.min(2, Math.floor(normalizedQuery.length * 0.25))})`
+        );
+        return; // Don't update if no good match found
+      }
+    }
+
+    if (bestMatch && bestMatchKey) {
+      // Format the location nicely (e.g., "Dallas, TX" or "Oklahoma City, OK")
+      const formattedLocation = this.formatLocationName(bestMatchKey);
+
+      // Update the search input
+      this.propertySearch.searchInput.value = formattedLocation;
+
+      console.log(`📍 Updated search input to: "${formattedLocation}"`);
+    }
+  }
+
+  /**
+   * Format location name for display
+   * @param {string} locationKey - Location key from coordinates
+   * @returns {string} - Formatted location name
+   */
+  formatLocationName(locationKey) {
+    // Handle special cases and abbreviations
+    const specialCases = {
+      okc: 'Oklahoma City, OK',
+      dal: 'Dallas, TX',
+      atx: 'Austin, TX',
+      hou: 'Houston, TX',
+      dfw: 'Dallas-Fort Worth, TX',
+      'mt. juliet': 'Mt. Juliet, TN',
+      'mt juliet': 'Mt. Juliet, TN',
+      'st. petersburg': 'St. Petersburg, FL',
+      'new braunfels': 'New Braunfels, TX',
+      'panama city beach': 'Panama City Beach, FL',
+      'new port richey': 'New Port Richey, FL',
+      'pea ridge': 'Pea Ridge, AR',
+      waco: 'Waco, TX',
+      'pea ridge, ar': 'Pea Ridge, AR',
+      'springdale, ar': 'Springdale, AR',
+      'huntsville, al': 'Huntsville, AL',
+      'mt. juliet, tn': 'Mt. Juliet, TN',
+      'mt juliet, tn': 'Mt. Juliet, TN',
+      'st. petersburg, fl': 'St. Petersburg, FL',
+      'new braunfels, tx': 'New Braunfels, TX',
+      'panama city beach, fl': 'Panama City Beach, FL',
+      'new port richey, fl': 'New Port Richey, FL',
+      'odessa, fl': 'Odessa, FL',
+      'odessa fl': 'Odessa, FL',
+    };
+
+    if (specialCases[locationKey]) {
+      return specialCases[locationKey];
+    }
+
+    // Handle state-only queries
+    const stateOnly = {
+      oklahoma: 'Oklahoma',
+      texas: 'Texas',
+      florida: 'Florida',
+      arizona: 'Arizona',
+      alabama: 'Alabama',
+      tennessee: 'Tennessee',
+      arkansas: 'Arkansas',
+    };
+
+    if (stateOnly[locationKey]) {
+      return stateOnly[locationKey];
+    }
+
+    // Handle city, state format
+    if (locationKey.includes(',')) {
+      const [city, state] = locationKey.split(',').map((s) => s.trim());
+      return `${this.capitalizeFirst(city)}, ${state.toUpperCase()}`;
+    }
+
+    // Handle city-only queries by finding the state
+    const cityStateMap = {
+      dallas: 'Dallas, TX',
+      'fort worth': 'Fort Worth, TX',
+      arlington: 'Arlington, TX',
+      plano: 'Plano, TX',
+      garland: 'Garland, TX',
+      celina: 'Celina, TX',
+      mckinney: 'McKinney, TX',
+      prosper: 'Prosper, TX',
+      sherman: 'Sherman, TX',
+      roanoke: 'Roanoke, TX',
+      watauga: 'Watauga, TX',
+      mansfield: 'Mansfield, TX',
+      haslet: 'Haslet, TX',
+      cypress: 'Cypress, TX',
+      spring: 'Spring, TX',
+      humble: 'Humble, TX',
+      fate: 'Fate, TX',
+      northlake: 'Northlake, TX',
+      kyle: 'Kyle, TX',
+      austin: 'Austin, TX',
+      houston: 'Houston, TX',
+      'san antonio': 'San Antonio, TX',
+      irving: 'Irving, TX',
+      waco: 'Waco, TX',
+      'oklahoma city': 'Oklahoma City, OK',
+      edmond: 'Edmond, OK',
+      tulsa: 'Tulsa, OK',
+      'broken arrow': 'Broken Arrow, OK',
+      bartlesville: 'Bartlesville, OK',
+      weatherford: 'Weatherford, OK',
+      yukon: 'Yukon, OK',
+      norman: 'Norman, OK',
+      mustang: 'Mustang, OK',
+      tallahassee: 'Tallahassee, FL',
+      jacksonville: 'Jacksonville, FL',
+      freeport: 'Freeport, FL',
+      palmetto: 'Palmetto, FL',
+      ocala: 'Ocala, FL',
+      riverview: 'Riverview, FL',
+      venice: 'Venice, FL',
+      peoria: 'Peoria, AZ',
+    };
+
+    if (cityStateMap[locationKey]) {
+      return cityStateMap[locationKey];
+    }
+
+    // Fallback: capitalize the location
+    return this.capitalizeFirst(locationKey);
+  }
+
+  /**
+   * Capitalize first letter of each word
+   * @param {string} str - String to capitalize
+   * @returns {string} - Capitalized string
+   */
+  capitalizeFirst(str) {
+    return str
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  }
+
+  /**
+   * Calculate Levenshtein distance for fuzzy matching
+   * @param {string} str1 - First string
+   * @param {string} str2 - Second string
+   * @returns {number} - Distance between strings
+   */
+  levenshteinDistance(str1, str2) {
+    const matrix = [];
+    for (let i = 0; i <= str2.length; i++) {
+      matrix[i] = [i];
+    }
+    for (let j = 0; j <= str1.length; j++) {
+      matrix[0][j] = j;
+    }
+    for (let i = 1; i <= str2.length; i++) {
+      for (let j = 1; j <= str1.length; j++) {
+        if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+          matrix[i][j] = matrix[i - 1][j - 1];
+        } else {
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j - 1] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j] + 1
+          );
+        }
+      }
+    }
+    return matrix[str2.length][str1.length];
   }
 }
 
