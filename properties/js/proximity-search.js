@@ -6,6 +6,10 @@ class ProximitySearch {
     this.defaultRadiusKm = 80; // 50 miles in kilometers
     this.geocodingCache = new Map(); // Cache geocoding results to reduce API calls
     this.useMockDataOnly = false; // Set to true to skip API calls entirely
+    this.rateLimitDelay = 1000; // 1 second delay between API calls
+    this.lastApiCall = 0; // Track last API call time
+    this.pendingRequests = new Map(); // Track pending requests to avoid duplicates
+    this.maxRetries = 2; // Maximum retry attempts for failed API calls
   }
 
   /**
@@ -41,6 +45,8 @@ class ProximitySearch {
       dallas: { lat: 32.7767, lng: -96.797 },
       'dallas, tx': { lat: 32.7767, lng: -96.797 },
       dal: { lat: 32.7767, lng: -96.797 },
+      irving: { lat: 32.814, lng: -96.9489 },
+      'irving, tx': { lat: 32.814, lng: -96.9489 },
       'fort worth': { lat: 32.7555, lng: -97.3308 },
       'fort worth, tx': { lat: 32.7555, lng: -97.3308 },
       arlington: { lat: 32.7357, lng: -97.1081 },
@@ -142,6 +148,94 @@ class ProximitySearch {
   }
 
   /**
+   * Calculate Levenshtein distance for fuzzy matching
+   * @param {string} str1 - First string
+   * @param {string} str2 - Second string
+   * @returns {number} - Distance between strings
+   */
+  levenshteinDistance(str1, str2) {
+    const matrix = [];
+    for (let i = 0; i <= str2.length; i++) {
+      matrix[i] = [i];
+    }
+    for (let j = 0; j <= str1.length; j++) {
+      matrix[0][j] = j;
+    }
+    for (let i = 1; i <= str2.length; i++) {
+      for (let j = 1; j <= str1.length; j++) {
+        if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+          matrix[i][j] = matrix[i - 1][j - 1];
+        } else {
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j - 1] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j] + 1
+          );
+        }
+      }
+    }
+    return matrix[str2.length][str1.length];
+  }
+
+  /**
+   * Find the best fuzzy match for a query
+   * @param {string} query - Search query
+   * @param {Object} coordinates - Mock coordinates object
+   * @returns {Object|null} - Best match coordinates or null
+   */
+  findFuzzyMatch(query, coordinates) {
+    const normalizedQuery = query.toLowerCase().trim();
+    let bestMatch = null;
+    let bestDistance = Infinity;
+    const maxDistance = Math.max(3, Math.floor(normalizedQuery.length * 0.3)); // Allow 30% error
+
+    for (const [key, coords] of Object.entries(coordinates)) {
+      const distance = this.levenshteinDistance(normalizedQuery, key);
+      if (distance < bestDistance && distance <= maxDistance) {
+        bestDistance = distance;
+        bestMatch = coords;
+      }
+    }
+
+    return bestMatch;
+  }
+
+  /**
+   * Rate limit API calls to prevent overwhelming external services
+   * @returns {Promise} - Promise that resolves after rate limit delay
+   */
+  async rateLimit() {
+    const now = Date.now();
+    const timeSinceLastCall = now - this.lastApiCall;
+
+    if (timeSinceLastCall < this.rateLimitDelay) {
+      const delay = this.rateLimitDelay - timeSinceLastCall;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+
+    this.lastApiCall = Date.now();
+  }
+
+  /**
+   * Retry wrapper for API calls with exponential backoff
+   * @param {Function} apiCall - Function that returns a promise
+   * @param {number} retries - Number of retries remaining
+   * @returns {Promise} - Promise that resolves with API result
+   */
+  async retryApiCall(apiCall, retries = this.maxRetries) {
+    try {
+      return await apiCall();
+    } catch (error) {
+      if (retries > 0) {
+        const delay = (this.maxRetries - retries + 1) * 1000; // Exponential backoff
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        return this.retryApiCall(apiCall, retries - 1);
+      }
+      throw error;
+    }
+  }
+
+  /**
    * Geocode an address string to get latitude and longitude coordinates
    * @param {string} address - The address or location to geocode
    * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null if failed
@@ -152,63 +246,191 @@ class ProximitySearch {
     }
 
     const normalizedAddress = address.trim().toLowerCase();
-    const cityOnly = normalizedAddress.split(',')[0].trim();
-    const firstWord = normalizedAddress.split(' ')[0];
+
+    // Check cache first
+    if (this.geocodingCache.has(normalizedAddress)) {
+      return this.geocodingCache.get(normalizedAddress);
+    }
+
+    // Check for pending request to avoid duplicate calls
+    if (this.pendingRequests.has(normalizedAddress)) {
+      return this.pendingRequests.get(normalizedAddress);
+    }
+
+    // Create pending request promise
+    const pendingPromise = this.performGeocoding(normalizedAddress);
+    this.pendingRequests.set(normalizedAddress, pendingPromise);
+
+    try {
+      const result = await pendingPromise;
+      this.pendingRequests.delete(normalizedAddress);
+      return result;
+    } catch (error) {
+      this.pendingRequests.delete(normalizedAddress);
+      throw error;
+    }
+  }
+
+  /**
+   * Perform the actual geocoding with all fallback strategies
+   * @param {string} normalizedAddress - Normalized address string
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async performGeocoding(normalizedAddress) {
     const mockCoordinates = this.getMockCoordinates();
 
-    // Try mock coordinates first (exact and flexible)
-    const suffixes = [', tx', ', ok', ', fl', ', ar', ', az', ', al', ', tn'];
-    let stripped = normalizedAddress;
-    for (const suf of suffixes) {
-      if (stripped.endsWith(suf)) {
-        stripped = stripped.slice(0, -suf.length).trim();
-      }
+    // Try exact mock coordinates first
+    if (mockCoordinates[normalizedAddress]) {
+      const coords = mockCoordinates[normalizedAddress];
+      this.geocodingCache.set(normalizedAddress, coords);
+      this.persistCache();
+      return coords;
     }
-    const variations = [
-      normalizedAddress,
-      normalizedAddress.replace(/\s+/g, ''),
-      normalizedAddress.replace(/[.,]/g, ''),
-      cityOnly,
-      firstWord,
-      stripped,
-    ];
+
+    // Try fuzzy matching with mock coordinates
+    const fuzzyMatch = this.findFuzzyMatch(normalizedAddress, mockCoordinates);
+    if (fuzzyMatch) {
+      this.geocodingCache.set(normalizedAddress, fuzzyMatch);
+      this.persistCache();
+      return fuzzyMatch;
+    }
+
+    // Try variations of the address
+    const variations = this.generateAddressVariations(normalizedAddress);
     for (const variation of variations) {
       if (mockCoordinates[variation]) {
         const coords = mockCoordinates[variation];
         this.geocodingCache.set(normalizedAddress, coords);
-        this.persistCache(); // Persist cache when adding new coordinates
+        this.persistCache();
         return coords;
       }
     }
 
-    // Try Nominatim (OpenStreetMap)
+    // If mock data only is enabled, return null
+    if (this.useMockDataOnly) {
+      this.geocodingCache.set(normalizedAddress, null);
+      this.persistCache();
+      return null;
+    }
+
+    // Try external APIs with rate limiting
+    await this.rateLimit();
+
+    // Try Nominatim with retry logic
     try {
-      const coords = await this.geocodeWithNominatim(address);
+      const coords = await this.retryApiCall(() =>
+        this.geocodeWithNominatim(normalizedAddress)
+      );
       if (coords) {
         this.geocodingCache.set(normalizedAddress, coords);
-        this.persistCache(); // Persist cache when adding new coordinates
+        this.persistCache();
         return coords;
       }
-    } catch (e) {
-      // Continue to next provider
+    } catch (error) {
+      console.warn('Nominatim geocoding failed:', error.message);
     }
 
-    // Try Geoapify (requires free API key, but can be left blank for fallback)
+    // Try Geoapify with retry logic (if API key is available)
     try {
-      const coords = await this.geocodeWithGeoapify(address);
+      const coords = await this.retryApiCall(() =>
+        this.geocodeWithGeoapify(normalizedAddress)
+      );
       if (coords) {
         this.geocodingCache.set(normalizedAddress, coords);
-        this.persistCache(); // Persist cache when adding new coordinates
+        this.persistCache();
         return coords;
       }
-    } catch (e) {
-      // Continue to fallback
+    } catch (error) {
+      console.warn('Geoapify geocoding failed:', error.message);
     }
 
-    // Fallback: return null (or could return a default location)
+    // Fallback: return null
     this.geocodingCache.set(normalizedAddress, null);
-    this.persistCache(); // Persist cache even for null results
+    this.persistCache();
     return null;
+  }
+
+  /**
+   * Generate variations of an address for better matching
+   * @param {string} address - Original address
+   * @returns {Array<string>} - Array of address variations
+   */
+  generateAddressVariations(address) {
+    const variations = [];
+
+    // Remove common punctuation and normalize
+    const clean = address.replace(/[.,]/g, '').replace(/\s+/g, ' ').trim();
+    variations.push(clean);
+
+    // Split by comma and try different combinations
+    const parts = address.split(',');
+    if (parts.length > 1) {
+      // Try just the first part (city)
+      variations.push(parts[0].trim());
+
+      // Try city + state
+      if (parts.length >= 2) {
+        const city = parts[0].trim();
+        const state = parts[1].trim();
+        variations.push(`${city}, ${state}`);
+      }
+    }
+
+    // Try without spaces
+    variations.push(address.replace(/\s+/g, ''));
+
+    // Try common abbreviations
+    const abbreviations = {
+      texas: 'tx',
+      oklahoma: 'ok',
+      florida: 'fl',
+      arizona: 'az',
+      alabama: 'al',
+      tennessee: 'tn',
+      arkansas: 'ar',
+    };
+
+    for (const [full, abbr] of Object.entries(abbreviations)) {
+      if (address.includes(full)) {
+        variations.push(address.replace(full, abbr));
+      }
+    }
+
+    // Handle common typos and partial state names
+    const stateTypos = {
+      texa: 'texas',
+      okla: 'oklahoma',
+      flor: 'florida',
+      ariz: 'arizona',
+      alab: 'alabama',
+      tenn: 'tennessee',
+      arka: 'arkansas',
+    };
+
+    for (const [typo, correct] of Object.entries(stateTypos)) {
+      if (address.includes(typo)) {
+        variations.push(address.replace(typo, correct));
+      }
+    }
+
+    // Try adding missing 's' to common state abbreviations
+    const partialStates = [
+      'texa',
+      'okla',
+      'flor',
+      'ariz',
+      'alab',
+      'tenn',
+      'arka',
+    ];
+    for (const partial of partialStates) {
+      if (address.includes(partial)) {
+        const fullState = partial + 's';
+        variations.push(address.replace(partial, fullState));
+      }
+    }
+
+    return [...new Set(variations)]; // Remove duplicates
   }
 
   // Free geocoding using Nominatim (OpenStreetMap)
@@ -312,6 +534,11 @@ class ProximitySearch {
 
       if (!userLocation) {
         console.warn('Could not geocode location:', searchLocation);
+        // Try to provide helpful feedback for common issues
+        const suggestions = this.getLocationSuggestions(searchLocation);
+        if (suggestions.length > 0) {
+          console.log('Did you mean one of these?', suggestions);
+        }
         return properties; // Return unfiltered if geocoding fails
       }
 
@@ -324,6 +551,35 @@ class ProximitySearch {
       console.error('Error in proximity filtering:', error);
       return properties; // Return unfiltered properties on error
     }
+  }
+
+  /**
+   * Get location suggestions for failed geocoding attempts
+   * @param {string} failedQuery - The query that failed
+   * @returns {Array<string>} - Array of suggested locations
+   */
+  getLocationSuggestions(failedQuery) {
+    const normalizedQuery = failedQuery.toLowerCase().trim();
+    const mockCoordinates = this.getMockCoordinates();
+    const suggestions = [];
+
+    // Find similar locations using fuzzy matching
+    for (const [location, coords] of Object.entries(mockCoordinates)) {
+      const distance = this.levenshteinDistance(normalizedQuery, location);
+      if (distance <= 3 && distance > 0) {
+        // Close but not exact matches
+        suggestions.push(location);
+      }
+    }
+
+    // Sort by similarity (closest first)
+    suggestions.sort((a, b) => {
+      const distA = this.levenshteinDistance(normalizedQuery, a);
+      const distB = this.levenshteinDistance(normalizedQuery, b);
+      return distA - distB;
+    });
+
+    return suggestions.slice(0, 5); // Return top 5 suggestions
   }
 
   /**
@@ -451,15 +707,64 @@ class ProximitySearch {
       return true;
     }
 
-    // If the query is a single word, only trigger proximity if it exactly matches a city in the mock coordinates
+    // If the query is a single word, check if it matches or is similar to a known location
     const mockCoordinates = this.getMockCoordinates();
-    if (
-      normalizedQuery.indexOf(' ') === -1 &&
-      mockCoordinates[normalizedQuery]
-    ) {
-      return true;
+    if (normalizedQuery.indexOf(' ') === -1) {
+      // Exact match
+      if (mockCoordinates[normalizedQuery]) {
+        return true;
+      }
+
+      // Fuzzy match for single words
+      const fuzzyMatch = this.findFuzzyMatch(normalizedQuery, mockCoordinates);
+      if (fuzzyMatch) {
+        return true;
+      }
     }
+
     return false;
+  }
+
+  /**
+   * Debounce function to prevent rapid successive calls
+   * @param {Function} func - Function to debounce
+   * @param {number} wait - Wait time in milliseconds
+   * @returns {Function} - Debounced function
+   */
+  debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
+
+  /**
+   * Set rate limiting delay
+   * @param {number} delayMs - Delay in milliseconds between API calls
+   */
+  setRateLimitDelay(delayMs) {
+    this.rateLimitDelay = delayMs;
+  }
+
+  /**
+   * Set maximum retry attempts
+   * @param {number} maxRetries - Maximum number of retry attempts
+   */
+  setMaxRetries(maxRetries) {
+    this.maxRetries = maxRetries;
+  }
+
+  /**
+   * Enable or disable mock data only mode
+   * @param {boolean} mockOnly - Whether to use only mock data
+   */
+  setMockDataOnly(mockOnly) {
+    this.useMockDataOnly = mockOnly;
   }
 
   /**
