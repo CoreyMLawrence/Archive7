@@ -282,6 +282,7 @@ class PropertySearch {
 
     // If search is becoming active, clear filters
     if (this.isSearchActive && this.hasActiveFilters()) {
+      console.log(`🔄 Search becoming active, clearing filters`);
       this.clearFiltersOnly();
     }
 
@@ -874,6 +875,10 @@ class PropertySearch {
 
   // Filter handling methods
   handleFilter(filterType, value) {
+    console.log(
+      `🔄 handleFilter called: ${filterType} = "${value}", isSearchActive = ${this.isSearchActive}`
+    );
+
     this.activeFilters[filterType] = value;
     const filterElement =
       filterType === 'state' ? this.stateFilter : this.statusFilter;
@@ -891,6 +896,7 @@ class PropertySearch {
 
     // If a filter is becoming active, clear search
     if (value && this.isSearchActive) {
+      console.log(`🔄 Filter "${filterType}" becoming active, clearing search`);
       this.clearSearchOnly();
     }
 
@@ -1061,6 +1067,8 @@ class PropertySearch {
   clearSearchOnly() {
     // Clear search without affecting filters
     if (!this.searchInput) return;
+
+    console.log(`🔄 Clearing search input and marking as inactive`);
 
     // Cancel any pending debounced search immediately
     if (this.debounceTimeout) {

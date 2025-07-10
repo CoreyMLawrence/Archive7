@@ -803,26 +803,23 @@ class ProximityIntegration {
   }
 
   // Method to restore proximity results immediately from cache
-  async restoreProximityResults(query) {
-    if (!query || !this.proximitySearch.isLocationQuery(query)) {
-      console.log(
-        `⚠️ Cannot restore proximity results: "${query}" is not a location query`
-      );
-      return false;
-    }
-
+  async restoreProximityResults(query, coordinates = null) {
     try {
-      // Check if we have cached coordinates
-      const cachedCoords = this.proximitySearch.geocodingCache.get(
-        query.toLowerCase()
-      );
+      let coordsToUse = coordinates;
 
-      if (cachedCoords) {
-        console.log(`🔄 Using cached coordinates for "${query}"`);
+      // If no coordinates provided, try to get from cache
+      if (!coordsToUse) {
+        coordsToUse = this.proximitySearch.geocodingCache.get(
+          query.toLowerCase()
+        );
+      }
+
+      if (coordsToUse) {
+        console.log(`🔄 Using coordinates for "${query}"`);
         const proximityResults =
           await this.proximitySearch.filterByProximityWithCoords(
             this.propertySearch.properties,
-            cachedCoords,
+            coordsToUse,
             50 // 50 mile radius
           );
 
@@ -847,7 +844,7 @@ class ProximityIntegration {
           return false;
         }
       } else {
-        console.log(`⚠️ No cached coordinates for "${query}"`);
+        console.log(`⚠️ No coordinates available for "${query}"`);
         return false;
       }
     } catch (error) {
@@ -884,8 +881,11 @@ class ProximityIntegration {
     this.isProximityMode = true;
     this.lastProximityQuery = proximityData.lastQuery;
 
-    // Try to restore the results immediately
-    const success = await this.restoreProximityResults(proximityData.lastQuery);
+    // Try to restore the results immediately using saved coordinates
+    const success = await this.restoreProximityResults(
+      proximityData.lastQuery,
+      proximityData.coordinates
+    );
 
     if (success) {
       console.log(`✅ Successfully restored proximity search state`);

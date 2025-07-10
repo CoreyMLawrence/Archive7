@@ -101,10 +101,17 @@ class PageCache {
     if (window.proximityIntegration) {
       const proximityStats = window.proximityIntegration.getProximityStats();
       if (proximityStats.isProximityMode) {
+        // Get the cached coordinates for the query
+        const cachedCoords =
+          window.proximityIntegration.proximitySearch.geocodingCache.get(
+            proximityStats.lastQuery.toLowerCase()
+          );
+
         proximityState = {
           isProximityMode: true,
           lastQuery: proximityStats.lastQuery,
           resultCount: proximityStats.resultCount,
+          coordinates: cachedCoords, // Save the actual coordinates that were used
         };
       }
     }
@@ -216,6 +223,11 @@ class PageCache {
       }, 50);
     } else if (hasFilters) {
       // Restore filters only if no search query
+      // First clear any existing values to ensure proper detection
+      if (stateFilter) stateFilter.value = '';
+      if (statusFilter) statusFilter.value = '';
+
+      // Then set the new values
       if (stateFilter && searchData.state) {
         stateFilter.value = searchData.state;
       }
