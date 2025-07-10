@@ -17,6 +17,10 @@ class PropertySearch {
       status: '',
     };
 
+    // Proximity search integration
+    this.proximityEnabled = false;
+    this.proximityIntegration = null;
+
     // State and location aliases for smart matching
     this.stateAliases = {
       texas: ['tx', 'texas', 'lone star state'],
@@ -332,36 +336,58 @@ class PropertySearch {
   }
 
   getSearchableText(property) {
+    // Extract city and state from address for better matching
+    const address = property.address || '';
+    const { city, state } = this.parseCityState(address);
     const texts = [
       property.name || '',
-      property.address || '',
-      this.extractLocationComponents(property.address || ''),
+      address,
+      city,
+      state,
+      this.extractLocationComponents(address),
     ];
-
-    return texts.join(' ').toLowerCase();
+    return texts.filter(Boolean).join(' ').toLowerCase();
   }
 
   extractLocationComponents(address) {
-    // Extract city, state, and other location components
+    // Extract city and state robustly from address
+    const { city, state } = this.parseCityState(address);
     const components = [];
-
-    // Common address patterns
-    const patterns = [
-      /,\s*([^,]+),?\s+([A-Z]{2})\s*\d*/, // City, ST ZIP
-      /,\s*([^,]+)\s+([A-Z]{2})\s*\d*/, // City ST ZIP
-      /([A-Z]{2})\s*\d*/, // ST ZIP
-    ];
-
-    for (const pattern of patterns) {
-      const match = address.match(pattern);
-      if (match) {
-        if (match[1]) components.push(match[1].trim());
-        if (match[2]) components.push(match[2].trim());
-        break;
-      }
-    }
-
+    if (city) components.push(city);
+    if (state) components.push(state);
     return components.join(' ');
+  }
+
+  // New helper to robustly parse city and state from address
+  parseCityState(address) {
+    // Try to match patterns like "123 Main St, Dallas, TX 75201" or "Dallas, TX"
+    let city = '', state = '';
+    // Match: ... , City, ST ...
+    let match = address.match(/,\s*([^,]+),\s*([A-Z]{2})\b/);
+    if (match) {
+      city = match[1].trim();
+      state = match[2].trim();
+      return { city, state };
+    }
+    // Match: City, ST ... (no leading comma)
+    match = address.match(/^([^,]+),\s*([A-Z]{2})\b/);
+    if (match) {
+      city = match[1].trim();
+      state = match[2].trim();
+      return { city, state };
+    }
+    // Match: ... , City ...
+    match = address.match(/,\s*([^,]+)\b/);
+    if (match) {
+      city = match[1].trim();
+      return { city, state: '' };
+    }
+    // Fallback: try to get city as first word(s) before comma
+    match = address.match(/^([^,]+)\b/);
+    if (match) {
+      city = match[1].trim();
+    }
+    return { city, state };
   }
 
   termMatches(searchableText, term) {
@@ -421,10 +447,10 @@ class PropertySearch {
           maxLength <= 4
             ? 0.25
             : maxLength <= 6
-            ? 0.2
-            : maxLength <= 8
-            ? 0.15
-            : 0.1;
+              ? 0.2
+              : maxLength <= 8
+                ? 0.15
+                : 0.1;
         const threshold = Math.floor(maxLength * thresholdPercentage);
 
         if (distance <= threshold) {
@@ -775,6 +801,31 @@ class PropertySearch {
   // Public method to get filtered properties
   getFilteredProperties() {
     return this.filteredProperties;
+  }
+
+  // Public method to enable proximity search integration
+  enableProximitySearch() {
+    this.proximityEnabled = true;
+    if (window.ProximitySearch) {
+      // Integration will be handled by proximity-integration.js
+      console.log('Proximity search enabled');
+    } else {
+      console.warn('ProximitySearch class not available');
+    }
+  }
+
+  // Public method to disable proximity search integration
+  disableProximitySearch() {
+    this.proximityEnabled = false;
+    if (this.proximityIntegration) {
+      // Reset to original methods if integration was active
+      this.proximityIntegration = null;
+    }
+  }
+
+  // Public method to check if proximity search is enabled
+  isProximitySearchEnabled() {
+    return this.proximityEnabled && this.proximityIntegration !== null;
   }
 
   notifySearchStateChange(query) {
