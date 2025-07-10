@@ -32,7 +32,7 @@ export async function addPropertiesToMap(map) {
   // Initialize and get properties from centralized property manager
   const properties = await propertyManager.initialize();
 
-  properties.forEach((property) => {
+  properties.forEach((property, index) => {
     const marker = createPropertyMarker(property, map);
     const infoWindow = createPropertyInfoWindow(property);
 

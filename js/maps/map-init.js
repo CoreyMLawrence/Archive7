@@ -99,10 +99,9 @@ const mapCache = {
    */
   clearCache() {
     try {
-      // Clear all map-related cache items
-      localStorage.removeItem(CACHE_KEY);
+      // Clear only map state cache items (not property data)
       localStorage.removeItem(CACHE_KEY + '_state');
-      console.log('🧹 Map cache cleared');
+      console.log('🧹 Map state cache cleared');
       return true;
     } catch (error) {
       console.warn('Cache clearing failed:', error);
@@ -346,34 +345,11 @@ async function initMap() {
   });
 
   try {
-    // Modify propertyManager initialization to use cache
-    // We do this by monkey patching the initialize method
-    const originalInitialize = propertyManager.initialize;
-    propertyManager.initialize = async function () {
-      // Check cache first
-      const cachedProperties = mapCache.getData(CACHE_KEY);
-      if (cachedProperties) {
-        console.log('🗺️ Using cached property data');
-        this.properties = cachedProperties;
-        return this.properties;
-      }
-
-      // If no cache, call original method
-      console.log('🌐 Fetching property data from API');
-      const properties = await originalInitialize.call(this);
-
-      // Cache the result after API call
-      if (properties && properties.length) {
-        mapCache.saveData(CACHE_KEY, properties);
-      }
-
-      return properties;
-    };
-
     // Add properties to map using our centralized property manager
+    // Always fetch fresh property data - don't cache property data
     const bounds = await addPropertiesToMap(map);
 
-    // Try to restore previous map state from cache
+    // Try to restore previous map state from cache (only position/zoom/map type)
     const restored = mapCache.restoreMapState(map);
 
     // If couldn't restore state, use default
