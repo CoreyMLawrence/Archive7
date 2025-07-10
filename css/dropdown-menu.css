@@ -64,14 +64,6 @@
   z-index: 1000;
 }
 
-/* Remove CSS hover states since GSAP handles all animations */
-/* .nav-item.has-dropdown:hover .dropdown-menu,
-.nav-item.has-dropdown.dropdown-open .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: all;
-} */
-
 /* Dropdown Content */
 .dropdown-content {
   background: rgba(0, 0, 0, 0.8);
@@ -93,26 +85,6 @@
   border-top: none;
 }
 
-/* Remove CSS hover transforms since GSAP handles all animations */
-/* .nav-item.has-dropdown:hover .dropdown-content,
-.nav-item.has-dropdown.dropdown-open .dropdown-content {
-  transform: translateY(0) scale(1);
-} */
-
-.dropdown-content::after {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-bottom: 5px solid var(--pure-black);
-  border-radius: 5rem !important;
-}
-
 /* Dropdown Items */
 .dropdown-item {
   width: 95%;
@@ -121,43 +93,43 @@
   padding: 0.25rem 1.25rem;
   color: var(--white);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
   border-radius: 0;
   position: relative;
   overflow: hidden;
-  border-radius: 5rem !important;
+  background: none !important;
 }
 
-.dropdown-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  margin-left: 1px;
-  border-left: solid 0px var(--gradient-blue);
-  transform: translateX(-100%);
-  transition: all 0.3s ease;
-  border-radius: 5rem !important;
-}
+/* Remove .dropdown-item::before and .dropdown-content::after */
 
 .dropdown-item:hover {
-  border-left: solid 4px rgba(66, 133, 244, 0.5);
-  color: var(--gradient-blue);
-  padding-left: 1.5rem;
-  border-radius: 5rem !important;
-}
-
-.dropdown-item:hover::before {
-  transform: translateX(0);
-  border-radius: 5rem !important;
+  box-shadow: none !important;
 }
 
 .dropdown-item-text {
-  display: block;
-  font-weight: 500;
-  font-size: 0.9rem;
-  margin-bottom: 0.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dropdown-item-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--gradient-blue),
+    var(--gradient-blue)
+  );
+  transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.dropdown-item:hover .dropdown-item-text::after {
+  width: 100%;
 }
 
 .dropdown-item-desc {
@@ -255,40 +227,56 @@
       transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
+  /* Mobile dropdown underline */
   .mobile-dropdown-item {
     display: block;
     padding: 0.5rem 0.75rem;
     color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     font-size: 0.9rem;
-    border-radius: 10rem;
+    border-radius: 0;
     margin-bottom: 0.25rem;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
     border-left: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+    background: none !important;
   }
 
-  .mobile-dropdown-item:hover {
-    background: rgba(66, 133, 244, 0.1);
-    color: var(--gradient-blue);
-    border-left-color: var(--gradient-blue);
+  .mobile-dropdown-item::after {
+    display: none;
   }
 
   .mobile-dropdown-item-text {
-    display: block;
-    font-weight: 500;
-    margin-bottom: 0.15rem;
+    position: relative;
+    z-index: 1;
   }
 
-  .mobile-dropdown-item-desc {
-    display: block;
-    font-size: 0.75rem;
-    opacity: 0.7;
-    font-weight: 400;
-    line-height: 1.3;
+  .mobile-dropdown-item-text::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1.5px;
+    width: 0%;
+    background: linear-gradient(
+      90deg,
+      var(--gradient-blue),
+      var(--gradient-blue)
+    );
+    transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    border-radius: 1px;
+    pointer-events: none;
   }
 
-  .mobile-dropdown-item:hover .mobile-dropdown-item-desc {
-    opacity: 0.9;
+  .mobile-dropdown-item:hover {
+    color: var(--gradient-blue);
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .mobile-dropdown-item:hover .mobile-dropdown-item-text::after {
+    width: 100%;
   }
 
   /* Adjust the mobile menu item spacing for dropdown items */

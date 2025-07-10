@@ -14,8 +14,8 @@ const DropdownMenu = {
 
   // Configuration
   config: {
-    desktopHoverDelay: 100, // Delay before showing dropdown on hover
-    desktopHideDelay: 200, // Delay before hiding dropdown when not hovering
+    desktopHoverDelay: 80, // Slightly faster show
+    desktopHideDelay: 400, // Longer hide delay for smoother UX
     animationDuration: 0.3, // Duration for GSAP animations
     mobileAnimationDuration: 0.4, // Duration for mobile animations
   },
@@ -175,8 +175,8 @@ const DropdownMenu = {
   },
 
   bindDesktopDropdownEvents(dropdown, trigger, menu, content) {
-    // Mouse enter
-    dropdown.addEventListener('mouseenter', () => {
+    // Mouse enter on trigger or menu
+    const mouseEnterHandler = () => {
       // Clear any existing timeout for this dropdown
       const existingTimeout = this.state.hoverTimeouts.get(dropdown);
       if (existingTimeout) {
@@ -202,7 +202,6 @@ const DropdownMenu = {
 
       // Show this dropdown after a short delay
       const showTimeout = setTimeout(() => {
-        // Double-check that this timeout is still valid (not cleared by another event)
         if (this.state.hoverTimeouts.get(dropdown) === showTimeout) {
           this.showDesktopDropdown(dropdown, menu, content);
           this.state.hoverTimeouts.delete(dropdown);
@@ -210,28 +209,35 @@ const DropdownMenu = {
       }, this.config.desktopHoverDelay);
 
       this.state.hoverTimeouts.set(dropdown, showTimeout);
-    });
+    };
 
-    // Mouse leave
-    dropdown.addEventListener('mouseleave', () => {
+    // Mouse leave on trigger or menu
+    const mouseLeaveHandler = (e) => {
+      // If moving to a child of dropdown, do not close
+      if (dropdown.contains(e.relatedTarget)) {
+        return;
+      }
       // Clear any existing timeout for this dropdown
       const existingTimeout = this.state.hoverTimeouts.get(dropdown);
       if (existingTimeout) {
         clearTimeout(existingTimeout);
         this.state.hoverTimeouts.delete(dropdown);
       }
-
       // Hide dropdown after a delay
       const hideTimeout = setTimeout(() => {
-        // Double-check that this timeout is still valid (not cleared by another event)
         if (this.state.hoverTimeouts.get(dropdown) === hideTimeout) {
           this.hideDesktopDropdown(dropdown, menu, content);
           this.state.hoverTimeouts.delete(dropdown);
         }
       }, this.config.desktopHideDelay);
-
       this.state.hoverTimeouts.set(dropdown, hideTimeout);
-    });
+    };
+
+    // Attach to both trigger and menu for robust hover tracking
+    trigger.addEventListener('mouseenter', mouseEnterHandler);
+    menu.addEventListener('mouseenter', mouseEnterHandler);
+    trigger.addEventListener('mouseleave', mouseLeaveHandler);
+    menu.addEventListener('mouseleave', mouseLeaveHandler);
 
     // Handle clicks on dropdown items (close dropdown)
     const dropdownItems = dropdown.querySelectorAll('.dropdown-item');
