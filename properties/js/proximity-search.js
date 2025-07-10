@@ -176,6 +176,7 @@ class ProximitySearch {
       if (mockCoordinates[variation]) {
         const coords = mockCoordinates[variation];
         this.geocodingCache.set(normalizedAddress, coords);
+        this.persistCache(); // Persist cache when adding new coordinates
         return coords;
       }
     }
@@ -185,6 +186,7 @@ class ProximitySearch {
       const coords = await this.geocodeWithNominatim(address);
       if (coords) {
         this.geocodingCache.set(normalizedAddress, coords);
+        this.persistCache(); // Persist cache when adding new coordinates
         return coords;
       }
     } catch (e) {
@@ -196,6 +198,7 @@ class ProximitySearch {
       const coords = await this.geocodeWithGeoapify(address);
       if (coords) {
         this.geocodingCache.set(normalizedAddress, coords);
+        this.persistCache(); // Persist cache when adding new coordinates
         return coords;
       }
     } catch (e) {
@@ -204,6 +207,7 @@ class ProximitySearch {
 
     // Fallback: return null (or could return a default location)
     this.geocodingCache.set(normalizedAddress, null);
+    this.persistCache(); // Persist cache even for null results
     return null;
   }
 
@@ -211,7 +215,7 @@ class ProximitySearch {
   async geocodeWithNominatim(address) {
     const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=1`;
     const resp = await fetch(url, {
-      headers: { 'User-Agent': 'YourAppName/1.0 (your@email.com)' }
+      headers: { 'User-Agent': 'YourAppName/1.0 (your@email.com)' },
     });
     if (!resp.ok) throw new Error('Nominatim error');
     const data = await resp.json();
@@ -231,7 +235,10 @@ class ProximitySearch {
     const data = await resp.json();
     if (data && data.features && data.features.length > 0) {
       const feat = data.features[0];
-      return { lat: feat.geometry.coordinates[1], lng: feat.geometry.coordinates[0] };
+      return {
+        lat: feat.geometry.coordinates[1],
+        lng: feat.geometry.coordinates[0],
+      };
     }
     return null;
   }
@@ -308,6 +315,34 @@ class ProximitySearch {
         return properties; // Return unfiltered if geocoding fails
       }
 
+      return this.filterByProximityWithCoords(
+        properties,
+        userLocation,
+        radiusMiles
+      );
+    } catch (error) {
+      console.error('Error in proximity filtering:', error);
+      return properties; // Return unfiltered properties on error
+    }
+  }
+
+  /**
+   * Filter and sort properties by proximity using pre-cached coordinates
+   * @param {Array} properties - Array of property objects with lat/lng coordinates
+   * @param {Object} userLocation - Pre-cached coordinates {lat, lng}
+   * @param {number} radiusMiles - Search radius in miles (default: 50)
+   * @returns {Promise<Array>} - Filtered and sorted properties with distance info
+   */
+  async filterByProximityWithCoords(
+    properties,
+    userLocation,
+    radiusMiles = 50
+  ) {
+    if (!userLocation || !properties || properties.length === 0) {
+      return properties;
+    }
+
+    try {
       const radiusKm = this.milesToKm(radiusMiles);
 
       // Calculate distances and filter properties
@@ -345,7 +380,7 @@ class ProximitySearch {
 
       return propertiesWithDistance;
     } catch (error) {
-      console.error('Error in proximity filtering:', error);
+      console.error('Error in proximity filtering with coords:', error);
       return properties; // Return unfiltered properties on error
     }
   }
@@ -432,6 +467,18 @@ class ProximitySearch {
    */
   clearCache() {
     this.geocodingCache.clear();
+    this.clearPersistedCache();
+  }
+
+  /**
+   * Clear persisted geocoding cache from sessionStorage
+   */
+  clearPersistedCache() {
+    try {
+      sessionStorage.removeItem('proximity-geocoding-cache');
+    } catch (error) {
+      console.warn('Failed to clear persisted geocoding cache:', error);
+    }
   }
 
   /**
@@ -443,6 +490,39 @@ class ProximitySearch {
       size: this.geocodingCache.size,
       entries: Array.from(this.geocodingCache.keys()),
     };
+  }
+
+  /**
+   * Persist geocoding cache to sessionStorage
+   */
+  persistCache() {
+    try {
+      const cacheData = Array.from(this.geocodingCache.entries());
+      sessionStorage.setItem(
+        'proximity-geocoding-cache',
+        JSON.stringify(cacheData)
+      );
+    } catch (error) {
+      console.warn('Failed to persist geocoding cache:', error);
+    }
+  }
+
+  /**
+   * Restore geocoding cache from sessionStorage
+   */
+  restoreCache() {
+    try {
+      const cached = sessionStorage.getItem('proximity-geocoding-cache');
+      if (cached) {
+        const cacheData = JSON.parse(cached);
+        this.geocodingCache = new Map(cacheData);
+        console.log(
+          `Restored ${this.geocodingCache.size} geocoding cache entries from sessionStorage`
+        );
+      }
+    } catch (error) {
+      console.warn('Failed to restore geocoding cache:', error);
+    }
   }
 
   /**

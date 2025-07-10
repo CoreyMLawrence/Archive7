@@ -156,6 +156,8 @@ class PageCache {
       highlighting: this.getHighlightingState(),
       resultsCount: this.getResultsCountState(),
       noResults: !!document.querySelector('#properties-grid .no-results'),
+      // Add proximity search state
+      proximity: this.getProximityState(),
     };
 
     this.setCachedData(state);
@@ -249,10 +251,33 @@ class PageCache {
     };
   }
 
+  getProximityState() {
+    // Get proximity state from the integration if it exists
+    if (window.proximityIntegration) {
+      const stats = window.proximityIntegration.getProximityStats();
+      return {
+        isProximityMode: stats.isProximityMode,
+        lastQuery: stats.lastQuery,
+        resultCount: stats.resultCount,
+        // Cache the geocoding results for immediate restoration
+        geocodingCache: window.proximityIntegration.proximitySearch
+          .geocodingCache
+          ? Array.from(
+              window.proximityIntegration.proximitySearch.geocodingCache.entries()
+            )
+          : [],
+      };
+    }
+    return null;
+  }
+
   restorePageState() {
     if (!this.cacheData) return;
 
     console.log('Restoring page state from cache');
+
+    // Restore proximity search state first (before other search state)
+    this.restoreProximityState();
 
     // Restore search input
     this.restoreSearchInput();
@@ -273,6 +298,28 @@ class PageCache {
 
     // Update search component state if it exists
     this.updateSearchComponentState();
+  }
+
+  restoreProximityState() {
+    if (!this.cacheData.proximity || !window.proximityIntegration) return;
+
+    const proximityState = this.cacheData.proximity;
+
+    // Use the proximity integration's restoration method
+    window.proximityIntegration
+      .restoreProximityState(proximityState)
+      .then((success) => {
+        if (success) {
+          console.log('Successfully restored proximity search state');
+        } else {
+          console.log(
+            'Proximity search state restoration failed or not needed'
+          );
+        }
+      })
+      .catch((error) => {
+        console.warn('Error restoring proximity search state:', error);
+      });
   }
 
   restoreSearchInput() {

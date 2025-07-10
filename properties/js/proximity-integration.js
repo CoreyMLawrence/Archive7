@@ -13,6 +13,9 @@ class ProximityIntegration {
   }
 
   init() {
+    // Restore geocoding cache from sessionStorage
+    this.proximitySearch.restoreCache();
+
     // Wait for properties to be loaded before setting up integration
     if (this.propertySearch.properties.length > 0) {
       this.setupIntegration();
@@ -73,28 +76,59 @@ class ProximityIntegration {
     // Check if this appears to be a location query
     if (this.proximitySearch.isLocationQuery(trimmedQuery)) {
       try {
-        // Try proximity search first
-        const proximityResults = await this.proximitySearch.filterByProximity(
-          this.propertySearch.properties,
-          trimmedQuery,
-          50 // 50 mile radius
+        // Check if we have cached coordinates for this query
+        const cachedCoords = this.proximitySearch.geocodingCache.get(
+          trimmedQuery.toLowerCase()
         );
 
-        // If we got meaningful proximity results, use them
-        if (
-          proximityResults.length > 0 &&
-          proximityResults.length < this.propertySearch.properties.length
-        ) {
-          this.isProximityMode = true;
-          this.lastProximityQuery = trimmedQuery;
-          this.lastProximityResults = proximityResults;
-          this.propertySearch.filteredProperties = proximityResults;
-          this.propertySearch.updateResults();
-          this.updateProximityResultsCount(
-            proximityResults.length,
-            trimmedQuery
+        if (cachedCoords) {
+          // Use cached coordinates for immediate filtering
+          const proximityResults =
+            await this.proximitySearch.filterByProximityWithCoords(
+              this.propertySearch.properties,
+              cachedCoords,
+              50 // 50 mile radius
+            );
+
+          if (
+            proximityResults.length > 0 &&
+            proximityResults.length < this.propertySearch.properties.length
+          ) {
+            this.isProximityMode = true;
+            this.lastProximityQuery = trimmedQuery;
+            this.lastProximityResults = proximityResults;
+            this.propertySearch.filteredProperties = proximityResults;
+            this.propertySearch.updateResults();
+            this.updateProximityResultsCount(
+              proximityResults.length,
+              trimmedQuery
+            );
+            return;
+          }
+        } else {
+          // Try proximity search with geocoding
+          const proximityResults = await this.proximitySearch.filterByProximity(
+            this.propertySearch.properties,
+            trimmedQuery,
+            50 // 50 mile radius
           );
-          return;
+
+          // If we got meaningful proximity results, use them
+          if (
+            proximityResults.length > 0 &&
+            proximityResults.length < this.propertySearch.properties.length
+          ) {
+            this.isProximityMode = true;
+            this.lastProximityQuery = trimmedQuery;
+            this.lastProximityResults = proximityResults;
+            this.propertySearch.filteredProperties = proximityResults;
+            this.propertySearch.updateResults();
+            this.updateProximityResultsCount(
+              proximityResults.length,
+              trimmedQuery
+            );
+            return;
+          }
         }
       } catch (error) {
         console.warn(
@@ -264,7 +298,81 @@ class ProximityIntegration {
       lastQuery: this.lastProximityQuery,
       resultCount: this.lastProximityResults.length,
       cacheStats: this.proximitySearch.getCacheStats(),
+      geocodingCacheSize: this.proximitySearch.geocodingCache
+        ? this.proximitySearch.geocodingCache.size
+        : 0,
     };
+  }
+
+  // Method to restore proximity results immediately from cache
+  async restoreProximityResults(query) {
+    if (!query || !this.proximitySearch.isLocationQuery(query)) {
+      return false;
+    }
+
+    try {
+      // Check if we have cached coordinates
+      const cachedCoords = this.proximitySearch.geocodingCache.get(
+        query.toLowerCase()
+      );
+
+      if (cachedCoords) {
+        const proximityResults =
+          await this.proximitySearch.filterByProximityWithCoords(
+            this.propertySearch.properties,
+            cachedCoords,
+            50 // 50 mile radius
+          );
+
+        if (
+          proximityResults.length > 0 &&
+          proximityResults.length < this.propertySearch.properties.length
+        ) {
+          this.isProximityMode = true;
+          this.lastProximityQuery = query;
+          this.lastProximityResults = proximityResults;
+          this.propertySearch.filteredProperties = proximityResults;
+          this.propertySearch.updateResults();
+          this.updateProximityResultsCount(proximityResults.length, query);
+          console.log(
+            `Restored proximity results for "${query}": ${proximityResults.length} properties`
+          );
+          return true;
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to restore proximity results:', error);
+    }
+
+    return false;
+  }
+
+  // Method to handle complete proximity state restoration
+  async restoreProximityState(proximityData) {
+    if (
+      !proximityData ||
+      !proximityData.isProximityMode ||
+      !proximityData.lastQuery
+    ) {
+      return false;
+    }
+
+    // Restore the geocoding cache if provided
+    if (
+      proximityData.geocodingCache &&
+      proximityData.geocodingCache.length > 0
+    ) {
+      const geocodingCache = new Map(proximityData.geocodingCache);
+      this.proximitySearch.geocodingCache = geocodingCache;
+      console.log(`Restored ${geocodingCache.size} geocoding cache entries`);
+    }
+
+    // Set the proximity mode flags
+    this.isProximityMode = true;
+    this.lastProximityQuery = proximityData.lastQuery;
+
+    // Try to restore the results immediately
+    return await this.restoreProximityResults(proximityData.lastQuery);
   }
 }
 
