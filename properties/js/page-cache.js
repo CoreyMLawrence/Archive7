@@ -155,39 +155,45 @@ class PageCache {
 
     if (!searchInput || !this.cacheData.search) return;
 
-    // Restore search query
-    searchInput.value = this.cacheData.search.query || '';
+    // Determine which to restore based on priority (search takes precedence)
+    const hasSearchQuery =
+      this.cacheData.search.query && this.cacheData.search.query.trim();
+    const hasFilters =
+      (this.cacheData.search.state && this.cacheData.search.state.trim()) ||
+      (this.cacheData.search.status && this.cacheData.search.status.trim());
 
-    // Restore filter states first
-    if (stateFilter && this.cacheData.search.state) {
-      stateFilter.value = this.cacheData.search.state;
-    }
+    if (hasSearchQuery) {
+      // Restore search query first
+      searchInput.value = this.cacheData.search.query;
 
-    if (statusFilter && this.cacheData.search.status) {
-      statusFilter.value = this.cacheData.search.status;
-    }
-
-    // Trigger search if there was a query (after a small delay to ensure properties are loaded)
-    if (this.cacheData.search.query.trim()) {
+      // Trigger search event to activate search and clear filters
       setTimeout(() => {
-        // Trigger the search input event to activate search
         const event = new Event('input', { bubbles: true });
         searchInput.dispatchEvent(event);
       }, 50);
-    }
-
-    // Trigger filter events after a delay
-    setTimeout(() => {
+    } else if (hasFilters) {
+      // Restore filters only if no search query
       if (stateFilter && this.cacheData.search.state) {
-        const event = new Event('change', { bubbles: true });
-        stateFilter.dispatchEvent(event);
+        stateFilter.value = this.cacheData.search.state;
       }
 
       if (statusFilter && this.cacheData.search.status) {
-        const event = new Event('change', { bubbles: true });
-        statusFilter.dispatchEvent(event);
+        statusFilter.value = this.cacheData.search.status;
       }
-    }, 100);
+
+      // Trigger filter events
+      setTimeout(() => {
+        if (stateFilter && this.cacheData.search.state) {
+          const event = new Event('change', { bubbles: true });
+          stateFilter.dispatchEvent(event);
+        }
+
+        if (statusFilter && this.cacheData.search.status) {
+          const event = new Event('change', { bubbles: true });
+          statusFilter.dispatchEvent(event);
+        }
+      }, 50);
+    }
   }
 
   restoreScrollPosition(scrollPosition) {
