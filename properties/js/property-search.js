@@ -288,9 +288,6 @@ class PropertySearch {
     // Bump token for this keystroke to prevent stale searches
     const currentToken = ++this.searchToken;
 
-    // Notify cache system of search state change
-    this.notifyFilterStateChange();
-
     // Debounce search to improve performance with shorter delay
     this.debounceTimeout = setTimeout(() => {
       this.performSearch(query, currentToken);
@@ -361,7 +358,8 @@ class PropertySearch {
   // New helper to robustly parse city and state from address
   parseCityState(address) {
     // Try to match patterns like "123 Main St, Dallas, TX 75201" or "Dallas, TX"
-    let city = '', state = '';
+    let city = '',
+      state = '';
     // Match: ... , City, ST ...
     let match = address.match(/,\s*([^,]+),\s*([A-Z]{2})\b/);
     if (match) {
@@ -788,9 +786,6 @@ class PropertySearch {
 
     // Focus the input
     if (this.searchInput) this.searchInput.focus();
-
-    // Notify cache system
-    this.notifyFilterStateChange();
   }
   // Public method to set properties (called from main script)
   setProperties(properties) {
@@ -826,20 +821,6 @@ class PropertySearch {
   // Public method to check if proximity search is enabled
   isProximitySearchEnabled() {
     return this.proximityEnabled && this.proximityIntegration !== null;
-  }
-
-  notifySearchStateChange(query) {
-    // Notify the cache system of search state changes
-    const searchData = {
-      query: query,
-      isActive: query.trim().length > 0,
-      timestamp: Date.now(),
-    };
-
-    const event = new CustomEvent('searchStateChanged', {
-      detail: searchData,
-    });
-    document.dispatchEvent(event);
   }
 
   // New method to check if a term matches a state name or abbreviation
@@ -913,7 +894,6 @@ class PropertySearch {
       this.clearSearchOnly();
     }
 
-    this.notifyFilterStateChange();
     this.applyAllFilters();
   }
 
@@ -1038,7 +1018,6 @@ class PropertySearch {
     // This method now only clears filters, preserving search
     this.clearFiltersOnly();
 
-    this.notifyFilterStateChange();
     this.applyAllFilters();
   }
 
@@ -1051,22 +1030,6 @@ class PropertySearch {
 
     // Focus the input
     if (this.searchInput) this.searchInput.focus();
-
-    // Notify cache system
-    this.notifyFilterStateChange();
-  }
-
-  notifyFilterStateChange() {
-    // Notify cache system of filter state changes
-    const filterState = {
-      search: this.searchInput?.value || '',
-      state: this.activeFilters.state,
-      status: this.activeFilters.status,
-    };
-
-    if (window.pageCache) {
-      window.pageCache.saveSearch(filterState);
-    }
   }
 
   clearFiltersOnly() {
