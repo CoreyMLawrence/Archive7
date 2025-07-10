@@ -14,10 +14,10 @@ const DropdownMenu = {
 
   // Configuration
   config: {
-    desktopHoverDelay: 80, // Slightly faster show
-    desktopHideDelay: 400, // Longer hide delay for smoother UX
-    animationDuration: 0.3, // Duration for GSAP animations
-    mobileAnimationDuration: 0.4, // Duration for mobile animations
+    desktopHoverDelay: 120, // Slightly longer for better UX
+    desktopHideDelay: 600, // Much longer hide delay for smooth UX
+    animationDuration: 0.4, // Duration for GSAP animations
+    mobileAnimationDuration: 0.5, // Duration for mobile animations
   },
 
   // State management
@@ -25,6 +25,8 @@ const DropdownMenu = {
     activeDesktopDropdown: null,
     activeMobileDropdowns: new Set(),
     hoverTimeouts: new Map(),
+    animations: new Map(), // Store GSAP timelines
+    isAnimating: new Set(), // Track which dropdowns are animating
   },
 
   isInitialized: false,
@@ -88,6 +90,12 @@ const DropdownMenu = {
       // Set initial state
       this.setDesktopDropdownInitialState(menu, content);
 
+      // Create and store GSAP timeline for this dropdown
+      if (typeof gsap !== 'undefined') {
+        const tl = gsap.timeline({ paused: true });
+        this.state.animations.set(dropdown, tl);
+      }
+
       // Bind hover events
       this.bindDesktopDropdownEvents(dropdown, trigger, menu, content);
     });
@@ -128,6 +136,12 @@ const DropdownMenu = {
       // Set initial state
       this.setMobileDropdownInitialState(content);
 
+      // Create and store GSAP timeline for this dropdown
+      if (typeof gsap !== 'undefined') {
+        const tl = gsap.timeline({ paused: true });
+        this.state.animations.set(dropdown, tl);
+      }
+
       // Bind click events
       this.bindMobileDropdownEvents(dropdown, trigger, content);
     });
@@ -135,17 +149,19 @@ const DropdownMenu = {
 
   setDesktopDropdownInitialState(menu, content) {
     if (typeof gsap !== 'undefined') {
-      // Use GSAP for initial state
+      // Use GSAP for initial state with scale animation
       gsap.set(menu, {
         opacity: 0,
         visibility: 'hidden',
         pointerEvents: 'none',
+        scale: 0.8,
+        transformOrigin: 'top center',
       });
       gsap.set(content, {
         y: -20,
-        scale: 0.85,
+        scale: 0.9,
         opacity: 0,
-        filter: 'blur(8px)', // Use regular filter for content blur
+        filter: 'blur(8px)',
         transformOrigin: 'top center',
       });
     } else {
@@ -165,7 +181,9 @@ const DropdownMenu = {
         height: 0,
         opacity: 0,
         y: -10,
+        scale: 0.9,
         overflow: 'hidden',
+        transformOrigin: 'top center',
       });
     } else {
       // CSS fallback
@@ -175,34 +193,36 @@ const DropdownMenu = {
   },
 
   bindDesktopDropdownEvents(dropdown, trigger, menu, content) {
-    // Mouse enter on trigger or menu
+    let isHovering = false;
+    let animationInProgress = false;
+
+    // Mouse enter handler
     const mouseEnterHandler = () => {
+      isHovering = true;
+
       // Clear any existing timeout for this dropdown
-      const existingTimeout = this.state.hoverTimeouts.get(dropdown);
-      if (existingTimeout) {
-        clearTimeout(existingTimeout);
-        this.state.hoverTimeouts.delete(dropdown);
+      this.clearDropdownTimeout(dropdown);
+
+      // If we're currently animating out, reverse the animation
+      if (animationInProgress && this.state.isAnimating.has(dropdown)) {
+        this.reverseDesktopAnimation(dropdown, menu, content);
+        return;
       }
 
-      // Close any other open dropdown immediately to prevent conflicts
+      // Close any other open dropdown immediately
       if (
         this.state.activeDesktopDropdown &&
         this.state.activeDesktopDropdown !== dropdown
       ) {
-        // Clear timeout for the other dropdown too
-        const otherTimeout = this.state.hoverTimeouts.get(
-          this.state.activeDesktopDropdown
-        );
-        if (otherTimeout) {
-          clearTimeout(otherTimeout);
-          this.state.hoverTimeouts.delete(this.state.activeDesktopDropdown);
-        }
         this.hideDesktopDropdown(this.state.activeDesktopDropdown);
       }
 
       // Show this dropdown after a short delay
       const showTimeout = setTimeout(() => {
-        if (this.state.hoverTimeouts.get(dropdown) === showTimeout) {
+        if (
+          isHovering &&
+          this.state.hoverTimeouts.get(dropdown) === showTimeout
+        ) {
           this.showDesktopDropdown(dropdown, menu, content);
           this.state.hoverTimeouts.delete(dropdown);
         }
@@ -211,25 +231,27 @@ const DropdownMenu = {
       this.state.hoverTimeouts.set(dropdown, showTimeout);
     };
 
-    // Mouse leave on trigger or menu
+    // Mouse leave handler
     const mouseLeaveHandler = (e) => {
       // If moving to a child of dropdown, do not close
       if (dropdown.contains(e.relatedTarget)) {
         return;
       }
-      // Clear any existing timeout for this dropdown
-      const existingTimeout = this.state.hoverTimeouts.get(dropdown);
-      if (existingTimeout) {
-        clearTimeout(existingTimeout);
-        this.state.hoverTimeouts.delete(dropdown);
-      }
+
+      isHovering = false;
+      this.clearDropdownTimeout(dropdown);
+
       // Hide dropdown after a delay
       const hideTimeout = setTimeout(() => {
-        if (this.state.hoverTimeouts.get(dropdown) === hideTimeout) {
+        if (
+          !isHovering &&
+          this.state.hoverTimeouts.get(dropdown) === hideTimeout
+        ) {
           this.hideDesktopDropdown(dropdown, menu, content);
           this.state.hoverTimeouts.delete(dropdown);
         }
       }, this.config.desktopHideDelay);
+
       this.state.hoverTimeouts.set(dropdown, hideTimeout);
     };
 
@@ -246,6 +268,23 @@ const DropdownMenu = {
         this.hideDesktopDropdown(dropdown, menu, content);
       });
     });
+  },
+
+  clearDropdownTimeout(dropdown) {
+    const existingTimeout = this.state.hoverTimeouts.get(dropdown);
+    if (existingTimeout) {
+      clearTimeout(existingTimeout);
+      this.state.hoverTimeouts.delete(dropdown);
+    }
+  },
+
+  reverseDesktopAnimation(dropdown, menu, content) {
+    const tl = this.state.animations.get(dropdown);
+    if (tl && typeof gsap !== 'undefined') {
+      tl.reverse();
+      this.state.isAnimating.delete(dropdown);
+      this.state.activeDesktopDropdown = dropdown;
+    }
   },
 
   bindMobileDropdownEvents(dropdown, trigger, content) {
@@ -273,7 +312,7 @@ const DropdownMenu = {
       // Update mobile menu height after dropdown state change
       setTimeout(() => {
         this.updateMobileMenuHeight();
-      }, 100); // Shorter delay, then let the mobile menu handle its own timing
+      }, 100);
     };
 
     // Handle touch events first
@@ -313,7 +352,7 @@ const DropdownMenu = {
           MobileMenu.preventReopen = true;
           setTimeout(() => {
             MobileMenu.preventReopen = false;
-          }, 1000); // Prevent reopening for 1 second
+          }, 1000);
         }
 
         // Don't prevent default - allow navigation to proceed
@@ -330,41 +369,65 @@ const DropdownMenu = {
   },
 
   showDesktopDropdown(dropdown, menu, content) {
+    // Don't show if already active
+    if (this.state.activeDesktopDropdown === dropdown) {
+      return;
+    }
+
+    // Force cleanup of any stuck state
+    this.forceCleanupDropdown(dropdown);
+
     dropdown.classList.add('dropdown-open');
     this.state.activeDesktopDropdown = dropdown;
+    this.state.isAnimating.add(dropdown);
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation with elegant entrance and smooth blur removal
-      const tl = gsap.timeline();
+      const tl = this.state.animations.get(dropdown);
+      if (tl) {
+        // Kill any existing animation
+        tl.kill();
 
-      // First, make the menu visible
-      tl.set(menu, {
-        visibility: 'visible',
-        pointerEvents: 'all',
-      })
-        // Animate menu opacity
-        .to(
-          menu,
-          {
-            opacity: 1,
-            duration: this.config.animationDuration * 0.6,
-            ease: 'power2.out',
+        // Create new timeline with cool scale animation
+        const newTl = gsap.timeline({
+          onComplete: () => {
+            this.state.isAnimating.delete(dropdown);
           },
-          0
-        )
-        // Animate content with smooth blur removal and elegant motion
-        .to(
-          content,
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)', // Smooth blur removal on content
-            duration: this.config.animationDuration * 1.2, // Slightly longer for smooth blur
-            ease: 'power3.out', // Smoother easing for the blur effect
-          },
-          0.1
-        ); // Slight delay for layered effect
+        });
+
+        // First, make the menu visible
+        newTl
+          .set(menu, {
+            visibility: 'visible',
+            pointerEvents: 'all',
+          })
+          // Animate menu with scale and opacity
+          .to(
+            menu,
+            {
+              opacity: 1,
+              scale: 1,
+              duration: this.config.animationDuration * 0.8,
+              ease: 'back.out(1.7)',
+            },
+            0
+          )
+          // Animate content with smooth blur removal and elegant motion
+          .to(
+            content,
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: this.config.animationDuration * 1.0,
+              ease: 'power3.out',
+            },
+            0.1
+          );
+
+        // Store the new timeline
+        this.state.animations.set(dropdown, newTl);
+      }
     } else {
       // CSS fallback
       menu.style.visibility = 'visible';
@@ -372,6 +435,7 @@ const DropdownMenu = {
       menu.style.opacity = '1';
       content.style.filter = 'blur(0px)';
       content.style.opacity = '1';
+      this.state.isAnimating.delete(dropdown);
     }
   },
 
@@ -383,49 +447,61 @@ const DropdownMenu = {
     }
 
     // Clear any pending timeout for this dropdown
-    const existingTimeout = this.state.hoverTimeouts.get(dropdown);
-    if (existingTimeout) {
-      clearTimeout(existingTimeout);
-      this.state.hoverTimeouts.delete(dropdown);
-    }
+    this.clearDropdownTimeout(dropdown);
 
     dropdown.classList.remove('dropdown-open');
+    this.state.isAnimating.add(dropdown);
 
     if (this.state.activeDesktopDropdown === dropdown) {
       this.state.activeDesktopDropdown = null;
     }
 
     if (typeof gsap !== 'undefined') {
-      // GSAP animation with elegant exit and smooth blur application
-      const tl = gsap.timeline();
+      const tl = this.state.animations.get(dropdown);
+      if (tl) {
+        // Kill any existing animation
+        tl.kill();
 
-      // Animate content with smooth blur application and elegant motion
-      tl.to(
-        content,
-        {
-          y: -20,
-          scale: 0.85,
-          opacity: 0,
-          filter: 'blur(8px)', // Apply blur as it fades out
-          duration: this.config.animationDuration * 1.1, // Slightly longer for smooth blur
-          ease: 'power3.in', // Smooth easing for blur effect
-        },
-        0
-      )
-        // Animate menu opacity
-        .to(
-          menu,
-          {
-            opacity: 0,
-            duration: this.config.animationDuration * 0.8,
-            ease: 'power2.in',
+        // Create new timeline for hiding with scale animation
+        const newTl = gsap.timeline({
+          onComplete: () => {
+            this.state.isAnimating.delete(dropdown);
           },
-          0.1
-        ) // Start menu fade slightly after content starts moving
-        .set(menu, {
-          visibility: 'hidden',
-          pointerEvents: 'none',
         });
+
+        // Animate content with smooth blur application and scale down
+        newTl
+          .to(
+            content,
+            {
+              y: -20,
+              scale: 0.9,
+              opacity: 0,
+              filter: 'blur(8px)',
+              duration: this.config.animationDuration * 0.8,
+              ease: 'power3.in',
+            },
+            0
+          )
+          // Animate menu with scale down and opacity
+          .to(
+            menu,
+            {
+              opacity: 0,
+              scale: 0.8,
+              duration: this.config.animationDuration * 0.6,
+              ease: 'power2.in',
+            },
+            0.1
+          )
+          .set(menu, {
+            visibility: 'hidden',
+            pointerEvents: 'none',
+          });
+
+        // Store the new timeline
+        this.state.animations.set(dropdown, newTl);
+      }
     } else {
       // CSS fallback
       menu.style.opacity = '0';
@@ -433,12 +509,22 @@ const DropdownMenu = {
       menu.style.pointerEvents = 'none';
       content.style.filter = 'blur(8px)';
       content.style.opacity = '0';
+      this.state.isAnimating.delete(dropdown);
     }
   },
 
   showMobileDropdown(dropdown, content) {
+    // Don't show if already active
+    if (this.state.activeMobileDropdowns.has(dropdown)) {
+      return;
+    }
+
+    // Force cleanup of any stuck state
+    this.forceCleanupDropdown(dropdown);
+
     dropdown.classList.add('dropdown-open');
     this.state.activeMobileDropdowns.add(dropdown);
+    this.state.isAnimating.add(dropdown);
 
     // Update hover state for mobile menu
     if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHoverState) {
@@ -446,40 +532,54 @@ const DropdownMenu = {
     }
 
     if (typeof gsap !== 'undefined') {
-      // Measure the natural height of the content
-      gsap.set(content, { height: 'auto', opacity: 0 });
-      const naturalHeight = content.scrollHeight;
-      gsap.set(content, { height: 0, opacity: 0, y: -10 });
+      const tl = this.state.animations.get(dropdown);
+      if (tl) {
+        // Kill any existing animation
+        tl.kill();
 
-      // Create a timeline for more control
-      const tl = gsap.timeline();
+        // Measure the natural height of the content
+        gsap.set(content, { height: 'auto', opacity: 0, scale: 0.9 });
+        const naturalHeight = content.scrollHeight;
+        gsap.set(content, { height: 0, opacity: 0, y: -10, scale: 0.9 });
 
-      // Animate height first, then content visibility
-      tl.to(content, {
-        height: naturalHeight,
-        duration: this.config.mobileAnimationDuration * 0.7,
-        ease: 'power2.out',
-      })
-        // Animate opacity and y position faster and with a slight delay
-        .to(
-          content,
-          {
-            opacity: 1,
-            y: 0,
-            duration: this.config.mobileAnimationDuration * 0.4, // Much faster opacity
-            ease: 'power2.out',
+        // Create a timeline for more control with scale animation
+        const newTl = gsap.timeline({
+          onComplete: () => {
+            this.state.isAnimating.delete(dropdown);
+            // Set to auto after animation for responsiveness
+            gsap.set(content, { height: 'auto' });
+            this.updateMobileMenuHeight();
           },
-          0.1
-        ) // Start opacity animation shortly after height starts
-        .call(() => {
-          // Set to auto after animation for responsiveness
-          gsap.set(content, { height: 'auto' });
-          this.updateMobileMenuHeight();
         });
+
+        // Animate height first, then content visibility with scale
+        newTl
+          .to(content, {
+            height: naturalHeight,
+            duration: this.config.mobileAnimationDuration * 0.7,
+            ease: 'power2.out',
+          })
+          // Animate opacity, y position, and scale
+          .to(
+            content,
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: this.config.mobileAnimationDuration * 0.5,
+              ease: 'back.out(1.7)',
+            },
+            0.1
+          );
+
+        // Store the new timeline
+        this.state.animations.set(dropdown, newTl);
+      }
     } else {
       // CSS fallback - use a large max-height
-      content.style.maxHeight = '1000px'; // Large enough for many items
+      content.style.maxHeight = '1000px';
       content.style.opacity = '1';
+      this.state.isAnimating.delete(dropdown);
       // Update height after CSS transition
       setTimeout(() => {
         this.updateMobileMenuHeight();
@@ -490,6 +590,7 @@ const DropdownMenu = {
   hideMobileDropdown(dropdown, content) {
     dropdown.classList.remove('dropdown-open');
     this.state.activeMobileDropdowns.delete(dropdown);
+    this.state.isAnimating.add(dropdown);
 
     // Update hover state for mobile menu
     if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHoverState) {
@@ -497,36 +598,71 @@ const DropdownMenu = {
     }
 
     if (typeof gsap !== 'undefined') {
-      // Create a timeline for more control
-      const tl = gsap.timeline();
+      const tl = this.state.animations.get(dropdown);
+      if (tl) {
+        // Kill any existing animation
+        tl.kill();
 
-      // Animate content out first (faster)
-      tl.to(content, {
-        opacity: 0,
-        y: -5,
-        duration: this.config.mobileAnimationDuration * 0.3, // Fast content fade
-        ease: 'power2.in',
-      })
-        // Then animate height
-        .to(
-          content,
-          {
-            height: 0,
-            duration: this.config.mobileAnimationDuration * 0.6,
-            ease: 'power2.in',
+        // Create a timeline for more control with scale animation
+        const newTl = gsap.timeline({
+          onComplete: () => {
+            this.state.isAnimating.delete(dropdown);
+            this.updateMobileMenuHeight();
           },
-          0.1
-        ) // Start height animation shortly after opacity starts
-        .call(() => {
-          this.updateMobileMenuHeight();
         });
+
+        // Animate content out first (faster) with scale down
+        newTl
+          .to(content, {
+            opacity: 0,
+            y: -5,
+            scale: 0.9,
+            duration: this.config.mobileAnimationDuration * 0.3,
+            ease: 'power2.in',
+          })
+          // Then animate height
+          .to(
+            content,
+            {
+              height: 0,
+              duration: this.config.mobileAnimationDuration * 0.6,
+              ease: 'power2.in',
+            },
+            0.1
+          );
+
+        // Store the new timeline
+        this.state.animations.set(dropdown, newTl);
+      }
     } else {
       // CSS fallback
       content.style.maxHeight = '0';
       content.style.opacity = '0';
+      this.state.isAnimating.delete(dropdown);
       // Update height after CSS transition
       setTimeout(() => this.updateMobileMenuHeight(), 320);
     }
+  },
+
+  // Force cleanup method to prevent stuck states
+  forceCleanupDropdown(dropdown) {
+    // Kill any existing animation
+    const tl = this.state.animations.get(dropdown);
+    if (tl && typeof gsap !== 'undefined') {
+      tl.kill();
+    }
+
+    // Remove from animating set
+    this.state.isAnimating.delete(dropdown);
+
+    // Clear any timeouts
+    this.clearDropdownTimeout(dropdown);
+
+    // Reset state
+    if (this.state.activeDesktopDropdown === dropdown) {
+      this.state.activeDesktopDropdown = null;
+    }
+    this.state.activeMobileDropdowns.delete(dropdown);
   },
 
   // Close all open dropdowns
@@ -536,6 +672,15 @@ const DropdownMenu = {
       clearTimeout(timeout);
     });
     this.state.hoverTimeouts.clear();
+
+    // Force cleanup all dropdowns
+    this.elements.desktopDropdowns.forEach((dropdown) => {
+      this.forceCleanupDropdown(dropdown);
+    });
+
+    this.elements.mobileDropdowns.forEach((dropdown) => {
+      this.forceCleanupDropdown(dropdown);
+    });
 
     // Close desktop dropdown
     if (this.state.activeDesktopDropdown) {
@@ -554,6 +699,11 @@ const DropdownMenu = {
   // Refresh dropdown elements (useful after dynamic content changes)
   refresh() {
     this.isInitialized = false;
+    this.state.animations.clear();
+    this.state.isAnimating.clear();
+    this.state.hoverTimeouts.clear();
+    this.state.activeDesktopDropdown = null;
+    this.state.activeMobileDropdowns.clear();
     this.init();
   },
 };
