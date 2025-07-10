@@ -379,6 +379,20 @@
       "description": "• Located directly across from an established Publix fronting Little Rd in a densely populated suburban area\n• Expected population growth rate greater than 4.8% over the next 5 years\n• Positioned next to market's primary town center and national retailers such as Starbucks, McDonald's, and Circle K"
     },
     {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "lat": "33.065792",
+      "lng": "-97.218403",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "co_tenants": "Dental, Allergist",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
       "id": "ag-okc-western",
       "name": "AG OKC Western",
       "address": "6121 N Western Ave Oklahoma City, OK 73118",
@@ -673,20 +687,6 @@
       "available_space": "1,000-4,029 SF",
       "co_tenants": "Weatherford Denistry, Hangry Joes, Empire Fin",
       "description": "• New retail availibility with I-40 (30,000 VPD) frontage\n• Located next to SWOSU, primary regional university campus in W. Oklahoma with 4500 students\n• Prime retail corridor next to Walgreens, Harbor Freight, McDonalds, and more"
-    },
-    {
-      "id": "northlake-tx",
-      "name": "Northlake, TX",
-      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
-      "lat": "33.065792",
-      "lng": "-97.218403",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "8,250 SF",
-      "available_space": "1,000 - 8,250 SF",
-      "co_tenants": "Dental, Allergist",
-      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
     },
     {
       "id": "potranco-rd-san-antonio-tx",
