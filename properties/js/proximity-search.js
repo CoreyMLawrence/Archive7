@@ -715,10 +715,17 @@ class ProximitySearch {
         return true;
       }
 
-      // Fuzzy match for single words
+      // Fuzzy match for single words - but be more conservative
       const fuzzyMatch = this.findFuzzyMatch(normalizedQuery, mockCoordinates);
       if (fuzzyMatch) {
-        return true;
+        // Only return true if the match is very close (high confidence)
+        const distance = this.levenshteinDistance(
+          normalizedQuery,
+          Object.keys(mockCoordinates).find(
+            (key) => mockCoordinates[key] === fuzzyMatch
+          )
+        );
+        return distance <= 1; // Only exact or 1-character difference
       }
     }
 

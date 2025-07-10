@@ -8,6 +8,8 @@ class ProximityIntegration {
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
+    this.proximityDebounceTimeout = null; // Add debounce timeout
+    this.lastProximityAttempt = 0; // Track last proximity attempt time
 
     this.init();
   }
@@ -52,10 +54,7 @@ class ProximityIntegration {
 
     // Handle empty search
     if (trimmedQuery.length === 0) {
-      this.isProximityMode = false;
-      this.lastProximityQuery = '';
-      this.lastProximityResults = [];
-
+      this.reset(); // Use the new reset method
       this.propertySearch.isSearchActive = false;
       const searchBox = this.propertySearch.searchInput.closest('.search-box');
       if (searchBox) {
@@ -73,78 +72,302 @@ class ProximityIntegration {
       searchBox.classList.add('active');
     }
 
-    // Check if this appears to be a location query
-    if (this.proximitySearch.isLocationQuery(trimmedQuery)) {
-      try {
-        // Check if we have cached coordinates for this query
-        const cachedCoords = this.proximitySearch.geocodingCache.get(
-          trimmedQuery.toLowerCase()
-        );
+    // NEW COHESIVE SEARCH STRATEGY:
+    // 1. Always try text search first
+    // 2. Only consider proximity search if:
+    //    - Query is 5+ characters OR
+    //    - Text search returns no results OR
+    //    - Query is a known city/state name
+    // 3. If proximity search is better, use it; otherwise stick with text search
 
-        if (cachedCoords) {
-          // Use cached coordinates for immediate filtering
-          const proximityResults =
-            await this.proximitySearch.filterByProximityWithCoords(
-              this.propertySearch.properties,
-              cachedCoords,
-              50 // 50 mile radius
-            );
-
-          if (
-            proximityResults.length > 0 &&
-            proximityResults.length < this.propertySearch.properties.length
-          ) {
-            this.isProximityMode = true;
-            this.lastProximityQuery = trimmedQuery;
-            this.lastProximityResults = proximityResults;
-            this.propertySearch.filteredProperties = proximityResults;
-            this.propertySearch.updateResults();
-            this.updateProximityResultsCount(
-              proximityResults.length,
-              trimmedQuery
-            );
-            return;
-          }
-        } else {
-          // Try proximity search with geocoding
-          const proximityResults = await this.proximitySearch.filterByProximity(
-            this.propertySearch.properties,
-            trimmedQuery,
-            50 // 50 mile radius
-          );
-
-          // If we got meaningful proximity results, use them
-          if (
-            proximityResults.length > 0 &&
-            proximityResults.length < this.propertySearch.properties.length
-          ) {
-            this.isProximityMode = true;
-            this.lastProximityQuery = trimmedQuery;
-            this.lastProximityResults = proximityResults;
-            this.propertySearch.filteredProperties = proximityResults;
-            this.propertySearch.updateResults();
-            this.updateProximityResultsCount(
-              proximityResults.length,
-              trimmedQuery
-            );
-            return;
-          }
-        }
-      } catch (error) {
-        console.warn(
-          'Proximity search failed, falling back to text search:',
-          error
-        );
-      }
-    }
-
-    // Fall back to original text-based search
+    // Step 1: Try text search first
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
 
     // Apply text-based search using original logic
     this.propertySearch.applyAllFilters();
+
+    const textSearchResults = this.propertySearch.filteredProperties;
+    const hasTextResults = textSearchResults.length > 0;
+
+    console.log(
+      `🔍 Search for "${trimmedQuery}": Text search found ${textSearchResults.length} results`
+    );
+
+    // Step 2: Determine if we should try proximity search
+    const shouldTryProximity = this.shouldTryProximitySearch(
+      trimmedQuery,
+      hasTextResults
+    );
+
+    if (shouldTryProximity) {
+      // Debounce proximity search to prevent rapid attempts
+      const now = Date.now();
+      const timeSinceLastAttempt = now - this.lastProximityAttempt;
+
+      if (timeSinceLastAttempt < 1000) {
+        // 1 second debounce
+        console.log(
+          `⏳ Proximity search debounced (${timeSinceLastAttempt}ms since last attempt)`
+        );
+        // Clear any existing timeout
+        if (this.proximityDebounceTimeout) {
+          clearTimeout(this.proximityDebounceTimeout);
+        }
+
+        // Set a new timeout to try proximity search later
+        this.proximityDebounceTimeout = setTimeout(() => {
+          this.performProximitySearch(trimmedQuery, textSearchResults);
+        }, 1000 - timeSinceLastAttempt);
+
+        // For now, stick with text search results
+        this.propertySearch.updateResults();
+        return;
+      }
+
+      this.lastProximityAttempt = now;
+      console.log(`📍 Trying proximity search for "${trimmedQuery}"`);
+
+      // Perform proximity search
+      await this.performProximitySearch(trimmedQuery, textSearchResults);
+    } else {
+      console.log(`✅ Text search only for "${trimmedQuery}"`);
+    }
+
+    // If we get here, stick with text search results
+    // The results are already set from the initial text search
+    this.propertySearch.updateResults();
+  }
+
+  /**
+   * Perform proximity search with the given query and text results
+   * @param {string} query - Search query
+   * @param {Array} textSearchResults - Results from text search
+   */
+  async performProximitySearch(query, textSearchResults) {
+    try {
+      // Check if we have cached coordinates for this query
+      const cachedCoords = this.proximitySearch.geocodingCache.get(
+        query.toLowerCase()
+      );
+
+      let proximityResults = [];
+
+      if (cachedCoords) {
+        console.log(`📍 Using cached coordinates for "${query}"`);
+        // Use cached coordinates for immediate filtering
+        proximityResults =
+          await this.proximitySearch.filterByProximityWithCoords(
+            this.propertySearch.properties,
+            cachedCoords,
+            50 // 50 mile radius
+          );
+      } else {
+        console.log(`📍 Geocoding "${query}" for proximity search`);
+        // Try proximity search with geocoding
+        proximityResults = await this.proximitySearch.filterByProximity(
+          this.propertySearch.properties,
+          query,
+          50 // 50 mile radius
+        );
+      }
+
+      console.log(
+        `📍 Proximity search found ${proximityResults.length} results`
+      );
+
+      // Decide whether to use proximity results
+      const shouldUseProximity = this.shouldUseProximityResults(
+        proximityResults,
+        textSearchResults,
+        query
+      );
+
+      if (shouldUseProximity) {
+        console.log(`✅ Using proximity search results for "${query}"`);
+        this.isProximityMode = true;
+        this.lastProximityQuery = query;
+        this.lastProximityResults = proximityResults;
+        this.propertySearch.filteredProperties = proximityResults;
+        this.propertySearch.updateResults();
+        this.updateProximityResultsCount(proximityResults.length, query);
+      } else {
+        console.log(`✅ Sticking with text search results for "${query}"`);
+        // Ensure we're in text search mode
+        this.isProximityMode = false;
+        this.lastProximityQuery = '';
+        this.lastProximityResults = [];
+        this.propertySearch.updateResults();
+      }
+    } catch (error) {
+      console.warn(
+        'Proximity search failed, keeping text search results:',
+        error
+      );
+      // Ensure we're in text search mode on error
+      this.isProximityMode = false;
+      this.lastProximityQuery = '';
+      this.lastProximityResults = [];
+      this.propertySearch.updateResults();
+    }
+  }
+
+  /**
+   * Determine if we should try proximity search
+   * @param {string} query - Search query
+   * @param {boolean} hasTextResults - Whether text search found results
+   * @returns {boolean} - Whether to try proximity search
+   */
+  shouldTryProximitySearch(query, hasTextResults) {
+    const normalizedQuery = query.toLowerCase().trim();
+
+    // If text search found results, be very conservative about trying proximity
+    if (hasTextResults) {
+      // Only try proximity if it's a known city/state name (exact match)
+      const mockCoordinates = this.proximitySearch.getMockCoordinates();
+      if (mockCoordinates[normalizedQuery]) {
+        console.log(
+          `📍 Proximity trigger: Known location "${normalizedQuery}" (text search had results)`
+        );
+        return true;
+      }
+
+      // Only try if it's a state abbreviation (2 letters) AND text search found too many results
+      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+        const textResultCount = this.propertySearch.filteredProperties.length;
+        if (textResultCount > 10) {
+          // Only if text search found too many results
+          console.log(
+            `📍 Proximity trigger: State abbreviation "${normalizedQuery}" (text search found ${textResultCount} results)`
+          );
+          return true;
+        }
+      }
+
+      // Don't try proximity if text search is working well
+      console.log(
+        `📍 No proximity trigger: Text search found results for "${normalizedQuery}"`
+      );
+      return false;
+    }
+
+    // If text search found no results, be more aggressive with proximity
+    console.log(
+      `📍 Proximity trigger: No text search results for "${normalizedQuery}"`
+    );
+
+    // Try if query is 3+ characters (lower threshold when no text results)
+    if (normalizedQuery.length >= 3) {
+      return true;
+    }
+
+    // Try if it's a known city/state name (exact match)
+    const mockCoordinates = this.proximitySearch.getMockCoordinates();
+    if (mockCoordinates[normalizedQuery]) {
+      return true;
+    }
+
+    // Try if it's a state abbreviation (2 letters)
+    if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+      return true;
+    }
+
+    // Try if it contains location keywords
+    const locationKeywords = [
+      'city',
+      'town',
+      'county',
+      'state',
+      'street',
+      'ave',
+      'avenue',
+      'blvd',
+      'boulevard',
+      'rd',
+      'road',
+      'dr',
+      'drive',
+      'ln',
+      'lane',
+      'near',
+      'in',
+      'around',
+    ];
+
+    if (locationKeywords.some((keyword) => normalizedQuery.includes(keyword))) {
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Determine if proximity results should be used over text results
+   * @param {Array} proximityResults - Results from proximity search
+   * @param {Array} textResults - Results from text search
+   * @param {string} query - Original search query
+   * @returns {boolean} - Whether to use proximity results
+   */
+  shouldUseProximityResults(proximityResults, textResults, query) {
+    // If text search found no results, use proximity if it found some
+    if (textResults.length === 0 && proximityResults.length > 0) {
+      console.log(
+        `✅ Use proximity: Text search had no results, proximity found ${proximityResults.length}`
+      );
+      return true;
+    }
+
+    // If text search found results, be very conservative about switching to proximity
+    if (textResults.length > 0) {
+      // Only switch if proximity found significantly fewer results (more specific)
+      if (
+        proximityResults.length > 0 &&
+        proximityResults.length < textResults.length * 0.5
+      ) {
+        // More conservative threshold
+        console.log(
+          `✅ Use proximity: Proximity found ${proximityResults.length} vs text ${textResults.length} (much more specific)`
+        );
+        return true;
+      }
+
+      // Only switch for known locations
+      const normalizedQuery = query.toLowerCase().trim();
+      const mockCoordinates = this.proximitySearch.getMockCoordinates();
+      if (mockCoordinates[normalizedQuery]) {
+        console.log(`✅ Use proximity: Known location "${normalizedQuery}"`);
+        return true;
+      }
+
+      // Only switch for state abbreviations if text search found too many results
+      if (
+        normalizedQuery.length === 2 &&
+        /^[A-Z]{2}$/i.test(query) &&
+        textResults.length > 10
+      ) {
+        console.log(
+          `✅ Use proximity: State abbreviation "${normalizedQuery}" with too many text results`
+        );
+        return true;
+      }
+
+      // Otherwise, stick with text search for better highlighting and relevance
+      console.log(
+        `✅ Stick with text: Proximity not significantly better than ${textResults.length} text results`
+      );
+      return false;
+    }
+
+    // If no text results, use proximity if it found some
+    if (proximityResults.length > 0) {
+      console.log(
+        `✅ Use proximity: No text results, proximity found ${proximityResults.length}`
+      );
+      return true;
+    }
+
+    return false;
   }
 
   enhancedUpdateResults() {
@@ -181,10 +404,16 @@ class ProximityIntegration {
           this.removeDistanceInfo(card);
         }
 
-        // Apply highlighting for text searches
-        if (!this.isProximityMode && query) {
-          this.propertySearch.highlightMatches(card, property, query);
+        // Apply highlighting - now works in both modes
+        if (query) {
+          // In proximity mode, still highlight exact matches for better UX
+          if (this.isProximityMode) {
+            this.highlightProximityMatches(card, property, query);
+          } else {
+            this.propertySearch.highlightMatches(card, property, query);
+          }
         } else {
+          // Clear highlighting if no query
           this.propertySearch.clearAllHighlighting();
         }
       } else {
@@ -194,6 +423,82 @@ class ProximityIntegration {
 
     this.propertySearch.toggleNoResults(!anythingShown && query);
     this.propertySearch.animateResults(willShow);
+  }
+
+  /**
+   * Highlight matches in proximity mode - more conservative than text search
+   * @param {HTMLElement} card - Property card element
+   * @param {Object} property - Property data
+   * @param {string} query - Search query
+   */
+  highlightProximityMatches(card, property, query) {
+    const queryTerms = this.propertySearch
+      .normalizeString(query)
+      .split(/\s+/)
+      .filter((term) => term.length >= 3); // Only highlight terms 3+ chars
+
+    if (queryTerms.length === 0) return;
+
+    const titleElement = card.querySelector('.property-card-title');
+    const addressElement = card.querySelector('.property-card-address');
+
+    // Only highlight if we have exact or very close matches
+    const shouldHighlight = this.hasExactMatches(property, queryTerms);
+
+    if (shouldHighlight) {
+      if (titleElement) {
+        // Store original text if not already stored
+        if (!titleElement.dataset.originalText) {
+          titleElement.dataset.originalText = titleElement.innerHTML;
+        }
+        titleElement.innerHTML = this.propertySearch.highlightText(
+          property.name || '',
+          queryTerms
+        );
+      }
+
+      if (addressElement) {
+        // Store original text if not already stored
+        if (!addressElement.dataset.originalText) {
+          addressElement.dataset.originalText = addressElement.innerHTML;
+        }
+        addressElement.innerHTML = this.propertySearch.highlightText(
+          property.address || '',
+          queryTerms
+        );
+      }
+
+      card.classList.add('highlighted');
+    } else {
+      // Clear highlighting if no good matches
+      card.classList.remove('highlighted');
+      if (titleElement && titleElement.dataset.originalText) {
+        titleElement.innerHTML = titleElement.dataset.originalText;
+      }
+      if (addressElement && addressElement.dataset.originalText) {
+        addressElement.innerHTML = addressElement.dataset.originalText;
+      }
+    }
+  }
+
+  /**
+   * Check if property has exact matches for highlighting in proximity mode
+   * @param {Object} property - Property data
+   * @param {Array} queryTerms - Search terms
+   * @returns {boolean} - Whether to highlight
+   */
+  hasExactMatches(property, queryTerms) {
+    const searchableText = this.propertySearch.getSearchableText(property);
+
+    return queryTerms.some((term) => {
+      // Check for exact word matches (case insensitive)
+      const words = searchableText.split(/\s+/);
+      return words.some(
+        (word) =>
+          word.toLowerCase() === term.toLowerCase() ||
+          word.toLowerCase().startsWith(term.toLowerCase())
+      );
+    });
   }
 
   addDistanceInfo(card, property) {
@@ -214,6 +519,9 @@ class ProximityIntegration {
       property.distanceMiles
     );
 
+    // Add tooltip functionality
+    this.setupTooltip(distanceBadge, 'From city center');
+
     // Add to card - try to find a good spot for it
     const cardHeader =
       card.querySelector('.property-card-header') ||
@@ -225,6 +533,111 @@ class ProximityIntegration {
 
     // Add CSS if it doesn't exist
     this.ensureDistanceStyles();
+  }
+
+  /**
+   * Setup tooltip for an element
+   * @param {HTMLElement} element - Element to add tooltip to
+   * @param {string} text - Tooltip text
+   */
+  setupTooltip(element, text) {
+    // Disable tooltips on mobile devices
+    if (this.isMobileDevice()) {
+      return;
+    }
+
+    let tooltip = null;
+    let tooltipArrow = null;
+    let hideTimeout = null;
+
+    const showTooltip = (e) => {
+      // Clear any existing hide timeout
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+
+      // Remove existing tooltip
+      if (tooltip) {
+        tooltip.remove();
+        tooltip = null;
+      }
+      if (tooltipArrow) {
+        tooltipArrow.remove();
+        tooltipArrow = null;
+      }
+
+      // Create tooltip
+      tooltip = document.createElement('div');
+      tooltip.className = 'proximity-tooltip';
+      tooltip.textContent = text;
+      document.body.appendChild(tooltip);
+
+      // Create arrow
+      tooltipArrow = document.createElement('div');
+      tooltipArrow.className = 'proximity-tooltip-arrow';
+      document.body.appendChild(tooltipArrow);
+
+      // Position tooltip
+      const rect = element.getBoundingClientRect();
+      const tooltipRect = tooltip.getBoundingClientRect();
+
+      // Position above the badge
+      const left = rect.left + rect.width / 2 - tooltipRect.width / 2;
+      const top = rect.top - tooltipRect.height - 8; // 8px gap
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+
+      // Position arrow
+      tooltipArrow.style.left = `${rect.left + rect.width / 2 - 5}px`;
+      tooltipArrow.style.top = `${rect.top - 5}px`;
+
+      // Show with animation
+      setTimeout(() => {
+        tooltip.classList.add('visible');
+        tooltipArrow.classList.add('visible');
+      }, 10);
+
+      // Auto-hide after 3 seconds
+      hideTimeout = setTimeout(() => {
+        hideTooltip();
+      }, 3000);
+    };
+
+    const hideTooltip = () => {
+      // Clear hide timeout
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+
+      if (tooltip) {
+        tooltip.classList.remove('visible');
+        tooltipArrow.classList.remove('visible');
+        setTimeout(() => {
+          if (tooltip) tooltip.remove();
+          if (tooltipArrow) tooltipArrow.remove();
+          tooltip = null;
+          tooltipArrow = null;
+        }, 200);
+      }
+    };
+
+    element.addEventListener('mouseenter', showTooltip);
+    element.addEventListener('mouseleave', hideTooltip);
+  }
+
+  /**
+   * Check if the device is mobile
+   * @returns {boolean} - True if mobile device
+   */
+  isMobileDevice() {
+    return (
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) || window.innerWidth <= 768
+    );
   }
 
   removeDistanceInfo(card) {
@@ -243,8 +656,9 @@ class ProximityIntegration {
     style.id = 'proximity-distance-styles';
     style.textContent = `
       .proximity-distance-badge {
-        display: inline-block;
-        background: #007bff;
+        display: inline-flex;
+        align-items: center;
+        background: rgba(0, 123, 255, 0.95);
         color: white;
         padding: 4px 8px;
         border-radius: 12px;
@@ -252,19 +666,79 @@ class ProximityIntegration {
         font-weight: 500;
         margin-left: 8px;
         vertical-align: middle;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+        transition: all 0.2s ease;
+        position: relative;
       }
       
-      .property-card-header {
+      .proximity-distance-badge:hover {
+        background: rgba(0, 123, 255, 1);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+      }
+      
+      .property-card-content {
         position: relative;
       }
       
       .proximity-distance-badge {
         position: absolute;
-        top: 10px;
-        right: 10px;
+        top: 8px;
+        right: 8px;
+        z-index: 2;
+        font-size: 0.7rem;
+        padding: 3px 6px;
+        border-radius: 10px;
         background: rgba(0, 123, 255, 0.9);
         backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* Ensure badge doesn't interfere with card interactions */
+      .property-card:hover .proximity-distance-badge {
+        background: rgba(0, 123, 255, 1);
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+      }
+      
+      /* JavaScript-based tooltip styles */
+      .proximity-tooltip {
+        position: fixed;
+        background: rgba(0, 0, 0, 0.9);
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        pointer-events: none;
+        z-index: 9999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      
+      .proximity-tooltip.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .proximity-tooltip-arrow {
+        position: fixed;
+        border: 5px solid transparent;
+        border-top-color: rgba(0, 0, 0, 0.9);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        pointer-events: none;
+        z-index: 9999;
+      }
+      
+      .proximity-tooltip-arrow.visible {
+        opacity: 1;
+        visibility: visible;
       }
     `;
 
@@ -275,7 +749,15 @@ class ProximityIntegration {
     if (!this.propertySearch.resultsCount) return;
 
     const total = this.propertySearch.properties.length;
-    const text = `Found ${count} of ${total} properties within 50 miles of "${query}"`;
+    let text = '';
+
+    if (count === 0) {
+      text = `No properties found within 50 miles of "${query}"`;
+    } else if (count === total) {
+      text = `All ${total} properties are within 50 miles of "${query}"`;
+    } else {
+      text = `Found ${count} of ${total} properties within 50 miles of "${query}"`;
+    }
 
     this.propertySearch.resultsCount.textContent = text;
     this.propertySearch.resultsCount.classList.add('visible');
@@ -307,6 +789,9 @@ class ProximityIntegration {
   // Method to restore proximity results immediately from cache
   async restoreProximityResults(query) {
     if (!query || !this.proximitySearch.isLocationQuery(query)) {
+      console.log(
+        `⚠️ Cannot restore proximity results: "${query}" is not a location query`
+      );
       return false;
     }
 
@@ -317,6 +802,7 @@ class ProximityIntegration {
       );
 
       if (cachedCoords) {
+        console.log(`🔄 Using cached coordinates for "${query}"`);
         const proximityResults =
           await this.proximitySearch.filterByProximityWithCoords(
             this.propertySearch.properties,
@@ -335,16 +821,23 @@ class ProximityIntegration {
           this.propertySearch.updateResults();
           this.updateProximityResultsCount(proximityResults.length, query);
           console.log(
-            `Restored proximity results for "${query}": ${proximityResults.length} properties`
+            `✅ Restored proximity results for "${query}": ${proximityResults.length} properties`
           );
           return true;
+        } else {
+          console.log(
+            `⚠️ Cached proximity results not meaningful for "${query}"`
+          );
+          return false;
         }
+      } else {
+        console.log(`⚠️ No cached coordinates for "${query}"`);
+        return false;
       }
     } catch (error) {
       console.warn('Failed to restore proximity results:', error);
+      return false;
     }
-
-    return false;
   }
 
   // Method to handle complete proximity state restoration
@@ -357,6 +850,10 @@ class ProximityIntegration {
       return false;
     }
 
+    console.log(
+      `🔄 Restoring proximity state for "${proximityData.lastQuery}"`
+    );
+
     // Restore the geocoding cache if provided
     if (
       proximityData.geocodingCache &&
@@ -364,7 +861,7 @@ class ProximityIntegration {
     ) {
       const geocodingCache = new Map(proximityData.geocodingCache);
       this.proximitySearch.geocodingCache = geocodingCache;
-      console.log(`Restored ${geocodingCache.size} geocoding cache entries`);
+      console.log(`🔄 Restored ${geocodingCache.size} geocoding cache entries`);
     }
 
     // Set the proximity mode flags
@@ -372,7 +869,42 @@ class ProximityIntegration {
     this.lastProximityQuery = proximityData.lastQuery;
 
     // Try to restore the results immediately
-    return await this.restoreProximityResults(proximityData.lastQuery);
+    const success = await this.restoreProximityResults(proximityData.lastQuery);
+
+    if (success) {
+      console.log(`✅ Successfully restored proximity search state`);
+    } else {
+      console.log(
+        `⚠️ Proximity state restoration failed, falling back to text search`
+      );
+      // If restoration fails, clear proximity mode and let text search handle it
+      this.isProximityMode = false;
+      this.lastProximityQuery = '';
+      this.lastProximityResults = [];
+    }
+
+    return success;
+  }
+
+  /**
+   * Clean up proximity search state and timeouts
+   */
+  cleanup() {
+    if (this.proximityDebounceTimeout) {
+      clearTimeout(this.proximityDebounceTimeout);
+      this.proximityDebounceTimeout = null;
+    }
+    this.lastProximityAttempt = 0;
+  }
+
+  /**
+   * Reset proximity search state
+   */
+  reset() {
+    this.isProximityMode = false;
+    this.lastProximityQuery = '';
+    this.lastProximityResults = [];
+    this.cleanup();
   }
 }
 
