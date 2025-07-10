@@ -32,7 +32,6 @@ const DropdownMenu = {
   init() {
     // Prevent double initialization
     if (this.isInitialized) {
-      console.log('Dropdown menu already initialized');
       return;
     }
 
@@ -51,7 +50,6 @@ const DropdownMenu = {
       this.elements.desktopDropdowns.length === 0 &&
       this.elements.mobileDropdowns.length === 0
     ) {
-      console.log('No dropdown elements found');
       return;
     }
 
@@ -63,10 +61,6 @@ const DropdownMenu = {
 
     // Initialize mobile dropdowns
     this.initMobileDropdowns();
-
-    console.log(
-      `Dropdown menu initialized with ${this.elements.desktopDropdowns.length} desktop and ${this.elements.mobileDropdowns.length} mobile dropdowns`
-    );
   },
 
   cacheElements() {
@@ -79,16 +73,6 @@ const DropdownMenu = {
     this.elements.mobileDropdowns = Array.from(
       document.querySelectorAll('.mobile-nav-item.has-dropdown')
     );
-
-    console.log('Caching dropdown elements:');
-    console.log(
-      `  - Desktop dropdowns found: ${this.elements.desktopDropdowns.length}`
-    );
-    console.log(
-      `  - Mobile dropdowns found: ${this.elements.mobileDropdowns.length}`
-    );
-    console.log('  - Desktop elements:', this.elements.desktopDropdowns);
-    console.log('  - Mobile elements:', this.elements.mobileDropdowns);
   },
 
   initDesktopDropdowns() {
@@ -98,7 +82,6 @@ const DropdownMenu = {
       const content = dropdown.querySelector('.dropdown-content');
 
       if (!trigger || !menu || !content) {
-        console.warn(`Desktop dropdown ${index} missing required elements`);
         return;
       }
 
@@ -111,22 +94,13 @@ const DropdownMenu = {
   },
 
   initMobileDropdowns() {
-    console.log(
-      `Found ${this.elements.mobileDropdowns.length} mobile dropdowns`
-    );
     this.elements.mobileDropdowns.forEach((dropdown, index) => {
-      console.log(`Processing mobile dropdown ${index}:`, dropdown);
-
       const trigger = dropdown.querySelector('.mobile-dropdown-trigger');
       let content = dropdown.querySelector('.mobile-dropdown-content');
 
       // Fallback: If content is not found, it might be due to live-server DOM corruption
       // Try to find it in the parent or recreate it
       if (!content && trigger) {
-        console.log(
-          `Content not found for dropdown ${index}, checking for DOM corruption...`
-        );
-
         // Check if the content div was lost due to live-server injection
         // Look for it in the entire document as a fallback
         const allDropdownContents = document.querySelectorAll(
@@ -135,12 +109,10 @@ const DropdownMenu = {
         if (allDropdownContents.length > 0) {
           // Find the one that logically belongs to this dropdown
           content = allDropdownContents[index] || allDropdownContents[0];
-          console.log(`Found fallback content:`, content);
         }
 
         // If still not found, create a placeholder div to prevent errors
         if (!content) {
-          console.log(`Creating fallback content div for dropdown ${index}`);
           content = document.createElement('div');
           content.className = 'mobile-dropdown-content';
           content.innerHTML =
@@ -149,13 +121,7 @@ const DropdownMenu = {
         }
       }
 
-      console.log(`  - Trigger found:`, trigger);
-      console.log(`  - Content found:`, content);
-
       if (!trigger || !content) {
-        console.warn(`Mobile dropdown ${index} missing required elements`);
-        console.warn(`  - Missing trigger:`, !trigger);
-        console.warn(`  - Missing content:`, !content);
         return;
       }
 
@@ -164,8 +130,6 @@ const DropdownMenu = {
 
       // Bind click events
       this.bindMobileDropdownEvents(dropdown, trigger, content);
-
-      console.log(`Mobile dropdown ${index} initialized successfully`);
     });
   },
 
@@ -286,16 +250,8 @@ const DropdownMenu = {
       e.preventDefault();
       e.stopPropagation();
 
-      console.log(
-        'Mobile dropdown triggered via',
-        e.type,
-        'touchHandled:',
-        touchHandled
-      );
-
       // Prevent double handling of touch events
       if (e.type === 'click' && touchHandled) {
-        console.log('Ignoring click event after touch');
         touchHandled = false;
         return;
       }
@@ -303,16 +259,13 @@ const DropdownMenu = {
       const isOpen = this.state.activeMobileDropdowns.has(dropdown);
 
       if (isOpen) {
-        console.log('Closing dropdown');
         this.hideMobileDropdown(dropdown, content);
       } else {
-        console.log('Opening dropdown');
         this.showMobileDropdown(dropdown, content);
       }
 
       // Update mobile menu height after dropdown state change
       setTimeout(() => {
-        console.log('Delayed mobile menu height update');
         this.updateMobileMenuHeight();
       }, 100); // Shorter delay, then let the mobile menu handle its own timing
     };
@@ -321,14 +274,12 @@ const DropdownMenu = {
     trigger.addEventListener(
       'touchstart',
       (e) => {
-        console.log('Touch start on dropdown trigger');
         touchHandled = false;
       },
       { passive: true }
     );
 
     trigger.addEventListener('touchend', (e) => {
-      console.log('Touch end on dropdown trigger');
       touchHandled = true;
       handleDropdownToggle(e);
 
@@ -345,14 +296,11 @@ const DropdownMenu = {
     const dropdownItems = dropdown.querySelectorAll('.mobile-dropdown-item');
     dropdownItems.forEach((item) => {
       item.addEventListener('click', (e) => {
-        console.log('Dropdown item clicked, closing dropdown and menu');
-
         // Always close the dropdown first
         this.hideMobileDropdown(dropdown, content);
 
         // Force close the mobile menu immediately and prevent reopening
         if (typeof MobileMenu !== 'undefined') {
-          console.log('Force closing mobile menu from dropdown item click');
           MobileMenu.toggleMenu(false);
 
           // Add a flag to prevent immediate reopening
@@ -369,10 +317,8 @@ const DropdownMenu = {
 
   updateMobileMenuHeight() {
     // Force mobile menu height recalculation when dropdowns change
-    console.log('Updating mobile menu height due to dropdown change');
     if (typeof MobileMenu !== 'undefined' && MobileMenu.updateHeight) {
       // Use updateHeight which checks if menu is open before recalculating
-      console.log('Calling mobile menu updateHeight (with open check)');
       MobileMenu.updateHeight();
     }
   },
@@ -485,7 +431,6 @@ const DropdownMenu = {
   },
 
   showMobileDropdown(dropdown, content) {
-    console.log('showMobileDropdown called');
     dropdown.classList.add('dropdown-open');
     this.state.activeMobileDropdowns.add(dropdown);
 
@@ -500,8 +445,6 @@ const DropdownMenu = {
       const naturalHeight = content.scrollHeight;
       gsap.set(content, { height: 0, opacity: 0, y: -10 });
 
-      console.log(`Animating dropdown to height: ${naturalHeight}px`);
-
       // Create a timeline for more control
       const tl = gsap.timeline();
 
@@ -511,29 +454,28 @@ const DropdownMenu = {
         duration: this.config.mobileAnimationDuration * 0.7,
         ease: 'power2.out',
       })
-      // Animate opacity and y position faster and with a slight delay
-      .to(content, {
-        opacity: 1,
-        y: 0,
-        duration: this.config.mobileAnimationDuration * 0.4, // Much faster opacity
-        ease: 'power2.out',
-      }, 0.1) // Start opacity animation shortly after height starts
-      .call(() => {
-        // Set to auto after animation for responsiveness
-        gsap.set(content, { height: 'auto' });
-        console.log(
-          'Dropdown animation complete, updating mobile menu height'
-        );
-        this.updateMobileMenuHeight();
-      });
+        // Animate opacity and y position faster and with a slight delay
+        .to(
+          content,
+          {
+            opacity: 1,
+            y: 0,
+            duration: this.config.mobileAnimationDuration * 0.4, // Much faster opacity
+            ease: 'power2.out',
+          },
+          0.1
+        ) // Start opacity animation shortly after height starts
+        .call(() => {
+          // Set to auto after animation for responsiveness
+          gsap.set(content, { height: 'auto' });
+          this.updateMobileMenuHeight();
+        });
     } else {
-      console.log('No GSAP, using CSS fallback');
       // CSS fallback - use a large max-height
       content.style.maxHeight = '1000px'; // Large enough for many items
       content.style.opacity = '1';
       // Update height after CSS transition
       setTimeout(() => {
-        console.log('CSS fallback complete, updating mobile menu height');
         this.updateMobileMenuHeight();
       }, 400);
     }
@@ -559,15 +501,19 @@ const DropdownMenu = {
         duration: this.config.mobileAnimationDuration * 0.3, // Fast content fade
         ease: 'power2.in',
       })
-      // Then animate height
-      .to(content, {
-        height: 0,
-        duration: this.config.mobileAnimationDuration * 0.6,
-        ease: 'power2.in',
-      }, 0.1) // Start height animation shortly after opacity starts
-      .call(() => {
-        this.updateMobileMenuHeight();
-      });
+        // Then animate height
+        .to(
+          content,
+          {
+            height: 0,
+            duration: this.config.mobileAnimationDuration * 0.6,
+            ease: 'power2.in',
+          },
+          0.1
+        ) // Start height animation shortly after opacity starts
+        .call(() => {
+          this.updateMobileMenuHeight();
+        });
     } else {
       // CSS fallback
       content.style.maxHeight = '0';
@@ -612,35 +558,28 @@ let dropdownMenuInitialized = false;
 // Safe initialization function
 function initializeDropdownMenu() {
   if (dropdownMenuInitialized) {
-    console.log('Dropdown menu already initialized, skipping...');
     return;
   }
 
   const hasDropdowns = document.querySelector('.has-dropdown');
 
   if (hasDropdowns) {
-    console.log('Initializing dropdown menu...');
     DropdownMenu.init();
     dropdownMenuInitialized = true;
-  } else {
-    console.log('No dropdown elements found...');
   }
 }
 
 // Initialize when header is loaded (for pages using dynamic header loading)
 document.addEventListener('headerLoaded', () => {
-  console.log('Header loaded event received - checking for dropdowns');
   // Small delay to ensure DOM elements are fully ready
   setTimeout(() => initializeDropdownMenu(), 100);
 });
 
 // Fallback: Initialize when DOM is ready (for pages with static header)
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM loaded, checking for dropdown elements...');
   // Only try to initialize if we haven't already initialized via headerLoaded
   setTimeout(() => {
     if (!dropdownMenuInitialized) {
-      console.log('Trying fallback dropdown initialization...');
       initializeDropdownMenu();
     }
   }, 400); // Longer delay to ensure headerLoaded has had a chance to fire
@@ -667,13 +606,11 @@ document.addEventListener('keydown', (e) => {
 
 // Close mobile menu when hash changes (for same-page navigation)
 window.addEventListener('hashchange', () => {
-  console.log('Hash change detected, closing mobile menu');
   if (
     typeof MobileMenu !== 'undefined' &&
     MobileMenu.state &&
     MobileMenu.state.isOpen
   ) {
-    console.log('Closing mobile menu due to hash change');
     MobileMenu.toggleMenu(false);
   }
   // Also close any open dropdowns
