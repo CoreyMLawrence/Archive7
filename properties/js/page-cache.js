@@ -153,18 +153,24 @@ class PageCache {
     const stateFilter = document.getElementById('state-filter');
     const statusFilter = document.getElementById('status-filter');
 
-    if (!searchInput || !this.cacheData.search) return;
+    if (!searchInput || !this.cacheData || !this.cacheData.search) return;
+
+    // Capture search data before any async operations
+    const searchData = {
+      query: this.cacheData.search.query || '',
+      state: this.cacheData.search.state || '',
+      status: this.cacheData.search.status || '',
+    };
 
     // Determine which to restore based on priority (search takes precedence)
-    const hasSearchQuery =
-      this.cacheData.search.query && this.cacheData.search.query.trim();
+    const hasSearchQuery = searchData.query && searchData.query.trim();
     const hasFilters =
-      (this.cacheData.search.state && this.cacheData.search.state.trim()) ||
-      (this.cacheData.search.status && this.cacheData.search.status.trim());
+      (searchData.state && searchData.state.trim()) ||
+      (searchData.status && searchData.status.trim());
 
     if (hasSearchQuery) {
       // Restore search query first
-      searchInput.value = this.cacheData.search.query;
+      searchInput.value = searchData.query;
 
       // Trigger search event to activate search and clear filters
       setTimeout(() => {
@@ -173,22 +179,22 @@ class PageCache {
       }, 50);
     } else if (hasFilters) {
       // Restore filters only if no search query
-      if (stateFilter && this.cacheData.search.state) {
-        stateFilter.value = this.cacheData.search.state;
+      if (stateFilter && searchData.state) {
+        stateFilter.value = searchData.state;
       }
 
-      if (statusFilter && this.cacheData.search.status) {
-        statusFilter.value = this.cacheData.search.status;
+      if (statusFilter && searchData.status) {
+        statusFilter.value = searchData.status;
       }
 
       // Trigger filter events
       setTimeout(() => {
-        if (stateFilter && this.cacheData.search.state) {
+        if (stateFilter && searchData.state) {
           const event = new Event('change', { bubbles: true });
           stateFilter.dispatchEvent(event);
         }
 
-        if (statusFilter && this.cacheData.search.status) {
+        if (statusFilter && searchData.status) {
           const event = new Event('change', { bubbles: true });
           statusFilter.dispatchEvent(event);
         }
