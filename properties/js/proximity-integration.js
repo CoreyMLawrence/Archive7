@@ -889,6 +889,9 @@ class ProximityIntegration {
 
     if (success) {
       console.log(`✅ Successfully restored proximity search state`);
+
+      // Update the search input with the formatted location for cache restoration
+      this.updateSearchInputWithLocation(proximityData.lastQuery);
     } else {
       console.log(
         `⚠️ Proximity state restoration failed, falling back to text search`

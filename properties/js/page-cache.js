@@ -96,6 +96,19 @@ class PageCache {
 
     if (!searchInput) return;
 
+    // Get proximity search state if available
+    let proximityState = null;
+    if (window.proximityIntegration) {
+      const proximityStats = window.proximityIntegration.getProximityStats();
+      if (proximityStats.isProximityMode) {
+        proximityState = {
+          isProximityMode: true,
+          lastQuery: proximityStats.lastQuery,
+          resultCount: proximityStats.resultCount,
+        };
+      }
+    }
+
     const state = {
       timestamp: Date.now(),
       scrollPosition: window.pageYOffset || document.documentElement.scrollTop,
@@ -104,10 +117,14 @@ class PageCache {
         state: stateFilter ? stateFilter.value : '',
         status: statusFilter ? statusFilter.value : '',
       },
+      proximity: proximityState,
     };
 
     this.setCachedData(state);
-    console.log('💾 Page state saved to cache');
+    console.log(
+      '💾 Page state saved to cache',
+      proximityState ? '(with proximity state)' : ''
+    );
   }
 
   saveScrollPosition() {
@@ -161,6 +178,26 @@ class PageCache {
       state: this.cacheData.search.state || '',
       status: this.cacheData.search.status || '',
     };
+
+    // Capture proximity data before any async operations
+    const proximityData = this.cacheData.proximity || null;
+
+    // Check if we need to restore proximity search
+    const hasProximityState = proximityData && proximityData.isProximityMode;
+
+    if (hasProximityState && window.proximityIntegration) {
+      console.log('🔄 Restoring proximity search state');
+
+      // Restore the search input value
+      searchInput.value = searchData.query;
+
+      // Restore proximity search state
+      setTimeout(() => {
+        window.proximityIntegration.restoreProximityState(proximityData);
+      }, 100);
+
+      return;
+    }
 
     // Determine which to restore based on priority (search takes precedence)
     const hasSearchQuery = searchData.query && searchData.query.trim();
