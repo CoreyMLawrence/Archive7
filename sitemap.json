@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-07-10T04:21:30.730Z",
+  "generated": "2025-07-10T19:53:11.928Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 55,
+  "totalUrls": 53,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -27,13 +27,6 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-81st-union",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",
@@ -139,7 +132,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jackbe-mustang",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-10",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -188,13 +181,6 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-round-rock",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-sherman",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",

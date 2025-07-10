@@ -29,20 +29,6 @@
       "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
     },
     {
-      "id": "ag-81st-union",
-      "name": "AG 81st & Union",
-      "address": "81st and Union, Tulsa, OK 74132",
-      "lat": "36.047056",
-      "lng": "-96.010929",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "9,000 SF",
-      "available_space": "1,000-4,600 SF",
-      "co_tenants": "",
-      "description": "• Brand new Medtail center located near Tulsa Hills shopping district\n• Strong household incomes within mile radius in excess of $100,000\n• Positioned just west of Hwy 75 (55,000 VPD)"
-    },
-    {
       "id": "ag-avondale-haslet",
       "name": "AG Avondale Haslet",
       "address": "Avondale-Haslet Rd, Haslet, TX 76052",
@@ -575,20 +561,6 @@
       "available_space": "1,000-8,038 SF",
       "co_tenants": "",
       "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
-    },
-    {
-      "id": "ag-sherman",
-      "name": "AG Sherman",
-      "address": "Heritage Pkwy, Sherman, TX",
-      "lat": "33.60884994530548",
-      "lng": "-96.64494210428917",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "8,496 SF",
-      "available_space": "1,000 - 8,496 SF",
-      "co_tenants": "TBD",
-      "description": "• End cap drive-thru and inline space available in rapidly growing Sherman, TX\n• Adjacent to the recently completed $150mm Sherman High School\n• Explosive growth projected - annual growth rates forecasted to exceed 3.0% over the next 5 years"
     },
     {
       "id": "ag-spring",
