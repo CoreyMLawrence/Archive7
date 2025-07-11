@@ -535,6 +535,96 @@
   transform: rotate(180deg);
 }
 
+.proximity-distance-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 123, 255, 0.95);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 8px;
+  vertical-align: middle;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.proximity-distance-badge:hover {
+  background: rgba(0, 123, 255, 1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+.property-card-content {
+  position: relative;
+}
+
+.proximity-distance-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  font-size: 0.7rem;
+  padding: 3px 6px;
+  border-radius: 10px;
+  background: rgba(0, 123, 255, 0.9);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure badge doesn't interfere with card interactions */
+.property-card:hover .proximity-distance-badge {
+  background: rgba(0, 123, 255, 1);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* JavaScript-based tooltip styles */
+.proximity-tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.proximity-tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.proximity-tooltip-arrow {
+  position: fixed;
+  border: 5px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.proximity-tooltip-arrow.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* Mobile responsive filter styles */
 @media (max-width: 768px) {
   :root {
