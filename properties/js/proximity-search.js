@@ -650,7 +650,7 @@ class ProximitySearch {
    */
   formatDistance(distanceMiles) {
     if (distanceMiles < 1) {
-      return `${(distanceMiles * 5280).toFixed(0)} ft`;
+      return `0 mi`;
     } else if (distanceMiles < 10) {
       return `${distanceMiles.toFixed(1)} mi`;
     } else {
