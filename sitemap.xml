@@ -67,6 +67,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ashtongray.com/properties/ag-freeport</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ashtongray.com/properties/ag-garland</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -261,12 +267,6 @@
   <url>
     <loc>https://ashtongray.com/properties/ag-dewey</loc>
     <lastmod>2025-07-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-freeport</loc>
-    <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
