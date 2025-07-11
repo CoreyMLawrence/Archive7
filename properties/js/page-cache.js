@@ -60,13 +60,21 @@ class PageCache {
 
   waitForPropertiesAndRestore() {
     const propertiesGrid = document.getElementById('properties-grid');
-    if (propertiesGrid && propertiesGrid.children.length > 0) {
+    const hasProperties = propertiesGrid && propertiesGrid.children.length > 0;
+
+    console.log(
+      `🔍 Checking properties: ${hasProperties ? 'Loaded' : 'Not loaded'}`
+    );
+
+    if (hasProperties) {
       // Properties are loaded, restore state
+      console.log('✅ Properties loaded, restoring state');
       setTimeout(() => {
         this.restorePageState();
       }, 100);
     } else {
       // Properties not loaded yet, wait and retry
+      console.log('⏳ Properties not loaded yet, retrying...');
       setTimeout(() => {
         this.waitForPropertiesAndRestore();
       }, 200);
@@ -94,58 +102,17 @@ class PageCache {
 
     if (!searchInput) return;
 
-    const searchQuery = searchInput.value.trim();
-    const stateValue = stateFilter?.value || '';
-    const statusValue = statusFilter?.value || '';
+    // Simply store the exact values of all three inputs
+    const state = {
+      timestamp: Date.now(),
+      searchQuery: searchInput.value,
+      stateFilter: stateFilter?.value || '',
+      statusFilter: statusFilter?.value || '',
+      scrollPosition: window.pageYOffset || document.documentElement.scrollTop,
+    };
 
-    // Check if filters are visually active (have active class)
-    const stateDropdown = stateFilter?.closest('.filter-dropdown');
-    const statusDropdown = statusFilter?.closest('.filter-dropdown');
-    const stateIsActive = stateDropdown?.classList.contains('active');
-    const statusIsActive = statusDropdown?.classList.contains('active');
-
-    // Determine what's currently active
-    let active = null;
-    let searchData = null;
-    let filterData = null;
-    let filterType = null;
-
-    if (searchQuery) {
-      // Search is active
-      active = 'search';
-      searchData = searchQuery;
-    } else if (
-      (stateValue && stateIsActive) ||
-      (statusValue && statusIsActive)
-    ) {
-      // Filter is active (check both value and visual state)
-      active = 'filter';
-      if (stateValue && stateIsActive) {
-        filterData = stateValue;
-        filterType = 'state';
-      } else if (statusValue && statusIsActive) {
-        filterData = statusValue;
-        filterType = 'status';
-      }
-    }
-
-    // Only save if something is active
-    if (active) {
-      const state = {
-        timestamp: Date.now(),
-        active,
-        searchQuery: searchData,
-        filterState: filterData,
-        filterType: filterType || null,
-        scrollPosition:
-          window.pageYOffset || document.documentElement.scrollTop,
-      };
-
-      this.setCachedData(state);
-      console.log(`💾 Saved ${active} state to cache:`, state);
-    } else {
-      console.log('💾 No active state to save');
-    }
+    this.setCachedData(state);
+    console.log('💾 Saved state to cache:', state);
   }
 
   restorePageState() {
@@ -156,12 +123,9 @@ class PageCache {
     // Restore scroll position first
     this.restoreScrollPosition(this.cacheData.scrollPosition);
 
-    // Restore the active state
-    if (this.cacheData.active === 'search') {
-      this.restoreSearchState();
-    } else if (this.cacheData.active === 'filter') {
-      this.restoreFilterState();
-    }
+    // Restore all three inputs with their exact values
+    this.restoreSearchState();
+    this.restoreFilterStates();
 
     // Clear cache immediately after restoration
     this.clearCache();
@@ -170,59 +134,48 @@ class PageCache {
 
   restoreSearchState() {
     const searchInput = document.getElementById('property-search');
-    if (!searchInput || !this.cacheData.searchQuery) return;
+    if (!searchInput) return;
 
-    // Set search value
-    searchInput.value = this.cacheData.searchQuery;
+    // Set search value exactly as it was
+    searchInput.value = this.cacheData.searchQuery || '';
 
-    // Trigger search event
-    setTimeout(() => {
-      const event = new Event('input', { bubbles: true });
-      searchInput.dispatchEvent(event);
-    }, 50);
+    // Trigger search event if there was a value
+    if (this.cacheData.searchQuery) {
+      setTimeout(() => {
+        const event = new Event('input', { bubbles: true });
+        searchInput.dispatchEvent(event);
+      }, 50);
+    }
   }
 
-  restoreFilterState() {
+  restoreFilterStates() {
     const stateFilter = document.getElementById('state-filter');
     const statusFilter = document.getElementById('status-filter');
 
-    if (!this.cacheData.filterState || !this.cacheData.filterType) return;
+    // Restore state filter
+    if (stateFilter) {
+      stateFilter.value = this.cacheData.stateFilter || '';
 
-    console.log(
-      `🔄 Restoring filter: ${this.cacheData.filterType} = ${this.cacheData.filterState}`
-    );
-
-    // Clear search input first
-    const searchInput = document.getElementById('property-search');
-    if (searchInput) {
-      searchInput.value = '';
+      // Trigger change event if there was a value
+      if (this.cacheData.stateFilter) {
+        setTimeout(() => {
+          const event = new Event('change', { bubbles: true });
+          stateFilter.dispatchEvent(event);
+        }, 50);
+      }
     }
 
-    // Set filter value
-    const targetFilter =
-      this.cacheData.filterType === 'state' ? stateFilter : statusFilter;
-    if (targetFilter) {
-      targetFilter.value = this.cacheData.filterState;
+    // Restore status filter
+    if (statusFilter) {
+      statusFilter.value = this.cacheData.statusFilter || '';
 
-      // Update dropdown active state
-      const filterDropdown = targetFilter.closest('.filter-dropdown');
-      if (filterDropdown) {
-        filterDropdown.classList.add('active');
+      // Trigger change event if there was a value
+      if (this.cacheData.statusFilter) {
+        setTimeout(() => {
+          const event = new Event('change', { bubbles: true });
+          statusFilter.dispatchEvent(event);
+        }, 50);
       }
-
-      // Trigger filter event with proper delay to ensure DOM is ready
-      setTimeout(() => {
-        const event = new Event('change', { bubbles: true });
-        targetFilter.dispatchEvent(event);
-
-        // Ensure the property search system processes the filter
-        if (window.propertySearch) {
-          window.propertySearch.handleFilter(
-            this.cacheData.filterType,
-            this.cacheData.filterState
-          );
-        }
-      }, 100);
     }
   }
 
