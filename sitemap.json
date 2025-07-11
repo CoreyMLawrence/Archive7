@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-11T16:11:27.180Z",
+  "generated": "2025-07-11T16:20:52.174Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 53,
   "urls": [
@@ -147,6 +147,13 @@
     {
       "loc": "https://ashtongray.com/properties/ag-mansfield",
       "lastmod": "2025-06-18",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-mckinney",
+      "lastmod": "2025-07-11",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -321,13 +328,6 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jacksonville",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-mckinney",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.7",
