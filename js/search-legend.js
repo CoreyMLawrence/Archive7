@@ -14,11 +14,11 @@ const SEARCH_BOTTOM_DOCK_TRIGGER = 300;
 
 function getSearchContainerWidth() {
   const screenWidth = window.innerWidth;
-  // Mobile: full width minus padding, Desktop: max 800px (increased from 600px)
+  // Mobile: full width minus padding, Desktop: max 600px (reduced from 650px to match CSS)
   if (screenWidth <= 768) {
-    return Math.min(screenWidth - 32, 650) + 'px'; // 32px for padding, max 800px
+    return Math.min(screenWidth - 32, 600) + 'px'; // 32px for padding, max 600px
   }
-  return '650px'; // Increased from 600px
+  return '600px'; // Reduced from 650px to match CSS max-width
 }
 
 // New function to determine border radius based on screen width
