@@ -677,7 +677,7 @@ class ProximityIntegration {
         background: rgba(0, 123, 255, 0.95);
         color: white;
         padding: 4px 8px;
-        border-radius: 12px;
+        border-radius: 5rem;
         font-size: 0.75rem;
         font-weight: 500;
         margin-left: 8px;

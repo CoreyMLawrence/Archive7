@@ -13,24 +13,19 @@ class PageCache {
   }
 
   init() {
-    console.log('🚀 Initializing page cache');
     this.setupEventListeners();
     this.detectCacheNavigation();
   }
 
   setupEventListeners() {
-    console.log('📝 Setting up cache event listeners');
-
     // Save state when leaving page
     window.addEventListener('beforeunload', () => {
-      console.log('📤 Page unloading - saving state');
       this.saveCurrentState();
     });
 
     // Also save on visibility change (mobile browsers)
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
-        console.log('📤 Page hidden - saving state');
         this.saveCurrentState();
       }
     });
@@ -44,17 +39,13 @@ class PageCache {
   detectCacheNavigation() {
     // Check if we're returning from a cached state
     const cachedData = this.getCachedData();
-    console.log('🔍 Checking for cached data:', cachedData ? 'Found' : 'None');
 
     if (cachedData) {
       this.isFromCache = true;
       this.cacheData = cachedData;
-      console.log('🔄 Cache hit - will restore state');
 
       // Wait for properties to be loaded before restoring state
       this.waitForPropertiesAndRestore();
-    } else {
-      console.log('🆕 No cache - fresh page load');
     }
   }
 
@@ -62,19 +53,13 @@ class PageCache {
     const propertiesGrid = document.getElementById('properties-grid');
     const hasProperties = propertiesGrid && propertiesGrid.children.length > 0;
 
-    console.log(
-      `🔍 Checking properties: ${hasProperties ? 'Loaded' : 'Not loaded'}`
-    );
-
     if (hasProperties) {
       // Properties are loaded, restore state
-      console.log('✅ Properties loaded, restoring state');
       setTimeout(() => {
         this.restorePageState();
       }, 100);
     } else {
       // Properties not loaded yet, wait and retry
-      console.log('⏳ Properties not loaded yet, retrying...');
       setTimeout(() => {
         this.waitForPropertiesAndRestore();
       }, 200);
@@ -91,7 +76,6 @@ class PageCache {
 
     if (isHardRefresh) {
       this.clearCache();
-      console.log('🔄 Hard refresh detected, cache cleared');
     }
   }
 
@@ -112,13 +96,10 @@ class PageCache {
     };
 
     this.setCachedData(state);
-    console.log('💾 Saved state to cache:', state);
   }
 
   restorePageState() {
     if (!this.cacheData) return;
-
-    console.log('🔄 Restoring page state from cache');
 
     // Restore scroll position first
     this.restoreScrollPosition(this.cacheData.scrollPosition);
@@ -129,7 +110,6 @@ class PageCache {
 
     // Clear cache immediately after restoration
     this.clearCache();
-    console.log('🔄 Cache cleared after restoration');
   }
 
   restoreSearchState() {
@@ -225,7 +205,6 @@ class PageCache {
       sessionStorage.removeItem(this.cacheKey);
       this.cacheData = null;
       this.isFromCache = false;
-      console.log('🔄 Page cache cleared');
     } catch (error) {
       console.warn('Failed to clear cache:', error);
     }
