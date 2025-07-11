@@ -249,16 +249,12 @@ class ProximityIntegration {
         return true;
       }
 
-      // Only try if it's a state abbreviation (2 letters) AND text search found too many results
+      // NEVER try proximity search for state abbreviations - always use text search
       if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
-        const textResultCount = this.propertySearch.filteredProperties.length;
-        if (textResultCount > 10) {
-          // Only if text search found too many results
-          console.log(
-            `📍 Proximity trigger: State abbreviation "${normalizedQuery}" (text search found ${textResultCount} results)`
-          );
-          return true;
-        }
+        console.log(
+          `📍 No proximity trigger: State abbreviation "${normalizedQuery}" - always use text search`
+        );
+        return false;
       }
 
       // Don't try proximity if text search is working well
@@ -348,24 +344,28 @@ class ProximityIntegration {
         return true;
       }
 
-      // Only switch for known locations
+      // Only switch for known locations (but not if proximity found 0 results)
       const normalizedQuery = query.toLowerCase().trim();
       const mockCoordinates = this.proximitySearch.getMockCoordinates();
-      if (mockCoordinates[normalizedQuery]) {
+      if (mockCoordinates[normalizedQuery] && proximityResults.length > 0) {
         console.log(`✅ Use proximity: Known location "${normalizedQuery}"`);
         return true;
       }
 
-      // Only switch for state abbreviations if text search found too many results
-      if (
-        normalizedQuery.length === 2 &&
-        /^[A-Z]{2}$/i.test(query) &&
-        textResults.length > 10
-      ) {
+      // If it's a known location but proximity found 0 results, stick with text search
+      if (mockCoordinates[normalizedQuery] && proximityResults.length === 0) {
         console.log(
-          `✅ Use proximity: State abbreviation "${normalizedQuery}" with too many text results`
+          `✅ Stick with text: Known location "${normalizedQuery}" but proximity found 0 results`
         );
-        return true;
+        return false;
+      }
+
+      // For state abbreviations, ALWAYS prefer text search
+      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+        console.log(
+          `✅ Stick with text: State abbreviation "${normalizedQuery}" - text search is always better for states`
+        );
+        return false;
       }
 
       // Otherwise, stick with text search for better highlighting and relevance

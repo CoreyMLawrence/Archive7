@@ -271,6 +271,11 @@ class PropertySearch {
     const newSearchActiveState = query.trim().length > 0;
     const searchBox = this.searchInput.closest('.search-box');
 
+    // If search is becoming active, clear filters
+    if (newSearchActiveState && this.hasActiveFilters()) {
+      this.clearFiltersOnly();
+    }
+
     if (newSearchActiveState !== this.isSearchActive) {
       this.isSearchActive = newSearchActiveState;
       if (this.isSearchActive) {
@@ -278,12 +283,6 @@ class PropertySearch {
       } else {
         if (searchBox) searchBox.classList.remove('active');
       }
-    }
-
-    // If search is becoming active, clear filters
-    if (this.isSearchActive && this.hasActiveFilters()) {
-      console.log(`🔄 Search becoming active, clearing filters`);
-      this.clearFiltersOnly();
     }
 
     // Bump token for this keystroke to prevent stale searches
@@ -337,11 +336,25 @@ class PropertySearch {
     // Extract city and state from address for better matching
     const address = property.address || '';
     const { city, state } = this.parseCityState(address);
+
+    // Get full state name from abbreviation for better matching
+    let stateName = '';
+    if (state) {
+      // Find the full state name from the abbreviation
+      for (const [name, abbr] of Object.entries(this.stateMap)) {
+        if (abbr === state) {
+          stateName = name;
+          break;
+        }
+      }
+    }
+
     const texts = [
       property.name || '',
       address,
       city,
-      state,
+      state, // Keep abbreviation
+      stateName, // Add full state name
       this.extractLocationComponents(address),
     ];
     return texts.filter(Boolean).join(' ').toLowerCase();
@@ -395,7 +408,7 @@ class PropertySearch {
       return true;
     }
 
-    // Smart state matching - check if term could be a state abbreviation or partial name
+    // PRIORITY: Smart state matching - check if term could be a state abbreviation or partial name
     const stateMatch = this.isStateMatch(term);
     if (stateMatch) {
       // Check if the searchable text contains either the state name or abbreviation
@@ -826,7 +839,7 @@ class PropertySearch {
 
   // New method to check if a term matches a state name or abbreviation
   isStateMatch(term) {
-    term = term.toLowerCase();
+    term = term.toLowerCase().trim();
 
     // Check for exact state name or abbreviation match
     for (const [stateName, stateAbbr] of Object.entries(this.stateMap)) {
@@ -837,6 +850,14 @@ class PropertySearch {
 
       // Check if term is a sequential substring of state name (like "flor" in "florida")
       if (this.isSequentialSubstring(stateName, term)) {
+        return { name: stateName, abbr: stateAbbr };
+      }
+    }
+
+    // Also check state aliases for matches
+    for (const [stateName, aliases] of Object.entries(this.stateAliases)) {
+      if (aliases.includes(term)) {
+        const stateAbbr = this.stateMap[stateName];
         return { name: stateName, abbr: stateAbbr };
       }
     }
@@ -875,10 +896,6 @@ class PropertySearch {
 
   // Filter handling methods
   handleFilter(filterType, value) {
-    console.log(
-      `🔄 handleFilter called: ${filterType} = "${value}", isSearchActive = ${this.isSearchActive}`
-    );
-
     this.activeFilters[filterType] = value;
     const filterElement =
       filterType === 'state' ? this.stateFilter : this.statusFilter;
@@ -896,7 +913,6 @@ class PropertySearch {
 
     // If a filter is becoming active, clear search
     if (value && this.isSearchActive) {
-      console.log(`🔄 Filter "${filterType}" becoming active, clearing search`);
       this.clearSearchOnly();
     }
 
@@ -1067,8 +1083,6 @@ class PropertySearch {
   clearSearchOnly() {
     // Clear search without affecting filters
     if (!this.searchInput) return;
-
-    console.log(`🔄 Clearing search input and marking as inactive`);
 
     // Cancel any pending debounced search immediately
     if (this.debounceTimeout) {
