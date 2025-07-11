@@ -296,7 +296,9 @@ class PropertySearch {
     // Debounce search to improve performance with shorter delay
     this.debounceTimeout = setTimeout(() => {
       this.performSearch(query, currentToken);
-    }, 100);
+      // Scroll to first row after search with 750ms delay
+      setTimeout(() => this.scrollToFirstRow(), 750);
+    }, 350);
   }
   performSearch(query, token) {
     // Drop stale searches - this prevents race conditions
@@ -1147,6 +1149,9 @@ class PropertySearch {
     }
 
     this.applyAllFilters();
+
+    // Scroll to first row immediately when filter changes
+    this.scrollToFirstRow();
   }
 
   applyAllFilters() {
@@ -1382,6 +1387,31 @@ class PropertySearch {
         overwrite: true,
       });
     }
+  }
+
+  // Scroll to center of first row of property cards
+  scrollToFirstRow() {
+    const grid = document.getElementById('properties-grid');
+    if (!grid) return;
+
+    const firstCard = grid.querySelector('.property-card:not(.hidden)');
+    if (!firstCard) return;
+
+    // Get the first card's position
+    const cardRect = firstCard.getBoundingClientRect();
+    const cardHeight = cardRect.height;
+
+    // Calculate position to center the first row in viewport
+    const viewportHeight = window.innerHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetScrollTop =
+      scrollTop + cardRect.top - viewportHeight / 2 + cardHeight / 2.5;
+
+    // Smooth scroll to the target position
+    window.scrollTo({
+      top: Math.max(0, targetScrollTop),
+      behavior: 'smooth',
+    });
   }
 }
 
