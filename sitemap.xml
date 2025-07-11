@@ -61,12 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ashtongray.com/properties/ag-dewey</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://ashtongray.com/properties/ag-fate</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -223,14 +217,26 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ashtongray.com/properties/ag-the-half</loc>
-    <lastmod>2025-06-18</lastmod>
+    <loc>https://ashtongray.com/properties/ag-st-petersburg</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-venice</loc>
+    <lastmod>2025-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-watauga</loc>
     <lastmod>2025-06-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-weatherford</loc>
+    <lastmod>2025-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -251,6 +257,12 @@
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-dewey</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-freeport</loc>
@@ -277,20 +289,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ashtongray.com/properties/ag-st-petersburg</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-venice</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-weatherford</loc>
-    <lastmod>2025-06-18</lastmod>
+    <loc>https://ashtongray.com/properties/ag-the-half</loc>
+    <lastmod>2025-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

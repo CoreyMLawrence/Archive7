@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-11T16:07:48.224Z",
+  "generated": "2025-07-11T16:09:16.621Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 53,
   "urls": [
@@ -69,13 +69,6 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-cypress",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-dewey",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",
@@ -264,8 +257,15 @@
       "type": "property"
     },
     {
-      "loc": "https://ashtongray.com/properties/ag-the-half",
-      "lastmod": "2025-06-18",
+      "loc": "https://ashtongray.com/properties/ag-st-petersburg",
+      "lastmod": "2025-07-11",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-venice",
+      "lastmod": "2025-07-11",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -273,6 +273,13 @@
     {
       "loc": "https://ashtongray.com/properties/ag-watauga",
       "lastmod": "2025-06-18",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-weatherford",
+      "lastmod": "2025-07-11",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -296,6 +303,13 @@
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-dewey",
+      "lastmod": "2025-07-11",
+      "changefreq": "monthly",
+      "priority": "0.7",
       "type": "property"
     },
     {
@@ -327,22 +341,8 @@
       "type": "property"
     },
     {
-      "loc": "https://ashtongray.com/properties/ag-st-petersburg",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-venice",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-weatherford",
-      "lastmod": "2025-06-18",
+      "loc": "https://ashtongray.com/properties/ag-the-half",
+      "lastmod": "2025-07-11",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
