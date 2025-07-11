@@ -30,7 +30,8 @@ class PageCache {
       }
     });
 
-    // Handle hard refresh
+    // Handle hard refresh - check immediately and on load
+    this.handleHardRefresh();
     window.addEventListener('load', () => {
       this.handleHardRefresh();
     });
@@ -55,7 +56,15 @@ class PageCache {
           referrer.includes('/ag-') ||
           /\/[^\/]+\/$/.test(referrer)); // Matches URLs ending with a slash (property pages)
 
-      if (isBackFromProperty) {
+      // Additional check: don't restore cache if this looks like a fresh page load
+      const isFreshLoad =
+        !referrer ||
+        referrer === window.location.href ||
+        referrer === window.location.origin ||
+        referrer === window.location.origin + '/';
+
+      if (isBackFromProperty && !isFreshLoad) {
+        console.log('🔄 Restoring cache from property navigation');
         this.isFromCache = true;
         this.cacheData = cachedData;
         this.updateGlobalCacheState();
@@ -63,7 +72,8 @@ class PageCache {
         // Wait for properties to be loaded before restoring state
         this.waitForPropertiesAndRestore();
       } else {
-        // Clear cache if not coming from a property page
+        // Clear cache if not coming from a property page or if it's a fresh load
+        console.log('🧹 Clearing cache - not from property page or fresh load');
         this.clearCache();
       }
     }
@@ -71,15 +81,17 @@ class PageCache {
 
   waitForPropertiesAndRestore() {
     const propertiesGrid = document.getElementById('properties-grid');
+    const searchInput = document.getElementById('property-search');
     const hasProperties = propertiesGrid && propertiesGrid.children.length > 0;
+    const hasSearchInput = searchInput && searchInput.offsetParent !== null; // Check if visible
 
-    if (hasProperties) {
-      // Properties are loaded, restore state
+    if (hasProperties && hasSearchInput) {
+      // Properties and search input are loaded, restore state
       setTimeout(() => {
         this.restorePageState();
       }, 100);
     } else {
-      // Properties not loaded yet, wait and retry
+      // Properties or search input not loaded yet, wait and retry
       setTimeout(() => {
         this.waitForPropertiesAndRestore();
       }, 200);
@@ -94,8 +106,25 @@ class PageCache {
       (navigation.type === 'reload' ||
         performance.navigation.type === performance.navigation.TYPE_RELOAD);
 
-    if (isRefresh) {
+    // Also check for common refresh indicators
+    const isPageRefresh =
+      isRefresh ||
+      window.performance.navigation.type ===
+        window.performance.navigation.TYPE_RELOAD ||
+      document.referrer === '' ||
+      !document.referrer;
+
+    if (isPageRefresh) {
+      console.log('🔄 Page refresh detected - clearing cache');
       this.clearCache();
+      // Also clear any proximity search cache
+      if (window.proximityIntegration) {
+        window.proximityIntegration.reset();
+      }
+      // Reset property search state
+      if (window.propertySearch) {
+        window.propertySearch.clearAll();
+      }
     }
   }
 
@@ -138,15 +167,41 @@ class PageCache {
     const searchInput = document.getElementById('property-search');
     if (!searchInput) return;
 
-    // Set search value exactly as it was
-    searchInput.value = this.cacheData.searchQuery || '';
+    const searchValue = this.cacheData.searchQuery || '';
 
-    // Trigger search event if there was a value
-    if (this.cacheData.searchQuery) {
+    // Multiple approaches to ensure the value appears on mobile
+    searchInput.value = searchValue;
+    searchInput.setAttribute('value', searchValue);
+
+    // For mobile browsers, also try setting the defaultValue
+    searchInput.defaultValue = searchValue;
+
+    // Trigger multiple events to ensure mobile browsers update the display
+    if (searchValue) {
+      // Immediate trigger
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+
       setTimeout(() => {
-        const event = new Event('input', { bubbles: true });
-        searchInput.dispatchEvent(event);
-      }, 50);
+        // Trigger input event
+        const inputEvent = new Event('input', { bubbles: true });
+        searchInput.dispatchEvent(inputEvent);
+
+        // Also trigger change event for mobile compatibility
+        const changeEvent = new Event('change', { bubbles: true });
+        searchInput.dispatchEvent(changeEvent);
+
+        // Force a re-render by dispatching a custom event
+        const customEvent = new CustomEvent('searchValueRestored', {
+          detail: { value: searchValue },
+        });
+        searchInput.dispatchEvent(customEvent);
+
+        // Additional mobile-specific approach: trigger focus/blur
+        searchInput.focus();
+        setTimeout(() => {
+          searchInput.blur();
+        }, 50);
+      }, 100); // Increased delay for mobile
     }
   }
 
@@ -228,6 +283,22 @@ class PageCache {
       this.cacheData = null;
       this.isFromCache = false;
       this.updateGlobalCacheState();
+
+      // Also clear proximity search cache
+      if (window.proximityIntegration) {
+        window.proximityIntegration.reset();
+      }
+
+      // Clear proximity geocoding cache
+      if (window.ProximitySearch) {
+        const proximitySearch = new window.ProximitySearch();
+        proximitySearch.clearCache();
+      }
+
+      console.log('🧹 Cache cleared completely');
+
+      // Dispatch event to notify other components
+      document.dispatchEvent(new CustomEvent('cacheCleared'));
     } catch (error) {
       console.warn('Failed to clear cache:', error);
     }

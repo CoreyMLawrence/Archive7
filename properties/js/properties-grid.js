@@ -40,6 +40,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initialize animations regardless of cache status
     initializeAnimations();
+
+    // Listen for cache clear events to reset the grid
+    document.addEventListener('cacheCleared', () => {
+      // Reset any grid-specific state if needed
+      console.log('🔄 Grid cache cleared - resetting state');
+    });
   } catch (error) {
     console.error('Error loading properties:', error);
     showError('Failed to load properties. Please try again later.');

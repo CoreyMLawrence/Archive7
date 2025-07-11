@@ -265,6 +265,32 @@ class PropertySearch {
       this.filteredProperties = [...this.properties];
       this.populateStateFilter();
     });
+
+    // Listen for cache cleared event to reset search state
+    document.addEventListener('cacheCleared', () => {
+      console.log('🔄 Search cache cleared - resetting state');
+      this.clearAll();
+      this.isProximityMode = false;
+      this.lastProximityQuery = '';
+      this.lastProximityResults = [];
+      this.originalOrder = [];
+    });
+
+    // Listen for search value restoration events (mobile compatibility)
+    if (this.searchInput) {
+      this.searchInput.addEventListener('searchValueRestored', (e) => {
+        console.log('🔄 Search value restored:', e.detail.value);
+        // Ensure the value is properly set and visible
+        this.searchInput.value = e.detail.value;
+        this.searchInput.setAttribute('value', e.detail.value);
+
+        // Force a re-render by triggering focus/blur
+        this.searchInput.focus();
+        setTimeout(() => {
+          this.searchInput.blur();
+        }, 10);
+      });
+    }
   }
   handleSearch(query) {
     // Clear existing timeout
