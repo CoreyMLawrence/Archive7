@@ -297,7 +297,7 @@ class PropertySearch {
     this.debounceTimeout = setTimeout(() => {
       this.performSearch(query, currentToken);
       // Scroll to first row after search with 750ms delay
-      setTimeout(() => this.scrollToFirstRow(), 750);
+      setTimeout(() => this.scrollToFirstRow(), 500);
     }, 350);
   }
   performSearch(query, token) {
@@ -1151,7 +1151,7 @@ class PropertySearch {
     this.applyAllFilters();
 
     // Scroll to first row immediately when filter changes
-    this.scrollToFirstRow();
+    setTimeout(() => this.scrollToFirstRow(), 500);
   }
 
   applyAllFilters() {
@@ -1391,21 +1391,13 @@ class PropertySearch {
 
   // Scroll to center of first row of property cards
   scrollToFirstRow() {
-    const grid = document.getElementById('properties-grid');
-    if (!grid) return;
+    const hero = document.querySelector('.properties-hero');
+    if (!hero) return;
 
-    const firstCard = grid.querySelector('.property-card:not(.hidden)');
-    if (!firstCard) return;
-
-    // Get the first card's position
-    const cardRect = firstCard.getBoundingClientRect();
-    const cardHeight = cardRect.height;
-
-    // Calculate position to center the first row in viewport
-    const viewportHeight = window.innerHeight;
+    // Get the hero's position and scroll to it
+    const heroRect = hero.getBoundingClientRect();
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const targetScrollTop =
-      scrollTop + cardRect.top - viewportHeight / 2 + cardHeight / 2.5;
+    const targetScrollTop = scrollTop + heroRect.top + 175; // 200px offset from top
 
     // Smooth scroll to the target position
     window.scrollTo({
