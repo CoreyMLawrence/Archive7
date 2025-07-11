@@ -163,6 +163,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ashtongray.com/properties/ag-panama-city-beach</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ashtongray.com/properties/ag-plano</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -175,6 +181,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ashtongray.com/properties/ag-prosper</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-riverview</loc>
+    <lastmod>2025-07-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ashtongray.com/properties/ag-roanoke</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -183,6 +201,12 @@
   <url>
     <loc>https://ashtongray.com/properties/ag-round-rock</loc>
     <lastmod>2025-06-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-sara-rd</loc>
+    <lastmod>2025-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -247,31 +271,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ashtongray.com/properties/ag-panama-city-beach</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://ashtongray.com/properties/ag-pea-ridge</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-prosper</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-riverview</loc>
-    <lastmod>2025-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-sara-rd</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-11T16:06:15.730Z",
+  "generated": "2025-07-11T16:07:48.224Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 53,
   "urls": [
@@ -194,6 +194,13 @@
       "type": "property"
     },
     {
+      "loc": "https://ashtongray.com/properties/ag-panama-city-beach",
+      "lastmod": "2025-07-11",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
       "loc": "https://ashtongray.com/properties/ag-plano",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
@@ -208,6 +215,20 @@
       "type": "property"
     },
     {
+      "loc": "https://ashtongray.com/properties/ag-prosper",
+      "lastmod": "2025-07-11",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-riverview",
+      "lastmod": "2025-07-11",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
       "loc": "https://ashtongray.com/properties/ag-roanoke",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
@@ -217,6 +238,13 @@
     {
       "loc": "https://ashtongray.com/properties/ag-round-rock",
       "lastmod": "2025-06-18",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-sara-rd",
+      "lastmod": "2025-07-11",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -292,35 +320,7 @@
       "type": "property"
     },
     {
-      "loc": "https://ashtongray.com/properties/ag-panama-city-beach",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
       "loc": "https://ashtongray.com/properties/ag-pea-ridge",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-prosper",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-riverview",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.7",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-sara-rd",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.7",
