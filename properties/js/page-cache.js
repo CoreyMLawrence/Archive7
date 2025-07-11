@@ -1,92 +1,90 @@
-// Properties Page Cache Manager
-// Simple and reliable caching for search state and scroll position
+/**
+ * Simple, Fast Page Cache System
+ * Only saves state when leaving page, restores exactly what was active
+ */
+
 class PageCache {
   constructor() {
-    this.cacheKey = 'properties-page-cache';
+    this.cacheKey = 'property-page-cache';
     this.isFromCache = false;
     this.cacheData = null;
-    this.scrollTimeout = null;
 
     this.init();
   }
 
   init() {
-    // Check if we're coming from cache (back/forward navigation)
-    this.detectCacheNavigation();
-
-    // Set up event listeners
+    console.log('🚀 Initializing page cache');
     this.setupEventListeners();
+    this.detectCacheNavigation();
+  }
 
-    // Clear cache on hard refresh
-    this.handleHardRefresh();
+  setupEventListeners() {
+    console.log('📝 Setting up cache event listeners');
+
+    // Save state when leaving page
+    window.addEventListener('beforeunload', () => {
+      console.log('📤 Page unloading - saving state');
+      this.saveCurrentState();
+    });
+
+    // Also save on visibility change (mobile browsers)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        console.log('📤 Page hidden - saving state');
+        this.saveCurrentState();
+      }
+    });
+
+    // Handle hard refresh
+    window.addEventListener('load', () => {
+      this.handleHardRefresh();
+    });
   }
 
   detectCacheNavigation() {
-    // Check navigation type
-    const navigation = performance.getEntriesByType('navigation')[0];
-    const isBackForward = navigation && navigation.type === 'back_forward';
-
-    // Check if we have cached data
+    // Check if we're returning from a cached state
     const cachedData = this.getCachedData();
+    console.log('🔍 Checking for cached data:', cachedData ? 'Found' : 'None');
 
-    this.isFromCache = isBackForward && cachedData !== null;
-
-    if (this.isFromCache) {
+    if (cachedData) {
+      this.isFromCache = true;
       this.cacheData = cachedData;
-      console.log('🔄 Page loaded from cache, will restore state');
+      console.log('🔄 Cache hit - will restore state');
+
+      // Wait for properties to be loaded before restoring state
+      this.waitForPropertiesAndRestore();
     } else {
-      console.log('🆕 Fresh page load');
+      console.log('🆕 No cache - fresh page load');
+    }
+  }
+
+  waitForPropertiesAndRestore() {
+    const propertiesGrid = document.getElementById('properties-grid');
+    if (propertiesGrid && propertiesGrid.children.length > 0) {
+      // Properties are loaded, restore state
+      setTimeout(() => {
+        this.restorePageState();
+      }, 100);
+    } else {
+      // Properties not loaded yet, wait and retry
+      setTimeout(() => {
+        this.waitForPropertiesAndRestore();
+      }, 200);
     }
   }
 
   handleHardRefresh() {
-    // Clear cache on hard refresh (Ctrl+Shift+R or similar)
+    // Only clear cache on actual hard refresh (Ctrl+Shift+R or similar)
+    const navigation = performance.getEntriesByType('navigation')[0];
     const isHardRefresh =
-      performance.navigation.type === performance.navigation.TYPE_RELOAD ||
-      performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      navigation &&
+      (navigation.type === 'reload' ||
+        performance.navigation.type === performance.navigation.TYPE_RELOAD);
 
     if (isHardRefresh) {
       this.clearCache();
       console.log('🔄 Hard refresh detected, cache cleared');
     }
-  }
-
-  setupEventListeners() {
-    // Save state before page unload
-    window.addEventListener('beforeunload', () => {
-      this.saveCurrentState();
-    });
-
-    // Handle visibility change (page hidden/visible)
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        this.saveCurrentState();
-      }
-    });
-
-    // Save scroll position periodically
-    window.addEventListener('scroll', () => {
-      if (this.scrollTimeout) clearTimeout(this.scrollTimeout);
-      this.scrollTimeout = setTimeout(() => {
-        this.saveScrollPosition();
-      }, 100);
-    });
-
-    // Listen for properties loaded to restore state
-    document.addEventListener('propertiesLoaded', () => {
-      if (this.isFromCache && this.cacheData) {
-        // Delay restoration to ensure all components are ready
-        setTimeout(() => {
-          this.restorePageState();
-        }, 100);
-      }
-    });
-
-    // Clear cache when navigating to a property (clicking a card)
-    document.addEventListener('propertyNavigation', () => {
-      this.clearCache();
-      console.log('🔄 Navigating to property, cache cleared');
-    });
   }
 
   saveCurrentState() {
@@ -96,50 +94,57 @@ class PageCache {
 
     if (!searchInput) return;
 
-    // Get proximity search state if available
-    let proximityState = null;
-    if (window.proximityIntegration) {
-      const proximityStats = window.proximityIntegration.getProximityStats();
-      if (proximityStats.isProximityMode) {
-        // Get the cached coordinates for the query
-        const cachedCoords =
-          window.proximityIntegration.proximitySearch.geocodingCache.get(
-            proximityStats.lastQuery.toLowerCase()
-          );
+    const searchQuery = searchInput.value.trim();
+    const stateValue = stateFilter?.value || '';
+    const statusValue = statusFilter?.value || '';
 
-        proximityState = {
-          isProximityMode: true,
-          lastQuery: proximityStats.lastQuery,
-          resultCount: proximityStats.resultCount,
-          coordinates: cachedCoords, // Save the actual coordinates that were used
-        };
+    // Check if filters are visually active (have active class)
+    const stateDropdown = stateFilter?.closest('.filter-dropdown');
+    const statusDropdown = statusFilter?.closest('.filter-dropdown');
+    const stateIsActive = stateDropdown?.classList.contains('active');
+    const statusIsActive = statusDropdown?.classList.contains('active');
+
+    // Determine what's currently active
+    let active = null;
+    let searchData = null;
+    let filterData = null;
+    let filterType = null;
+
+    if (searchQuery) {
+      // Search is active
+      active = 'search';
+      searchData = searchQuery;
+    } else if (
+      (stateValue && stateIsActive) ||
+      (statusValue && statusIsActive)
+    ) {
+      // Filter is active (check both value and visual state)
+      active = 'filter';
+      if (stateValue && stateIsActive) {
+        filterData = stateValue;
+        filterType = 'state';
+      } else if (statusValue && statusIsActive) {
+        filterData = statusValue;
+        filterType = 'status';
       }
     }
 
-    const state = {
-      timestamp: Date.now(),
-      scrollPosition: window.pageYOffset || document.documentElement.scrollTop,
-      search: {
-        query: searchInput.value || '',
-        state: stateFilter ? stateFilter.value : '',
-        status: statusFilter ? statusFilter.value : '',
-      },
-      proximity: proximityState,
-    };
+    // Only save if something is active
+    if (active) {
+      const state = {
+        timestamp: Date.now(),
+        active,
+        searchQuery: searchData,
+        filterState: filterData,
+        filterType: filterType || null,
+        scrollPosition:
+          window.pageYOffset || document.documentElement.scrollTop,
+      };
 
-    this.setCachedData(state);
-    console.log(
-      '💾 Page state saved to cache',
-      proximityState ? '(with proximity state)' : ''
-    );
-  }
-
-  saveScrollPosition() {
-    const cachedData = this.getCachedData();
-    if (cachedData) {
-      cachedData.scrollPosition =
-        window.pageYOffset || document.documentElement.scrollTop;
-      this.setCachedData(cachedData);
+      this.setCachedData(state);
+      console.log(`💾 Saved ${active} state to cache:`, state);
+    } else {
+      console.log('💾 No active state to save');
     }
   }
 
@@ -148,112 +153,81 @@ class PageCache {
 
     console.log('🔄 Restoring page state from cache');
 
-    // Capture scroll position before clearing cache
-    const scrollPosition = this.cacheData.scrollPosition;
+    // Restore scroll position first
+    this.restoreScrollPosition(this.cacheData.scrollPosition);
 
-    // Restore scroll position FIRST - before any search state restoration
-    this.restoreScrollPosition(scrollPosition);
-
-    // Ensure properties are loaded before restoring search state
-    const propertiesGrid = document.getElementById('properties-grid');
-    if (propertiesGrid && propertiesGrid.children.length > 0) {
-      // Properties are loaded, restore search state
+    // Restore the active state
+    if (this.cacheData.active === 'search') {
       this.restoreSearchState();
-    } else {
-      // Properties not loaded yet, wait and retry
-      setTimeout(() => {
-        this.restorePageState();
-      }, 200);
-      return;
+    } else if (this.cacheData.active === 'filter') {
+      this.restoreFilterState();
     }
 
-    // Clear cache after restoration
+    // Clear cache immediately after restoration
     this.clearCache();
     console.log('🔄 Cache cleared after restoration');
   }
 
   restoreSearchState() {
     const searchInput = document.getElementById('property-search');
+    if (!searchInput || !this.cacheData.searchQuery) return;
+
+    // Set search value
+    searchInput.value = this.cacheData.searchQuery;
+
+    // Trigger search event
+    setTimeout(() => {
+      const event = new Event('input', { bubbles: true });
+      searchInput.dispatchEvent(event);
+    }, 50);
+  }
+
+  restoreFilterState() {
     const stateFilter = document.getElementById('state-filter');
     const statusFilter = document.getElementById('status-filter');
 
-    if (!searchInput || !this.cacheData || !this.cacheData.search) return;
+    if (!this.cacheData.filterState || !this.cacheData.filterType) return;
 
-    // Capture search data before any async operations
-    const searchData = {
-      query: this.cacheData.search.query || '',
-      state: this.cacheData.search.state || '',
-      status: this.cacheData.search.status || '',
-    };
+    console.log(
+      `🔄 Restoring filter: ${this.cacheData.filterType} = ${this.cacheData.filterState}`
+    );
 
-    // Capture proximity data before any async operations
-    const proximityData = this.cacheData.proximity || null;
-
-    // Check if we need to restore proximity search
-    const hasProximityState = proximityData && proximityData.isProximityMode;
-
-    if (hasProximityState && window.proximityIntegration) {
-      console.log('🔄 Restoring proximity search state');
-
-      // Restore the search input value
-      searchInput.value = searchData.query;
-
-      // Restore proximity search state
-      setTimeout(() => {
-        window.proximityIntegration.restoreProximityState(proximityData);
-      }, 100);
-
-      return;
+    // Clear search input first
+    const searchInput = document.getElementById('property-search');
+    if (searchInput) {
+      searchInput.value = '';
     }
 
-    // Determine which to restore based on priority (search takes precedence)
-    const hasSearchQuery = searchData.query && searchData.query.trim();
-    const hasFilters =
-      (searchData.state && searchData.state.trim()) ||
-      (searchData.status && searchData.status.trim());
+    // Set filter value
+    const targetFilter =
+      this.cacheData.filterType === 'state' ? stateFilter : statusFilter;
+    if (targetFilter) {
+      targetFilter.value = this.cacheData.filterState;
 
-    if (hasSearchQuery) {
-      // Restore search query first
-      searchInput.value = searchData.query;
-
-      // Trigger search event to activate search and clear filters
-      setTimeout(() => {
-        const event = new Event('input', { bubbles: true });
-        searchInput.dispatchEvent(event);
-      }, 50);
-    } else if (hasFilters) {
-      // Restore filters only if no search query
-      // First clear any existing values to ensure proper detection
-      if (stateFilter) stateFilter.value = '';
-      if (statusFilter) statusFilter.value = '';
-
-      // Then set the new values
-      if (stateFilter && searchData.state) {
-        stateFilter.value = searchData.state;
+      // Update dropdown active state
+      const filterDropdown = targetFilter.closest('.filter-dropdown');
+      if (filterDropdown) {
+        filterDropdown.classList.add('active');
       }
 
-      if (statusFilter && searchData.status) {
-        statusFilter.value = searchData.status;
-      }
-
-      // Trigger filter events
+      // Trigger filter event with proper delay to ensure DOM is ready
       setTimeout(() => {
-        if (stateFilter && searchData.state) {
-          const event = new Event('change', { bubbles: true });
-          stateFilter.dispatchEvent(event);
-        }
+        const event = new Event('change', { bubbles: true });
+        targetFilter.dispatchEvent(event);
 
-        if (statusFilter && searchData.status) {
-          const event = new Event('change', { bubbles: true });
-          statusFilter.dispatchEvent(event);
+        // Ensure the property search system processes the filter
+        if (window.propertySearch) {
+          window.propertySearch.handleFilter(
+            this.cacheData.filterType,
+            this.cacheData.filterState
+          );
         }
-      }, 50);
+      }, 100);
     }
   }
 
   restoreScrollPosition(scrollPosition) {
     if (scrollPosition) {
-      // Use requestAnimationFrame to ensure DOM is ready
       requestAnimationFrame(() => {
         window.scrollTo({
           top: scrollPosition,
