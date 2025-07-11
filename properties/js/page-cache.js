@@ -34,6 +34,12 @@ class PageCache {
     window.addEventListener('load', () => {
       this.handleHardRefresh();
     });
+
+    // Listen for property navigation events
+    document.addEventListener('propertyNavigation', () => {
+      // Save current state when navigating to a property page
+      this.saveCurrentState();
+    });
   }
 
   detectCacheNavigation() {
@@ -41,11 +47,25 @@ class PageCache {
     const cachedData = this.getCachedData();
 
     if (cachedData) {
-      this.isFromCache = true;
-      this.cacheData = cachedData;
+      // Only restore cache if we're coming back from a property page
+      const referrer = document.referrer;
+      const isBackFromProperty =
+        referrer &&
+        (referrer.includes('/properties/') ||
+          referrer.includes('/ag-') ||
+          /\/[^\/]+\/$/.test(referrer)); // Matches URLs ending with a slash (property pages)
 
-      // Wait for properties to be loaded before restoring state
-      this.waitForPropertiesAndRestore();
+      if (isBackFromProperty) {
+        this.isFromCache = true;
+        this.cacheData = cachedData;
+        this.updateGlobalCacheState();
+
+        // Wait for properties to be loaded before restoring state
+        this.waitForPropertiesAndRestore();
+      } else {
+        // Clear cache if not coming from a property page
+        this.clearCache();
+      }
     }
   }
 
@@ -67,14 +87,14 @@ class PageCache {
   }
 
   handleHardRefresh() {
-    // Only clear cache on actual hard refresh (Ctrl+Shift+R or similar)
+    // Clear cache on any page refresh (F5, Ctrl+R, Ctrl+Shift+R, etc.)
     const navigation = performance.getEntriesByType('navigation')[0];
-    const isHardRefresh =
+    const isRefresh =
       navigation &&
       (navigation.type === 'reload' ||
         performance.navigation.type === performance.navigation.TYPE_RELOAD);
 
-    if (isHardRefresh) {
+    if (isRefresh) {
       this.clearCache();
     }
   }
@@ -108,8 +128,10 @@ class PageCache {
     this.restoreSearchState();
     this.restoreFilterStates();
 
-    // Clear cache immediately after restoration
-    this.clearCache();
+    // Clear cache after a delay to allow animations to check the cache state
+    setTimeout(() => {
+      this.clearCache();
+    }, 100);
   }
 
   restoreSearchState() {
@@ -205,6 +227,7 @@ class PageCache {
       sessionStorage.removeItem(this.cacheKey);
       this.cacheData = null;
       this.isFromCache = false;
+      this.updateGlobalCacheState();
     } catch (error) {
       console.warn('Failed to clear cache:', error);
     }
@@ -215,8 +238,13 @@ class PageCache {
     return this.isFromCache;
   }
 
+  updateGlobalCacheState() {
+    window.IS_FROM_CACHE = this.isFromCache;
+  }
+
   markPropertyNavigation() {
-    // Call this when navigating to a property page
+    // Call this when navigating to a property page to clear cache
+    // (This method is available for manual cache clearing if needed)
     this.clearCache();
   }
 }
@@ -228,4 +256,4 @@ const pageCache = new PageCache();
 window.pageCache = pageCache;
 
 // Expose cache status for other scripts
-window.IS_FROM_CACHE = pageCache.isCacheActive();
+pageCache.updateGlobalCacheState();

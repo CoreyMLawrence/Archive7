@@ -102,47 +102,50 @@ function initSearchLegend() {
   });
 
   // Check if page is loaded from cache - skip animation if so
-  const isFromCache = window.IS_FROM_CACHE || false;
-  if (isFromCache) {
-    // Make search legend visible immediately without animation
-    const targetWidth = getSearchContainerWidth();
-    // Set final state immediately
-    searchLegendNav.style.opacity = '1';
-    searchLegendNav.classList.add('visible');
-    searchLegendNav.classList.add('animation-complete');
+  // Wait a bit to ensure cache state is properly set
+  setTimeout(() => {
+    const isFromCache = window.IS_FROM_CACHE || false;
+    if (isFromCache) {
+      // Make search legend visible immediately without animation (cache hit)
+      const targetWidth = getSearchContainerWidth();
+      // Set final state immediately
+      searchLegendNav.style.opacity = '1';
+      searchLegendNav.classList.add('visible');
+      searchLegendNav.classList.add('animation-complete');
 
-    // Set final CSS variables to match animation end state
-    searchLegendNav.style.setProperty('--tab-bg-opacity', '0');
-    searchLegendNav.style.setProperty('--tab-glow-opacity', '0');
-    searchLegendNav.style.setProperty('--tab-glow-spread', '0px');
-    searchLegendNav.style.setProperty(
-      '--tab-glow-color',
-      'rgba(226, 64, 122, 0.8)'
-    );
+      // Set final CSS variables to match animation end state
+      searchLegendNav.style.setProperty('--tab-bg-opacity', '0');
+      searchLegendNav.style.setProperty('--tab-glow-opacity', '0');
+      searchLegendNav.style.setProperty('--tab-glow-spread', '0px');
+      searchLegendNav.style.setProperty(
+        '--tab-glow-color',
+        'rgba(226, 64, 122, 0.8)'
+      );
 
-    // Remove gradient active class to ensure clean final state
-    searchLegendWrapper.classList.remove('gradient-active');
+      // Remove gradient active class to ensure clean final state
+      searchLegendWrapper.classList.remove('gradient-active');
 
-    // Set wrapper to final size with dynamic border radius
-    gsap.set(searchLegendWrapper, {
-      width: targetWidth,
-      height: 'auto',
-      borderRadius: getSearchBorderRadius(true), // Use function for expanded state
-      scale: 1,
-      opacity: 1,
-    });
+      // Set wrapper to final size with dynamic border radius
+      gsap.set(searchLegendWrapper, {
+        width: targetWidth,
+        height: 'auto',
+        borderRadius: getSearchBorderRadius(true), // Use function for expanded state
+        scale: 1,
+        opacity: 1,
+      });
 
-    // Make search content visible
-    gsap.set('.search-legend-wrapper .filters-and-search', {
-      opacity: 1,
-    });
-    // Set final position
-    setSearchTopPosition();
-    preventSizeChanges();
-  } else {
-    // Trigger animation immediately on page load for fresh loads
-    animateSearchEnter();
-  }
+      // Make search content visible
+      gsap.set('.search-legend-wrapper .filters-and-search', {
+        opacity: 1,
+      });
+      // Set final position
+      setSearchTopPosition();
+      preventSizeChanges();
+    } else {
+      // Trigger animation immediately on page load for fresh loads (cache miss)
+      animateSearchEnter();
+    }
+  }, 50); // Small delay to ensure cache state is set
 
   // Create throttled scroll listener for better performance
   window.addEventListener(

@@ -161,115 +161,118 @@ function initializeAnimations() {
   const cards = document.querySelectorAll('.property-card');
 
   // Check if page is loaded from cache - only affect property card animations
-  const isFromCache = window.IS_FROM_CACHE || false;
+  // Wait a bit to ensure cache state is properly set
+  setTimeout(() => {
+    const isFromCache = window.IS_FROM_CACHE || false;
 
-  if (isFromCache) {
-    // Make cards visible immediately without animation
-    gsap.set(cards, {
-      autoAlpha: 1,
-      y: 0,
-      scale: 1,
-    });
-  } else {
-    // Regular animation flow for fresh page load
-    gsap.set(cards, {
-      y: 30,
-      scale: 0.95,
-      autoAlpha: 0,
-    });
-
-    // Calculate grid layout for row-based animations
-    const gridContainer = document.querySelector('.properties-grid');
-    if (!gridContainer || !cards.length) {
-      gsap.to(cards, {
+    if (isFromCache) {
+      // Make cards visible immediately without animation (cache hit)
+      gsap.set(cards, {
         autoAlpha: 1,
         y: 0,
         scale: 1,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: 'power2.out',
-        delay: 0.6,
       });
-      return;
-    }
+    } else {
+      // Regular animation flow for fresh page load (cache miss)
+      gsap.set(cards, {
+        y: 30,
+        scale: 0.95,
+        autoAlpha: 0,
+      });
 
-    // Calculate cards per row
-    const containerWidth = gridContainer.getBoundingClientRect().width;
-    const cardWidth = cards[0].getBoundingClientRect().width;
-    const gap = parseFloat(
-      getComputedStyle(gridContainer).columnGap ||
-        getComputedStyle(gridContainer).gridColumnGap ||
-        20
-    );
-
-    const cardsPerRow = Math.max(
-      1,
-      Math.floor((containerWidth + gap) / (cardWidth + gap))
-    );
-
-    // Group cards by row
-    const rowGroups = [];
-    for (let i = 0; i < cards.length; i += cardsPerRow) {
-      rowGroups.push(Array.from(cards).slice(i, i + cardsPerRow));
-    }
-
-    // Animate rows with optimized timing
-    const CARD_THRESHOLD = 30;
-
-    if (cards.length > CARD_THRESHOLD) {
-      // Fast animation for large sets
-      const visibleRowCount = 4;
-
-      // Animate first few rows with stagger
-      for (let i = 0; i < Math.min(visibleRowCount, rowGroups.length); i++) {
-        const row = rowGroups[i];
-        const staggerTime = 0.06 * Math.pow(0.6, i);
-
-        gsap.to(row, {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.4,
-          stagger: staggerTime,
-          ease: 'power2.out',
-          delay: 0.4 + i * 0.015,
-        });
-      }
-
-      // Reveal remaining rows quickly
-      if (rowGroups.length > visibleRowCount) {
-        const remainingCards = [];
-        for (let i = visibleRowCount; i < rowGroups.length; i++) {
-          remainingCards.push(...rowGroups[i]);
-        }
-
-        gsap.to(remainingCards, {
+      // Calculate grid layout for row-based animations
+      const gridContainer = document.querySelector('.properties-grid');
+      if (!gridContainer || !cards.length) {
+        gsap.to(cards, {
           autoAlpha: 1,
           y: 0,
           scale: 1,
           duration: 0.5,
+          stagger: 0.05,
           ease: 'power2.out',
-          delay: 1.2,
+          delay: 0.6,
+        });
+        return;
+      }
+
+      // Calculate cards per row
+      const containerWidth = gridContainer.getBoundingClientRect().width;
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = parseFloat(
+        getComputedStyle(gridContainer).columnGap ||
+          getComputedStyle(gridContainer).gridColumnGap ||
+          20
+      );
+
+      const cardsPerRow = Math.max(
+        1,
+        Math.floor((containerWidth + gap) / (cardWidth + gap))
+      );
+
+      // Group cards by row
+      const rowGroups = [];
+      for (let i = 0; i < cards.length; i += cardsPerRow) {
+        rowGroups.push(Array.from(cards).slice(i, i + cardsPerRow));
+      }
+
+      // Animate rows with optimized timing
+      const CARD_THRESHOLD = 30;
+
+      if (cards.length > CARD_THRESHOLD) {
+        // Fast animation for large sets
+        const visibleRowCount = 4;
+
+        // Animate first few rows with stagger
+        for (let i = 0; i < Math.min(visibleRowCount, rowGroups.length); i++) {
+          const row = rowGroups[i];
+          const staggerTime = 0.06 * Math.pow(0.6, i);
+
+          gsap.to(row, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.4,
+            stagger: staggerTime,
+            ease: 'power2.out',
+            delay: 0.4 + i * 0.015,
+          });
+        }
+
+        // Reveal remaining rows quickly
+        if (rowGroups.length > visibleRowCount) {
+          const remainingCards = [];
+          for (let i = visibleRowCount; i < rowGroups.length; i++) {
+            remainingCards.push(...rowGroups[i]);
+          }
+
+          gsap.to(remainingCards, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.5,
+            ease: 'power2.out',
+            delay: 1.2,
+          });
+        }
+      } else {
+        // Normal animation for smaller sets
+        rowGroups.forEach((row, rowIndex) => {
+          const staggerTime = rowIndex < 8 ? 0.06 * Math.pow(0.7, rowIndex) : 0;
+          const rowDelay = 0.4 + rowIndex * 0.02;
+
+          gsap.to(row, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: Math.max(0.3, 0.5 - rowIndex * 0.02),
+            stagger: staggerTime,
+            ease: 'power2.out',
+            delay: rowDelay,
+          });
         });
       }
-    } else {
-      // Normal animation for smaller sets
-      rowGroups.forEach((row, rowIndex) => {
-        const staggerTime = rowIndex < 8 ? 0.06 * Math.pow(0.7, rowIndex) : 0;
-        const rowDelay = 0.4 + rowIndex * 0.02;
-
-        gsap.to(row, {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: Math.max(0.3, 0.5 - rowIndex * 0.02),
-          stagger: staggerTime,
-          ease: 'power2.out',
-          delay: rowDelay,
-        });
-      });
     }
-  }
+  }, 50); // Small delay to ensure cache state is set
 
   // Add resize handler to recalculate grid layout if needed
   let resizeTimeout;
@@ -279,13 +282,15 @@ function initializeAnimations() {
       // Only recalculate if cards are visible and not from cache
       const cards = document.querySelectorAll('.property-card');
       const isFromCache = window.IS_FROM_CACHE || false;
-      
+
       if (!isFromCache && cards.length > 0) {
         // Get current visibility state
         const firstCard = cards[0];
         const computedStyle = window.getComputedStyle(firstCard);
-        const isVisible = computedStyle.opacity !== '0' && computedStyle.visibility !== 'hidden';
-        
+        const isVisible =
+          computedStyle.opacity !== '0' &&
+          computedStyle.visibility !== 'hidden';
+
         // If cards are already visible, no need to re-animate
         if (isVisible) {
           // Just ensure they stay visible with proper layout
