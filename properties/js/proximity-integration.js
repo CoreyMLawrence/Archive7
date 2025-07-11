@@ -62,6 +62,7 @@ class ProximityIntegration {
     // Handle empty search
     if (trimmedQuery.length === 0) {
       this.reset(); // Use the new reset method
+      this.propertySearch.setProximityMode(false); // Exit proximity mode
       this.propertySearch.isSearchActive = false;
       const searchBox = this.propertySearch.searchInput.closest('.search-box');
       if (searchBox) {
@@ -78,6 +79,12 @@ class ProximityIntegration {
     if (searchBox && !searchBox.classList.contains('active')) {
       searchBox.classList.add('active');
     }
+
+    // Check if this is a different proximity query
+    const isDifferentProximityQuery =
+      this.lastProximityQuery &&
+      this.lastProximityQuery !== trimmedQuery &&
+      this.isProximityMode;
 
     // NEW COHESIVE SEARCH STRATEGY:
     // 1. Always try text search first
@@ -129,6 +136,7 @@ class ProximityIntegration {
         }, 1000 - timeSinceLastAttempt);
 
         // For now, stick with text search results
+        this.propertySearch.setProximityMode(false);
         this.propertySearch.updateResults();
         return;
       }
@@ -136,10 +144,19 @@ class ProximityIntegration {
       this.lastProximityAttempt = now;
       console.log(`📍 Trying proximity search for "${trimmedQuery}"`);
 
+      // Clear filters if this is a different proximity query
+      if (isDifferentProximityQuery) {
+        console.log(
+          `🔄 Different proximity query detected: "${this.lastProximityQuery}" → "${trimmedQuery}"`
+        );
+        this.propertySearch.clearFiltersForProximityChange();
+      }
+
       // Perform proximity search
       await this.performProximitySearch(trimmedQuery, textSearchResults);
     } else {
       console.log(`✅ Text search only for "${trimmedQuery}"`);
+      this.propertySearch.setProximityMode(false);
     }
 
     // If we get here, stick with text search results
@@ -196,7 +213,12 @@ class ProximityIntegration {
         this.isProximityMode = true;
         this.lastProximityQuery = query;
         this.lastProximityResults = proximityResults;
-        this.propertySearch.filteredProperties = proximityResults;
+
+        // Use the new method to set proximity results
+        this.propertySearch.setProximityResults(proximityResults);
+
+        // Set proximity mode in property search
+        this.propertySearch.setProximityMode(true, query);
 
         // Update search input with city and state for clarity (with delay to ensure user is done typing)
         if (this.searchInputUpdateTimeout) {
@@ -206,7 +228,6 @@ class ProximityIntegration {
           this.updateSearchInputWithLocation(query);
         }, 2000);
 
-        this.propertySearch.updateResults();
         this.updateProximityResultsCount(proximityResults.length, query);
       } else {
         console.log(`✅ Sticking with text search results for "${query}"`);
@@ -214,6 +235,7 @@ class ProximityIntegration {
         this.isProximityMode = false;
         this.lastProximityQuery = '';
         this.lastProximityResults = [];
+        this.propertySearch.setProximityMode(false);
         this.propertySearch.updateResults();
       }
     } catch (error) {
@@ -225,6 +247,7 @@ class ProximityIntegration {
       this.isProximityMode = false;
       this.lastProximityQuery = '';
       this.lastProximityResults = [];
+      this.propertySearch.setProximityMode(false);
       this.propertySearch.updateResults();
     }
   }
@@ -743,8 +766,10 @@ class ProximityIntegration {
           this.isProximityMode = true;
           this.lastProximityQuery = query;
           this.lastProximityResults = proximityResults;
-          this.propertySearch.filteredProperties = proximityResults;
-          this.propertySearch.updateResults();
+
+          // Use the new method to set proximity results
+          this.propertySearch.setProximityResults(proximityResults);
+          this.propertySearch.setProximityMode(true, query);
           this.updateProximityResultsCount(proximityResults.length, query);
           console.log(
             `✅ Restored proximity results for "${query}": ${proximityResults.length} properties`
@@ -813,6 +838,7 @@ class ProximityIntegration {
       this.isProximityMode = false;
       this.lastProximityQuery = '';
       this.lastProximityResults = [];
+      this.propertySearch.setProximityMode(false);
     }
 
     return success;
@@ -840,6 +866,7 @@ class ProximityIntegration {
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
+    this.propertySearch.setProximityMode(false);
     this.cleanup();
   }
 

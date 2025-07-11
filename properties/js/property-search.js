@@ -21,6 +21,11 @@ class PropertySearch {
     this.proximityEnabled = false;
     this.proximityIntegration = null;
 
+    // Original order management for proximity search
+    this.originalOrder = []; // Store original property order
+    this.isProximityMode = false; // Track if we're in proximity mode
+    this.lastProximityQuery = ''; // Track last proximity query for state management
+
     // State and location aliases for smart matching
     this.stateAliases = {
       texas: ['tx', 'texas', 'lone star state'],
@@ -795,8 +800,11 @@ class PropertySearch {
     // This method now only clears search, preserving filters
     this.clearSearchOnly();
 
-    // Apply filters without search to show filtered results
-    this.applyAllFilters();
+    // If we were in proximity mode, the restoreOriginalOrder method already handled everything
+    // Otherwise, apply filters without search to show filtered results
+    if (!this.isProximityMode) {
+      this.applyAllFilters();
+    }
 
     // Focus the input
     if (this.searchInput) this.searchInput.focus();
@@ -805,6 +813,11 @@ class PropertySearch {
   setProperties(properties) {
     this.properties = properties;
     this.filteredProperties = [...properties];
+
+    // Save original order when properties are first loaded
+    if (this.originalOrder.length === 0) {
+      this.originalOrder = [...properties];
+    }
   }
 
   // Public method to get filtered properties
@@ -835,6 +848,223 @@ class PropertySearch {
   // Public method to check if proximity search is enabled
   isProximitySearchEnabled() {
     return this.proximityEnabled && this.proximityIntegration !== null;
+  }
+
+  // Original order management methods
+  saveOriginalOrder() {
+    // Always save the original order when called
+    this.originalOrder = [...this.properties];
+    console.log(
+      `💾 Saved original order with ${this.originalOrder.length} properties`
+    );
+  }
+
+  restoreOriginalOrder() {
+    if (this.originalOrder.length > 0) {
+      console.log('🔄 Starting restoreOriginalOrder...');
+      console.log(
+        `🔄 Original order has ${this.originalOrder.length} properties`
+      );
+
+      this.properties = [...this.originalOrder];
+
+      // Clear any proximity-related data from filtered properties
+      this.filteredProperties = [...this.originalOrder];
+
+      // Clear highlighting and restore original text
+      const grid = document.getElementById('properties-grid');
+      if (grid) {
+        const allCards = grid.querySelectorAll('.property-card');
+        console.log(
+          `🔄 Clearing highlighting from ${allCards.length} cards...`
+        );
+
+        allCards.forEach((card) => {
+          card.classList.remove('highlighted');
+
+          // Clear any highlighting
+          const titleElement = card.querySelector('.property-card-title');
+          const addressElement = card.querySelector('.property-card-address');
+
+          if (titleElement && titleElement.dataset.originalText) {
+            titleElement.innerHTML = titleElement.dataset.originalText;
+          }
+          if (addressElement && addressElement.dataset.originalText) {
+            addressElement.innerHTML = addressElement.dataset.originalText;
+          }
+        });
+      }
+
+      // Reorder DOM cards back to original order
+      this.reorderCardsToOriginalOrder();
+
+      // Hide results count since we're showing all properties
+      this.hideResultsCount();
+
+      console.log(
+        '🔄 Restored original order - all cards visible and in correct order'
+      );
+    } else {
+      console.warn('⚠️ No original order saved - cannot restore');
+    }
+  }
+
+  setProximityMode(isProximity, query = '') {
+    const wasProximityMode = this.isProximityMode;
+    this.isProximityMode = isProximity;
+
+    console.log(
+      `🔄 Proximity mode: ${wasProximityMode} → ${isProximity} (query: "${query}")`
+    );
+
+    if (isProximity) {
+      // Entering proximity mode - save current order if not already saved
+      if (!wasProximityMode) {
+        this.saveOriginalOrder();
+        console.log(
+          `💾 Saved original order (${this.originalOrder.length} properties)`
+        );
+      }
+      this.lastProximityQuery = query;
+    } else {
+      // Exiting proximity mode - restore original order
+      if (wasProximityMode) {
+        this.restoreOriginalOrder();
+        console.log(
+          `🔄 Restored original order (${this.properties.length} properties)`
+        );
+        this.lastProximityQuery = '';
+      }
+    }
+  }
+
+  clearFiltersForProximityChange() {
+    // Clear filters when changing proximity searches
+    this.clearFiltersOnly();
+    console.log('🧹 Cleared filters due to proximity search change');
+  }
+
+  // Method to set proximity results with distance sorting
+  setProximityResults(results) {
+    this.filteredProperties = results;
+
+    // Reorder DOM cards to match the sorted proximity results
+    this.reorderCardsByDistance(results);
+
+    this.updateResults();
+  }
+
+  // Reorder DOM cards to match the sorted proximity results
+  reorderCardsByDistance(sortedResults) {
+    const grid = document.getElementById('properties-grid');
+    if (!grid || !sortedResults || sortedResults.length === 0) return;
+
+    // Create a map of property ID to its position in the sorted results
+    const sortedOrder = new Map();
+    sortedResults.forEach((property, index) => {
+      sortedOrder.set(String(property.id), index);
+    });
+
+    // Get only visible cards (the ones that match the proximity results)
+    const visibleCards = Array.from(
+      grid.querySelectorAll('.property-card:not(.hidden)')
+    );
+
+    console.log(
+      `🔄 Reordering ${visibleCards.length} visible cards by distance...`
+    );
+    console.log(`🔄 Proximity results has ${sortedResults.length} properties`);
+
+    // Sort visible cards based on the sorted results order
+    visibleCards.sort((a, b) => {
+      const aId = a.dataset.propertyId;
+      const bId = b.dataset.propertyId;
+      const aIndex = sortedOrder.get(aId);
+      const bIndex = sortedOrder.get(bId);
+
+      // If both cards are in the sorted results, order them by their position
+      if (aIndex !== undefined && bIndex !== undefined) {
+        return aIndex - bIndex;
+      }
+
+      // If only one is in sorted results, prioritize the one that is
+      if (aIndex !== undefined && bIndex === undefined) {
+        return -1;
+      }
+      if (aIndex === undefined && bIndex !== undefined) {
+        return 1;
+      }
+
+      // If neither is in sorted results, maintain original order
+      return 0;
+    });
+
+    // Reorder only the visible DOM elements
+    visibleCards.forEach((card) => {
+      grid.appendChild(card);
+    });
+
+    console.log(
+      `🔄 Reordered ${visibleCards.length} visible cards by distance for proximity search`
+    );
+  }
+
+  // Reorder DOM cards back to their original order
+  reorderCardsToOriginalOrder() {
+    const grid = document.getElementById('properties-grid');
+    if (!grid || !this.originalOrder || this.originalOrder.length === 0) return;
+
+    // Create a map of property ID to its position in the original order
+    const originalOrder = new Map();
+    this.originalOrder.forEach((property, index) => {
+      originalOrder.set(String(property.id), index);
+    });
+
+    // Get ALL cards (both visible and hidden)
+    const allCards = Array.from(grid.querySelectorAll('.property-card'));
+
+    console.log(
+      `🔄 Reordering ${allCards.length} cards back to original order`
+    );
+    console.log(
+      `🔄 Original order has ${this.originalOrder.length} properties`
+    );
+
+    // First, make sure all cards are visible
+    allCards.forEach((card) => {
+      card.classList.remove('hidden');
+    });
+
+    // Sort ALL cards based on the original order
+    allCards.sort((a, b) => {
+      const aId = a.dataset.propertyId;
+      const bId = b.dataset.propertyId;
+      const aIndex = originalOrder.get(aId);
+      const bIndex = originalOrder.get(bId);
+
+      // If both cards are in the original order, order them by their position
+      if (aIndex !== undefined && bIndex !== undefined) {
+        return aIndex - bIndex;
+      }
+
+      // If only one is in original order, prioritize the one that is
+      if (aIndex !== undefined && bIndex === undefined) {
+        return -1;
+      }
+      if (aIndex === undefined && bIndex !== undefined) {
+        return 1;
+      }
+
+      // If neither is in original order, maintain current order
+      return 0;
+    });
+
+    // Reorder ALL the DOM elements
+    allCards.forEach((card) => {
+      grid.appendChild(card);
+    });
+
+    console.log(`🔄 Reordered ${allCards.length} cards back to original order`);
   }
 
   // New method to check if a term matches a state name or abbreviation
@@ -945,7 +1175,16 @@ class PropertySearch {
       }
     }
 
-    this.filteredProperties = filtered;
+    // Don't override proximity sorting if we're in proximity mode
+    if (!this.isProximityMode) {
+      this.filteredProperties = filtered;
+    } else {
+      // In proximity mode, only update if we're not already using proximity results
+      if (!this.filteredProperties.some((p) => p.distanceMiles !== undefined)) {
+        this.filteredProperties = filtered;
+      }
+    }
+
     this.updateResults();
 
     // Update results count
@@ -1100,6 +1339,19 @@ class PropertySearch {
       searchBox.classList.remove('active');
       searchBox.classList.add('clearing');
       setTimeout(() => searchBox.classList.remove('clearing'), 300);
+    }
+
+    // Exit proximity mode if we were in it
+    if (this.isProximityMode) {
+      this.setProximityMode(false);
+
+      // Also reset the proximity integration if it exists
+      if (
+        window.proximityIntegration &&
+        typeof window.proximityIntegration.reset === 'function'
+      ) {
+        window.proximityIntegration.reset();
+      }
     }
 
     // Clear all highlighting
