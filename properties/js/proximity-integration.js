@@ -558,8 +558,25 @@ class ProximityIntegration {
       property.distanceMiles
     );
 
+    // Tooltip: use city from lastProximityQuery if available
+    let cityTooltip = 'From city center';
+    if (this.lastProximityQuery) {
+      // Try to extract city name from the last proximity query
+      let cityName = this.lastProximityQuery;
+      // Use the same formatting as formatLocationName, but just get the city part
+      if (cityName.includes(',')) {
+        cityName = cityName.split(',')[0];
+      }
+      cityName = this.formatLocationName(cityName);
+      // Remove state if present
+      if (cityName.includes(',')) {
+        cityName = cityName.split(',')[0];
+      }
+      cityTooltip = `From ${cityName} city center`;
+    }
+
     // Add tooltip functionality
-    this.setupTooltip(distanceBadge, 'From city center');
+    this.setupTooltip(distanceBadge, cityTooltip);
 
     // Add to card - try to find a good spot for it
     const cardHeader =
