@@ -11,6 +11,7 @@ class ProximityIntegration {
     this.proximityDebounceTimeout = null; // Add debounce timeout
     this.lastProximityAttempt = 0; // Track last proximity attempt time
     this.searchInputUpdateTimeout = null; // Timeout for updating search input
+    this.searchInputUpdateDebounce = null; // Debounce for search input updates
 
     this.init();
   }
@@ -54,6 +55,12 @@ class ProximityIntegration {
     if (this.searchInputUpdateTimeout) {
       clearTimeout(this.searchInputUpdateTimeout);
       this.searchInputUpdateTimeout = null;
+    }
+
+    // Cancel any pending search input debounce since user is still typing
+    if (this.searchInputUpdateDebounce) {
+      clearTimeout(this.searchInputUpdateDebounce);
+      this.searchInputUpdateDebounce = null;
     }
 
     // Show/hide clear button
@@ -171,66 +178,168 @@ class ProximityIntegration {
    */
   async performProximitySearch(query, textSearchResults) {
     try {
-      // Check if we have cached coordinates for this query
-      const cachedCoords = this.proximitySearch.geocodingCache.get(
-        query.toLowerCase()
+      const normalizedQuery = query.toLowerCase().trim();
+      const mockCoordinates = this.proximitySearch.getMockCoordinates();
+
+      // First, check if we have mock coordinates for this query
+      let coordinates = null;
+      let foundLocation = null;
+
+      // Check exact match first
+      if (mockCoordinates[normalizedQuery]) {
+        coordinates = mockCoordinates[normalizedQuery];
+        foundLocation = normalizedQuery;
+        console.log(`📍 Using mock coordinates for "${query}"`);
+      } else {
+        // Check for fuzzy match with mock coordinates
+        const fuzzyMatch = this.proximitySearch.findFuzzyMatch(
+          normalizedQuery,
+          mockCoordinates
+        );
+        if (fuzzyMatch) {
+          // Find the key that matches this coordinate
+          for (const [key, coords] of Object.entries(mockCoordinates)) {
+            if (
+              coords.lat === fuzzyMatch.lat &&
+              coords.lng === fuzzyMatch.lng
+            ) {
+              coordinates = fuzzyMatch;
+              foundLocation = key;
+              console.log(
+                `📍 Using fuzzy mock coordinates for "${query}" -> "${key}"`
+              );
+              break;
+            }
+          }
+        }
+      }
+
+      // If we found mock coordinates, use them immediately
+      if (coordinates && foundLocation) {
+        const proximityResults =
+          await this.proximitySearch.filterByProximityWithCoords(
+            this.propertySearch.properties,
+            coordinates,
+            50 // 50 mile radius
+          );
+
+        console.log(
+          `📍 Mock proximity search found ${proximityResults.length} results`
+        );
+
+        // Update search input with the proper location name after user stops typing
+        const formattedLocation = this.formatLocationName(foundLocation);
+        this.debouncedUpdateSearchInput(formattedLocation);
+
+        // Decide whether to use proximity results
+        const shouldUseProximity = this.shouldUseProximityResults(
+          proximityResults,
+          textSearchResults,
+          query
+        );
+
+        if (shouldUseProximity) {
+          console.log(`✅ Using mock proximity search results for "${query}"`);
+          this.isProximityMode = true;
+          this.lastProximityQuery = foundLocation; // Use the found location name
+          this.lastProximityResults = proximityResults;
+
+          this.propertySearch.setProximityResults(proximityResults);
+          this.propertySearch.setProximityMode(true, foundLocation);
+          this.updateProximityResultsCount(
+            proximityResults.length,
+            foundLocation
+          );
+        } else {
+          console.log(`✅ Sticking with text search results for "${query}"`);
+          this.isProximityMode = false;
+          this.lastProximityQuery = '';
+          this.lastProximityResults = [];
+          this.propertySearch.setProximityMode(false);
+          this.propertySearch.updateResults();
+        }
+        return;
+      }
+
+      // If no mock coordinates found, try API geocoding
+      console.log(
+        `📍 No mock coordinates found for "${query}", trying API geocoding`
       );
 
+      // Check if we have cached coordinates for this query
+      const cachedCoords =
+        this.proximitySearch.geocodingCache.get(normalizedQuery);
+
       let proximityResults = [];
+      let apiLocation = null;
 
       if (cachedCoords) {
-        console.log(`📍 Using cached coordinates for "${query}"`);
-        // Use cached coordinates for immediate filtering
+        console.log(`📍 Using cached API coordinates for "${query}"`);
+        coordinates = cachedCoords;
+        apiLocation = query; // Keep original query for now
+      } else {
+        console.log(`📍 Geocoding "${query}" with API`);
+        // Try API geocoding
+        coordinates = await this.proximitySearch.geocodeAddress(query);
+
+        if (coordinates) {
+          // Get the formatted location name from the API response
+          apiLocation = await this.getFormattedLocationFromCoords(
+            coordinates,
+            query
+          );
+          console.log(
+            `📍 API geocoding successful: "${query}" -> "${apiLocation}"`
+          );
+        }
+      }
+
+      if (coordinates) {
         proximityResults =
           await this.proximitySearch.filterByProximityWithCoords(
             this.propertySearch.properties,
-            cachedCoords,
+            coordinates,
             50 // 50 mile radius
           );
-      } else {
-        console.log(`📍 Geocoding "${query}" for proximity search`);
-        // Try proximity search with geocoding
-        proximityResults = await this.proximitySearch.filterByProximity(
-          this.propertySearch.properties,
-          query,
-          50 // 50 mile radius
+
+        console.log(
+          `📍 API proximity search found ${proximityResults.length} results`
         );
-      }
 
-      console.log(
-        `📍 Proximity search found ${proximityResults.length} results`
-      );
-
-      // Decide whether to use proximity results
-      const shouldUseProximity = this.shouldUseProximityResults(
-        proximityResults,
-        textSearchResults,
-        query
-      );
-
-      if (shouldUseProximity) {
-        console.log(`✅ Using proximity search results for "${query}"`);
-        this.isProximityMode = true;
-        this.lastProximityQuery = query;
-        this.lastProximityResults = proximityResults;
-
-        // Use the new method to set proximity results
-        this.propertySearch.setProximityResults(proximityResults);
-
-        // Set proximity mode in property search
-        this.propertySearch.setProximityMode(true, query);
-
-        // Update search input with city and state for clarity (with delay to ensure user is done typing)
-        if (this.searchInputUpdateTimeout) {
-          clearTimeout(this.searchInputUpdateTimeout);
+        // Update search input with the API-provided location name after user stops typing
+        if (apiLocation && apiLocation !== query) {
+          this.debouncedUpdateSearchInput(apiLocation);
         }
-        this.searchInputUpdateTimeout = setTimeout(() => {
-          this.updateSearchInputWithLocation(query);
-        }, 2000);
 
-        this.updateProximityResultsCount(proximityResults.length, query);
+        // Decide whether to use proximity results
+        const shouldUseProximity = this.shouldUseProximityResults(
+          proximityResults,
+          textSearchResults,
+          query
+        );
+
+        if (shouldUseProximity) {
+          console.log(`✅ Using API proximity search results for "${query}"`);
+          this.isProximityMode = true;
+          this.lastProximityQuery = apiLocation || query;
+          this.lastProximityResults = proximityResults;
+
+          this.propertySearch.setProximityResults(proximityResults);
+          this.propertySearch.setProximityMode(true, apiLocation || query);
+          this.updateProximityResultsCount(
+            proximityResults.length,
+            apiLocation || query
+          );
+        } else {
+          console.log(`✅ Sticking with text search results for "${query}"`);
+          this.isProximityMode = false;
+          this.lastProximityQuery = '';
+          this.lastProximityResults = [];
+          this.propertySearch.setProximityMode(false);
+          this.propertySearch.updateResults();
+        }
       } else {
-        console.log(`✅ Sticking with text search results for "${query}"`);
+        console.log(`📍 API geocoding failed for "${query}"`);
         // Ensure we're in text search mode
         this.isProximityMode = false;
         this.lastProximityQuery = '';
@@ -331,6 +440,11 @@ class ProximityIntegration {
     ];
 
     if (locationKeywords.some((keyword) => normalizedQuery.includes(keyword))) {
+      return true;
+    }
+
+    // If no text results, try proximity for any reasonable query
+    if (normalizedQuery.length >= 2) {
       return true;
     }
 
@@ -873,6 +987,10 @@ class ProximityIntegration {
       clearTimeout(this.searchInputUpdateTimeout);
       this.searchInputUpdateTimeout = null;
     }
+    if (this.searchInputUpdateDebounce) {
+      clearTimeout(this.searchInputUpdateDebounce);
+      this.searchInputUpdateDebounce = null;
+    }
     this.lastProximityAttempt = 0;
   }
 
@@ -952,6 +1070,154 @@ class ProximityIntegration {
   }
 
   /**
+   * Update search input with a formatted location name
+   * @param {string} locationName - Location name to set in search input
+   */
+  updateSearchInputWithFormattedLocation(locationName) {
+    if (!this.propertySearch.searchInput) return;
+
+    this.propertySearch.searchInput.value = locationName;
+    console.log(`📍 Updated search input to: "${locationName}"`);
+  }
+
+  /**
+   * Debounced update of search input - waits for user to stop typing
+   * @param {string} locationName - Location name to set in search input
+   */
+  debouncedUpdateSearchInput(locationName) {
+    // Clear any existing debounce timeout
+    if (this.searchInputUpdateDebounce) {
+      clearTimeout(this.searchInputUpdateDebounce);
+    }
+
+    // Set a new timeout to update the search input after user stops typing
+    this.searchInputUpdateDebounce = setTimeout(() => {
+      this.updateSearchInputWithFormattedLocation(locationName);
+      this.searchInputUpdateDebounce = null;
+    }, 1500); // Wait 1.5 seconds after user stops typing
+  }
+
+  /**
+   * Get formatted location name from coordinates using reverse geocoding
+   * @param {Object} coordinates - Coordinates {lat, lng}
+   * @param {string} originalQuery - Original search query
+   * @returns {Promise<string>} - Formatted location name
+   */
+  async getFormattedLocationFromCoords(coordinates, originalQuery) {
+    try {
+      // Try reverse geocoding with Nominatim
+      const url = `https://nominatim.openstreetmap.org/reverse?lat=${coordinates.lat}&lon=${coordinates.lng}&format=json&addressdetails=1`;
+      const response = await fetch(url, {
+        headers: { 'User-Agent': 'AshtonGray/1.0' },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+
+        if (data && data.address) {
+          const address = data.address;
+
+          // Try to extract city and state
+          let city =
+            address.city || address.town || address.village || address.county;
+          let state = address.state;
+
+          if (city && state) {
+            // Convert full state name to abbreviation
+            const stateAbbr = this.getStateAbbreviation(state);
+            const formattedLocation = `${city}, ${stateAbbr}`;
+            console.log(
+              `📍 Reverse geocoding: "${originalQuery}" -> "${formattedLocation}"`
+            );
+            return formattedLocation;
+          } else if (city) {
+            // Just city name
+            console.log(
+              `📍 Reverse geocoding: "${originalQuery}" -> "${city}"`
+            );
+            return city;
+          } else if (state) {
+            // Just state abbreviation
+            const stateAbbr = this.getStateAbbreviation(state);
+            console.log(
+              `📍 Reverse geocoding: "${originalQuery}" -> "${stateAbbr}"`
+            );
+            return stateAbbr;
+          }
+        }
+      }
+    } catch (error) {
+      console.warn('Reverse geocoding failed:', error);
+    }
+
+    // Fallback: return the original query
+    return originalQuery;
+  }
+
+  /**
+   * Convert full state name to abbreviation
+   * @param {string} stateName - Full state name
+   * @returns {string} - State abbreviation
+   */
+  getStateAbbreviation(stateName) {
+    const stateMap = {
+      alabama: 'AL',
+      alaska: 'AK',
+      arizona: 'AZ',
+      arkansas: 'AR',
+      california: 'CA',
+      colorado: 'CO',
+      connecticut: 'CT',
+      delaware: 'DE',
+      florida: 'FL',
+      georgia: 'GA',
+      hawaii: 'HI',
+      idaho: 'ID',
+      illinois: 'IL',
+      indiana: 'IN',
+      iowa: 'IA',
+      kansas: 'KS',
+      kentucky: 'KY',
+      louisiana: 'LA',
+      maine: 'ME',
+      maryland: 'MD',
+      massachusetts: 'MA',
+      michigan: 'MI',
+      minnesota: 'MN',
+      mississippi: 'MS',
+      missouri: 'MO',
+      montana: 'MT',
+      nebraska: 'NE',
+      nevada: 'NV',
+      'new hampshire': 'NH',
+      'new jersey': 'NJ',
+      'new mexico': 'NM',
+      'new york': 'NY',
+      'north carolina': 'NC',
+      'north dakota': 'ND',
+      ohio: 'OH',
+      oklahoma: 'OK',
+      oregon: 'OR',
+      pennsylvania: 'PA',
+      'rhode island': 'RI',
+      'south carolina': 'SC',
+      'south dakota': 'SD',
+      tennessee: 'TN',
+      texas: 'TX',
+      utah: 'UT',
+      vermont: 'VT',
+      virginia: 'VA',
+      washington: 'WA',
+      'west virginia': 'WV',
+      wisconsin: 'WI',
+      wyoming: 'WY',
+    };
+
+    const normalizedState = stateName.toLowerCase().trim();
+    return stateMap[normalizedState] || stateName.toUpperCase();
+  }
+
+  /**
    * Format location name for display
    * @param {string} locationKey - Location key from coordinates
    * @returns {string} - Formatted location name
@@ -991,13 +1257,13 @@ class ProximityIntegration {
 
     // Handle state-only queries
     const stateOnly = {
-      oklahoma: 'Oklahoma',
-      texas: 'Texas',
-      florida: 'Florida',
-      arizona: 'Arizona',
-      alabama: 'Alabama',
-      tennessee: 'Tennessee',
-      arkansas: 'Arkansas',
+      oklahoma: 'OK',
+      texas: 'TX',
+      florida: 'FL',
+      arizona: 'AZ',
+      alabama: 'AL',
+      tennessee: 'TN',
+      arkansas: 'AR',
     };
 
     if (stateOnly[locationKey]) {
