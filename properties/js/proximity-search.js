@@ -10,6 +10,215 @@ class ProximitySearch {
     this.lastApiCall = 0; // Track last API call time
     this.pendingRequests = new Map(); // Track pending requests to avoid duplicates
     this.maxRetries = 2; // Maximum retry attempts for failed API calls
+
+    // ===== MULTI-API GEOCODING CONFIGURATION =====
+    // Primary API: The main geocoding service to use
+    this.primaryApi = 'nominatim'; // Options: 'nominatim', 'google', 'mapbox', 'here', 'bing'
+
+    // API Configuration - easily swappable
+    this.apiConfig = {
+      // === NOMINATIM (OpenStreetMap) - FREE ===
+      nominatim: {
+        name: 'Nominatim (OpenStreetMap)',
+        type: 'free',
+        baseUrl: 'https://nominatim.openstreetmap.org',
+        requiresKey: false,
+        apiKey: '', // Not needed for Nominatim
+        headers: { 'User-Agent': 'AshtonGray/1.0' },
+        rateLimit: 1000, // 1 request per second
+        priority: 1, // Primary fallback
+        enabled: true,
+      },
+
+      // === GOOGLE MAPS GEOCODING ===
+      google: {
+        name: 'Google Maps Geocoding',
+        type: 'paid',
+        baseUrl: 'https://maps.googleapis.com/maps/api/geocode/json',
+        requiresKey: true,
+        apiKey: '', // Add your Google Maps API key here
+        headers: {},
+        rateLimit: 500, // 2 requests per second
+        priority: 2, // High quality, but paid
+        enabled: false, // Disabled by default (requires API key)
+      },
+
+      // === MAPBOX GEOCODING ===
+      mapbox: {
+        name: 'Mapbox Geocoding',
+        type: 'paid',
+        baseUrl: 'https://api.mapbox.com/geocoding/v5/mapbox.places',
+        requiresKey: true,
+        apiKey: '', // Add your Mapbox API key here
+        headers: {},
+        rateLimit: 600, // 1.67 requests per second
+        priority: 3, // Good quality, reasonable pricing
+        enabled: false, // Disabled by default (requires API key)
+      },
+
+      // === HERE TECHNOLOGIES ===
+      here: {
+        name: 'HERE Geocoding',
+        type: 'paid',
+        baseUrl: 'https://geocode.search.hereapi.com/v1/geocode',
+        requiresKey: true,
+        apiKey: '', // Add your HERE API key here
+        headers: {},
+        rateLimit: 500, // 2 requests per second
+        priority: 4, // Good quality, enterprise-focused
+        enabled: false, // Disabled by default (requires API key)
+      },
+
+      // === BING MAPS ===
+      bing: {
+        name: 'Bing Maps Geocoding',
+        type: 'paid',
+        baseUrl: 'https://dev.virtualearth.net/REST/v1/Locations',
+        requiresKey: true,
+        apiKey: '', // Add your Bing Maps API key here
+        headers: {},
+        rateLimit: 500, // 2 requests per second
+        priority: 5, // Good quality, Microsoft ecosystem
+        enabled: false, // Disabled by default (requires API key)
+      },
+
+      // === GEOAPIFY (Backup) ===
+      geoapify: {
+        name: 'Geoapify',
+        type: 'free_tier',
+        baseUrl: 'https://api.geoapify.com/v1/geocode/search',
+        requiresKey: true,
+        apiKey: '', // Add your Geoapify API key here
+        headers: {},
+        rateLimit: 1000, // 1 request per second
+        priority: 6, // Backup option
+        enabled: false, // Disabled by default (requires API key)
+      },
+    };
+
+    // API fallback order (when primary fails)
+    this.apiFallbackOrder = [
+      'nominatim', // Always available as fallback
+      'google', // High quality
+      'mapbox', // Good quality
+      'here', // Enterprise
+      'bing', // Microsoft
+      'geoapify', // Backup
+    ];
+
+    // Initialize API status tracking
+    this.apiStatus = {};
+    this.initializeApiStatus();
+  }
+
+  /**
+   * Initialize API status tracking
+   */
+  initializeApiStatus() {
+    for (const [apiName, config] of Object.entries(this.apiConfig)) {
+      this.apiStatus[apiName] = {
+        enabled: config.enabled,
+        lastUsed: 0,
+        successCount: 0,
+        failureCount: 0,
+        lastError: null,
+        averageResponseTime: 0,
+      };
+    }
+  }
+
+  /**
+   * Set the primary geocoding API
+   * @param {string} apiName - Name of the API to set as primary
+   */
+  setPrimaryApi(apiName) {
+    if (this.apiConfig[apiName] && this.apiConfig[apiName].enabled) {
+      this.primaryApi = apiName;
+      console.log(
+        `📍 Primary geocoding API set to: ${this.apiConfig[apiName].name}`
+      );
+      return true;
+    } else {
+      console.warn(
+        `⚠️ Cannot set ${apiName} as primary API - not enabled or not found`
+      );
+      return false;
+    }
+  }
+
+  /**
+   * Enable/disable a specific API
+   * @param {string} apiName - Name of the API
+   * @param {boolean} enabled - Whether to enable the API
+   */
+  setApiEnabled(apiName, enabled) {
+    if (this.apiConfig[apiName]) {
+      this.apiConfig[apiName].enabled = enabled;
+      this.apiStatus[apiName].enabled = enabled;
+      console.log(
+        `${enabled ? '✅' : '❌'} ${this.apiConfig[apiName].name} ${enabled ? 'enabled' : 'disabled'}`
+      );
+    }
+  }
+
+  /**
+   * Set API key for a specific service
+   * @param {string} apiName - Name of the API
+   * @param {string} apiKey - API key
+   */
+  setApiKey(apiName, apiKey) {
+    if (this.apiConfig[apiName]) {
+      this.apiConfig[apiName].apiKey = apiKey;
+      if (apiKey) {
+        this.setApiEnabled(apiName, true);
+        console.log(`🔑 API key set for ${this.apiConfig[apiName].name}`);
+      }
+    }
+  }
+
+  /**
+   * Get current API configuration and status
+   * @returns {Object} - API configuration and status
+   */
+  getApiStatus() {
+    const status = {
+      primaryApi: this.primaryApi,
+      primaryApiName: this.apiConfig[this.primaryApi]?.name,
+      apis: {},
+    };
+
+    for (const [apiName, config] of Object.entries(this.apiConfig)) {
+      status.apis[apiName] = {
+        name: config.name,
+        type: config.type,
+        enabled: config.enabled,
+        hasKey: config.requiresKey ? !!config.apiKey : true,
+        status: this.apiStatus[apiName],
+      };
+    }
+
+    return status;
+  }
+
+  /**
+   * Get list of available APIs with their status
+   * @returns {Array} - Array of available APIs
+   */
+  getAvailableApis() {
+    const available = [];
+
+    for (const [apiName, config] of Object.entries(this.apiConfig)) {
+      if (config.enabled && (!config.requiresKey || config.apiKey)) {
+        available.push({
+          name: apiName,
+          displayName: config.name,
+          type: config.type,
+          priority: config.priority,
+        });
+      }
+    }
+
+    return available.sort((a, b) => a.priority - b.priority);
   }
 
   /**
@@ -274,7 +483,7 @@ class ProximitySearch {
   }
 
   /**
-   * Perform the actual geocoding with all fallback strategies
+   * Perform the actual geocoding with multi-API fallback strategy
    * @param {string} normalizedAddress - Normalized address string
    * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
    */
@@ -315,41 +524,141 @@ class ProximitySearch {
       return null;
     }
 
-    // Try external APIs with rate limiting
-    await this.rateLimit();
+    // Try external APIs with multi-API fallback strategy
+    return await this.performMultiApiGeocoding(normalizedAddress);
+  }
 
-    // Try Nominatim with retry logic
-    try {
-      const coords = await this.retryApiCall(() =>
-        this.geocodeWithNominatim(normalizedAddress)
-      );
-      if (coords) {
-        this.geocodingCache.set(normalizedAddress, coords);
-        this.persistCache();
-        return coords;
-      }
-    } catch (error) {
-      console.warn('Nominatim geocoding failed:', error.message);
+  /**
+   * Perform geocoding using multiple APIs with fallback strategy
+   * @param {string} normalizedAddress - Normalized address string
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async performMultiApiGeocoding(normalizedAddress) {
+    // Get available APIs in priority order
+    const availableApis = this.getAvailableApis();
+
+    if (availableApis.length === 0) {
+      console.warn('⚠️ No geocoding APIs available');
+      this.geocodingCache.set(normalizedAddress, null);
+      this.persistCache();
+      return null;
     }
 
-    // Try Geoapify with retry logic (if API key is available)
-    try {
-      const coords = await this.retryApiCall(() =>
-        this.geocodeWithGeoapify(normalizedAddress)
-      );
-      if (coords) {
-        this.geocodingCache.set(normalizedAddress, coords);
-        this.persistCache();
-        return coords;
+    // Try each API in order until one succeeds
+    for (const api of availableApis) {
+      try {
+        console.log(`📍 Trying ${api.displayName} for "${normalizedAddress}"`);
+
+        // Rate limiting per API
+        await this.rateLimitForApi(api.name);
+
+        const startTime = Date.now();
+        const coords = await this.retryApiCall(() =>
+          this.geocodeWithApi(api.name, normalizedAddress)
+        );
+        const responseTime = Date.now() - startTime;
+
+        if (coords) {
+          // Update API status
+          this.updateApiStatus(api.name, true, responseTime);
+
+          console.log(`✅ ${api.displayName} succeeded in ${responseTime}ms`);
+          this.geocodingCache.set(normalizedAddress, coords);
+          this.persistCache();
+          return coords;
+        } else {
+          this.updateApiStatus(api.name, false, responseTime);
+          console.log(`❌ ${api.displayName} returned no results`);
+        }
+      } catch (error) {
+        this.updateApiStatus(api.name, false, 0, error.message);
+        console.warn(`❌ ${api.displayName} failed:`, error.message);
       }
-    } catch (error) {
-      console.warn('Geoapify geocoding failed:', error.message);
     }
 
-    // Fallback: return null
+    // All APIs failed
+    console.warn('❌ All geocoding APIs failed for:', normalizedAddress);
     this.geocodingCache.set(normalizedAddress, null);
     this.persistCache();
     return null;
+  }
+
+  /**
+   * Rate limit for specific API
+   * @param {string} apiName - Name of the API
+   */
+  async rateLimitForApi(apiName) {
+    const config = this.apiConfig[apiName];
+    if (!config) return;
+
+    const now = Date.now();
+    const timeSinceLastCall = now - this.apiStatus[apiName].lastUsed;
+    const requiredDelay = config.rateLimit;
+
+    if (timeSinceLastCall < requiredDelay) {
+      const waitTime = requiredDelay - timeSinceLastCall;
+      console.log(`⏳ Rate limiting ${config.name} for ${waitTime}ms`);
+      await new Promise((resolve) => setTimeout(resolve, waitTime));
+    }
+
+    this.apiStatus[apiName].lastUsed = now;
+  }
+
+  /**
+   * Update API status with success/failure information
+   * @param {string} apiName - Name of the API
+   * @param {boolean} success - Whether the call was successful
+   * @param {number} responseTime - Response time in milliseconds
+   * @param {string} errorMessage - Error message if failed
+   */
+  updateApiStatus(apiName, success, responseTime, errorMessage = null) {
+    if (!this.apiStatus[apiName]) return;
+
+    const status = this.apiStatus[apiName];
+
+    if (success) {
+      status.successCount++;
+      // Update average response time
+      if (status.averageResponseTime === 0) {
+        status.averageResponseTime = responseTime;
+      } else {
+        status.averageResponseTime =
+          (status.averageResponseTime + responseTime) / 2;
+      }
+    } else {
+      status.failureCount++;
+      status.lastError = errorMessage;
+    }
+  }
+
+  /**
+   * Geocode using a specific API
+   * @param {string} apiName - Name of the API to use
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithApi(apiName, address) {
+    const config = this.apiConfig[apiName];
+    if (!config || !config.enabled) {
+      throw new Error(`API ${apiName} not available`);
+    }
+
+    switch (apiName) {
+      case 'nominatim':
+        return await this.geocodeWithNominatim(address);
+      case 'google':
+        return await this.geocodeWithGoogle(address);
+      case 'mapbox':
+        return await this.geocodeWithMapbox(address);
+      case 'here':
+        return await this.geocodeWithHere(address);
+      case 'bing':
+        return await this.geocodeWithBing(address);
+      case 'geoapify':
+        return await this.geocodeWithGeoapify(address);
+      default:
+        throw new Error(`Unknown API: ${apiName}`);
+    }
   }
 
   /**
@@ -435,29 +744,180 @@ class ProximitySearch {
     return [...new Set(variations)]; // Remove duplicates
   }
 
-  // Free geocoding using Nominatim (OpenStreetMap)
+  // ===== MULTI-API GEOCODING METHODS =====
+
+  /**
+   * Geocode using Nominatim (OpenStreetMap) - FREE
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
   async geocodeWithNominatim(address) {
-    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=1`;
+    const config = this.apiConfig.nominatim;
+    const url = `${config.baseUrl}/search?q=${encodeURIComponent(address)}&format=json&limit=1`;
+
     const resp = await fetch(url, {
-      headers: { 'User-Agent': 'YourAppName/1.0 (your@email.com)' },
+      headers: config.headers,
     });
-    if (!resp.ok) throw new Error('Nominatim error');
+
+    if (!resp.ok) throw new Error(`Nominatim error: ${resp.status}`);
     const data = await resp.json();
+
     if (data && data.length > 0) {
-      return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+      return {
+        lat: parseFloat(data[0].lat),
+        lng: parseFloat(data[0].lon),
+      };
     }
     return null;
   }
 
-  // Free geocoding using Geoapify (requires API key, but can be left blank for fallback)
-  async geocodeWithGeoapify(address) {
-    const apiKey = '';
-    if (!apiKey) return null;
-    const url = `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(address)}&apiKey=${apiKey}&limit=1`;
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error('Geoapify error');
+  /**
+   * Geocode using Google Maps Geocoding API - PAID
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithGoogle(address) {
+    const config = this.apiConfig.google;
+    if (!config.apiKey) {
+      throw new Error('Google Maps API key not configured');
+    }
+
+    const url = `${config.baseUrl}?address=${encodeURIComponent(address)}&key=${config.apiKey}`;
+
+    const resp = await fetch(url, {
+      headers: config.headers,
+    });
+
+    if (!resp.ok) throw new Error(`Google Maps error: ${resp.status}`);
     const data = await resp.json();
-    if (data && data.features && data.features.length > 0) {
+
+    if (data.status === 'OK' && data.results && data.results.length > 0) {
+      const location = data.results[0].geometry.location;
+      return {
+        lat: location.lat,
+        lng: location.lng,
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Geocode using Mapbox Geocoding API - PAID
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithMapbox(address) {
+    const config = this.apiConfig.mapbox;
+    if (!config.apiKey) {
+      throw new Error('Mapbox API key not configured');
+    }
+
+    const url = `${config.baseUrl}/${encodeURIComponent(address)}.json?access_token=${config.apiKey}&limit=1`;
+
+    const resp = await fetch(url, {
+      headers: config.headers,
+    });
+
+    if (!resp.ok) throw new Error(`Mapbox error: ${resp.status}`);
+    const data = await resp.json();
+
+    if (data.features && data.features.length > 0) {
+      const coords = data.features[0].center;
+      return {
+        lat: coords[1],
+        lng: coords[0],
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Geocode using HERE Geocoding API - PAID
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithHere(address) {
+    const config = this.apiConfig.here;
+    if (!config.apiKey) {
+      throw new Error('HERE API key not configured');
+    }
+
+    const url = `${config.baseUrl}?q=${encodeURIComponent(address)}&apiKey=${config.apiKey}&limit=1`;
+
+    const resp = await fetch(url, {
+      headers: config.headers,
+    });
+
+    if (!resp.ok) throw new Error(`HERE error: ${resp.status}`);
+    const data = await resp.json();
+
+    if (data.items && data.items.length > 0) {
+      const position = data.items[0].position;
+      return {
+        lat: position.lat,
+        lng: position.lng,
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Geocode using Bing Maps Geocoding API - PAID
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithBing(address) {
+    const config = this.apiConfig.bing;
+    if (!config.apiKey) {
+      throw new Error('Bing Maps API key not configured');
+    }
+
+    const url = `${config.baseUrl}?q=${encodeURIComponent(address)}&key=${config.apiKey}&maxResults=1`;
+
+    const resp = await fetch(url, {
+      headers: config.headers,
+    });
+
+    if (!resp.ok) throw new Error(`Bing Maps error: ${resp.status}`);
+    const data = await resp.json();
+
+    if (
+      data.resourceSets &&
+      data.resourceSets[0] &&
+      data.resourceSets[0].resources &&
+      data.resourceSets[0].resources.length > 0
+    ) {
+      const point = data.resourceSets[0].resources[0].point;
+      const coords = point.coordinates;
+      return {
+        lat: coords[0],
+        lng: coords[1],
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Geocode using Geoapify - FREE TIER
+   * @param {string} address - Address to geocode
+   * @returns {Promise<{lat: number, lng: number}|null>} - Coordinates or null
+   */
+  async geocodeWithGeoapify(address) {
+    const config = this.apiConfig.geoapify;
+    if (!config.apiKey) {
+      throw new Error('Geoapify API key not configured');
+    }
+
+    const url = `${config.baseUrl}?text=${encodeURIComponent(address)}&apiKey=${config.apiKey}&limit=1`;
+
+    const resp = await fetch(url, {
+      headers: config.headers,
+    });
+
+    if (!resp.ok) throw new Error(`Geoapify error: ${resp.status}`);
+    const data = await resp.json();
+
+    if (data.features && data.features.length > 0) {
       const feat = data.features[0];
       return {
         lat: feat.geometry.coordinates[1],
@@ -840,11 +1300,12 @@ class ProximitySearch {
   }
 
   /**
-   * Set the Google Maps API key
+   * Set the Google Maps API key (legacy method for backward compatibility)
    * @param {string} apiKey - Google Maps API key
    */
   setApiKey(apiKey) {
-    this.apiKey = apiKey;
+    // Legacy method - now sets Google Maps API key specifically
+    this.setApiKey('google', apiKey);
   }
 
   /**

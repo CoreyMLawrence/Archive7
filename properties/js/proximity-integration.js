@@ -1,5 +1,31 @@
 // Proximity Search Integration
 // Integrates proximity-based search with the existing PropertySearch class
+//
+// ===== MULTI-API GEOCODING CONFIGURATION =====
+//
+// Available APIs (in priority order):
+// 1. Nominatim (OpenStreetMap) - FREE - Default primary
+// 2. Google Maps - PAID - High quality, requires API key
+// 3. Mapbox - PAID - Good quality, reasonable pricing
+// 4. HERE Technologies - PAID - Enterprise-focused
+// 5. Bing Maps - PAID - Microsoft ecosystem
+// 6. Geoapify - FREE TIER - Backup option
+//
+// Quick Setup Examples:
+//
+// // Set Google Maps as primary (requires API key)
+// window.proximityIntegration.setApiKey('google', 'YOUR_GOOGLE_API_KEY');
+// window.proximityIntegration.setPrimaryApi('google');
+//
+// // Enable multiple APIs for fallback
+// window.proximityIntegration.setApiKey('mapbox', 'YOUR_MAPBOX_API_KEY');
+// window.proximityIntegration.setApiEnabled('mapbox', true);
+//
+// // Check current configuration
+// console.log(window.proximityIntegration.getApiStatus());
+//
+// // Get available APIs
+// console.log(window.proximityIntegration.getAvailableApis());
 
 class ProximityIntegration {
   constructor(propertySearch) {
@@ -8,10 +34,32 @@ class ProximityIntegration {
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
-    this.proximityDebounceTimeout = null; // Add debounce timeout
-    this.lastProximityAttempt = 0; // Track last proximity attempt time
-    this.searchInputUpdateTimeout = null; // Timeout for updating search input
-    this.searchInputUpdateDebounce = null; // Debounce for search input updates
+
+    // Improved debouncing for better responsiveness
+    this.proximityDebounceTimeout = null;
+    this.lastProximityAttempt = 0;
+    this.searchInputUpdateTimeout = null;
+    this.searchInputUpdateDebounce = null;
+
+    // New: Track search execution to prevent interference
+    this.currentSearchToken = 0;
+    this.pendingSearchToken = null;
+    this.lastSearchQuery = '';
+    this.searchExecutionTimeout = null;
+
+    // New: User typing detection
+    this.userTypingTimeout = null;
+    this.isUserTyping = false;
+    this.lastUserInput = '';
+    this.typingDebounceDelay = 800; // Reduced from 1.2 seconds to 0.8 seconds for better responsiveness
+
+    // New: Improved debouncing settings
+    this.debounceSettings = {
+      searchDelay: 400, // Wait 400ms after user stops typing
+      proximityDelay: 800, // Wait 800ms before trying proximity
+      minQueryLength: 2, // Minimum characters to trigger search
+      maxProximityAttempts: 3, // Max proximity attempts per query
+    };
 
     this.init();
   }
@@ -43,6 +91,10 @@ class ProximityIntegration {
       this.propertySearch
     );
     this.propertySearch.updateResults = this.enhancedUpdateResults.bind(this);
+
+    // Log integration setup
+    console.log('🔧 Proximity integration setup complete');
+    console.log('⚙️ Current debounce settings:', this.debounceSettings);
   }
 
   async enhancedPerformSearch(query, token) {
@@ -50,32 +102,26 @@ class ProximityIntegration {
     if (token !== this.propertySearch.searchToken) return;
 
     const trimmedQuery = query.trim();
+    const currentToken = ++this.currentSearchToken;
 
-    // Cancel any pending search input update since user is still typing
-    if (this.searchInputUpdateTimeout) {
-      clearTimeout(this.searchInputUpdateTimeout);
-      this.searchInputUpdateTimeout = null;
-    }
+    // Detect user typing to prevent premature search input updates
+    this.detectUserTyping(trimmedQuery);
 
-    // Cancel any pending search input debounce since user is still typing
-    if (this.searchInputUpdateDebounce) {
-      clearTimeout(this.searchInputUpdateDebounce);
-      this.searchInputUpdateDebounce = null;
-    }
+    // Cancel any pending search input updates since user is still typing
+    this.cancelPendingUpdates();
 
     // Show/hide clear button
     this.propertySearch.toggleClearButton(trimmedQuery.length > 0);
 
-    // Handle empty search
+    // Handle empty search immediately
     if (trimmedQuery.length === 0) {
-      this.reset(); // Use the new reset method
-      this.propertySearch.setProximityMode(false); // Exit proximity mode
+      this.reset();
+      this.propertySearch.setProximityMode(false);
       this.propertySearch.isSearchActive = false;
       const searchBox = this.propertySearch.searchInput.closest('.search-box');
       if (searchBox) {
         searchBox.classList.remove('active');
       }
-
       this.propertySearch.applyAllFilters();
       return;
     }
@@ -87,21 +133,95 @@ class ProximityIntegration {
       searchBox.classList.add('active');
     }
 
-    // Check if this is a different proximity query
-    const isDifferentProximityQuery =
-      this.lastProximityQuery &&
-      this.lastProximityQuery !== trimmedQuery &&
-      this.isProximityMode;
+    // Store the current query for comparison
+    this.lastSearchQuery = trimmedQuery;
 
-    // NEW COHESIVE SEARCH STRATEGY:
-    // 1. Always try text search first
-    // 2. Only consider proximity search if:
-    //    - Query is 5+ characters OR
-    //    - Text search returns no results OR
-    //    - Query is a known city/state name
-    // 3. If proximity search is better, use it; otherwise stick with text search
+    // Always perform text search first (immediate)
+    this.performTextSearch(trimmedQuery, currentToken);
 
-    // Step 1: Try text search first
+    // Determine if we should try proximity search
+    const shouldTryProximity = this.shouldTryProximitySearch(
+      trimmedQuery,
+      true
+    );
+
+    if (shouldTryProximity) {
+      // Schedule proximity search with improved debouncing
+      this.scheduleProximitySearch(trimmedQuery, currentToken);
+    } else {
+      console.log(`✅ Text search only for "${trimmedQuery}"`);
+      this.propertySearch.setProximityMode(false);
+      this.propertySearch.updateResults();
+    }
+  }
+
+  /**
+   * Cancel any pending search input updates
+   */
+  cancelPendingUpdates() {
+    if (this.searchInputUpdateTimeout) {
+      clearTimeout(this.searchInputUpdateTimeout);
+      this.searchInputUpdateTimeout = null;
+    }
+    if (this.searchInputUpdateDebounce) {
+      clearTimeout(this.searchInputUpdateDebounce);
+      this.searchInputUpdateDebounce = null;
+    }
+    if (this.proximityDebounceTimeout) {
+      clearTimeout(this.proximityDebounceTimeout);
+      this.proximityDebounceTimeout = null;
+    }
+    if (this.searchExecutionTimeout) {
+      clearTimeout(this.searchExecutionTimeout);
+      this.searchExecutionTimeout = null;
+    }
+    if (this.userTypingTimeout) {
+      clearTimeout(this.userTypingTimeout);
+      this.userTypingTimeout = null;
+    }
+  }
+
+  /**
+   * Detect user typing and prevent premature search input updates
+   * @param {string} currentInput - Current search input value
+   */
+  detectUserTyping(currentInput) {
+    // Clear existing typing timeout
+    if (this.userTypingTimeout) {
+      clearTimeout(this.userTypingTimeout);
+    }
+
+    // Mark as user typing
+    this.isUserTyping = true;
+    this.lastUserInput = currentInput;
+
+    // Set timeout to mark user as finished typing
+    this.userTypingTimeout = setTimeout(() => {
+      this.isUserTyping = false;
+      console.log('⏸️ User finished typing, safe to update search input');
+    }, this.typingDebounceDelay);
+  }
+
+  /**
+   * Check if it's safe to update the search input (user has finished typing)
+   * @returns {boolean} - True if safe to update search input
+   */
+  isSafeToUpdateSearchInput() {
+    return !this.isUserTyping;
+  }
+
+  /**
+   * Perform text search immediately
+   * @param {string} query - Search query
+   * @param {number} token - Search token
+   */
+  performTextSearch(query, token) {
+    // Drop stale searches
+    if (token !== this.currentSearchToken) return;
+
+    console.log(`🔍 Performing text search for "${query}"`);
+
+    // Reset proximity mode for text search
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
@@ -110,65 +230,42 @@ class ProximityIntegration {
     this.propertySearch.applyAllFilters();
 
     const textSearchResults = this.propertySearch.filteredProperties;
-    const hasTextResults = textSearchResults.length > 0;
+    console.log(`✅ Text search found ${textSearchResults.length} results`);
 
-    console.log(
-      `🔍 Search for "${trimmedQuery}": Text search found ${textSearchResults.length} results`
-    );
+    // Update results immediately
+    this.propertySearch.setProximityMode(false);
+    this.propertySearch.updateResults();
+  }
 
-    // Step 2: Determine if we should try proximity search
-    const shouldTryProximity = this.shouldTryProximitySearch(
-      trimmedQuery,
-      hasTextResults
-    );
+  /**
+   * Schedule proximity search with improved debouncing
+   * @param {string} query - Search query
+   * @param {number} token - Search token
+   */
+  scheduleProximitySearch(query, token) {
+    // Clear any existing proximity timeout
+    if (this.proximityDebounceTimeout) {
+      clearTimeout(this.proximityDebounceTimeout);
+    }
 
-    if (shouldTryProximity) {
-      // Debounce proximity search to prevent rapid attempts
-      const now = Date.now();
-      const timeSinceLastAttempt = now - this.lastProximityAttempt;
-
-      if (timeSinceLastAttempt < 1000) {
-        // 1 second debounce
-        console.log(
-          `⏳ Proximity search debounced (${timeSinceLastAttempt}ms since last attempt)`
-        );
-        // Clear any existing timeout
-        if (this.proximityDebounceTimeout) {
-          clearTimeout(this.proximityDebounceTimeout);
-        }
-
-        // Set a new timeout to try proximity search later
-        this.proximityDebounceTimeout = setTimeout(() => {
-          this.performProximitySearch(trimmedQuery, textSearchResults);
-        }, 1000 - timeSinceLastAttempt);
-
-        // For now, stick with text search results
-        this.propertySearch.setProximityMode(false);
-        this.propertySearch.updateResults();
+    // Schedule proximity search with shorter delay
+    this.proximityDebounceTimeout = setTimeout(async () => {
+      // Check if this search is still relevant
+      if (token !== this.currentSearchToken || query !== this.lastSearchQuery) {
+        console.log(`⏭️ Skipping stale proximity search for "${query}"`);
         return;
       }
 
-      this.lastProximityAttempt = now;
-      console.log(`📍 Trying proximity search for "${trimmedQuery}"`);
+      console.log(`📍 Starting proximity search for "${query}"`);
+      this.lastProximityAttempt = Date.now();
 
-      // Clear filters if this is a different proximity query
-      if (isDifferentProximityQuery) {
-        console.log(
-          `🔄 Different proximity query detected: "${this.lastProximityQuery}" → "${trimmedQuery}"`
-        );
-        this.propertySearch.clearFiltersForProximityChange();
-      }
+      // Get current text search results
+      const textSearchResults = this.propertySearch.filteredProperties;
+      const hasTextResults = textSearchResults.length > 0;
 
       // Perform proximity search
-      await this.performProximitySearch(trimmedQuery, textSearchResults);
-    } else {
-      console.log(`✅ Text search only for "${trimmedQuery}"`);
-      this.propertySearch.setProximityMode(false);
-    }
-
-    // If we get here, stick with text search results
-    // The results are already set from the initial text search
-    this.propertySearch.updateResults();
+      await this.performProximitySearch(query, textSearchResults);
+    }, this.debounceSettings.proximityDelay);
   }
 
   /**
@@ -178,6 +275,9 @@ class ProximityIntegration {
    */
   async performProximitySearch(query, textSearchResults) {
     try {
+      // Update user typing detection with current query
+      this.detectUserTyping(query);
+
       const normalizedQuery = query.toLowerCase().trim();
       const mockCoordinates = this.proximitySearch.getMockCoordinates();
 
@@ -370,45 +470,64 @@ class ProximityIntegration {
   shouldTryProximitySearch(query, hasTextResults) {
     const normalizedQuery = query.toLowerCase().trim();
 
-    // If text search found results, be very conservative about trying proximity
-    if (hasTextResults) {
-      // Only try proximity if it's a known city/state name (exact match)
-      const mockCoordinates = this.proximitySearch.getMockCoordinates();
-      if (mockCoordinates[normalizedQuery]) {
-        console.log(
-          `📍 Proximity trigger: Known location "${normalizedQuery}" (text search had results)`
-        );
-        return true;
-      }
+    // Minimum query length check
+    if (normalizedQuery.length < this.debounceSettings.minQueryLength) {
+      return false;
+    }
 
-      // NEVER try proximity search for state abbreviations - always use text search
-      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+    // Check for known locations first (always try proximity for these)
+    const mockCoordinates = this.proximitySearch.getMockCoordinates();
+    if (mockCoordinates[normalizedQuery]) {
+      console.log(`📍 Proximity trigger: Known location "${normalizedQuery}"`);
+      return true;
+    }
+
+    // Check for fuzzy matches with known locations
+    const fuzzyMatch = this.proximitySearch.findFuzzyMatch(
+      normalizedQuery,
+      mockCoordinates
+    );
+    if (fuzzyMatch) {
+      console.log(`📍 Proximity trigger: Fuzzy match for "${normalizedQuery}"`);
+      return true;
+    }
+
+    // If text search found results, be more conservative
+    if (hasTextResults) {
+      // Don't try proximity for short queries when text search works
+      if (normalizedQuery.length < 4) {
         console.log(
-          `📍 No proximity trigger: State abbreviation "${normalizedQuery}" - always use text search`
+          `📍 No proximity trigger: Short query "${normalizedQuery}" with text results`
         );
         return false;
       }
 
-      // Don't try proximity if text search is working well
-      console.log(
-        `📍 No proximity trigger: Text search found results for "${normalizedQuery}"`
-      );
+      // Try proximity for longer queries even if text search has results
+      if (normalizedQuery.length >= 5) {
+        console.log(
+          `📍 Proximity trigger: Long query "${normalizedQuery}" (${normalizedQuery.length} chars)`
+        );
+        return true;
+      }
+
+      // Don't try proximity for state abbreviations when text search works
+      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+        console.log(
+          `📍 No proximity trigger: State abbreviation "${normalizedQuery}" with text results`
+        );
+        return false;
+      }
+
       return false;
     }
 
-    // If text search found no results, be more aggressive with proximity
+    // If text search found no results, be more aggressive
     console.log(
-      `📍 Proximity trigger: No text search results for "${normalizedQuery}"`
+      `📍 Proximity trigger: No text results for "${normalizedQuery}"`
     );
 
-    // Try if query is 3+ characters (lower threshold when no text results)
+    // Try if query is 3+ characters
     if (normalizedQuery.length >= 3) {
-      return true;
-    }
-
-    // Try if it's a known city/state name (exact match)
-    const mockCoordinates = this.proximitySearch.getMockCoordinates();
-    if (mockCoordinates[normalizedQuery]) {
       return true;
     }
 
@@ -443,7 +562,7 @@ class ProximityIntegration {
       return true;
     }
 
-    // If no text results, try proximity for any reasonable query
+    // Try for any reasonable query when no text results
     if (normalizedQuery.length >= 2) {
       return true;
     }
@@ -662,8 +781,15 @@ class ProximityIntegration {
       property.distanceMiles === undefined ||
       property.distanceMiles === Infinity
     ) {
+      console.log(
+        `⚠️ Skipping distance badge - invalid distance: ${property.distanceMiles}`
+      );
       return;
     }
+
+    console.log(
+      `📍 Adding distance badge for property ${property.id}: ${property.distanceMiles} miles`
+    );
 
     // Create distance badge
     const distanceBadge = document.createElement('div');
@@ -687,6 +813,11 @@ class ProximityIntegration {
         cityName = cityName.split(',')[0];
       }
       cityTooltip = `From ${cityName} city center`;
+      console.log(
+        `📍 Setting tooltip: "${cityTooltip}" for query: "${this.lastProximityQuery}"`
+      );
+    } else {
+      console.log(`⚠️ No lastProximityQuery available, using default tooltip`);
     }
 
     // Add tooltip functionality
@@ -699,10 +830,17 @@ class ProximityIntegration {
       card.querySelector('.property-card-content') ||
       card;
 
-    cardHeader.appendChild(distanceBadge);
+    if (cardHeader) {
+      cardHeader.appendChild(distanceBadge);
+      console.log(`✅ Distance badge added to property ${property.id}`);
+    } else {
+      console.warn(
+        `⚠️ Could not find suitable location for distance badge on property ${property.id}`
+      );
+    }
 
     // Add CSS if it doesn't exist
-    this.ensureDistanceStyles();
+    // this.ensureDistanceStyles(); // Removed as per edit hint
   }
 
   /**
@@ -713,14 +851,19 @@ class ProximityIntegration {
   setupTooltip(element, text) {
     // Disable tooltips on mobile devices
     if (this.isMobileDevice()) {
+      console.log('📱 Skipping tooltip setup - mobile device detected');
       return;
     }
+
+    console.log(`🔧 Setting up tooltip for "${text}"`);
 
     let tooltip = null;
     let tooltipArrow = null;
     let hideTimeout = null;
 
     const showTooltip = (e) => {
+      console.log(`🖱️ Showing tooltip: "${text}"`);
+
       // Clear any existing hide timeout
       if (hideTimeout) {
         clearTimeout(hideTimeout);
@@ -767,6 +910,7 @@ class ProximityIntegration {
       setTimeout(() => {
         tooltip.classList.add('visible');
         tooltipArrow.classList.add('visible');
+        console.log(`✅ Tooltip visible: "${text}"`);
       }, 10);
 
       // Auto-hide after 3 seconds
@@ -776,6 +920,8 @@ class ProximityIntegration {
     };
 
     const hideTooltip = () => {
+      console.log(`🖱️ Hiding tooltip: "${text}"`);
+
       // Clear hide timeout
       if (hideTimeout) {
         clearTimeout(hideTimeout);
@@ -794,8 +940,15 @@ class ProximityIntegration {
       }
     };
 
+    // Remove any existing event listeners
+    element.removeEventListener('mouseenter', showTooltip);
+    element.removeEventListener('mouseleave', hideTooltip);
+
+    // Add event listeners
     element.addEventListener('mouseenter', showTooltip);
     element.addEventListener('mouseleave', hideTooltip);
+
+    console.log(`✅ Tooltip setup complete for "${text}"`);
   }
 
   /**
@@ -817,17 +970,6 @@ class ProximityIntegration {
     }
   }
 
-  ensureDistanceStyles() {
-    if (document.getElementById('proximity-distance-styles')) {
-      return;
-    }
-
-    const style = document.createElement('style');
-    style.id = 'proximity-distance-styles';
-
-    document.head.appendChild(style);
-  }
-
   updateProximityResultsCount(count, query) {
     if (!this.propertySearch.resultsCount) return;
 
@@ -846,9 +988,79 @@ class ProximityIntegration {
     this.propertySearch.resultsCount.classList.add('visible');
   }
 
-  // Method to manually set Google Maps API key
+  // ===== MULTI-API CONFIGURATION METHODS =====
+
+  /**
+   * Set the primary geocoding API
+   * @param {string} apiName - Name of the API ('nominatim', 'google', 'mapbox', 'here', 'bing', 'geoapify')
+   */
+  setPrimaryApi(apiName) {
+    return this.proximitySearch.setPrimaryApi(apiName);
+  }
+
+  /**
+   * Enable or disable a specific API
+   * @param {string} apiName - Name of the API
+   * @param {boolean} enabled - Whether to enable the API
+   */
+  setApiEnabled(apiName, enabled) {
+    this.proximitySearch.setApiEnabled(apiName, enabled);
+  }
+
+  /**
+   * Set API key for a specific service
+   * @param {string} apiName - Name of the API
+   * @param {string} apiKey - API key
+   */
+  setApiKey(apiName, apiKey) {
+    this.proximitySearch.setApiKey(apiName, apiKey);
+  }
+
+  /**
+   * Get current API configuration and status
+   * @returns {Object} - API configuration and status
+   */
+  getApiStatus() {
+    return this.proximitySearch.getApiStatus();
+  }
+
+  /**
+   * Get list of available APIs
+   * @returns {Array} - Array of available APIs
+   */
+  getAvailableApis() {
+    return this.proximitySearch.getAvailableApis();
+  }
+
+  /**
+   * Configure debounce settings for better responsiveness
+   * @param {Object} settings - Debounce settings
+   */
+  configureDebounce(settings) {
+    if (settings.searchDelay !== undefined) {
+      this.debounceSettings.searchDelay = settings.searchDelay;
+    }
+    if (settings.proximityDelay !== undefined) {
+      this.debounceSettings.proximityDelay = settings.proximityDelay;
+    }
+    if (settings.minQueryLength !== undefined) {
+      this.debounceSettings.minQueryLength = settings.minQueryLength;
+    }
+    if (settings.maxProximityAttempts !== undefined) {
+      this.debounceSettings.maxProximityAttempts =
+        settings.maxProximityAttempts;
+    }
+    if (settings.typingDebounceDelay !== undefined) {
+      this.typingDebounceDelay = settings.typingDebounceDelay;
+    }
+
+    console.log('⚙️ Debounce settings updated:', this.debounceSettings);
+    console.log('⏸️ Typing debounce delay:', this.typingDebounceDelay);
+  }
+
+  // Legacy method for backward compatibility
   setGoogleMapsApiKey(apiKey) {
-    this.proximitySearch.setApiKey(apiKey);
+    this.proximitySearch.setApiKey('google', apiKey);
   }
 
   // Method to set search radius
@@ -866,6 +1078,27 @@ class ProximityIntegration {
       geocodingCacheSize: this.proximitySearch.geocodingCache
         ? this.proximitySearch.geocodingCache.size
         : 0,
+      currentSearchToken: this.currentSearchToken,
+      lastSearchQuery: this.lastSearchQuery,
+      debounceSettings: this.debounceSettings,
+      pendingUpdates: {
+        proximityDebounceTimeout: !!this.proximityDebounceTimeout,
+        searchInputUpdateTimeout: !!this.searchInputUpdateTimeout,
+        searchInputUpdateDebounce: !!this.searchInputUpdateDebounce,
+        searchExecutionTimeout: !!this.searchExecutionTimeout,
+        userTypingTimeout: !!this.userTypingTimeout,
+      },
+      userTyping: {
+        isUserTyping: this.isUserTyping,
+        lastUserInput: this.lastUserInput,
+        typingDebounceDelay: this.typingDebounceDelay,
+      },
+      searchInputState: this.getSearchInputState(),
+      tooltipDebug: {
+        cssLoaded: this.isTooltipCSSLoaded(),
+        isMobile: this.isMobileDevice(),
+        lastProximityQuery: this.lastProximityQuery,
+      },
     };
   }
 
@@ -979,19 +1212,13 @@ class ProximityIntegration {
    * Clean up proximity search state and timeouts
    */
   cleanup() {
-    if (this.proximityDebounceTimeout) {
-      clearTimeout(this.proximityDebounceTimeout);
-      this.proximityDebounceTimeout = null;
-    }
-    if (this.searchInputUpdateTimeout) {
-      clearTimeout(this.searchInputUpdateTimeout);
-      this.searchInputUpdateTimeout = null;
-    }
-    if (this.searchInputUpdateDebounce) {
-      clearTimeout(this.searchInputUpdateDebounce);
-      this.searchInputUpdateDebounce = null;
-    }
+    this.cancelPendingUpdates();
     this.lastProximityAttempt = 0;
+    this.currentSearchToken = 0;
+    this.pendingSearchToken = null;
+    this.lastSearchQuery = '';
+    this.isUserTyping = false;
+    this.lastUserInput = '';
   }
 
   /**
@@ -1001,6 +1228,9 @@ class ProximityIntegration {
     this.isProximityMode = false;
     this.lastProximityQuery = '';
     this.lastProximityResults = [];
+    this.lastSearchQuery = '';
+    this.isUserTyping = false;
+    this.lastUserInput = '';
     this.propertySearch.setProximityMode(false);
     this.cleanup();
   }
@@ -1070,14 +1300,72 @@ class ProximityIntegration {
   }
 
   /**
+   * Check if search input update is needed
+   * @param {string} newLocationName - New location name to set
+   * @returns {boolean} - Whether update is needed
+   */
+  isSearchInputUpdateNeeded(newLocationName) {
+    if (!this.propertySearch.searchInput) return false;
+
+    const currentInput = this.propertySearch.searchInput.value.trim();
+
+    // Update is needed if:
+    // 1. Current input is different from new location name
+    // 2. User has finished typing
+    // 3. Current input matches what we expect (lastUserInput)
+
+    const inputMatches =
+      currentInput === this.lastUserInput || !this.lastUserInput;
+    const locationDifferent = currentInput !== newLocationName;
+    const userFinishedTyping = this.isSafeToUpdateSearchInput();
+
+    return inputMatches && locationDifferent && userFinishedTyping;
+  }
+
+  /**
    * Update search input with a formatted location name
    * @param {string} locationName - Location name to set in search input
    */
   updateSearchInputWithFormattedLocation(locationName) {
     if (!this.propertySearch.searchInput) return;
 
+    // Check if update is needed
+    if (!this.isSearchInputUpdateNeeded(locationName)) {
+      console.log(`⏸️ Skipping search input update - not needed or not safe`);
+      return;
+    }
+
+    // Get current input and update lastUserInput if it's stale
+    const currentInput = this.propertySearch.searchInput.value.trim();
+
+    // If lastUserInput is empty or stale, update it with current input
+    if (!this.lastUserInput || this.lastUserInput !== currentInput) {
+      console.log(
+        `🔄 Updating lastUserInput from "${this.lastUserInput}" to "${currentInput}"`
+      );
+      this.lastUserInput = currentInput;
+    }
+
+    // Don't update if the user has typed something different since we last checked
+    if (currentInput !== this.lastUserInput) {
+      console.log(
+        `⏸️ Skipping search input update - user input changed from "${this.lastUserInput}" to "${currentInput}"`
+      );
+      return;
+    }
+
+    // Don't update if the new location name is the same as current input
+    if (currentInput === locationName) {
+      console.log(
+        `⏸️ Skipping search input update - already set to "${locationName}"`
+      );
+      return;
+    }
+
     this.propertySearch.searchInput.value = locationName;
-    console.log(`📍 Updated search input to: "${locationName}"`);
+    console.log(
+      `📍 Updated search input from "${currentInput}" to "${locationName}"`
+    );
   }
 
   /**
@@ -1092,9 +1380,127 @@ class ProximityIntegration {
 
     // Set a new timeout to update the search input after user stops typing
     this.searchInputUpdateDebounce = setTimeout(() => {
-      this.updateSearchInputWithFormattedLocation(locationName);
+      // Double-check that user has finished typing before updating
+      if (this.isSafeToUpdateSearchInput()) {
+        this.updateSearchInputWithFormattedLocation(locationName);
+      } else {
+        console.log(`⏸️ Skipping debounced update - user still typing`);
+      }
       this.searchInputUpdateDebounce = null;
-    }, 1500); // Wait 1.5 seconds after user stops typing
+    }, 1000); // Reduced from 1.5 seconds to 1 second for better responsiveness
+  }
+
+  /**
+   * Force update search input immediately (use with caution)
+   * @param {string} locationName - Location name to set in search input
+   */
+  forceUpdateSearchInput(locationName) {
+    if (!this.propertySearch.searchInput) return;
+
+    const currentInput = this.propertySearch.searchInput.value.trim();
+
+    // Don't update if the new location name is the same as current input
+    if (currentInput === locationName) {
+      console.log(
+        `⏸️ Skipping forced update - already set to "${locationName}"`
+      );
+      return;
+    }
+
+    this.propertySearch.searchInput.value = locationName;
+    console.log(
+      `📍 Force updated search input from "${currentInput}" to "${locationName}"`
+    );
+  }
+
+  /**
+   * Manually trigger search input update (for debugging/testing)
+   * @param {string} locationName - Location name to set in search input
+   * @param {boolean} force - Whether to force update even if user is typing
+   */
+  triggerSearchInputUpdate(locationName, force = false) {
+    if (!this.propertySearch.searchInput) return;
+
+    if (force) {
+      this.forceUpdateSearchInput(locationName);
+    } else {
+      this.updateSearchInputWithFormattedLocation(locationName);
+    }
+  }
+
+  /**
+   * Get current search input state for debugging
+   * @returns {Object} - Current search input state
+   */
+  getSearchInputState() {
+    if (!this.propertySearch.searchInput) return null;
+
+    return {
+      currentValue: this.propertySearch.searchInput.value,
+      lastUserInput: this.lastUserInput,
+      isUserTyping: this.isUserTyping,
+      isSafeToUpdate: this.isSafeToUpdateSearchInput(),
+      typingTimeout: !!this.userTypingTimeout,
+      updateTimeout: !!this.searchInputUpdateDebounce,
+    };
+  }
+
+  /**
+   * Test tooltip functionality (for debugging)
+   * @param {string} testText - Text to show in tooltip
+   */
+  testTooltip(testText = 'Test tooltip from city center') {
+    console.log('🧪 Testing tooltip functionality');
+
+    // Create a test element
+    const testElement = document.createElement('div');
+    testElement.style.cssText = `
+      position: fixed;
+      top: 50px;
+      left: 50px;
+      width: 100px;
+      height: 30px;
+      background: red;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10000;
+    `;
+    testElement.textContent = 'Test Badge';
+    document.body.appendChild(testElement);
+
+    // Setup tooltip
+    this.setupTooltip(testElement, testText);
+
+    console.log(
+      '🧪 Test tooltip element created. Hover over the red box to test.'
+    );
+
+    // Remove after 10 seconds
+    setTimeout(() => {
+      if (testElement.parentNode) {
+        testElement.remove();
+        console.log('🧪 Test tooltip element removed');
+      }
+    }, 10000);
+  }
+
+  /**
+   * Check if tooltip CSS is loaded
+   * @returns {boolean} - Whether tooltip CSS is available
+   */
+  isTooltipCSSLoaded() {
+    const testElement = document.createElement('div');
+    testElement.className = 'proximity-tooltip';
+    document.body.appendChild(testElement);
+
+    const styles = window.getComputedStyle(testElement);
+    const hasStyles = styles.position === 'fixed' && styles.background !== '';
+
+    testElement.remove();
+    return hasStyles;
   }
 
   /**
@@ -1381,6 +1787,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.propertySearch
       );
       console.log('Proximity search integration initialized');
+
+      // Dispatch event to notify that proximity integration is ready
+      document.dispatchEvent(new CustomEvent('proximityIntegrationReady'));
     } else {
       // Retry in a short interval
       setTimeout(initProximity, 100);

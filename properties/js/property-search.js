@@ -319,12 +319,14 @@ class PropertySearch {
     // Bump token for this keystroke to prevent stale searches
     const currentToken = ++this.searchToken;
 
-    // Debounce search to improve performance with shorter delay
+    // Improved debounce timing for better responsiveness
+    const debounceDelay = query.trim().length === 0 ? 100 : 300; // Faster for clearing
+
     this.debounceTimeout = setTimeout(() => {
       this.performSearch(query, currentToken);
-      // Scroll to first row after search with 750ms delay
-      setTimeout(() => this.scrollToFirstRow(), 500);
-    }, 350);
+      // Scroll to first row after search with shorter delay
+      setTimeout(() => this.scrollToFirstRow(), 300);
+    }, debounceDelay);
   }
   performSearch(query, token) {
     // Drop stale searches - this prevents race conditions
