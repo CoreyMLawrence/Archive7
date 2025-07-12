@@ -512,6 +512,67 @@ class ProximityIntegration {
       return false;
     }
 
+    // NEW: Check for state names - never use proximity search for full state names
+    const stateNames = [
+      'alabama',
+      'alaska',
+      'arizona',
+      'arkansas',
+      'california',
+      'colorado',
+      'connecticut',
+      'delaware',
+      'florida',
+      'georgia',
+      'hawaii',
+      'idaho',
+      'illinois',
+      'indiana',
+      'iowa',
+      'kansas',
+      'kentucky',
+      'louisiana',
+      'maine',
+      'maryland',
+      'massachusetts',
+      'michigan',
+      'minnesota',
+      'mississippi',
+      'missouri',
+      'montana',
+      'nebraska',
+      'nevada',
+      'new hampshire',
+      'new jersey',
+      'new mexico',
+      'new york',
+      'north carolina',
+      'north dakota',
+      'ohio',
+      'oklahoma',
+      'oregon',
+      'pennsylvania',
+      'rhode island',
+      'south carolina',
+      'south dakota',
+      'tennessee',
+      'texas',
+      'utah',
+      'vermont',
+      'virginia',
+      'washington',
+      'west virginia',
+      'wisconsin',
+      'wyoming',
+    ];
+
+    if (stateNames.includes(normalizedQuery)) {
+      console.log(
+        `📍 No proximity trigger: State name "${normalizedQuery}" - text search only`
+      );
+      return false;
+    }
+
     // Check for known locations first (always try proximity for these)
     const mockCoordinates = this.proximitySearch.getMockCoordinates();
     if (mockCoordinates[normalizedQuery]) {
@@ -625,42 +686,25 @@ class ProximityIntegration {
       return true;
     }
 
-    // If text search found results, be VERY conservative about switching to proximity
+    // If text search found results, be very conservative about switching to proximity
     if (textResults.length > 0) {
+      // Only switch if proximity found significantly fewer results (more specific)
+      if (
+        proximityResults.length > 0 &&
+        proximityResults.length < textResults.length * 0.5
+      ) {
+        // More conservative threshold
+        console.log(
+          `✅ Use proximity: Proximity found ${proximityResults.length} vs text ${textResults.length} (much more specific)`
+        );
+        return true;
+      }
+
+      // Only switch for known locations (but not if proximity found 0 results)
       const normalizedQuery = query.toLowerCase().trim();
       const mockCoordinates = this.proximitySearch.getMockCoordinates();
-
-      // For state abbreviations, ALWAYS prefer text search
-      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
-        console.log(
-          `✅ Stick with text: State abbreviation "${normalizedQuery}" - text search is always better for states`
-        );
-        return false;
-      }
-
-      // For state names (like "florida", "texas"), ALWAYS prefer text search
-      if (
-        normalizedQuery.length > 2 &&
-        /^(florida|texas|california|new york|illinois|pennsylvania|ohio|georgia|north carolina|michigan|new jersey|virginia|washington|arizona|massachusetts|tennessee|indiana|missouri|maryland|colorado|wisconsin|minnesota|south carolina|alabama|louisiana|kentucky|oregon|oklahoma|connecticut|utah|nevada|iowa|arkansas|mississippi|kansas|west virginia|nebraska|idaho|hawaii|new hampshire|maine|rhode island|montana|delaware|south dakota|north dakota|alaska|vermont|wyoming)$/i.test(
-          normalizedQuery
-        )
-      ) {
-        console.log(
-          `✅ Stick with text: State name "${normalizedQuery}" - text search is always better for states`
-        );
-        return false;
-      }
-
-      // Only switch for very specific location queries (like exact city names)
-      // and only if proximity found significantly fewer results
-      if (
-        mockCoordinates[normalizedQuery] &&
-        proximityResults.length > 0 &&
-        proximityResults.length < textResults.length * 0.3 // Much more conservative threshold
-      ) {
-        console.log(
-          `✅ Use proximity: Known specific location "${normalizedQuery}" with much fewer results (${proximityResults.length} vs ${textResults.length})`
-        );
+      if (mockCoordinates[normalizedQuery] && proximityResults.length > 0) {
+        console.log(`✅ Use proximity: Known location "${normalizedQuery}"`);
         return true;
       }
 
@@ -672,7 +716,15 @@ class ProximityIntegration {
         return false;
       }
 
-      // For all other cases, stick with text search for better highlighting and relevance
+      // For state abbreviations, ALWAYS prefer text search
+      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+        console.log(
+          `✅ Stick with text: State abbreviation "${normalizedQuery}" - text search is always better for states`
+        );
+        return false;
+      }
+
+      // Otherwise, stick with text search for better highlighting and relevance
       console.log(
         `✅ Stick with text: Proximity not significantly better than ${textResults.length} text results`
       );
@@ -691,12 +743,6 @@ class ProximityIntegration {
   }
 
   enhancedUpdateResults() {
-    // If not in proximity mode, use the original updateResults method for better performance
-    if (!this.isProximityMode) {
-      return this.originalUpdateResults();
-    }
-
-    // Only run enhanced logic when in proximity mode
     const grid = document.getElementById('properties-grid');
     if (!grid) return;
 
