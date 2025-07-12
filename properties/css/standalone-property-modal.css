@@ -118,6 +118,7 @@ main {
 
   .property-modal-header {
     padding: 0.75rem 1.5rem !important;
+    display: flex !important;
   }
   /* Reposition the back button to be outside the modal on mobile */
   .property-listings-btn {
