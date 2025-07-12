@@ -11,6 +11,11 @@ footer {
   width: 100vw !important;
 }
 
+main {
+  min-height: 0 !important;
+  margin-bottom: 2rem;
+}
+
 .property-modal {
   position: relative !important;
   transform: none !important;
@@ -19,7 +24,6 @@ footer {
   background: transparent !important;
   box-shadow: none !important;
   max-width: min(95svw, 120rem);
-  min-height: clamp(38rem, 85vh, 55rem);
   max-height: 80rem !important; /* Override the 38rem max-height from property-modal.css */
   height: auto !important; /* Override the 92% height from property-modal.css */
 }

@@ -2,13 +2,15 @@
 .broker-section {
   margin: 0 auto;
   padding: 2rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: background 0.3s ease;
   max-width: min(95svw, 120rem);
   width: 100%;
   margin-top: 1rem;
+  max-width: min(84.5svw, 120rem);
+  border-radius: 1.5rem;
 }
 
 .broker-content {
