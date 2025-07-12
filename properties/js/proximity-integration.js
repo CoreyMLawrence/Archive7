@@ -53,6 +53,10 @@ class ProximityIntegration {
     this.lastUserInput = '';
     this.typingDebounceDelay = 800; // Reduced from 1.2 seconds to 0.8 seconds for better responsiveness
 
+    // New: Proximity search spinner
+    this.proximitySpinner = null;
+    this.isProximitySearching = false;
+
     // New: Improved debouncing settings
     this.debounceSettings = {
       searchDelay: 400, // Wait 400ms after user stops typing
@@ -146,6 +150,12 @@ class ProximityIntegration {
     );
 
     if (shouldTryProximity) {
+      // Check if text search found no results - show spinner in this case
+      const textSearchResults = this.propertySearch.filteredProperties;
+      if (textSearchResults.length === 0) {
+        this.showProximitySpinner();
+      }
+
       // Schedule proximity search with improved debouncing
       this.scheduleProximitySearch(trimmedQuery, currentToken);
     } else {
@@ -292,7 +302,7 @@ class ProximityIntegration {
         console.log(`📍 Using mock coordinates for "${query}"`);
       } else {
         // Check for fuzzy match with mock coordinates
-        const fuzzyMatch = this.proximitySearch.findFuzzyMatch(
+        const fuzzyMatch = this.proximitySearch.findStrictFuzzyMatch(
           normalizedQuery,
           mockCoordinates
         );
@@ -306,7 +316,7 @@ class ProximityIntegration {
               coordinates = fuzzyMatch;
               foundLocation = key;
               console.log(
-                `📍 Using fuzzy mock coordinates for "${query}" -> "${key}"`
+                `📍 Using strict fuzzy mock coordinates for "${query}" -> "${key}"`
               );
               break;
             }
@@ -326,6 +336,15 @@ class ProximityIntegration {
         console.log(
           `📍 Mock proximity search found ${proximityResults.length} results`
         );
+
+        // NEW: Check if proximity search found no results - if so, don't run any logic
+        if (proximityResults.length === 0) {
+          console.log(
+            `📍 Mock proximity search found no results for "${query}" - skipping all logic`
+          );
+          this.hideProximitySpinner();
+          return;
+        }
 
         // Update search input with the proper location name after user stops typing
         const formattedLocation = this.formatLocationName(foundLocation);
@@ -358,6 +377,9 @@ class ProximityIntegration {
           this.propertySearch.setProximityMode(false);
           this.propertySearch.updateResults();
         }
+
+        // Hide spinner after proximity search completes
+        this.hideProximitySpinner();
         return;
       }
 
@@ -406,6 +428,15 @@ class ProximityIntegration {
           `📍 API proximity search found ${proximityResults.length} results`
         );
 
+        // NEW: Check if proximity search found no results - if so, don't run any logic
+        if (proximityResults.length === 0) {
+          console.log(
+            `📍 API proximity search found no results for "${query}" - skipping all logic`
+          );
+          this.hideProximitySpinner();
+          return;
+        }
+
         // Update search input with the API-provided location name after user stops typing
         if (apiLocation && apiLocation !== query) {
           this.debouncedUpdateSearchInput(apiLocation);
@@ -447,6 +478,9 @@ class ProximityIntegration {
         this.propertySearch.setProximityMode(false);
         this.propertySearch.updateResults();
       }
+
+      // Hide spinner after proximity search completes
+      this.hideProximitySpinner();
     } catch (error) {
       console.warn(
         'Proximity search failed, keeping text search results:',
@@ -458,6 +492,9 @@ class ProximityIntegration {
       this.lastProximityResults = [];
       this.propertySearch.setProximityMode(false);
       this.propertySearch.updateResults();
+
+      // Hide spinner on error
+      this.hideProximitySpinner();
     }
   }
 
@@ -483,12 +520,14 @@ class ProximityIntegration {
     }
 
     // Check for fuzzy matches with known locations
-    const fuzzyMatch = this.proximitySearch.findFuzzyMatch(
+    const fuzzyMatch = this.proximitySearch.findStrictFuzzyMatch(
       normalizedQuery,
       mockCoordinates
     );
     if (fuzzyMatch) {
-      console.log(`📍 Proximity trigger: Fuzzy match for "${normalizedQuery}"`);
+      console.log(
+        `📍 Proximity trigger: Strict fuzzy match for "${normalizedQuery}"`
+      );
       return true;
     }
 
@@ -586,25 +625,42 @@ class ProximityIntegration {
       return true;
     }
 
-    // If text search found results, be very conservative about switching to proximity
+    // If text search found results, be VERY conservative about switching to proximity
     if (textResults.length > 0) {
-      // Only switch if proximity found significantly fewer results (more specific)
-      if (
-        proximityResults.length > 0 &&
-        proximityResults.length < textResults.length * 0.5
-      ) {
-        // More conservative threshold
-        console.log(
-          `✅ Use proximity: Proximity found ${proximityResults.length} vs text ${textResults.length} (much more specific)`
-        );
-        return true;
-      }
-
-      // Only switch for known locations (but not if proximity found 0 results)
       const normalizedQuery = query.toLowerCase().trim();
       const mockCoordinates = this.proximitySearch.getMockCoordinates();
-      if (mockCoordinates[normalizedQuery] && proximityResults.length > 0) {
-        console.log(`✅ Use proximity: Known location "${normalizedQuery}"`);
+
+      // For state abbreviations, ALWAYS prefer text search
+      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
+        console.log(
+          `✅ Stick with text: State abbreviation "${normalizedQuery}" - text search is always better for states`
+        );
+        return false;
+      }
+
+      // For state names (like "florida", "texas"), ALWAYS prefer text search
+      if (
+        normalizedQuery.length > 2 &&
+        /^(florida|texas|california|new york|illinois|pennsylvania|ohio|georgia|north carolina|michigan|new jersey|virginia|washington|arizona|massachusetts|tennessee|indiana|missouri|maryland|colorado|wisconsin|minnesota|south carolina|alabama|louisiana|kentucky|oregon|oklahoma|connecticut|utah|nevada|iowa|arkansas|mississippi|kansas|west virginia|nebraska|idaho|hawaii|new hampshire|maine|rhode island|montana|delaware|south dakota|north dakota|alaska|vermont|wyoming)$/i.test(
+          normalizedQuery
+        )
+      ) {
+        console.log(
+          `✅ Stick with text: State name "${normalizedQuery}" - text search is always better for states`
+        );
+        return false;
+      }
+
+      // Only switch for very specific location queries (like exact city names)
+      // and only if proximity found significantly fewer results
+      if (
+        mockCoordinates[normalizedQuery] &&
+        proximityResults.length > 0 &&
+        proximityResults.length < textResults.length * 0.3 // Much more conservative threshold
+      ) {
+        console.log(
+          `✅ Use proximity: Known specific location "${normalizedQuery}" with much fewer results (${proximityResults.length} vs ${textResults.length})`
+        );
         return true;
       }
 
@@ -616,15 +672,7 @@ class ProximityIntegration {
         return false;
       }
 
-      // For state abbreviations, ALWAYS prefer text search
-      if (normalizedQuery.length === 2 && /^[A-Z]{2}$/i.test(query)) {
-        console.log(
-          `✅ Stick with text: State abbreviation "${normalizedQuery}" - text search is always better for states`
-        );
-        return false;
-      }
-
-      // Otherwise, stick with text search for better highlighting and relevance
+      // For all other cases, stick with text search for better highlighting and relevance
       console.log(
         `✅ Stick with text: Proximity not significantly better than ${textResults.length} text results`
       );
@@ -643,6 +691,12 @@ class ProximityIntegration {
   }
 
   enhancedUpdateResults() {
+    // If not in proximity mode, use the original updateResults method for better performance
+    if (!this.isProximityMode) {
+      return this.originalUpdateResults();
+    }
+
+    // Only run enhanced logic when in proximity mode
     const grid = document.getElementById('properties-grid');
     if (!grid) return;
 
@@ -693,7 +747,13 @@ class ProximityIntegration {
       }
     });
 
-    this.propertySearch.toggleNoResults(!anythingShown && query);
+    // Use delayed toggle for no results when proximity search is running
+    if (this.isProximitySearching) {
+      this.toggleNoResultsWithDelay(!anythingShown && query, 2000);
+    } else {
+      this.propertySearch.toggleNoResults(!anythingShown && query);
+    }
+
     this.propertySearch.animateResults(willShow);
   }
 
@@ -1099,6 +1159,13 @@ class ProximityIntegration {
         isMobile: this.isMobileDevice(),
         lastProximityQuery: this.lastProximityQuery,
       },
+      spinnerState: {
+        isProximitySearching: this.isProximitySearching,
+        spinnerExists: !!this.proximitySpinner,
+        spinnerInDOM: this.proximitySpinner
+          ? !!this.proximitySpinner.parentNode
+          : false,
+      },
     };
   }
 
@@ -1219,6 +1286,7 @@ class ProximityIntegration {
     this.lastSearchQuery = '';
     this.isUserTyping = false;
     this.lastUserInput = '';
+    this.hideProximitySpinner();
   }
 
   /**
@@ -1232,6 +1300,7 @@ class ProximityIntegration {
     this.isUserTyping = false;
     this.lastUserInput = '';
     this.propertySearch.setProximityMode(false);
+    this.hideProximitySpinner();
     this.cleanup();
   }
 
@@ -1446,6 +1515,192 @@ class ProximityIntegration {
   }
 
   /**
+   * Create the proximity search spinner
+   */
+  createProximitySpinner() {
+    if (this.proximitySpinner) return;
+
+    this.proximitySpinner = document.createElement('div');
+    this.proximitySpinner.className = 'proximity-search-spinner';
+    this.proximitySpinner.innerHTML = `
+      <div class="spinner-container">
+        <div class="carousel-spinner">
+          <svg class="spinner-svg" viewBox="0 0 50 50">
+            <circle class="spinner-circle" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+          </svg>
+        </div>
+        <p class="spinner-text">Searching nearby properties...</p>
+      </div>
+    `;
+
+    // Add CSS styles if not already present
+    this.ensureProximitySpinnerStyles();
+  }
+
+  /**
+   * Show the proximity search spinner
+   */
+  showProximitySpinner() {
+    if (this.isProximitySearching) return;
+
+    this.isProximitySearching = true;
+
+    // Create spinner if it doesn't exist
+    this.createProximitySpinner();
+
+    // Hide the no results message if it's showing
+    this.propertySearch.toggleNoResults(false);
+
+    // Add spinner to the properties grid
+    const propertiesGrid = document.getElementById('properties-grid');
+    if (propertiesGrid) {
+      propertiesGrid.appendChild(this.proximitySpinner);
+    }
+  }
+
+  /**
+   * Hide the proximity search spinner
+   */
+  hideProximitySpinner() {
+    if (!this.isProximitySearching) return;
+
+    this.isProximitySearching = false;
+
+    if (this.proximitySpinner && this.proximitySpinner.parentNode) {
+      this.proximitySpinner.remove();
+    }
+  }
+
+  /**
+   * Enhanced toggle no results with longer timeout for proximity search
+   * @param {boolean} show - Whether to show no results
+   * @param {number} delay - Delay in milliseconds (default 2000 for proximity search)
+   */
+  toggleNoResultsWithDelay(show, delay = 2000) {
+    const grid = document.getElementById('properties-grid');
+    if (!grid) return;
+
+    // Clear any existing timeout
+    if (this.propertySearch.noResultsTimeout) {
+      clearTimeout(this.propertySearch.noResultsTimeout);
+    }
+
+    if (show) {
+      // Use longer delay for proximity search
+      this.propertySearch.noResultsTimeout = setTimeout(
+        () => this.propertySearch._toggleNoResultsDom(true),
+        delay
+      );
+    } else {
+      this.propertySearch._toggleNoResultsDom(false);
+    }
+  }
+
+  /**
+   * Ensure proximity spinner CSS styles are loaded
+   */
+  ensureProximitySpinnerStyles() {
+    if (document.getElementById('proximity-spinner-styles')) {
+      return;
+    }
+
+    const style = document.createElement('style');
+    style.id = 'proximity-spinner-styles';
+    style.textContent = `
+      .proximity-search-spinner {
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        border-radius: 16px;
+        padding: 2rem;
+      }
+
+      .spinner-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .spinner-text {
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+        margin: 0;
+        text-align: center;
+      }
+
+      .proximity-search-spinner .carousel-spinner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .proximity-search-spinner .spinner-svg {
+        width: 60px;
+        height: 60px;
+        animation: spinner-rotate 2s linear infinite;
+        transform-origin: center center;
+      }
+
+      .proximity-search-spinner .spinner-circle {
+        stroke-dasharray: 150, 200;
+        stroke-dashoffset: -10;
+        stroke-linecap: round;
+        animation:
+          spinner-dash 1.5s ease-in-out infinite,
+          spinner-color 6s ease-in-out infinite;
+      }
+
+      @keyframes spinner-rotate {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes spinner-dash {
+        0% {
+          stroke-dasharray: 1, 200;
+          stroke-dashoffset: 0;
+        }
+        50% {
+          stroke-dasharray: 89, 200;
+          stroke-dashoffset: -35;
+        }
+        100% {
+          stroke-dasharray: 89, 200;
+          stroke-dashoffset: -124;
+        }
+      }
+
+      @keyframes spinner-color {
+        0%,
+        100% {
+          stroke: var(--teal);
+        }
+        20% {
+          stroke: var(--gradient-orange);
+        }
+        40% {
+          stroke: var(--gradient-purple);
+        }
+        60% {
+          stroke: var(--gradient-blue);
+        }
+        80% {
+          stroke: var(--cyan);
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  /**
    * Test tooltip functionality (for debugging)
    * @param {string} testText - Text to show in tooltip
    */
@@ -1501,6 +1756,18 @@ class ProximityIntegration {
 
     testElement.remove();
     return hasStyles;
+  }
+
+  /**
+   * Test proximity spinner functionality (for debugging)
+   * @param {number} duration - How long to show the spinner (in milliseconds)
+   */
+  testProximitySpinner(duration = 3000) {
+    this.showProximitySpinner();
+
+    setTimeout(() => {
+      this.hideProximitySpinner();
+    }, duration);
   }
 
   /**

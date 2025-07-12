@@ -288,6 +288,8 @@ class ProximitySearch {
       'humble, tx': { lat: 29.9988, lng: -95.2622 },
       fate: { lat: 32.9412, lng: -96.3786 },
       'fate, tx': { lat: 32.9412, lng: -96.3786 },
+      katy: { lat: 29.7858, lng: -95.8244 },
+      'katy, tx': { lat: 29.7858, lng: -95.8244 },
       northlake: { lat: 33.1273, lng: -97.2556 },
       'northlake, tx': { lat: 33.1273, lng: -97.2556 },
       kyle: { lat: 29.9891, lng: -97.8772 },
@@ -389,7 +391,7 @@ class ProximitySearch {
   }
 
   /**
-   * Find the best fuzzy match for a query
+   * Find the best fuzzy match for a query (for text search - more permissive)
    * @param {string} query - Search query
    * @param {Object} coordinates - Mock coordinates object
    * @returns {Object|null} - Best match coordinates or null
@@ -398,10 +400,13 @@ class ProximitySearch {
     const normalizedQuery = query.toLowerCase().trim();
     let bestMatch = null;
     let bestDistance = Infinity;
-    const maxDistance = Math.max(3, Math.floor(normalizedQuery.length * 0.3)); // Allow 30% error
+
+    // More permissive threshold for text search: max 3 characters difference, or 30% of query length
+    const maxDistance = Math.max(3, Math.floor(normalizedQuery.length * 0.3));
 
     for (const [key, coords] of Object.entries(coordinates)) {
       const distance = this.levenshteinDistance(normalizedQuery, key);
+
       if (distance < bestDistance && distance <= maxDistance) {
         bestDistance = distance;
         bestMatch = coords;
@@ -409,6 +414,127 @@ class ProximitySearch {
     }
 
     return bestMatch;
+  }
+
+  /**
+   * Find the best fuzzy match for proximity search (very strict)
+   * @param {string} query - Search query
+   * @param {Object} coordinates - Mock coordinates object
+   * @returns {Object|null} - Best match coordinates or null
+   */
+  findStrictFuzzyMatch(query, coordinates) {
+    const normalizedQuery = query.toLowerCase().trim();
+    let bestMatch = null;
+    let bestDistance = Infinity;
+
+    // Very strict threshold for proximity search: max 1 character difference, or 15% of query length
+    let maxDistance = Math.min(1, Math.floor(normalizedQuery.length * 0.15));
+
+    // For very short queries (3 chars or less), be extremely strict
+    if (normalizedQuery.length <= 3) {
+      maxDistance = 0; // No fuzzy matching for very short queries in proximity search
+    }
+
+    for (const [key, coords] of Object.entries(coordinates)) {
+      const distance = this.levenshteinDistance(normalizedQuery, key);
+
+      // Additional checks to prevent bad matches
+      if (distance < bestDistance && distance <= maxDistance) {
+        // Extra validation: check if the match makes sense
+        const isValidMatch = this.isValidStrictFuzzyMatch(
+          normalizedQuery,
+          key,
+          distance
+        );
+
+        if (isValidMatch) {
+          bestDistance = distance;
+          bestMatch = coords;
+        }
+      }
+    }
+
+    return bestMatch;
+  }
+
+  /**
+   * Validate if a strict fuzzy match is reasonable (for proximity search)
+   * @param {string} query - Original query
+   * @param {string} match - Matched key
+   * @param {number} distance - Levenshtein distance
+   * @returns {boolean} - Whether the match is valid
+   */
+  isValidStrictFuzzyMatch(query, match, distance) {
+    // For very short queries, no fuzzy matching at all
+    if (query.length <= 3) {
+      return distance === 0; // Exact match only
+    }
+
+    // Check if the match starts with the same letter (common for city names)
+    if (query.length >= 4 && match.length >= 4) {
+      if (query[0] !== match[0]) {
+        return false;
+      }
+    }
+
+    // Check if the match ends with the same letter (for city names)
+    if (query.length >= 4 && match.length >= 4) {
+      if (query[query.length - 1] !== match[match.length - 1]) {
+        return false;
+      }
+    }
+
+    // Check if the match contains the query as a substring (or vice versa)
+    if (query.includes(match) || match.includes(query)) {
+      return true;
+    }
+
+    // For longer queries, allow minimal flexibility but still be very strict
+    if (query.length >= 5) {
+      return distance <= 1;
+    }
+
+    return distance === 0; // Exact match only for shorter queries
+  }
+
+  /**
+   * Validate if a fuzzy match is reasonable
+   * @param {string} query - Original query
+   * @param {string} match - Matched key
+   * @param {number} distance - Levenshtein distance
+   * @returns {boolean} - Whether the match is valid
+   */
+  isValidFuzzyMatch(query, match, distance) {
+    // For very short queries, be extremely strict
+    if (query.length <= 3) {
+      return distance <= 1;
+    }
+
+    // Check if the match starts with the same letter (common for city names)
+    if (query.length >= 4 && match.length >= 4) {
+      if (query[0] !== match[0]) {
+        return false;
+      }
+    }
+
+    // Check if the match ends with the same letter (for city names)
+    if (query.length >= 4 && match.length >= 4) {
+      if (query[query.length - 1] !== match[match.length - 1]) {
+        return false;
+      }
+    }
+
+    // Check if the match contains the query as a substring (or vice versa)
+    if (query.includes(match) || match.includes(query)) {
+      return true;
+    }
+
+    // For longer queries, allow some flexibility but still be strict
+    if (query.length >= 5) {
+      return distance <= 2;
+    }
+
+    return distance <= 1;
   }
 
   /**
