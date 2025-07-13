@@ -22,9 +22,6 @@ main {
   opacity: 0; /* Start hidden to prevent FOUC */
   margin: 1.75rem auto 0 auto !important; /* Remove bottom margin to make room for broker section */
   background: transparent !important;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.4),
-    0 8px 32px rgba(0, 0, 0, 0.2) !important;
   max-width: min(95svw, 120rem);
   max-height: 80rem !important; /* Override the 38rem max-height from property-modal.css */
   height: auto !important; /* Override the 92% height from property-modal.css */
