@@ -5,7 +5,6 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  transition: background 0.3s ease;
   width: 100%;
   max-width: min(84.5svw, 120rem);
   border-radius: 1.5rem;
@@ -81,7 +80,6 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   text-decoration: none;
   color: inherit;
 }
@@ -212,23 +210,18 @@
 }
 
 .related-property-availability-badge.available {
-  background: rgba(16, 185, 129, 0.9);
-  color: white;
+  background-color: var(--gradient-blue);
+  color: var(--white);
 }
 
-.related-property-availability-badge.leased {
-  background: rgba(245, 158, 11, 0.9);
-  color: white;
+.related-property-availability-badge.completed {
+  background-color: var(--teal);
+  color: var(--rich-black);
 }
 
-.related-property-availability-badge.under-construction {
-  background: rgba(99, 102, 241, 0.9);
-  color: white;
-}
-
-.related-property-availability-badge.coming-soon {
-  background: rgba(236, 72, 153, 0.9);
-  color: white;
+.related-property-availability-badge.development {
+  background-color: var(--gradient-purple);
+  color: var(--white);
 }
 
 /* Scroll indicators */
@@ -303,10 +296,21 @@
 /* Mobile Responsive */
 @media (max-width: 1050px) {
   .related-properties-section {
-    width: 95%;
+    width: 100%;
     margin: 2rem auto 0;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 0;
     max-width: none;
+  }
+  .related-properties-scroll {
+    padding: 0 4vw;
+    gap: 1.5rem;
+  }
+  .related-property-card {
+    width: 88vw;
+    max-width: 600px;
+    min-width: 320px;
+    aspect-ratio: 0.75;
+    min-height: 340px;
   }
 
   .related-properties-title {
@@ -337,7 +341,18 @@
 
 @media (max-width: 768px) {
   .related-properties-section {
-    padding: 1rem 0.75rem;
+    padding: 1rem 0;
+  }
+  .related-properties-scroll {
+    padding: 0 3vw;
+    gap: 1.25rem;
+  }
+  .related-property-card {
+    width: 92vw;
+    max-width: 480px;
+    min-width: 260px;
+    aspect-ratio: 0.75;
+    min-height: 260px;
   }
 
   .related-properties-title {
@@ -371,7 +386,18 @@
 
 @media (max-width: 480px) {
   .related-properties-section {
-    padding: 0.75rem 0.5rem;
+    padding: 0.5rem 0;
+  }
+  .related-properties-scroll {
+    padding: 0 2vw;
+    gap: 1rem;
+  }
+  .related-property-card {
+    width: 96vw;
+    max-width: 380px;
+    min-width: 180px;
+    aspect-ratio: 0.75;
+    min-height: 180px;
   }
 
   .related-property-card {
