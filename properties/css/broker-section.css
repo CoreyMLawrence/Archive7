@@ -2,7 +2,7 @@
 .broker-section {
   margin: 0 auto;
   padding: 2rem 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: background 0.3s ease;
@@ -11,6 +11,11 @@
   max-width: min(84.5svw, 120rem);
   border-radius: 1.5rem;
   opacity: 0;
+  transition: box-shadow 0.5s ease;
+}
+
+.broker-section:hover {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
 }
 
 .broker-content {

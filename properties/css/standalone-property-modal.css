@@ -25,7 +25,13 @@ main {
   max-width: min(95svw, 120rem);
   max-height: 80rem !important; /* Override the 38rem max-height from property-modal.css */
   height: auto !important; /* Override the 92% height from property-modal.css */
+  transition: box-shadow 0.5s ease;
 }
+
+.property-modal:hover {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
 .property-modal-content {
   min-height: 35rem;
   max-height: 35rem !important; /* Override the calc(92vh - 4rem) from property-modal.css */
