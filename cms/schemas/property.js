@@ -120,6 +120,13 @@ export default {
         accept: '.pdf',
       },
     },
+    {
+      name: 'broker',
+      title: 'Assigned Broker',
+      type: 'reference',
+      to: [{ type: 'broker' }],
+      description: 'Select the broker assigned to this property',
+    },
   ],
   preview: {
     select: {

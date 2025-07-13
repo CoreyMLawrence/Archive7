@@ -1,6 +1,14 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
-import { writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, readFileSync, rmSync } from 'fs';
+import {
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  readdirSync,
+  unlinkSync,
+  readFileSync,
+  rmSync,
+} from 'fs';
 import { join, extname, dirname } from 'path';
 import { fetch } from 'undici';
 import crypto from 'crypto';
@@ -51,11 +59,16 @@ function calculateFileHash(filePath) {
 }
 
 // Helper function to download and save an asset with hash check
-async function downloadAssetWithHash(url, filename, propertyDir, expectedHash = null) {
+async function downloadAssetWithHash(
+  url,
+  filename,
+  propertyDir,
+  expectedHash = null
+) {
   if (!url) return null;
 
   const filePath = join(propertyDir, filename);
-  
+
   // Check if file exists and hash matches
   if (existsSync(filePath) && expectedHash) {
     const currentHash = calculateFileHash(filePath);
@@ -90,12 +103,17 @@ async function processPropertyImages(images, propertyDir, fileHashes) {
   if (!images || !Array.isArray(images)) images = [];
 
   // Build the new asset ID list from Sanity
-  const newAssetIds = images.map(img => img?.asset?._ref || img?.asset?._id || '');
+  const newAssetIds = images.map(
+    (img) => img?.asset?._ref || img?.asset?._id || ''
+  );
   const prevAssetIds = fileHashes._imageAssetIds || [];
   let forceRedownload = false;
 
   // If the asset ID list or order has changed (including removals), force redownload
-  if (newAssetIds.length !== prevAssetIds.length || newAssetIds.some((id, i) => id !== prevAssetIds[i])) {
+  if (
+    newAssetIds.length !== prevAssetIds.length ||
+    newAssetIds.some((id, i) => id !== prevAssetIds[i])
+  ) {
     forceRedownload = true;
     // Remove all existing numbered image files
     const existingFiles = readdirSync(propertyDir);
@@ -109,7 +127,7 @@ async function processPropertyImages(images, propertyDir, fileHashes) {
       }
     }
     // Also remove old image hashes for removed images
-    Object.keys(fileHashes).forEach(key => {
+    Object.keys(fileHashes).forEach((key) => {
       if (/^image_\d+$/.test(key)) {
         delete fileHashes[key];
       }
@@ -126,15 +144,25 @@ async function processPropertyImages(images, propertyDir, fileHashes) {
       const hashKey = `image_${i + 1}`;
       let downloaded = null;
       if (forceRedownload) {
-        downloaded = await downloadAssetWithHash(imageUrl, filename, propertyDir, null);
+        downloaded = await downloadAssetWithHash(
+          imageUrl,
+          filename,
+          propertyDir,
+          null
+        );
       } else {
-        downloaded = await downloadAssetWithHash(imageUrl, filename, propertyDir, fileHashes[hashKey]);
+        downloaded = await downloadAssetWithHash(
+          imageUrl,
+          filename,
+          propertyDir,
+          fileHashes[hashKey]
+        );
       }
       if (downloaded) {
         processedImages.push({
           filename: downloaded,
           alt: image.alt || '',
-          index: i
+          index: i,
         });
         // Update hash
         fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
@@ -149,7 +177,12 @@ async function processPropertyImages(images, propertyDir, fileHashes) {
 }
 
 // Helper function to process property PDF
-async function processPropertyPDF(pdfAsset, propertyDir, fileHashes, propertyId) {
+async function processPropertyPDF(
+  pdfAsset,
+  propertyDir,
+  fileHashes,
+  propertyId
+) {
   if (!pdfAsset || !pdfAsset.asset) return null;
 
   try {
@@ -159,11 +192,11 @@ async function processPropertyPDF(pdfAsset, propertyDir, fileHashes, propertyId)
     const pdfUrl = `https://cdn.sanity.io/files/${client.config().projectId}/${client.config().dataset}/${ref.replace('file-', '').replace('-pdf', '.pdf')}`;
     const filename = `${propertyId}.pdf`;
     const hashKey = 'pdf_brochure';
-    
+
     const downloaded = await downloadAssetWithHash(
-      pdfUrl, 
-      filename, 
-      propertyDir, 
+      pdfUrl,
+      filename,
+      propertyDir,
       fileHashes[hashKey]
     );
 
@@ -173,6 +206,33 @@ async function processPropertyPDF(pdfAsset, propertyDir, fileHashes, propertyId)
     }
   } catch (error) {
     console.warn('⚠️  Failed to process PDF:', error.message);
+  }
+
+  return null;
+}
+
+// Helper function to process broker image
+async function processBrokerImage(broker, propertyDir, fileHashes) {
+  if (!broker || !broker.photo || !broker.photo.asset) return null;
+
+  try {
+    const imageUrl = urlFor(broker.photo).format('webp').quality(90).url();
+    const filename = 'broker-photo.webp';
+    const hashKey = 'broker_photo';
+
+    const downloaded = await downloadAssetWithHash(
+      imageUrl,
+      filename,
+      propertyDir,
+      fileHashes[hashKey]
+    );
+
+    if (downloaded) {
+      fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+      return filename;
+    }
+  } catch (error) {
+    console.warn('⚠️  Failed to process broker image:', error.message);
   }
 
   return null;
@@ -204,14 +264,26 @@ function saveFileHashes(propertyDir, hashes) {
 nunjucks.configure(join(process.cwd(), 'build', 'src'), { autoescape: true });
 
 // Generate property page HTML using Nunjucks template
-function renderPropertyHTML(property, images, pdfFilename) {
+function renderPropertyHTML(
+  property,
+  images,
+  pdfFilename,
+  broker,
+  brokerImageFilename
+) {
   const templateData = {
     property: {
       ...property,
       images: images,
-      brochure: pdfFilename ? true : false
+      brochure: pdfFilename ? true : false,
+      broker: broker
+        ? {
+            ...broker,
+            photo: brokerImageFilename ? brokerImageFilename : null,
+          }
+        : null,
     },
-    buildTimestamp: generateTimestamp()
+    buildTimestamp: generateTimestamp(),
   };
 
   return nunjucks.render('property.njk', templateData);
@@ -220,7 +292,7 @@ function renderPropertyHTML(property, images, pdfFilename) {
 // Main function to build properties
 async function buildProperties() {
   console.log('🏗️  Building property pages from Sanity...');
-  
+
   try {
     // Fetch all properties from Sanity
     const query = `*[_type == "property"] | order(name asc) {
@@ -242,6 +314,15 @@ async function buildProperties() {
       },
       brochure{
         asset
+      },
+      broker->{
+        firstName,
+        lastName,
+        title,
+        photo,
+        email,
+        phone,
+        contact_info
       }
     }`;
 
@@ -252,14 +333,19 @@ async function buildProperties() {
     // Load existing properties.json for comparison
     const propertiesJsonPath = join(process.cwd(), 'properties.json');
     let existingProperties = [];
-    
+
     try {
       if (existsSync(propertiesJsonPath)) {
-        const existingData = JSON.parse(readFileSync(propertiesJsonPath, 'utf-8'));
+        const existingData = JSON.parse(
+          readFileSync(propertiesJsonPath, 'utf-8')
+        );
         existingProperties = existingData.properties || [];
       }
     } catch (error) {
-      console.warn('⚠️  Could not load existing properties.json:', error.message);
+      console.warn(
+        '⚠️  Could not load existing properties.json:',
+        error.message
+      );
     }
 
     // Get existing property directories
@@ -269,12 +355,13 @@ async function buildProperties() {
     }
 
     const existingDirs = readdirSync(propertiesDir, { withFileTypes: true })
-      .filter(dirent => dirent.isDirectory())
-      .map(dirent => dirent.name);
+      .filter((dirent) => dirent.isDirectory())
+      .map((dirent) => dirent.name);
 
     // Build updated properties array and process each property
     const updatedProperties = [];
-    const processedDirs = new Set();    for (const sanityProperty of sanityProperties) {
+    const processedDirs = new Set();
+    for (const sanityProperty of sanityProperties) {
       // Use the exact id field from Sanity (no sanitation)
       const propertyId = sanityProperty.id;
       if (!propertyId) {
@@ -283,8 +370,14 @@ async function buildProperties() {
       }
 
       // Check if property has necessary details for property.njk template
-      if (!sanityProperty.name || !sanityProperty.address || !sanityProperty.description) {
-        console.warn(`⚠️  Property ${propertyId} missing required fields (name, address, or description), skipping`);
+      if (
+        !sanityProperty.name ||
+        !sanityProperty.address ||
+        !sanityProperty.description
+      ) {
+        console.warn(
+          `⚠️  Property ${propertyId} missing required fields (name, address, or description), skipping`
+        );
         continue;
       }
 
@@ -303,10 +396,26 @@ async function buildProperties() {
       console.log(`\n🏠 Processing: ${sanityProperty.name}`);
 
       // Process images
-      const images = await processPropertyImages(sanityProperty.images, propertyDir, fileHashes);
-      
+      const images = await processPropertyImages(
+        sanityProperty.images,
+        propertyDir,
+        fileHashes
+      );
+
       // Process PDF brochure
-      const pdfFilename = await processPropertyPDF(sanityProperty.brochure, propertyDir, fileHashes, propertyId);
+      const pdfFilename = await processPropertyPDF(
+        sanityProperty.brochure,
+        propertyDir,
+        fileHashes,
+        propertyId
+      );
+
+      // Process broker image
+      const brokerImageFilename = await processBrokerImage(
+        sanityProperty.broker,
+        propertyDir,
+        fileHashes
+      );
 
       // Save updated file hashes
       saveFileHashes(propertyDir, fileHashes);
@@ -324,11 +433,17 @@ async function buildProperties() {
         size: sanityProperty.size || '',
         available_space: sanityProperty.availableSpace || '',
         co_tenants: sanityProperty.coTenants || '',
-        description: sanityProperty.description || ''
+        description: sanityProperty.description || '',
       };
 
-      updatedProperties.push(propertyData);      // Generate the HTML page using Nunjucks template
-      const htmlContent = renderPropertyHTML(propertyData, images, pdfFilename);
+      updatedProperties.push(propertyData); // Generate the HTML page using Nunjucks template
+      const htmlContent = renderPropertyHTML(
+        propertyData,
+        images,
+        pdfFilename,
+        sanityProperty.broker,
+        brokerImageFilename
+      );
       const htmlPath = join(propertyDir, 'index.html');
       writeFileSync(htmlPath, htmlContent);
       console.log(`✓ Generated: properties/${propertyId}/index.html`);
@@ -336,11 +451,18 @@ async function buildProperties() {
       // Copy property-page.css if it doesn't exist
       const cssPath = join(propertyDir, 'property-page.css');
       if (!existsSync(cssPath)) {
-        const templateCssPath = join(process.cwd(), 'automation', 'templates', 'property-page.css');
+        const templateCssPath = join(
+          process.cwd(),
+          'automation',
+          'templates',
+          'property-page.css'
+        );
         if (existsSync(templateCssPath)) {
           const cssContent = readFileSync(templateCssPath, 'utf-8');
           writeFileSync(cssPath, cssContent);
-          console.log(`✓ Copied CSS: properties/${propertyId}/property-page.css`);
+          console.log(
+            `✓ Copied CSS: properties/${propertyId}/property-page.css`
+          );
         }
       }
     }
@@ -351,12 +473,14 @@ async function buildProperties() {
       if (reservedDirs.includes(existingDir)) continue; // Never delete reserved dirs
       if (!processedDirs.has(existingDir)) {
         const dirPath = join(propertiesDir, existingDir);
-        console.log(`🗑️  Removing obsolete property: properties/${existingDir}`);
+        console.log(
+          `🗑️  Removing obsolete property: properties/${existingDir}`
+        );
         // Only remove managed files, preserve custom CSS/JS
         const managedFiles = [
           'index.html',
           'brochure.pdf',
-          '.file-hashes.json'
+          '.file-hashes.json',
         ];
         // Remove numbered images (e.g., 1.webp, 2.webp, ...)
         const files = readdirSync(dirPath);
@@ -377,7 +501,7 @@ async function buildProperties() {
     }
 
     console.log('\n🎉 Property build complete!');
-    
+
     // Enhance SEO for properties index
     console.log('\n🚀 Enhancing SEO...');
     try {
@@ -391,7 +515,7 @@ async function buildProperties() {
     } catch (error) {
       console.warn('⚠️  SEO enhancement error:', error.message);
     }
-    
+
     // Generate sitemap after properties are built
     console.log('\n🗺️  Generating sitemap...');
     try {
@@ -405,7 +529,6 @@ async function buildProperties() {
     } catch (error) {
       console.warn('⚠️  Sitemap generation error:', error.message);
     }
-    
   } catch (error) {
     console.error('❌ Error building properties:', error);
     process.exit(1);

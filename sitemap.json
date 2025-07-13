@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "generated": "2025-07-13T00:51:30.174Z",
+  "generated": "2025-07-13T02:10:40.873Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 53,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-12",
+      "lastmod": "2025-07-13",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
@@ -370,7 +370,7 @@
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-07-09",
+      "lastmod": "2025-07-13",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"
