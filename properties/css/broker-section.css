@@ -10,6 +10,7 @@
   margin-top: 1rem;
   max-width: min(84.5svw, 120rem);
   border-radius: 1.5rem;
+  opacity: 0;
 }
 
 .broker-content {
@@ -29,7 +30,6 @@
   height: 180px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid rgba(74, 144, 226, 0.2);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
