@@ -29,7 +29,7 @@ function initBrokerSection() {
     ease: 'power2.out',
     scrollTrigger: {
       trigger: brokerSection,
-      start: 'top 85%', // Trigger when 15% of container is in view
+      start: 'top 88%', // Trigger when 12% of container is in view
       toggleActions: 'play none none reverse',
     },
   });
