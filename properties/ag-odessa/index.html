@@ -96,6 +96,7 @@
     <link rel="stylesheet" href="../css/standalone-property-modal.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/property-contact-modal.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/broker-section.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../css/related-properties.css" media="print" onload="this.media='all'" />
     <script type="module" src="../js/standalone-property-modal.js"></script>
     <script type="module" src="../js/property-contact-modal.js"></script>
     <script type="module" src="../js/broker-section.js"></script>
@@ -171,15 +172,15 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   
                   <div class="carousel-slide">
-                    <img src="./1.webp?updated=20250712223001" alt="AG Odessa" loading="lazy" />
+                    <img src="./1.webp?updated=20250713120751" alt="AG Odessa" loading="lazy" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./2.webp?updated=20250712223001" alt="AG Odessa" loading="lazy" />
+                    <img src="./2.webp?updated=20250713120751" alt="AG Odessa" loading="lazy" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./3.webp?updated=20250712223001" alt="AG Odessa" loading="lazy" />
+                    <img src="./3.webp?updated=20250713120751" alt="AG Odessa" loading="lazy" />
                   </div>
                   
                 </div>
@@ -224,6 +225,127 @@
     </main>
     
     
+    
+    <!-- Related Properties Section -->
+    
+<!-- Related Properties Section -->
+<section class="related-properties-section" style="opacity: 0">
+  <div class="related-properties-header">
+    <h2 class="related-properties-title">Nearby Properties</h2>
+    <p class="related-properties-subtitle">Within 50 miles of AG Odessa</p>
+  </div>
+  
+  <div class="related-properties-container">
+    <div class="related-properties-scroll">
+      
+      <a href="../ag-new-port-richey/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-new-port-richey/1.webp" alt="AG New Port Richey" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG New Port Richey</h3>
+          <p class="related-property-card-address">Little Rd., New Port Richey, FL 34654</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          8.9 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+      <a href="../ag-st-petersburg/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-st-petersburg/1.webp" alt="AG St. Petersburg" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG St. Petersburg</h3>
+          <p class="related-property-card-address">7907 4th St. N, St. Petersburg, FL 33702</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          24 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+      <a href="../ag-riverview/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-riverview/1.webp" alt="AG Riverview" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG Riverview</h3>
+          <p class="related-property-card-address">US Hwy 301 &amp; Gibsonton Dr Riverview, FL 33578</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          28 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+      <a href="../ag-palmetto/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-palmetto/1.webp" alt="AG Palmetto" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG Palmetto</h3>
+          <p class="related-property-card-address">96th Street, Palmetto, FL 34221</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          41 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+    </div>
+    
+    <!-- Scroll Indicators (optional) -->
+    <button class="related-properties-scroll-indicator prev" aria-label="Scroll to previous properties">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="related-properties-scroll-indicator next" aria-label="Scroll to next properties">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+</section>
+ 
     
     <!-- Footer Section -->
     <footer class="site-footer">
@@ -525,6 +647,7 @@
     <script type="module" src="../../js/maps/modal/property-modal-carousel.js"></script>
     <script type="module" src="../../js/maps/modal/carousel-fullscreen.js"></script>
     <script type="module" src="../../js/maps/modal/property-modal-renderer.js"></script>
+    <script type="module" src="../js/related-properties-ui.js"></script>
     <script type="text/javascript">
         _linkedin_partner_id = "7378476";
         window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];

@@ -96,6 +96,7 @@
     <link rel="stylesheet" href="../css/standalone-property-modal.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/property-contact-modal.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/broker-section.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../css/related-properties.css" media="print" onload="this.media='all'" />
     <script type="module" src="../js/standalone-property-modal.js"></script>
     <script type="module" src="../js/property-contact-modal.js"></script>
     <script type="module" src="../js/broker-section.js"></script>
@@ -171,11 +172,11 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   
                   <div class="carousel-slide">
-                    <img src="./1.webp?updated=20250712223001" alt="AG Cypress" loading="lazy" />
+                    <img src="./1.webp?updated=20250713120748" alt="AG Cypress" loading="lazy" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./2.webp?updated=20250712223001" alt="AG Cypress" loading="lazy" />
+                    <img src="./2.webp?updated=20250713120748" alt="AG Cypress" loading="lazy" />
                   </div>
                   
                 </div>
@@ -218,6 +219,81 @@
     </main>
     
     
+    
+    <!-- Related Properties Section -->
+    
+<!-- Related Properties Section -->
+<section class="related-properties-section" style="opacity: 0">
+  <div class="related-properties-header">
+    <h2 class="related-properties-title">Nearby Properties</h2>
+    <p class="related-properties-subtitle">Within 50 miles of AG Cypress</p>
+  </div>
+  
+  <div class="related-properties-container">
+    <div class="related-properties-scroll">
+      
+      <a href="../ag-spring/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-spring/1.webp" alt="AG Spring" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG Spring</h3>
+          <p class="related-property-card-address">FM 2920 Spring, TX 77388</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          18 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+      <a href="../ag-humble/" class="related-property-card">
+        <div class="related-property-card-image">
+          
+          <img src="../ag-humble/1.webp" alt="AG Humble" loading="lazy" />
+          
+        </div>
+        
+        <div class="related-property-card-content">
+          <h3 class="related-property-card-title">AG Humble</h3>
+          <p class="related-property-card-address">N Sam Houston Pkwy, Humble, TX 77396</p>
+        </div>
+        
+        <!-- Distance Badge -->
+        <div class="related-property-distance-badge">
+          30 mi
+        </div>
+        
+        <!-- Availability Badge -->
+        <div class="related-property-availability-badge available">
+          Available
+        </div>
+      </a>
+      
+    </div>
+    
+    <!-- Scroll Indicators (optional) -->
+    <button class="related-properties-scroll-indicator prev" aria-label="Scroll to previous properties">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="related-properties-scroll-indicator next" aria-label="Scroll to next properties">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+</section>
+ 
     
     <!-- Footer Section -->
     <footer class="site-footer">
@@ -519,6 +595,7 @@
     <script type="module" src="../../js/maps/modal/property-modal-carousel.js"></script>
     <script type="module" src="../../js/maps/modal/carousel-fullscreen.js"></script>
     <script type="module" src="../../js/maps/modal/property-modal-renderer.js"></script>
+    <script type="module" src="../js/related-properties-ui.js"></script>
     <script type="text/javascript">
         _linkedin_partner_id = "7378476";
         window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];

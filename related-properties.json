@@ -1,0 +1,2240 @@
+{
+  "ag-178th-and-may": [
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 7.609871928552535,
+      "formattedDistance": "7.6 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 8.126220389178323,
+      "formattedDistance": "8.1 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 8.579342320313328,
+      "formattedDistance": "8.6 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 17.635811722443457,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 17.636390812066047,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 19.76396478784053,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    }
+  ],
+  "ag-3100-s-mustang-rd": [
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 0.0017294733839122412,
+      "formattedDistance": "0 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 2.9867080075930277,
+      "formattedDistance": "3.0 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 12.932591579312897,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 14.655662673640679,
+      "formattedDistance": "15 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 17.635811722443457,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 23.883419206237175,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    }
+  ],
+  "ag-avondale-haslet": [
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 5.259292078227112,
+      "formattedDistance": "5.3 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 10.358518345015794,
+      "formattedDistance": "10 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 11.680912020566694,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 12.867943337499254,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-mansfield",
+      "name": "AG Mansfield",
+      "address": "145 N. US 287, MANSFIELD, TX 76063",
+      "distanceMiles": 32.316673879597865,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000 - 10,000 SF",
+      "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 35.91821883110901,
+      "formattedDistance": "36 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 40.93940791106361,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 41.47922413952918,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    }
+  ],
+  "ag-bluemound-tx": [
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 5.259292078227112,
+      "formattedDistance": "5.3 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 5.48253144835724,
+      "formattedDistance": "5.5 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 10.724979101423694,
+      "formattedDistance": "11 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 13.071464734603873,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-mansfield",
+      "name": "AG Mansfield",
+      "address": "145 N. US 287, MANSFIELD, TX 76063",
+      "distanceMiles": 27.147686279495407,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000 - 10,000 SF",
+      "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 33.790997529075796,
+      "formattedDistance": "34 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 39.84377144288958,
+      "formattedDistance": "40 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 40.78037443108657,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    }
+  ],
+  "ag-broken-arrow": [
+    {
+      "id": "ag-inspire",
+      "name": "AG Inspire",
+      "address": "5154 East Skelly Drive, Tulsa, OK 74135",
+      "distanceMiles": 10.106893227388143,
+      "formattedDistance": "10 mi",
+      "availability": "Available",
+      "size": "20,000 SF",
+      "available_space": "1,000-10,000 SF",
+      "description": "• Rare mixed-use availability in Tulsa's historic office corridor\n• Ground floor retail, medical office, and traditional office use available\n• Excellent visibility and frontage to I-44 (90,000+ VPD)\n• Warm gray shell to include RTU set"
+    }
+  ],
+  "ag-celina": [
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 3.2071059374554762,
+      "formattedDistance": "3.2 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 6.766202975131742,
+      "formattedDistance": "6.8 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 12.395791688767462,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 15.981032246163073,
+      "formattedDistance": "16 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 22.85858037116904,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 28.61984213408189,
+      "formattedDistance": "29 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 30.16862767633839,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 33.10012101118422,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    }
+  ],
+  "ag-covell-crossings": [
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 8.126220389178323,
+      "formattedDistance": "8.1 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 9.854936077871898,
+      "formattedDistance": "9.9 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 11.64496018934863,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 23.883419206237175,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 23.883570413207174,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 25.404835879941743,
+      "formattedDistance": "25 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    }
+  ],
+  "ag-cypress": [
+    {
+      "id": "ag-spring",
+      "name": "AG Spring",
+      "address": "FM 2920 Spring, TX 77388",
+      "distanceMiles": 17.64639783403401,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "16,000 SF",
+      "available_space": "1,000 - 13,000 SF",
+      "description": "• Located next to high traffic retail corridor next to national retailers including HEB, Walmart, Lowe’s, etc.\n• Affluent demographic profile with average household incomes exceeding $115,000\n• Street frontage with an end cap drive-thru available along FM2920 (35,000 VPD)"
+    },
+    {
+      "id": "ag-humble",
+      "name": "AG Humble",
+      "address": "N Sam Houston Pkwy, Humble, TX 77396",
+      "distanceMiles": 30.12008537726902,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "7,500 SF",
+      "available_space": "1,000 - 4,500 SF",
+      "description": "• Near Westlake Marketplace Power Center\n• Direct Frontage on Sam Houston Pkwy\n• Dense residential developments behind site\n• Close to newly announced HEB, Generation Park (4300 acre development)"
+    }
+  ],
+  "ag-dewey": [
+    {
+      "id": "ag-inspire",
+      "name": "AG Inspire",
+      "address": "5154 East Skelly Drive, Tulsa, OK 74135",
+      "distanceMiles": 46.964087120344,
+      "formattedDistance": "47 mi",
+      "availability": "Available",
+      "size": "20,000 SF",
+      "available_space": "1,000-10,000 SF",
+      "description": "• Rare mixed-use availability in Tulsa's historic office corridor\n• Ground floor retail, medical office, and traditional office use available\n• Excellent visibility and frontage to I-44 (90,000+ VPD)\n• Warm gray shell to include RTU set"
+    }
+  ],
+  "ag-fate": [
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 14.947131431644562,
+      "formattedDistance": "15 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 19.456452917296136,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 26.33788844632697,
+      "formattedDistance": "26 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 27.00397270439346,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 30.30427154978711,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 33.10012101118422,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 48.97284422155046,
+      "formattedDistance": "49 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 49.635903876614314,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    }
+  ],
+  "ag-freeport": [
+    {
+      "id": "ag-panama-city-beach",
+      "name": "AG Panama City Beach",
+      "address": "US Hwy 79 & US Hwy 388 Panama City Beach, FL 32413",
+      "distanceMiles": 20.72419868959008,
+      "formattedDistance": "21 mi",
+      "availability": "Available",
+      "size": "27,000 SF",
+      "available_space": "FL 1: 6,500 SF\nFL 2: 7,310 SF",
+      "description": "• Mixed use availability in rapidly growing Panama City Beach submarket\n• Located Directly adjacent to newly developed Margaritaville Master Plan Community with more than 3,500 homes\n• Positioned along SR-79 (14,200 VPD) less than 5 miles away from NW FL Beaches & International airport"
+    }
+  ],
+  "ag-garland": [
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 13.231894859804195,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 14.947131431644562,
+      "formattedDistance": "15 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 16.448963721523437,
+      "formattedDistance": "16 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 16.940891836913327,
+      "formattedDistance": "17 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 19.666336817389496,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 22.85858037116904,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 34.027631727247815,
+      "formattedDistance": "34 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 34.716109789266,
+      "formattedDistance": "35 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    }
+  ],
+  "ag-humble": [
+    {
+      "id": "ag-spring",
+      "name": "AG Spring",
+      "address": "FM 2920 Spring, TX 77388",
+      "distanceMiles": 19.71831561747405,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "16,000 SF",
+      "available_space": "1,000 - 13,000 SF",
+      "description": "• Located next to high traffic retail corridor next to national retailers including HEB, Walmart, Lowe’s, etc.\n• Affluent demographic profile with average household incomes exceeding $115,000\n• Street frontage with an end cap drive-thru available along FM2920 (35,000 VPD)"
+    },
+    {
+      "id": "ag-cypress",
+      "name": "AG Cypress",
+      "address": "Fry Rd & Longenbaugh Dr, Cypress, TX 73061",
+      "distanceMiles": 30.12008537726902,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "10,500 SF",
+      "available_space": "1,000-10,500 SF",
+      "description": "• Strong visibility to Fry Rd (25,000 VPD)\n• Cattycorner to Cy Springs High School (2,600 students)\n• Surrounded by residential communities such as Bridgeland, Canyon Lakes, and Canyon Village\n• Easy access west to Grand Pkwy"
+    }
+  ],
+  "ag-hwy-281-san-antonio": [
+    {
+      "id": "new-braunfels",
+      "name": "AG New Braunfels",
+      "address": "2144 FM 1101 New Braunfels, TX 78130",
+      "distanceMiles": 23.10952890725434,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "16,000 SF",
+      "available_space": "1,000 - 16,000 SF",
+      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
+    },
+    {
+      "id": "potranco-rd-san-antonio-tx",
+      "name": "Potranco Rd - San Antonio, TX",
+      "address": "Potranco Rd & Hwy 211 | San Antonio, TX 78245",
+      "distanceMiles": 27.31072220755657,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "11,980 SF",
+      "available_space": "1,433 - 3,414 SF",
+      "description": "• Excellent AHHI exceeding $115,000 near multiple residential communities\n• Highly desirable retail frontage in Potranco Rd Corridor (28,000+ VPD)\n• Located adjacent to brand new Chick-fil-A, HEB, and QuickTrip"
+    },
+    {
+      "id": "ag-kyle",
+      "name": "AG Kyle",
+      "address": "Amberwood S., Kyle, TX 78640",
+      "distanceMiles": 43.37481603330085,
+      "formattedDistance": "43 mi",
+      "availability": "Available",
+      "size": "11,000 SF",
+      "available_space": "1,000 - 8,500 SF",
+      "description": "• Adjacent to brand new Crunch Fitness anchoring the power center\n• Retail center located off of I-35 connecting Austin & San Antonio\n• Strategically located in a new construction power center with strong national anchors like Frost Bank\n• Well positioned next to national retail brands like Frost Bank, Starbucks, Texas Roadhouse"
+    }
+  ],
+  "ag-inspire": [
+    {
+      "id": "ag-broken-arrow",
+      "name": "AG Broken Arrow",
+      "address": "1148 N 38th St., Broken Arrow, OK 74014",
+      "distanceMiles": 10.106893227388143,
+      "formattedDistance": "10 mi",
+      "availability": "Available",
+      "size": "18,000 SF",
+      "available_space": "1,000-2,200 SF",
+      "description": "• Anchored by one of the Tulsa MSA’s top-performing Walmarts (1.9M+ annual visits)  \n• Excellent visibility near Creek Turnpike (125,000 VPD) and Kenosha St (19,400 VPD)  \n• Co-tenants include dental, veterinary, tag agency, and Chinese restaurant  \n• Strong surrounding demographics with projected 2.0%+ annual population growth  "
+    },
+    {
+      "id": "ag-dewey",
+      "name": "AG Dewey",
+      "address": "NE Washington Blvd, Bartlesville, OK 74006",
+      "distanceMiles": 46.964087120344,
+      "formattedDistance": "47 mi",
+      "availability": "Completed",
+      "size": "4,600 SF",
+      "available_space": "1,000-4,600 SF",
+      "description": "• Strong visibility medical center fronting Washington Blvd. in North Bartlesville\n• Newly completed property with high end finishes ready for turn key delivery"
+    }
+  ],
+  "ag-jackbe-mustang": [
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 0.0017294733839122412,
+      "formattedDistance": "0 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 2.9851111041821783,
+      "formattedDistance": "3.0 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 12.932353237513498,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 14.655494122342217,
+      "formattedDistance": "15 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 17.636390812066047,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 23.883570413207174,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    }
+  ],
+  "ag-kyle": [
+    {
+      "id": "new-braunfels",
+      "name": "AG New Braunfels",
+      "address": "2144 FM 1101 New Braunfels, TX 78130",
+      "distanceMiles": 25.55965806669847,
+      "formattedDistance": "26 mi",
+      "availability": "Available",
+      "size": "16,000 SF",
+      "available_space": "1,000 - 16,000 SF",
+      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
+    },
+    {
+      "id": "ag-round-rock",
+      "name": "AG Round Rock",
+      "address": "16225 Ranch Rd 620 N Austin, TX 78717",
+      "distanceMiles": 32.7238351109006,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "8,064 SF",
+      "available_space": "1,000 - 4,064 SF",
+      "description": "• Medtail center positioned on US FM 620\n• Located in high traffic corridor of Round Rock\n• Strategically located between I-35 & US Hwy 45\n• Strong national retailer presence in the corridor featuring HEB, Chick-Fil-A, and Starbucks"
+    },
+    {
+      "id": "ag-hwy-281-san-antonio",
+      "name": "AG Hwy 281 San Antonio",
+      "address": "25219 US Hwy 281 N San Antonio, TX 78260",
+      "distanceMiles": 43.37481603330085,
+      "formattedDistance": "43 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "3,200 SF",
+      "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
+    }
+  ],
+  "ag-mansfield": [
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 23.387322526118925,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 27.147686279495407,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 31.63247953370291,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 32.316673879597865,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 34.829650925372164,
+      "formattedDistance": "35 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 39.127018454709685,
+      "formattedDistance": "39 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 40.20300546624035,
+      "formattedDistance": "40 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 49.473954326586224,
+      "formattedDistance": "49 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    }
+  ],
+  "ag-mckinney": [
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 4.285690105601541,
+      "formattedDistance": "4.3 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 6.766202975131742,
+      "formattedDistance": "6.8 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 9.85612545669619,
+      "formattedDistance": "9.9 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 9.993972327465798,
+      "formattedDistance": "10.0 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 16.940891836913327,
+      "formattedDistance": "17 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 26.33788844632697,
+      "formattedDistance": "26 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 31.43850423209423,
+      "formattedDistance": "31 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 32.37858411850134,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    }
+  ],
+  "new-braunfels": [
+    {
+      "id": "ag-hwy-281-san-antonio",
+      "name": "AG Hwy 281 San Antonio",
+      "address": "25219 US Hwy 281 N San Antonio, TX 78260",
+      "distanceMiles": 23.10952890725434,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "3,200 SF",
+      "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
+    },
+    {
+      "id": "ag-kyle",
+      "name": "AG Kyle",
+      "address": "Amberwood S., Kyle, TX 78640",
+      "distanceMiles": 25.55965806669847,
+      "formattedDistance": "26 mi",
+      "availability": "Available",
+      "size": "11,000 SF",
+      "available_space": "1,000 - 8,500 SF",
+      "description": "• Adjacent to brand new Crunch Fitness anchoring the power center\n• Retail center located off of I-35 connecting Austin & San Antonio\n• Strategically located in a new construction power center with strong national anchors like Frost Bank\n• Well positioned next to national retail brands like Frost Bank, Starbucks, Texas Roadhouse"
+    },
+    {
+      "id": "potranco-rd-san-antonio-tx",
+      "name": "Potranco Rd - San Antonio, TX",
+      "address": "Potranco Rd & Hwy 211 | San Antonio, TX 78245",
+      "distanceMiles": 47.725832528434175,
+      "formattedDistance": "48 mi",
+      "availability": "Available",
+      "size": "11,980 SF",
+      "available_space": "1,433 - 3,414 SF",
+      "description": "• Excellent AHHI exceeding $115,000 near multiple residential communities\n• Highly desirable retail frontage in Potranco Rd Corridor (28,000+ VPD)\n• Located adjacent to brand new Chick-fil-A, HEB, and QuickTrip"
+    }
+  ],
+  "ag-new-port-richey": [
+    {
+      "id": "ag-odessa",
+      "name": "AG Odessa",
+      "address": "2252 Gunn Hwy, Odessa, FL 33556",
+      "distanceMiles": 8.910387447558124,
+      "formattedDistance": "8.9 mi",
+      "availability": "Available",
+      "size": "8,000 SF",
+      "available_space": "1,849 SF",
+      "description": "• Positioned of of Gunn Hwy & FL-54\n• Located at the entrance to recently finished Lowe's anchored town center\n• Robust demographic profile, AHHI exceeding $130K\n• New Publix Super Market at NEQ"
+    },
+    {
+      "id": "ag-st-petersburg",
+      "name": "AG St. Petersburg",
+      "address": "7907 4th St. N, St. Petersburg, FL 33702",
+      "distanceMiles": 31.462093227877485,
+      "formattedDistance": "31 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-2,500 SF",
+      "description": "• Adjacent to Gateway Market Center- St Pete's primary Target anchored shopping center (4.1 million annual visits)\n• Highly visible 4th St frontage boasting 32,000+ vehicles per day\n• Positioned in robust retail corridor home town to market concepts, established national brands, and thriving local businesses\n• Rare retail or medtail opportunity in downtown St. Petersburg"
+    },
+    {
+      "id": "ag-riverview",
+      "name": "AG Riverview",
+      "address": "US Hwy 301 & Gibsonton Dr Riverview, FL 33578",
+      "distanceMiles": 37.352797633617755,
+      "formattedDistance": "37 mi",
+      "availability": "Available",
+      "size": "9,500 SF",
+      "available_space": "1,000-6,200 SF",
+      "description": "• Outparcel to Sentosa Riverview, a newly constructed 368-unit luxury apartment community\n• Positioned in front of US Highway 301, direct visibility to 54,000 VPD\n• Next to brand new 5,000 SF Chick-fil-A• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-palmetto",
+      "name": "AG Palmetto",
+      "address": "96th Street, Palmetto, FL 34221",
+      "distanceMiles": 49.255288512737785,
+      "formattedDistance": "49 mi",
+      "availability": "Available",
+      "size": "15,691 SF",
+      "available_space": "1,000-8,640 SF",
+      "description": "• Highly visible end-cap with drive-thru pickup window available\n• Retail availability just off I-75 (60,000+ VPD) and Moccasin Wallow Rd (10,600+ VPD) exit\n• Explosive growth corridor - more than 3,700+ single family and multi family homes start within 2-miles of the property"
+    }
+  ],
+  "northlake-tx": [
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 3.220487175264565,
+      "formattedDistance": "3.2 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 12.624367532143394,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 12.867943337499254,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 13.071464734603873,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 24.036464698616026,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 28.17865745674092,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 28.61984213408189,
+      "formattedDistance": "29 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 31.43850423209423,
+      "formattedDistance": "31 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    }
+  ],
+  "ag-okc-western": [
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 1.811646673380695,
+      "formattedDistance": "1.8 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 8.579342320313328,
+      "formattedDistance": "8.6 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 11.64496018934863,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    },
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 12.932353237513498,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 12.932591579312897,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 13.989569744357771,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    }
+  ],
+  "ag-odessa": [
+    {
+      "id": "ag-new-port-richey",
+      "name": "AG New Port Richey",
+      "address": "Little Rd., New Port Richey, FL 34654",
+      "distanceMiles": 8.910387447558124,
+      "formattedDistance": "8.9 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000-5,700 SF",
+      "description": "• Located directly across from an established Publix fronting Little Rd in a densely populated suburban area\n• Expected population growth rate greater than 4.8% over the next 5 years\n• Positioned next to market's primary town center and national retailers such as Starbucks, McDonald's, and Circle K"
+    },
+    {
+      "id": "ag-st-petersburg",
+      "name": "AG St. Petersburg",
+      "address": "7907 4th St. N, St. Petersburg, FL 33702",
+      "distanceMiles": 24.11275703549545,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-2,500 SF",
+      "description": "• Adjacent to Gateway Market Center- St Pete's primary Target anchored shopping center (4.1 million annual visits)\n• Highly visible 4th St frontage boasting 32,000+ vehicles per day\n• Positioned in robust retail corridor home town to market concepts, established national brands, and thriving local businesses\n• Rare retail or medtail opportunity in downtown St. Petersburg"
+    },
+    {
+      "id": "ag-riverview",
+      "name": "AG Riverview",
+      "address": "US Hwy 301 & Gibsonton Dr Riverview, FL 33578",
+      "distanceMiles": 28.44483145810582,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "9,500 SF",
+      "available_space": "1,000-6,200 SF",
+      "description": "• Outparcel to Sentosa Riverview, a newly constructed 368-unit luxury apartment community\n• Positioned in front of US Highway 301, direct visibility to 54,000 VPD\n• Next to brand new 5,000 SF Chick-fil-A• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-palmetto",
+      "name": "AG Palmetto",
+      "address": "96th Street, Palmetto, FL 34221",
+      "distanceMiles": 41.115649020496974,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "15,691 SF",
+      "available_space": "1,000-8,640 SF",
+      "description": "• Highly visible end-cap with drive-thru pickup window available\n• Retail availability just off I-75 (60,000+ VPD) and Moccasin Wallow Rd (10,600+ VPD) exit\n• Explosive growth corridor - more than 3,700+ single family and multi family homes start within 2-miles of the property"
+    }
+  ],
+  "ag-palmetto": [
+    {
+      "id": "ag-st-petersburg",
+      "name": "AG St. Petersburg",
+      "address": "7907 4th St. N, St. Petersburg, FL 33702",
+      "distanceMiles": 18.567791725887282,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-2,500 SF",
+      "description": "• Adjacent to Gateway Market Center- St Pete's primary Target anchored shopping center (4.1 million annual visits)\n• Highly visible 4th St frontage boasting 32,000+ vehicles per day\n• Positioned in robust retail corridor home town to market concepts, established national brands, and thriving local businesses\n• Rare retail or medtail opportunity in downtown St. Petersburg"
+    },
+    {
+      "id": "ag-riverview",
+      "name": "AG Riverview",
+      "address": "US Hwy 301 & Gibsonton Dr Riverview, FL 33578",
+      "distanceMiles": 20.81750225376563,
+      "formattedDistance": "21 mi",
+      "availability": "Available",
+      "size": "9,500 SF",
+      "available_space": "1,000-6,200 SF",
+      "description": "• Outparcel to Sentosa Riverview, a newly constructed 368-unit luxury apartment community\n• Positioned in front of US Highway 301, direct visibility to 54,000 VPD\n• Next to brand new 5,000 SF Chick-fil-A• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-venice",
+      "name": "AG Venice",
+      "address": "Laurel Rd East, Venice, FL 34275",
+      "distanceMiles": 32.74835349510745,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "19,945 SF",
+      "available_space": "West Bldg: 1,795-3,720 East Bldg: 1,665-9,225",
+      "description": "• End-cap with drive-thru available located off of I-75 and Laurel Rd E near Sarasota Memorial Hospital (212 beds)\n• Central to 4,000+ homes in development within 5 miles of the property\n• 4.7% expected growth rate expected to exceed over the next 5+ years"
+    },
+    {
+      "id": "ag-odessa",
+      "name": "AG Odessa",
+      "address": "2252 Gunn Hwy, Odessa, FL 33556",
+      "distanceMiles": 41.115649020496974,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "8,000 SF",
+      "available_space": "1,849 SF",
+      "description": "• Positioned of of Gunn Hwy & FL-54\n• Located at the entrance to recently finished Lowe's anchored town center\n• Robust demographic profile, AHHI exceeding $130K\n• New Publix Super Market at NEQ"
+    },
+    {
+      "id": "ag-new-port-richey",
+      "name": "AG New Port Richey",
+      "address": "Little Rd., New Port Richey, FL 34654",
+      "distanceMiles": 49.255288512737785,
+      "formattedDistance": "49 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000-5,700 SF",
+      "description": "• Located directly across from an established Publix fronting Little Rd in a densely populated suburban area\n• Expected population growth rate greater than 4.8% over the next 5 years\n• Positioned next to market's primary town center and national retailers such as Starbucks, McDonald's, and Circle K"
+    }
+  ],
+  "ag-panama-city-beach": [
+    {
+      "id": "ag-freeport",
+      "name": "AG Freeport",
+      "address": "16250 U.S. 331, Freeport, FL",
+      "distanceMiles": 20.72419868959008,
+      "formattedDistance": "21 mi",
+      "availability": "Available",
+      "size": "7,997 SF",
+      "available_space": "1,000-4,000 SF",
+      "description": "• Adjacent to Publix, visibility from parking lot.\n• Direct frontage on US Hwy 331\n• Fastest growing city/county in Florida"
+    }
+  ],
+  "ag-pea-ridge": [
+    {
+      "id": "ag-springdale",
+      "name": "AG Springdale",
+      "address": "I-49 & Elm Springs Rd, Springdale, AR 72762",
+      "distanceMiles": 17.335743825627855,
+      "formattedDistance": "17 mi",
+      "availability": "Available",
+      "size": "8,000 SF",
+      "available_space": "1,000-4,700 SF",
+      "description": "• Drive-thru end cap available with high visibility from I-49 and I-49 exit ramp at Elm Springs\n• Premier positioning in Springdale's primary retail corridor\n• Next to recently opened Aldi, Panda Express, MercyGoHealth, and Starbucks\n• Accelerated population growth projected over the next 5 years exceeding 9% annually in all radii"
+    }
+  ],
+  "ag-plano": [
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 9.518695128904504,
+      "formattedDistance": "9.5 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 9.85612545669619,
+      "formattedDistance": "9.9 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 12.395791688767462,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 13.231894859804195,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 17.289951155097416,
+      "formattedDistance": "17 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 24.036464698616026,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 24.284017717948466,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 27.00397270439346,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    }
+  ],
+  "ag-princeton": [
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 9.993972327465798,
+      "formattedDistance": "10.0 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 14.190168907844184,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 15.981032246163073,
+      "formattedDistance": "16 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 16.448963721523437,
+      "formattedDistance": "16 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 17.289951155097416,
+      "formattedDistance": "17 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 19.456452917296136,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 40.77894966380981,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 41.37742713319638,
+      "formattedDistance": "41 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    }
+  ],
+  "ag-prosper": [
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 3.2071059374554762,
+      "formattedDistance": "3.2 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-mckinney",
+      "name": "AG McKinney",
+      "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",
+      "distanceMiles": 4.285690105601541,
+      "formattedDistance": "4.3 mi",
+      "availability": "Available",
+      "size": "5,260 SF",
+      "available_space": "0 SF",
+      "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 9.518695128904504,
+      "formattedDistance": "9.5 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-princeton",
+      "name": "AG Princeton",
+      "address": "1530 W PRINCETON DRIVE PRINCETON, TX 75407",
+      "distanceMiles": 14.190168907844184,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "8,879 SF",
+      "available_space": "1,000 - 3,479 SF",
+      "description": "• US Hwy 380 Frontage 2,160 lots full build-out\n• Convenient location to Princeton Meadows West (393 lots)\n• Positioned across from Cypress Bend (495 lots)"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 19.666336817389496,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 28.17865745674092,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 29.412935135042897,
+      "formattedDistance": "29 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 30.30427154978711,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
+    }
+  ],
+  "ag-riverview": [
+    {
+      "id": "ag-st-petersburg",
+      "name": "AG St. Petersburg",
+      "address": "7907 4th St. N, St. Petersburg, FL 33702",
+      "distanceMiles": 19.08029625874072,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-2,500 SF",
+      "description": "• Adjacent to Gateway Market Center- St Pete's primary Target anchored shopping center (4.1 million annual visits)\n• Highly visible 4th St frontage boasting 32,000+ vehicles per day\n• Positioned in robust retail corridor home town to market concepts, established national brands, and thriving local businesses\n• Rare retail or medtail opportunity in downtown St. Petersburg"
+    },
+    {
+      "id": "ag-palmetto",
+      "name": "AG Palmetto",
+      "address": "96th Street, Palmetto, FL 34221",
+      "distanceMiles": 20.81750225376563,
+      "formattedDistance": "21 mi",
+      "availability": "Available",
+      "size": "15,691 SF",
+      "available_space": "1,000-8,640 SF",
+      "description": "• Highly visible end-cap with drive-thru pickup window available\n• Retail availability just off I-75 (60,000+ VPD) and Moccasin Wallow Rd (10,600+ VPD) exit\n• Explosive growth corridor - more than 3,700+ single family and multi family homes start within 2-miles of the property"
+    },
+    {
+      "id": "ag-odessa",
+      "name": "AG Odessa",
+      "address": "2252 Gunn Hwy, Odessa, FL 33556",
+      "distanceMiles": 28.44483145810582,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "8,000 SF",
+      "available_space": "1,849 SF",
+      "description": "• Positioned of of Gunn Hwy & FL-54\n• Located at the entrance to recently finished Lowe's anchored town center\n• Robust demographic profile, AHHI exceeding $130K\n• New Publix Super Market at NEQ"
+    },
+    {
+      "id": "ag-new-port-richey",
+      "name": "AG New Port Richey",
+      "address": "Little Rd., New Port Richey, FL 34654",
+      "distanceMiles": 37.352797633617755,
+      "formattedDistance": "37 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000-5,700 SF",
+      "description": "• Located directly across from an established Publix fronting Little Rd in a densely populated suburban area\n• Expected population growth rate greater than 4.8% over the next 5 years\n• Positioned next to market's primary town center and national retailers such as Starbucks, McDonald's, and Circle K"
+    },
+    {
+      "id": "ag-venice",
+      "name": "AG Venice",
+      "address": "Laurel Rd East, Venice, FL 34275",
+      "distanceMiles": 49.59466792481693,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "19,945 SF",
+      "available_space": "West Bldg: 1,795-3,720 East Bldg: 1,665-9,225",
+      "description": "• End-cap with drive-thru available located off of I-75 and Laurel Rd E near Sarasota Memorial Hospital (212 beds)\n• Central to 4,000+ homes in development within 5 miles of the property\n• 4.7% expected growth rate expected to exceed over the next 5+ years"
+    }
+  ],
+  "ag-roanoke": [
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 3.220487175264565,
+      "formattedDistance": "3.2 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 9.524157221810546,
+      "formattedDistance": "9.5 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 10.724979101423694,
+      "formattedDistance": "11 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 11.680912020566694,
+      "formattedDistance": "12 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 24.284017717948466,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 29.412935135042897,
+      "formattedDistance": "29 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-celina",
+      "name": "AG Celina",
+      "address": "Preston & Frontier Rd, Celina, TX 75009",
+      "distanceMiles": 30.16862767633839,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "8,034 SF",
+      "available_space": "1,000-6,500 SF",
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+    },
+    {
+      "id": "ag-mansfield",
+      "name": "AG Mansfield",
+      "address": "145 N. US 287, MANSFIELD, TX 76063",
+      "distanceMiles": 31.63247953370291,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000 - 10,000 SF",
+      "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    }
+  ],
+  "ag-round-rock": [
+    {
+      "id": "ag-kyle",
+      "name": "AG Kyle",
+      "address": "Amberwood S., Kyle, TX 78640",
+      "distanceMiles": 32.7238351109006,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "11,000 SF",
+      "available_space": "1,000 - 8,500 SF",
+      "description": "• Adjacent to brand new Crunch Fitness anchoring the power center\n• Retail center located off of I-35 connecting Austin & San Antonio\n• Strategically located in a new construction power center with strong national anchors like Frost Bank\n• Well positioned next to national retail brands like Frost Bank, Starbucks, Texas Roadhouse"
+    }
+  ],
+  "ag-sara-rd": [
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 2.9851111041821783,
+      "formattedDistance": "3.0 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 2.9867080075930277,
+      "formattedDistance": "3.0 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 13.989569744357771,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 15.788314344950198,
+      "formattedDistance": "16 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 19.76396478784053,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 25.404835879941743,
+      "formattedDistance": "25 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    }
+  ],
+  "ag-spring": [
+    {
+      "id": "ag-cypress",
+      "name": "AG Cypress",
+      "address": "Fry Rd & Longenbaugh Dr, Cypress, TX 73061",
+      "distanceMiles": 17.64639783403401,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "10,500 SF",
+      "available_space": "1,000-10,500 SF",
+      "description": "• Strong visibility to Fry Rd (25,000 VPD)\n• Cattycorner to Cy Springs High School (2,600 students)\n• Surrounded by residential communities such as Bridgeland, Canyon Lakes, and Canyon Village\n• Easy access west to Grand Pkwy"
+    },
+    {
+      "id": "ag-humble",
+      "name": "AG Humble",
+      "address": "N Sam Houston Pkwy, Humble, TX 77396",
+      "distanceMiles": 19.71831561747405,
+      "formattedDistance": "20 mi",
+      "availability": "Available",
+      "size": "7,500 SF",
+      "available_space": "1,000 - 4,500 SF",
+      "description": "• Near Westlake Marketplace Power Center\n• Direct Frontage on Sam Houston Pkwy\n• Dense residential developments behind site\n• Close to newly announced HEB, Generation Park (4300 acre development)"
+    }
+  ],
+  "ag-springdale": [
+    {
+      "id": "ag-pea-ridge",
+      "name": "AG Pea Ridge",
+      "address": "Slack St., Pea Ridge AR 72571",
+      "distanceMiles": 17.335743825627855,
+      "formattedDistance": "17 mi",
+      "availability": "Completed",
+      "size": "5,950 SF",
+      "available_space": "1,000-2,700 SF",
+      "description": "• Adjacent to Walmart, Wendy's and Zaxby's\n• Direct Frontage on Hwy 72 which leads directly into Bentonville\n• Multi-family development in rear of development"
+    }
+  ],
+  "ag-st-petersburg": [
+    {
+      "id": "ag-palmetto",
+      "name": "AG Palmetto",
+      "address": "96th Street, Palmetto, FL 34221",
+      "distanceMiles": 18.567791725887282,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "15,691 SF",
+      "available_space": "1,000-8,640 SF",
+      "description": "• Highly visible end-cap with drive-thru pickup window available\n• Retail availability just off I-75 (60,000+ VPD) and Moccasin Wallow Rd (10,600+ VPD) exit\n• Explosive growth corridor - more than 3,700+ single family and multi family homes start within 2-miles of the property"
+    },
+    {
+      "id": "ag-riverview",
+      "name": "AG Riverview",
+      "address": "US Hwy 301 & Gibsonton Dr Riverview, FL 33578",
+      "distanceMiles": 19.08029625874072,
+      "formattedDistance": "19 mi",
+      "availability": "Available",
+      "size": "9,500 SF",
+      "available_space": "1,000-6,200 SF",
+      "description": "• Outparcel to Sentosa Riverview, a newly constructed 368-unit luxury apartment community\n• Positioned in front of US Highway 301, direct visibility to 54,000 VPD\n• Next to brand new 5,000 SF Chick-fil-A• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-odessa",
+      "name": "AG Odessa",
+      "address": "2252 Gunn Hwy, Odessa, FL 33556",
+      "distanceMiles": 24.11275703549545,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "8,000 SF",
+      "available_space": "1,849 SF",
+      "description": "• Positioned of of Gunn Hwy & FL-54\n• Located at the entrance to recently finished Lowe's anchored town center\n• Robust demographic profile, AHHI exceeding $130K\n• New Publix Super Market at NEQ"
+    },
+    {
+      "id": "ag-new-port-richey",
+      "name": "AG New Port Richey",
+      "address": "Little Rd., New Port Richey, FL 34654",
+      "distanceMiles": 31.462093227877485,
+      "formattedDistance": "31 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000-5,700 SF",
+      "description": "• Located directly across from an established Publix fronting Little Rd in a densely populated suburban area\n• Expected population growth rate greater than 4.8% over the next 5 years\n• Positioned next to market's primary town center and national retailers such as Starbucks, McDonald's, and Circle K"
+    }
+  ],
+  "ag-the-half": [
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 1.811646673380695,
+      "formattedDistance": "1.8 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 7.609871928552535,
+      "formattedDistance": "7.6 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 9.854936077871898,
+      "formattedDistance": "9.9 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
+    },
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 14.655494122342217,
+      "formattedDistance": "15 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 14.655662673640679,
+      "formattedDistance": "15 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 15.788314344950198,
+      "formattedDistance": "16 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    }
+  ],
+  "ag-venice": [
+    {
+      "id": "ag-palmetto",
+      "name": "AG Palmetto",
+      "address": "96th Street, Palmetto, FL 34221",
+      "distanceMiles": 32.74835349510745,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "15,691 SF",
+      "available_space": "1,000-8,640 SF",
+      "description": "• Highly visible end-cap with drive-thru pickup window available\n• Retail availability just off I-75 (60,000+ VPD) and Moccasin Wallow Rd (10,600+ VPD) exit\n• Explosive growth corridor - more than 3,700+ single family and multi family homes start within 2-miles of the property"
+    },
+    {
+      "id": "ag-riverview",
+      "name": "AG Riverview",
+      "address": "US Hwy 301 & Gibsonton Dr Riverview, FL 33578",
+      "distanceMiles": 49.59466792481693,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "9,500 SF",
+      "available_space": "1,000-6,200 SF",
+      "description": "• Outparcel to Sentosa Riverview, a newly constructed 368-unit luxury apartment community\n• Positioned in front of US Highway 301, direct visibility to 54,000 VPD\n• Next to brand new 5,000 SF Chick-fil-A• Warm Gray Shell Delivery"
+    }
+  ],
+  "ag-watauga": [
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 5.48253144835724,
+      "formattedDistance": "5.5 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 9.524157221810546,
+      "formattedDistance": "9.5 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 10.358518345015794,
+      "formattedDistance": "10 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 12.624367532143394,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-mansfield",
+      "name": "AG Mansfield",
+      "address": "145 N. US 287, MANSFIELD, TX 76063",
+      "distanceMiles": 23.387322526118925,
+      "formattedDistance": "23 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000 - 10,000 SF",
+      "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 29.762049695064807,
+      "formattedDistance": "30 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 36.63723955039668,
+      "formattedDistance": "37 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 36.65670760704226,
+      "formattedDistance": "37 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    }
+  ],
+  "potranco-rd-san-antonio-tx": [
+    {
+      "id": "ag-hwy-281-san-antonio",
+      "name": "AG Hwy 281 San Antonio",
+      "address": "25219 US Hwy 281 N San Antonio, TX 78260",
+      "distanceMiles": 27.31072220755657,
+      "formattedDistance": "27 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "3,200 SF",
+      "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
+    },
+    {
+      "id": "new-braunfels",
+      "name": "AG New Braunfels",
+      "address": "2144 FM 1101 New Braunfels, TX 78130",
+      "distanceMiles": 47.725832528434175,
+      "formattedDistance": "48 mi",
+      "availability": "Available",
+      "size": "16,000 SF",
+      "available_space": "1,000 - 16,000 SF",
+      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
+    }
+  ]
+}

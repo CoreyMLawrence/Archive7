@@ -17,6 +17,7 @@ import 'dotenv/config';
 import { generateTimestamp } from './image-timestamp-utils.js';
 import { SitemapGenerator } from './sitemap-generator.js';
 import { SEOEnhancer } from './seo-enhancer.js';
+import { generateRelatedProperties } from './generate-related-properties.js';
 
 // Create Sanity client
 const client = createClient({
@@ -269,7 +270,8 @@ function renderPropertyHTML(
   images,
   pdfFilename,
   broker,
-  brokerImageFilename
+  brokerImageFilename,
+  relatedProperties = []
 ) {
   const templateData = {
     property: {
@@ -283,6 +285,7 @@ function renderPropertyHTML(
           }
         : null,
     },
+    relatedProperties: relatedProperties,
     buildTimestamp: generateTimestamp(),
   };
 
@@ -329,6 +332,15 @@ async function buildProperties() {
     console.log('📊 Fetching properties from Sanity...');
     const sanityProperties = await client.fetch(query);
     console.log(`📋 Found ${sanityProperties.length} properties in Sanity`);
+
+    // Generate related properties data BEFORE building property pages
+    console.log('\n🔗 Generating related properties...');
+    try {
+      await generateRelatedProperties();
+      console.log('✅ Related properties generation completed!');
+    } catch (error) {
+      console.warn('⚠️  Related properties generation failed:', error.message);
+    }
 
     // Load existing properties.json for comparison
     const propertiesJsonPath = join(process.cwd(), 'properties.json');
@@ -436,13 +448,36 @@ async function buildProperties() {
         description: sanityProperty.description || '',
       };
 
-      updatedProperties.push(propertyData); // Generate the HTML page using Nunjucks template
+      updatedProperties.push(propertyData);
+
+      // Load related properties data if available
+      let relatedProperties = [];
+      const relatedPropertiesPath = join(
+        process.cwd(),
+        'related-properties.json'
+      );
+      if (existsSync(relatedPropertiesPath)) {
+        try {
+          const relatedData = JSON.parse(
+            readFileSync(relatedPropertiesPath, 'utf-8')
+          );
+          relatedProperties = relatedData[propertyId] || [];
+        } catch (error) {
+          console.warn(
+            `⚠️  Could not load related properties for ${propertyId}:`,
+            error.message
+          );
+        }
+      }
+
+      // Generate the HTML page using Nunjucks template
       const htmlContent = renderPropertyHTML(
         propertyData,
         images,
         pdfFilename,
         sanityProperty.broker,
-        brokerImageFilename
+        brokerImageFilename,
+        relatedProperties
       );
       const htmlPath = join(propertyDir, 'index.html');
       writeFileSync(htmlPath, htmlContent);
