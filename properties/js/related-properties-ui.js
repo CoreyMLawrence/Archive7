@@ -28,7 +28,6 @@ class RelatedPropertiesUI {
     );
 
     if (!this.scrollContainer) {
-      console.log('📋 No related properties section found');
       return;
     }
 

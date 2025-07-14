@@ -4,7 +4,7 @@
 class RelatedProperties {
   constructor() {
     this.defaultRadiusMiles = 50;
-    this.maxRelatedProperties = 8; // Limit to 8 related properties
+    this.maxRelatedProperties = 1000; // Limit to 1000 related properties
   }
 
   /**
