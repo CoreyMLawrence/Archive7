@@ -227,6 +227,148 @@
   color: var(--white);
 }
 
+/* View More Card */
+.view-more-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-more-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-0.25rem);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.view-more-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.view-more-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: rgba(74, 144, 226, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.view-more-card:hover .view-more-icon {
+  background: rgba(74, 144, 226, 0.12);
+  transform: scale(1.02);
+}
+
+.view-more-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--gradient-blue);
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.view-more-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.view-more-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--white);
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.view-more-subtitle {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.view-more-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 260px;
+}
+
+.view-more-btn {
+  padding: 0.625rem 1.75rem;
+  border-radius: 10rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-primary);
+  white-space: nowrap;
+}
+
+.view-more-btn svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.view-more-btn.primary {
+  background: var(--gradient-blue);
+  color: var(--white);
+  box-shadow: 0 0.375rem 1rem rgba(66, 133, 244, 0.25);
+}
+
+.view-more-btn.primary:hover {
+  transform: translateY(-0.1875rem);
+  box-shadow: 0 0.625rem 1.25rem rgba(66, 133, 244, 0.35);
+}
+
+.view-more-btn.primary:active {
+  transform: translateY(0);
+}
+
+.view-more-btn.secondary {
+  background: rgba(74, 144, 226, 0.1);
+  color: var(--gradient-blue);
+  border: 0.0625rem solid rgba(74, 144, 226, 0.3);
+}
+
+.view-more-btn.secondary:hover {
+  background: rgba(74, 144, 226, 0.15);
+  transform: translateY(-0.125rem);
+}
+
+.view-more-btn.secondary:active {
+  transform: translateY(0);
+}
+
 /* Scroll indicators */
 .related-properties-scroll-indicator {
   position: absolute;
@@ -354,6 +496,39 @@
     width: 1.25rem;
     height: 1.25rem;
   }
+
+  /* View More Card Mobile Styles */
+  .view-more-content {
+    padding: 2rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .view-more-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .view-more-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .view-more-title {
+    font-size: 1.25rem;
+  }
+
+  .view-more-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .view-more-actions {
+    max-width: 180px;
+  }
+
+  .view-more-btn {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -391,5 +566,45 @@
   .related-property-distance-badge {
     right: 0.75rem;
     left: auto;
+  }
+
+  /* View More Card Mobile Styles */
+  .view-more-content {
+    padding: 1.75rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .view-more-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .view-more-icon svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .view-more-text {
+    gap: 0.375rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .view-more-title {
+    font-size: 1.125rem;
+  }
+
+  .view-more-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .view-more-actions {
+    max-width: 160px;
+    gap: 0.625rem;
+  }
+
+  .view-more-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
   }
 }

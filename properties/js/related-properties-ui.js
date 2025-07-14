@@ -34,6 +34,7 @@ class RelatedPropertiesUI {
 
     this.setupScrollIndicators();
     this.setupScrollBehavior();
+    this.setupContactButtons();
     this.animateSection();
   }
 
@@ -112,6 +113,43 @@ class RelatedPropertiesUI {
       'aria-label',
       'Related properties carousel'
     );
+  }
+
+  setupContactButtons() {
+    // Handle contact button clicks in view more card
+    const contactButtons = document.querySelectorAll(
+      '.view-more-btn.contact-btn'
+    );
+
+    contactButtons.forEach((button) => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const propertyName = button.getAttribute('data-property');
+
+        // Try to open the property contact modal first
+        if (typeof window.openPropertyContactModal === 'function') {
+          window.openPropertyContactModal();
+        } else {
+          // Fallback: try to trigger the contact modal trigger button
+          const contactModalTrigger = document.getElementById(
+            'contact-modal-trigger'
+          );
+          if (contactModalTrigger) {
+            contactModalTrigger.click();
+          } else {
+            // Final fallback: scroll to contact form if modal not available
+            const contactForm = document.querySelector(
+              '.property-contact-form'
+            );
+            if (contactForm) {
+              contactForm.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+      });
+    });
   }
 
   animateSection() {
