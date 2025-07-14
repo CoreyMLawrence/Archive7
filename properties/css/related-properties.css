@@ -55,6 +55,8 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 .related-properties-scroll::-webkit-scrollbar {
@@ -73,15 +75,18 @@
   aspect-ratio: 0.68;
   width: 98%;
   max-width: 320px;
+  min-width: 280px;
   will-change: transform;
   transform: translateZ(0);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   transition: background 0.3s ease;
-  margin: 0 auto;
+  margin: 0;
   text-decoration: none;
   color: inherit;
+  flex-shrink: 0;
+  flex-grow: 0;
 }
 
 .related-property-card:hover {
