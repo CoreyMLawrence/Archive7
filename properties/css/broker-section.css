@@ -1,13 +1,12 @@
 /* Broker Section Styles */
 .broker-section {
-  margin: 0 auto;
+  margin: 0 auto 2rem;
   padding: 2rem 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: background 0.3s ease;
   width: 100%;
-  margin-top: 1rem;
   max-width: min(84.5svw, 120rem);
   border-radius: 1.5rem;
   opacity: 0;
