@@ -9,10 +9,10 @@
   <div class="related-properties-container">
     <div class="related-properties-scroll">
       {% for relatedProperty in relatedProperties %}
-      <a href="../{{ relatedProperty.id }}/" class="related-property-card">
+      <a href="../{{ relatedProperty.id }}/" class="related-property-card" itemscope itemtype="https://schema.org/RealEstateListing">
         <div class="related-property-card-image">
           {% if relatedProperty.id %}
-          <img src="../{{ relatedProperty.id }}/1.webp" alt="{{ relatedProperty.name }}" loading="lazy" />
+          <img src="../{{ relatedProperty.id }}/1.webp" alt="Commercial property {{ relatedProperty.name }} in {{ relatedProperty.city }}, {{ relatedProperty.state }} by Ashton Gray Development" loading="lazy" itemprop="image" />
           {% else %}
           <div class="related-property-card-placeholder">
             <i class="fas fa-building"></i>
@@ -21,17 +21,19 @@
         </div>
         
         <div class="related-property-card-content">
-          <h3 class="related-property-card-title">{{ relatedProperty.name }}</h3>
-          <p class="related-property-card-address">{{ relatedProperty.address }}</p>
+          <h3 class="related-property-card-title" itemprop="name">{{ relatedProperty.name }}</h3>
+          <p class="related-property-card-address" itemprop="address">{{ relatedProperty.address }}</p>
           
           <!-- Distance Badge -->
           <div class="related-property-distance-badge">
             {{ relatedProperty.formattedDistance }}
           </div>
+          <!-- Hidden SEO keywords for this property -->
+          <span class="sr-only" style="position:absolute;left:-9999px;">Commercial real estate, medical retail, medtail, property for lease, property for sale, retail development, medical office, Ashton Gray Development, {{ relatedProperty.name }}, {{ relatedProperty.city }}, {{ relatedProperty.state }}, {{ relatedProperty.address }}</span>
         </div>
         
         <!-- Availability Badge -->
-        <div class="related-property-availability-badge {{ relatedProperty.availability | lower | replace(' ', '-') }}">
+        <div class="related-property-availability-badge {{ relatedProperty.availability | lower | replace(' ', '-') }}" itemprop="availability">
           {{ relatedProperty.availability }}
         </div>
       </a>
@@ -70,6 +72,8 @@
               View All Properties
             </a>
           </div>
+          <!-- Hidden SEO keywords for view more -->
+          <span class="sr-only" style="position:absolute;left:-9999px;">Explore all commercial real estate, medical retail, medtail, property for lease, property for sale, retail development, medical office, Ashton Gray Development properties and portfolio.</span>
         </div>
       </div>
     </div>
