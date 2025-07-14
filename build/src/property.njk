@@ -36,8 +36,27 @@
       "description": "{{ property.description | striptags | replace('\n', ' ') | truncate(160) }}",
       "url": "https://ashtongray.com/properties/{{ property.id }}/",
       "image": "https://ashtongray.com/properties/{{ property.id }}/1.webp",
-      {% if property.address %}"address": "{{ property.address }}",{% endif %}
+      {% if property.address %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ property.address | replace(',', '') }}",
+        "addressLocality": "{{ property.city }}",
+        "addressRegion": "{{ property.state }}",
+        "postalCode": "{{ property.zip }}",
+        "addressCountry": "US"
+      },
+      {% endif %}
       {% if property.size %}"floorSize": "{{ property.size }}",{% endif %}
+      {% if property.geo %}
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": {{ property.geo.lat }},
+        "longitude": {{ property.geo.lng }}
+      },
+      {% endif %}
+      "propertyType": "Commercial Real Estate",
+      "areaServed": ["United States", "{{ property.state }}", "{{ property.city }}"],
+      "keywords": "commercial real estate, medical retail, medtail, property for lease, property for sale, retail development, medical office, Ashton Gray Development, {{ property.name }}, {{ property.address }}, {{ property.city }}, {{ property.state }}",
       "offers": {
         "@type": "Offer",
         "availability": "{{ 'InStock' if property.availability == 'Available' else 'OutOfStock' }}"
@@ -50,6 +69,10 @@
       }
     }
     </script>
+    <!-- Hidden SEO keyword block -->
+    <span class="sr-only" style="position:absolute;left:-9999px;">
+      Commercial real estate, medical retail, medtail, property for lease, property for sale, retail development, medical office, Ashton Gray Development, {{ property.name }}, {{ property.address }}, {{ property.city }}, {{ property.state }}
+    </span>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE1N761R54"></script>
     <script>
@@ -172,7 +195,7 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   {% for image in property.images %}
                   <div class="carousel-slide">
-                    <img src="./{{ image.filename }}?updated={{ buildTimestamp }}" alt="{{ image.alt or property.name }}" loading="lazy" />
+                    <img src="./{{ image.filename }}?updated={{ buildTimestamp }}" alt="{{ image.alt or property.name }}" loading="lazy" itemprop="image" />
                   </div>
                   {% endfor %}
                 </div>
