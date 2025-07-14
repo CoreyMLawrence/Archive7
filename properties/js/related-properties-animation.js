@@ -34,6 +34,7 @@ function initRelatedPropertiesAnimation() {
   gsap.set(relatedPropertiesSection, {
     opacity: 0,
     y: 30,
+    clearProps: 'transition', // Clear any existing transitions
   });
 
   // Create scroll trigger for related properties section animation
