@@ -32,6 +32,10 @@ main {
   box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
 }
 
+.property-modal-title h1 {
+  font-size: 1.75rem !important;
+}
+
 .property-modal-content {
   min-height: 35rem;
   max-height: 35rem !important; /* Override the calc(92vh - 4rem) from property-modal.css */
@@ -55,7 +59,7 @@ main {
   .carousel-container {
     min-height: 300px;
   }
-  .property-modal-title h2 {
+  .property-modal-title h1 {
     font-size: 2rem !important;
   }
 }
