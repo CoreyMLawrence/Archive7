@@ -34,7 +34,7 @@ class RelatedPropertiesUI {
     this.setupScrollIndicators();
     this.setupScrollBehavior();
     this.setupContactButtons();
-    this.animateSection();
+    // Removed animateSection() call to prevent animation conflicts
   }
 
   setupScrollIndicators() {
@@ -149,54 +149,6 @@ class RelatedPropertiesUI {
         }
       });
     });
-  }
-
-  animateSection() {
-    const section = document.querySelector('.related-properties-section');
-    if (!section) return;
-
-    // Create intersection observer for animation
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Animate section entrance
-            section.style.opacity = '1';
-            section.style.transform = 'translateY(0)';
-
-            // Animate cards with stagger
-            const cards = section.querySelectorAll('.related-property-card');
-            cards.forEach((card, index) => {
-              setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-              }, index * 100);
-            });
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
-      }
-    );
-
-    // Set initial styles
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(20px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-
-    const cards = section.querySelectorAll('.related-property-card');
-    cards.forEach((card) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(20px)';
-      card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-    });
-
-    // Start observing
-    observer.observe(section);
   }
 }
 

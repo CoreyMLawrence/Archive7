@@ -81,7 +81,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  transition: background 0.3s ease;
+  transition: background 0.3s ease; /* Only background, to avoid GSAP conflicts */
   margin: 0;
   text-decoration: none;
   color: inherit;

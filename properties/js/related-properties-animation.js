@@ -25,28 +25,52 @@ function initRelatedPropertiesAnimation() {
   const relatedPropertiesSection = document.querySelector(
     '.related-properties-section'
   );
+  if (!relatedPropertiesSection) return;
+  const cards = relatedPropertiesSection.querySelectorAll(
+    '.related-property-card'
+  );
 
-  if (!relatedPropertiesSection) {
-    return;
-  }
-
-  // Set initial state
-  gsap.set(relatedPropertiesSection, {
-    opacity: 0,
-    y: 30,
-    clearProps: 'transition', // Clear any existing transitions
+  // Clear CSS transitions before animating
+  relatedPropertiesSection.style.transition = 'none';
+  cards.forEach((card) => {
+    card.style.transition = 'none';
   });
 
-  // Create scroll trigger for related properties section animation
+  // Set initial state
+  gsap.set(relatedPropertiesSection, { opacity: 0, y: 30, force3D: true });
+  gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+
+  // Animate section in, then cards
   gsap.to(relatedPropertiesSection, {
     opacity: 1,
     y: 0,
-    duration: 0.6,
+    duration: 0.5,
+    force3D: true,
     ease: 'power2.out',
     scrollTrigger: {
       trigger: relatedPropertiesSection,
-      start: 'top 88%', // Trigger when 12% of container is in view
+      start: 'top 80%',
       toggleActions: 'play none none reverse',
+      onEnter: () => {
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.08,
+          force3D: true,
+          ease: 'power2.out',
+        });
+      },
+      onEnterBack: () => {
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.08,
+          force3D: true,
+          ease: 'power2.out',
+        });
+      },
     },
   });
 }
@@ -56,21 +80,36 @@ function animateRelatedPropertiesSection() {
   const relatedPropertiesSection = document.querySelector(
     '.related-properties-section'
   );
-  if (relatedPropertiesSection) {
-    gsap.fromTo(
-      relatedPropertiesSection,
-      {
-        opacity: 0,
-        y: 30,
-      },
-      {
+  if (!relatedPropertiesSection) return;
+  const cards = relatedPropertiesSection.querySelectorAll(
+    '.related-property-card'
+  );
+
+  // Clear CSS transitions before animating
+  relatedPropertiesSection.style.transition = 'none';
+  cards.forEach((card) => {
+    card.style.transition = 'none';
+  });
+
+  gsap.set(relatedPropertiesSection, { opacity: 0, y: 30, force3D: true });
+  gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+  gsap.to(relatedPropertiesSection, {
+    opacity: 1,
+    y: 0,
+    duration: 0.5,
+    force3D: true,
+    ease: 'power2.out',
+    onComplete: () => {
+      gsap.to(cards, {
         opacity: 1,
         y: 0,
-        duration: 0.6,
+        duration: 0.4,
+        stagger: 0.08,
+        force3D: true,
         ease: 'power2.out',
-      }
-    );
-  }
+      });
+    },
+  });
 }
 
 // Export functions for use in other modules
