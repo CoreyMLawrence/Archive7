@@ -36,11 +36,20 @@ function initRelatedPropertiesAnimation() {
     card.style.transition = 'none';
   });
 
+  // Mobile detection
+  const isMobile = window.innerWidth <= 768;
+
   // Set initial state
   gsap.set(relatedPropertiesSection, { opacity: 0, y: 30, force3D: true });
-  gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+  if (isMobile) {
+    // On mobile, cards are immediately visible and in place
+    gsap.set(cards, { opacity: 1, y: 0, force3D: true });
+  } else {
+    // On desktop, cards start hidden and offset
+    gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+  }
 
-  // Animate section in, then cards
+  // Animate section in, then cards (desktop only)
   gsap.to(relatedPropertiesSection, {
     opacity: 1,
     y: 0,
@@ -52,24 +61,28 @@ function initRelatedPropertiesAnimation() {
       start: 'top 80%',
       toggleActions: 'play none none reverse',
       onEnter: () => {
-        gsap.to(cards, {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          force3D: true,
-          ease: 'power2.out',
-        });
+        if (!isMobile) {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.08,
+            force3D: true,
+            ease: 'power2.out',
+          });
+        }
       },
       onEnterBack: () => {
-        gsap.to(cards, {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          force3D: true,
-          ease: 'power2.out',
-        });
+        if (!isMobile) {
+          gsap.to(cards, {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.08,
+            force3D: true,
+            ease: 'power2.out',
+          });
+        }
       },
     },
   });
@@ -91,8 +104,14 @@ function animateRelatedPropertiesSection() {
     card.style.transition = 'none';
   });
 
+  const isMobile = window.innerWidth <= 768;
+
   gsap.set(relatedPropertiesSection, { opacity: 0, y: 30, force3D: true });
-  gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+  if (isMobile) {
+    gsap.set(cards, { opacity: 1, y: 0, force3D: true });
+  } else {
+    gsap.set(cards, { opacity: 0, y: 30, force3D: true });
+  }
   gsap.to(relatedPropertiesSection, {
     opacity: 1,
     y: 0,
@@ -100,14 +119,16 @@ function animateRelatedPropertiesSection() {
     force3D: true,
     ease: 'power2.out',
     onComplete: () => {
-      gsap.to(cards, {
-        opacity: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.08,
-        force3D: true,
-        ease: 'power2.out',
-      });
+      if (!isMobile) {
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.08,
+          force3D: true,
+          ease: 'power2.out',
+        });
+      }
     },
   });
 }
