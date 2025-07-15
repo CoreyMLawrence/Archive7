@@ -323,20 +323,6 @@
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
     },
     {
-      "id": "ag-mt-juliet",
-      "name": "AG Mt. Juliet",
-      "address": "Lebanon Rd, Mt. Juliet, TN",
-      "lat": "36.226523",
-      "lng": "-86.540787",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "9,000 SF",
-      "available_space": "1,000-9,000 SF",
-      "co_tenants": "TBD",
-      "description": "• End cap drive thru and shop space available\n• Medtail opportunity in Nashville suburb of Mount Juliet, boasting double digit growth rates over next 5y.\n• Signalized corner allowing for quick access off of Lebanon Rd (28,000 VPD)\n• Adjacent to Green Hill High School's $107 million campus supporting 2,000 students."
-    },
-    {
       "id": "new-braunfels",
       "name": "AG New Braunfels",
       "address": "2144 FM 1101 New Braunfels, TX 78130",
