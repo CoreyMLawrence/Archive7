@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "generated": "2025-07-14T14:32:12.710Z",
+  "generated": "2025-07-15T15:30:46.600Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 53,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-14",
+      "lastmod": "2025-07-15",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
@@ -20,7 +20,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-07-14",
+      "lastmod": "2025-07-15",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
@@ -370,7 +370,7 @@
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-07-14",
+      "lastmod": "2025-07-15",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"
