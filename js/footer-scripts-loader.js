@@ -8,8 +8,6 @@ function loadFooterScripts() {
   // Use absolute path from site root - this works for both development and production
   const footerScriptsPath = '/components/footer-scripts.html';
 
-  console.log('Loading footer scripts from:', footerScriptsPath);
-
   fetch(footerScriptsPath)
     .then((response) => {
       if (!response.ok) {
@@ -42,10 +40,6 @@ function loadFooterScripts() {
           // Append to body
           document.body.appendChild(newScript);
         });
-
-        console.log(`✅ Loaded ${scripts.length} footer scripts`);
-      } else {
-        console.log('No footer scripts to load');
       }
     })
     .catch((error) => {

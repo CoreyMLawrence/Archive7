@@ -11,8 +11,6 @@
     // Use absolute path from site root - this works for both development and production
     const headerScriptsPath = '/components/header-scripts.html';
 
-    console.log('Loading header scripts from:', headerScriptsPath);
-
     fetch(headerScriptsPath)
       .then((response) => {
         if (!response.ok) {
@@ -45,10 +43,6 @@
             // Append to head
             document.head.appendChild(newScript);
           });
-
-          console.log(`✅ Loaded ${scripts.length} header scripts`);
-        } else {
-          console.log('No header scripts to load');
         }
       })
       .catch((error) => {
