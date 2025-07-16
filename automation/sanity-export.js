@@ -1,6 +1,13 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
-import { writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, readFileSync } from 'fs';
+import {
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  readdirSync,
+  unlinkSync,
+  readFileSync,
+} from 'fs';
 import { join, extname } from 'path';
 import { fetch } from 'undici';
 import crypto from 'crypto';
@@ -72,33 +79,47 @@ function removeOldImages(directory, baseName, currentExt) {
 
     const files = readdirSync(assetDir);
     const sanitizedBaseName = sanitizeFilename(baseName);
-    
+
     // Extensions to check for based on directory
-    const extensions = directory === 'sanity-images' 
-      ? ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg']
-      : ['.mp4', '.webm', '.mov', '.avi'];
-    
-    files.forEach(file => {
+    const extensions =
+      directory === 'sanity-images'
+        ? ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg']
+        : ['.mp4', '.webm', '.mov', '.avi'];
+
+    files.forEach((file) => {
       // Check if this file matches our base name but has a different extension
       const fileBaseName = file.substring(0, file.lastIndexOf('.'));
       const fileExt = file.substring(file.lastIndexOf('.'));
-      
-      if (fileBaseName === sanitizedBaseName && 
-          extensions.includes(fileExt.toLowerCase()) && 
-          fileExt !== currentExt) {
-        
+
+      if (
+        fileBaseName === sanitizedBaseName &&
+        extensions.includes(fileExt.toLowerCase()) &&
+        fileExt !== currentExt
+      ) {
         const oldFilePath = join(assetDir, file);
         unlinkSync(oldFilePath);
-        console.log(`🗑️  Removed old ${directory === 'sanity-images' ? 'image' : 'video'}: ${directory}/${file}`);
+        console.log(
+          `🗑️  Removed old ${directory === 'sanity-images' ? 'image' : 'video'}: ${directory}/${file}`
+        );
       }
     });
   } catch (error) {
-    console.warn(`⚠️  Failed to clean up old files for ${baseName}:`, error.message);
+    console.warn(
+      `⚠️  Failed to clean up old files for ${baseName}:`,
+      error.message
+    );
   }
 }
 
 // Helper function to download and save an asset locally with hash checking
-async function downloadAsset(url, filename, directory, baseName, homepageHashes, assetId = null) {
+async function downloadAsset(
+  url,
+  filename,
+  directory,
+  baseName,
+  homepageHashes,
+  assetId = null
+) {
   if (!url) return null;
 
   try {
@@ -111,9 +132,13 @@ async function downloadAsset(url, filename, directory, baseName, homepageHashes,
     const filePath = join(assetDir, filename);
     const hashKey = `${directory}/${filename}`;
     const assetIdKey = `${hashKey}_assetId`;
-    
+
     // Quick check: if asset ID matches and file exists, skip hash calculation
-    if (existsSync(filePath) && homepageHashes[assetIdKey] && assetId === homepageHashes[assetIdKey]) {
+    if (
+      existsSync(filePath) &&
+      homepageHashes[assetIdKey] &&
+      assetId === homepageHashes[assetIdKey]
+    ) {
       // Only calculate hash if we really need to verify
       if (homepageHashes[hashKey]) {
         // Skip console log for unchanged files to reduce CI output
@@ -122,7 +147,11 @@ async function downloadAsset(url, filename, directory, baseName, homepageHashes,
     }
 
     // Asset ID changed or file doesn't exist
-    if (assetId && homepageHashes[assetIdKey] && assetId !== homepageHashes[assetIdKey]) {
+    if (
+      assetId &&
+      homepageHashes[assetIdKey] &&
+      assetId !== homepageHashes[assetIdKey]
+    ) {
       console.log(`🔄 Asset updated in Sanity: ${directory}/${filename}`);
     } else {
       console.log(`📥 Downloading: ${directory}/${filename}`);
@@ -136,9 +165,12 @@ async function downloadAsset(url, filename, directory, baseName, homepageHashes,
 
     // Get the file extension to clean up old files with different extensions
     const ext = extname(filename);
-    
+
     // Remove old files with different extensions before saving the new one
-    if (baseName && (directory === 'sanity-images' || directory === 'sanity-videos')) {
+    if (
+      baseName &&
+      (directory === 'sanity-images' || directory === 'sanity-videos')
+    ) {
       removeOldImages(directory, baseName, ext);
     }
 
@@ -176,7 +208,14 @@ async function processImageField(imageField, baseName, homepageHashes) {
     const ext = extname(imageUrl).split('?')[0] || '.jpg';
     const filename = `${sanitizeFilename(baseName)}${ext}`;
 
-    const localPath = await downloadAsset(imageUrl, filename, 'sanity-images', baseName, homepageHashes, assetId);
+    const localPath = await downloadAsset(
+      imageUrl,
+      filename,
+      'sanity-images',
+      baseName,
+      homepageHashes,
+      assetId
+    );
 
     return {
       url: localPath,
@@ -234,7 +273,7 @@ async function processServiceImages(serviceImages, homepageHashes) {
         serviceImages.leasing.image,
         'service-leasing',
         homepageHashes
-      ).then(result => ({ key: 'leasing', field: 'image', result }))
+      ).then((result) => ({ key: 'leasing', field: 'image', result }))
     );
   }
 
@@ -246,7 +285,7 @@ async function processServiceImages(serviceImages, homepageHashes) {
           serviceImages.development.mainImage,
           'service-development-main',
           homepageHashes
-        ).then(result => ({ key: 'development', field: 'mainImage', result }))
+        ).then((result) => ({ key: 'development', field: 'mainImage', result }))
       );
     }
     if (serviceImages.development.smallImage1) {
@@ -255,7 +294,11 @@ async function processServiceImages(serviceImages, homepageHashes) {
           serviceImages.development.smallImage1,
           'service-development-small1',
           homepageHashes
-        ).then(result => ({ key: 'development', field: 'smallImage1', result }))
+        ).then((result) => ({
+          key: 'development',
+          field: 'smallImage1',
+          result,
+        }))
       );
     }
     if (serviceImages.development.smallImage2) {
@@ -264,7 +307,11 @@ async function processServiceImages(serviceImages, homepageHashes) {
           serviceImages.development.smallImage2,
           'service-development-small2',
           homepageHashes
-        ).then(result => ({ key: 'development', field: 'smallImage2', result }))
+        ).then((result) => ({
+          key: 'development',
+          field: 'smallImage2',
+          result,
+        }))
       );
     }
   }
@@ -276,7 +323,7 @@ async function processServiceImages(serviceImages, homepageHashes) {
         serviceImages.construction.image,
         'service-construction',
         homepageHashes
-      ).then(result => ({ key: 'construction', field: 'image', result }))
+      ).then((result) => ({ key: 'construction', field: 'image', result }))
     );
   }
 
@@ -287,14 +334,14 @@ async function processServiceImages(serviceImages, homepageHashes) {
         serviceImages.siteSelection.video,
         'service-siteselection',
         homepageHashes
-      ).then(result => ({ key: 'siteSelection', field: 'video', result }))
+      ).then((result) => ({ key: 'siteSelection', field: 'video', result }))
     );
   }
 
   // Execute all downloads in parallel
   if (downloadTasks.length > 0) {
     const results = await Promise.all(downloadTasks);
-    
+
     // Organize results back into the structure
     results.forEach(({ key, field, result }) => {
       if (!processed[key]) processed[key] = {};
@@ -363,20 +410,32 @@ async function exportContent() {
 
   // Load existing homepage asset hashes
   let homepageHashes = loadHomepageHashes();
-  console.log('📋 Loaded', Object.keys(homepageHashes).length, 'existing homepage asset hashes');
+  console.log(
+    '📋 Loaded',
+    Object.keys(homepageHashes).length,
+    'existing homepage asset hashes'
+  );
 
   try {
-    // Fetch both homepage and properties in parallel to reduce round trips
-    console.log('📊 Running parallel queries for homepage and properties...');
-    const [homepage, properties] = await Promise.all([
+    // Fetch homepage, properties, and tracking scripts in parallel to reduce round trips
+    console.log(
+      '📊 Running parallel queries for homepage, properties, and tracking scripts...'
+    );
+    const [homepage, properties, trackingScripts] = await Promise.all([
       client.fetch(`*[_type == "homepage"][0]`),
-      client.fetch(`*[_type == "property" && !(_id in path("drafts.**"))] | order(name asc)`)
+      client.fetch(
+        `*[_type == "property" && !(_id in path("drafts.**"))] | order(name asc)`
+      ),
+      client.fetch(
+        `*[_type == "trackingScript" && !(_id in path("drafts.**")) && enabled == true] | order(scriptName asc)`
+      ),
     ]);
 
     console.log(
       '📥 Query results:',
       homepage ? 'Found homepage document' : 'No homepage document found',
-      `| Found ${properties?.length || 0} properties`
+      `| Found ${properties?.length || 0} properties`,
+      `| Found ${trackingScripts?.length || 0} enabled tracking scripts`
     );
 
     if (homepage) {
@@ -387,18 +446,34 @@ async function exportContent() {
       const [siteImages, heroBackgroundImage, heroVideos] = await Promise.all([
         // Process site images in parallel
         Promise.all([
-          processImageField(homepage.siteImages?.favicon, 'site-favicon', homepageHashes),
-          processImageField(homepage.siteImages?.logo, 'site-logo', homepageHashes),
-          processImageField(homepage.siteImages?.mobileMenuIcon, 'site-menu-icon', homepageHashes),
+          processImageField(
+            homepage.siteImages?.favicon,
+            'site-favicon',
+            homepageHashes
+          ),
+          processImageField(
+            homepage.siteImages?.logo,
+            'site-logo',
+            homepageHashes
+          ),
+          processImageField(
+            homepage.siteImages?.mobileMenuIcon,
+            'site-menu-icon',
+            homepageHashes
+          ),
         ]).then(([favicon, logo, mobileMenuIcon]) => ({
           favicon,
           logo,
           mobileMenuIcon,
         })),
-        
+
         // Process hero background image
-        processImageField(homepage.hero?.backgroundImage, 'hero-background', homepageHashes),
-        
+        processImageField(
+          homepage.hero?.backgroundImage,
+          'hero-background',
+          homepageHashes
+        ),
+
         // Process hero videos
         processHeroVideos(homepage.hero?.videos, homepageHashes),
       ]);
@@ -429,11 +504,17 @@ async function exportContent() {
             ...homepage.servicesSection?.mainServices,
             siteSelectionService: {
               ...homepage.servicesSection?.mainServices?.siteSelectionService,
-              video: homepage.servicesSection?.mainServices?.siteSelectionService?.video 
-                ? await processVideoField(homepage.servicesSection.mainServices.siteSelectionService.video, 'service-siteselection', homepageHashes)
-                : null
-            }
-          }
+              video: homepage.servicesSection?.mainServices
+                ?.siteSelectionService?.video
+                ? await processVideoField(
+                    homepage.servicesSection.mainServices.siteSelectionService
+                      .video,
+                    'service-siteselection',
+                    homepageHashes
+                  )
+                : null,
+            },
+          },
         },
 
         // Process gallery images (if they exist)
@@ -445,7 +526,11 @@ async function exportContent() {
 
       // Save updated homepage asset hashes
       saveHomepageHashes(homepageHashes);
-      console.log('💾 Saved', Object.keys(homepageHashes).length, 'homepage asset hashes');
+      console.log(
+        '💾 Saved',
+        Object.keys(homepageHashes).length,
+        'homepage asset hashes'
+      );
 
       // Save to JSON file for static backup
       const outputPath = join(
@@ -510,7 +595,7 @@ async function exportContent() {
     if (properties && properties.length > 0) {
       // Transform properties to match expected JSON structure
       const processedProperties = {
-        properties: properties.map(property => ({
+        properties: properties.map((property) => ({
           id: property.id,
           name: property.name,
           address: property.address,
@@ -522,26 +607,34 @@ async function exportContent() {
           year_built: property.year_built || null,
           size: property.size,
           available_space: property.available_space,
-          co_tenants: property.co_tenants || "",
-          description: property.description || ""
-        }))
+          co_tenants: property.co_tenants || '',
+          description: property.description || '',
+        })),
       };
 
       // Save properties to JSON file
       const propertiesOutputPath = join(process.cwd(), 'properties.json');
-      writeFileSync(propertiesOutputPath, JSON.stringify(processedProperties, null, 2));
-      
+      writeFileSync(
+        propertiesOutputPath,
+        JSON.stringify(processedProperties, null, 2)
+      );
+
       console.log('✅ Properties content exported successfully');
       console.log('📁 Saved to:', propertiesOutputPath);
       console.log('📊 Properties export summary:');
-      console.log(`   Total properties: ${processedProperties.properties.length}`);
-      
+      console.log(
+        `   Total properties: ${processedProperties.properties.length}`
+      );
+
       // Count by availability status
-      const statusCounts = processedProperties.properties.reduce((acc, prop) => {
-        acc[prop.availability] = (acc[prop.availability] || 0) + 1;
-        return acc;
-      }, {});
-      
+      const statusCounts = processedProperties.properties.reduce(
+        (acc, prop) => {
+          acc[prop.availability] = (acc[prop.availability] || 0) + 1;
+          return acc;
+        },
+        {}
+      );
+
       Object.entries(statusCounts).forEach(([status, count]) => {
         console.log(`   ${status}: ${count}`);
       });
@@ -551,12 +644,84 @@ async function exportContent() {
       console.log('   - No property documents exist in Sanity');
       console.log('   - The documents have a different _type');
       console.log('   - There are permission issues');
-      
+
       // Create empty properties.json to prevent build issues
       const emptyProperties = { properties: [] };
       const propertiesOutputPath = join(process.cwd(), 'properties.json');
-      writeFileSync(propertiesOutputPath, JSON.stringify(emptyProperties, null, 2));
+      writeFileSync(
+        propertiesOutputPath,
+        JSON.stringify(emptyProperties, null, 2)
+      );
       console.log('📁 Created empty properties.json file');
+    }
+
+    // Process tracking scripts
+    console.log('📊 Processing tracking scripts...');
+    if (trackingScripts && trackingScripts.length > 0) {
+      // Group scripts by location
+      const headerScripts = trackingScripts.filter(
+        (script) => script.location === 'header'
+      );
+      const footerScripts = trackingScripts.filter(
+        (script) => script.location === 'footer'
+      );
+
+      // Create static HTML files for header scripts (following header pattern)
+      const headerScriptsHtml = headerScripts
+        .map((script) => script.scriptCode)
+        .join('\n');
+      const headerScriptsPath = join(
+        process.cwd(),
+        'components',
+        'header-scripts.html'
+      );
+      writeFileSync(headerScriptsPath, headerScriptsHtml);
+      console.log(
+        `✅ Created header scripts HTML file with ${headerScripts.length} scripts`
+      );
+
+      // Create static HTML files for footer scripts (following header pattern)
+      const footerScriptsHtml = footerScripts
+        .map((script) => script.scriptCode)
+        .join('\n');
+      const footerScriptsPath = join(
+        process.cwd(),
+        'components',
+        'footer-scripts.html'
+      );
+      writeFileSync(footerScriptsPath, footerScriptsHtml);
+      console.log(
+        `✅ Created footer scripts HTML file with ${footerScripts.length} scripts`
+      );
+
+      console.log('📊 Tracking scripts export summary:');
+      console.log(`   Header scripts: ${headerScripts.length}`);
+      console.log(`   Footer scripts: ${footerScripts.length}`);
+    } else {
+      console.log('⚠️  No enabled tracking scripts found in Sanity');
+
+      // Create empty HTML files to prevent build issues (following header pattern)
+      const emptyHeaderScriptsPath = join(
+        process.cwd(),
+        'components',
+        'header-scripts.html'
+      );
+      const emptyFooterScriptsPath = join(
+        process.cwd(),
+        'components',
+        'footer-scripts.html'
+      );
+      writeFileSync(
+        emptyHeaderScriptsPath,
+        '<!-- No header scripts enabled -->'
+      );
+      writeFileSync(
+        emptyFooterScriptsPath,
+        '<!-- No footer scripts enabled -->'
+      );
+      console.log(
+        '📁 Created empty header-scripts.html and footer-scripts.html files'
+      );
     }
 
     // Export any images/assets for optimization (future enhancement)

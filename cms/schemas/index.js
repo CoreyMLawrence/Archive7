@@ -4,6 +4,7 @@ import property from './property.js';
 import headerSettings from './headerSettings.js';
 import footer from './footer.js';
 import broker from './broker.js';
+import trackingScript from './trackingScript.js';
 
 export const schemaTypes = [
   // Homepage content
@@ -16,4 +17,6 @@ export const schemaTypes = [
   headerSettings,
   // Footer
   footer,
+  // Tracking scripts
+  trackingScript,
 ];

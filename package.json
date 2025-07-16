@@ -20,6 +20,7 @@
     "build:seo": "node automation/seo-enhancer.js",
     "import:properties": "node automation/import-properties.js",
     "test:deployment": "node test-deployment.js",
+    "test:tracking": "node automation/test-tracking-scripts.js",
     "setup": "npm install && npm run setup --workspace=cms && npm run setup --workspace=build",
     "setup:webhook": "node setup-webhook.js",
     "test": "node automation/test-setup.js"

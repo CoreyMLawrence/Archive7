@@ -14,6 +14,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('src/sanity-images');
   eleventyConfig.addPassthroughCopy('src/sanity-videos');
 
+  // Copy components (including tracking scripts)
+  eleventyConfig.addPassthroughCopy('components');
+
   // Watch for changes in CSS and JS
   eleventyConfig.addWatchTarget('src/css/');
   eleventyConfig.addWatchTarget('src/js/');
