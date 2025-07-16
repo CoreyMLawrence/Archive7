@@ -1,7 +1,40 @@
+import React from 'react';
+
+// Group icon (ID card style)
+const BrokerIcon = () =>
+  React.createElement(
+    'svg',
+    {
+      xmlns: 'http://www.w3.org/2000/svg',
+      width: 24,
+      height: 24,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: '#4285f4',
+      strokeWidth: 2.5,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    },
+    [
+      React.createElement('path', {
+        d: 'M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z',
+        key: 0,
+      }),
+      React.createElement('path', {
+        d: 'M9 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
+        key: 1,
+      }),
+      React.createElement('path', { d: 'M15 8l2 0', key: 2 }),
+      React.createElement('path', { d: 'M15 12l2 0', key: 3 }),
+      React.createElement('path', { d: 'M7 16l10 0', key: 4 }),
+    ]
+  );
+
 export default {
   name: 'broker',
   title: 'Brokers',
   type: 'document',
+  icon: BrokerIcon, // <— This sets the icon for the Brokers group only
   fields: [
     {
       name: 'firstName',
@@ -60,7 +93,7 @@ export default {
   ],
   preview: {
     select: {
-      title: 'name',
+      title: 'firstName',
       subtitle: 'title',
       media: 'photo',
     },
@@ -77,12 +110,12 @@ export default {
     {
       title: 'Name A-Z',
       name: 'nameAsc',
-      by: [{ field: 'name', direction: 'asc' }],
+      by: [{ field: 'firstName', direction: 'asc' }],
     },
     {
       title: 'Name Z-A',
       name: 'nameDesc',
-      by: [{ field: 'name', direction: 'desc' }],
+      by: [{ field: 'firstName', direction: 'desc' }],
     },
   ],
 };
