@@ -1,19 +1,19 @@
 {
   "version": "1.0",
-  "generated": "2025-07-17T02:50:27.250Z",
+  "generated": "2025-07-17T18:43:45.618Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-16",
+      "lastmod": "2025-07-17",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-03",
+      "lastmod": "2025-07-17",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
@@ -24,13 +24,6 @@
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
-      "lastmod": "2025-06-18",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-avondale-haslet",
@@ -313,6 +306,13 @@
       "type": "property"
     },
     {
+      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
+      "lastmod": "2025-07-17",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "property"
+    },
+    {
       "loc": "https://ashtongray.com/properties/ag-dewey",
       "lastmod": "2025-07-11",
       "changefreq": "monthly",
@@ -342,21 +342,21 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-06-15",
+      "lastmod": "2025-07-17",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-07",
+      "lastmod": "2025-07-17",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-07",
+      "lastmod": "2025-07-17",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
