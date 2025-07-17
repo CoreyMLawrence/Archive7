@@ -511,26 +511,11 @@ async function buildProperties() {
         console.log(
           `🗑️  Removing obsolete property: properties/${existingDir}`
         );
-        // Only remove managed files, preserve custom CSS/JS
-        const managedFiles = [
-          'index.html',
-          'brochure.pdf',
-          '.file-hashes.json',
-        ];
-        // Remove numbered images (e.g., 1.webp, 2.webp, ...)
-        const files = readdirSync(dirPath);
-        for (const file of files) {
-          if (managedFiles.includes(file) || /^\d+\.webp$/.test(file)) {
-            try {
-              unlinkSync(join(dirPath, file));
-            } catch (e) {
-              console.warn(`⚠️  Could not delete file: ${file}`);
-            }
-          }
-        }
-        // If the directory is now empty, remove it
-        if (readdirSync(dirPath).length === 0) {
+        // Remove all files and subdirectories in the directory
+        try {
           rmSync(dirPath, { recursive: true, force: true });
+        } catch (e) {
+          console.warn(`⚠️  Could not delete directory: ${dirPath}`);
         }
       }
     }
