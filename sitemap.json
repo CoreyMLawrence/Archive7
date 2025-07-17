@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-07-17T18:43:45.618Z",
+  "generated": "2025-07-17T18:45:02.883Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 52,
+  "totalUrls": 51,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -303,13 +303,6 @@
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
-      "lastmod": "2025-07-17",
-      "changefreq": "monthly",
-      "priority": "0.7",
       "type": "property"
     },
     {
