@@ -1,10 +1,43 @@
 import { defineField, defineType } from 'sanity';
+import React, { forwardRef } from 'react';
+
+const FooterIcon = forwardRef(function FooterIcon(props, ref) {
+  return React.createElement(
+    'svg',
+    {
+      ...props,
+      ref,
+      xmlns: 'http://www.w3.org/2000/svg',
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: '#4285f4',
+      strokeWidth: 2.5,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    },
+    [
+      React.createElement('path', {
+        d: 'M4 14h16v5a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1v-5z',
+        key: 0,
+      }),
+      React.createElement('path', { d: 'M4 9v.01', key: 1 }),
+      React.createElement('path', { d: 'M4 4v.01', key: 2 }),
+      React.createElement('path', { d: 'M9 4v.01', key: 3 }),
+      React.createElement('path', { d: 'M15 4v.01', key: 4 }),
+      React.createElement('path', { d: 'M20 4v.01', key: 5 }),
+      React.createElement('path', { d: 'M20 9v.01', key: 6 }),
+    ]
+  );
+});
+
+export { FooterIcon };
 
 export default defineType({
   name: 'footer',
   title: 'Footer',
   type: 'document',
-  icon: () => '🦶',
+  icon: FooterIcon, // ← the sidebar icon
+  options: { singleton: true },
   fields: [
     defineField({
       name: 'footerLogo',

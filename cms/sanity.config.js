@@ -1,11 +1,12 @@
 import { defineConfig } from 'sanity';
 import { deskTool } from 'sanity/desk';
 import { schemaTypes } from './schemas';
+import { FooterIcon } from './schemas/footer.js';
 
 export default defineConfig({
   name: 'ashton-gray-cms',
   title: 'Ashton Gray Content Management',
-  
+
   projectId: 'yc5n5fy1',
   dataset: 'production',
   basePath: '/admin',
@@ -42,6 +43,7 @@ export default defineConfig({
             S.listItem()
               .title('Footer')
               .id('footer')
+              .icon(FooterIcon)
               .child(
                 S.document()
                   .schemaType('footer')
@@ -51,7 +53,10 @@ export default defineConfig({
 
             // All other document types (if any are added later)
             ...S.documentTypeListItems().filter(
-              (listItem) => !['homepage', 'headerSettings', 'footer'].includes(listItem.getId())
+              (listItem) =>
+                !['homepage', 'headerSettings', 'footer'].includes(
+                  listItem.getId()
+                )
             ),
           ]),
     }),
