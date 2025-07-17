@@ -1,10 +1,43 @@
 import { defineField, defineType } from 'sanity';
+import React, { forwardRef } from 'react';
+
+const HomeIcon = forwardRef(function HomeIcon(props, ref) {
+  return React.createElement(
+    'svg',
+    {
+      ...props,
+      ref,
+      xmlns: 'http://www.w3.org/2000/svg',
+      width: 28,
+      height: 28,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: '#4285f4',
+      strokeWidth: 2.5,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    },
+    [
+      React.createElement('path', { d: 'M5 12l-2 0l9 -9l9 9l-2 0', key: 0 }),
+      React.createElement('path', {
+        d: 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7',
+        key: 1,
+      }),
+      React.createElement('path', {
+        d: 'M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6',
+        key: 2,
+      }),
+    ]
+  );
+});
+
+export { HomeIcon };
 
 export default defineType({
   name: 'homepage',
   title: 'Homepage',
   type: 'document',
-  icon: () => '🏠',
+  icon: HomeIcon,
   fields: [
     defineField({
       name: 'title',

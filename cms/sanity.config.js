@@ -2,6 +2,8 @@ import { defineConfig } from 'sanity';
 import { deskTool } from 'sanity/desk';
 import { schemaTypes } from './schemas';
 import { FooterIcon } from './schemas/footer.js';
+import { HeaderIcon } from './schemas/headerSettings.js';
+import { HomeIcon } from './schemas/homepage.js';
 
 export default defineConfig({
   name: 'ashton-gray-cms',
@@ -21,6 +23,7 @@ export default defineConfig({
             S.listItem()
               .title('Homepage')
               .id('homepage')
+              .icon(HomeIcon)
               .child(
                 S.document()
                   .schemaType('homepage')
@@ -32,6 +35,7 @@ export default defineConfig({
             S.listItem()
               .title('Header & Navigation')
               .id('headerSettings')
+              .icon(HeaderIcon)
               .child(
                 S.document()
                   .schemaType('headerSettings')
