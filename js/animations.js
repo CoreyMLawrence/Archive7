@@ -4,8 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // Wait 1 second before starting the hero animation
   setTimeout(() => {
     animateHero();
+    fadeInHeader();
     setupHeadingAnimations(); // New function for h2 animations
-  }, 1000);
+  }, 300);
 
   function animateHero() {
     // Create a timeline for the hero animation with smoother defaults
@@ -49,6 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
       opacity: 0,
       y: 30,
     });
+
+    // Set initial state for desktop header inner container
+    var desktopHeader = document.querySelector('.desktop-header .container');
+    if (desktopHeader) {
+      gsap.set(desktopHeader, { opacity: 0 });
+    }
 
     // Create a fluid animation sequence with more dynamic movement
     heroTl
@@ -200,6 +207,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       );
     });
+  }
+  // check y offset
+  let atTop = window.scrollY < 100;
+
+  function fadeInHeader() {
+    let desktopHeader = document.querySelector('header .container');
+    if (desktopHeader) {
+      gsap.to(desktopHeader, {
+        delay: atTop ? 1.5 : 0,
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.out',
+      });
+    }
   }
 
   // construction-inspired construction section animations

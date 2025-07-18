@@ -32,7 +32,9 @@ header.in-hero {
   );
   height: 5em;
   box-shadow: none;
-  transition: background-color 0.3s ease, height 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    height 0.3s ease;
   margin-top: -0.75rem;
 }
 
@@ -43,7 +45,9 @@ header.below-hero {
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   height: 3em;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: background-color 0.3s ease, height 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    height 0.3s ease;
 }
 
 /* Animation for sliding down when reappearing */
@@ -54,6 +58,10 @@ header.animate-down {
 /* Animation for sliding up when disappearing */
 header.animate-up {
   animation: slideUp 0.4s cubic-bezier(0.2, 0.88, 0.3, 1) forwards;
+}
+
+.header-placeholder {
+  opacity: 0;
 }
 
 /* Slide-down animation from off-screen to visible */
@@ -86,6 +94,7 @@ header .container {
   margin: 0;
   width: 100%;
   max-width: 100%;
+  opacity: 0;
 }
 
 /* Logo styling */
