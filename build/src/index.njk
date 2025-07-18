@@ -74,6 +74,8 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     
     <!-- Preload critical resources -->
+    <script preload src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script preload src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" type="font/woff2" crossorigin />
     
@@ -100,8 +102,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Preload critical CSS -->
-    <link rel="preload" href="css/styles.css" as="style" />
     <link rel="preload" href="css/hero.css" as="style" />
+    <link rel="preload" href="css/styles.css" as="style" />
     <link rel="preload" href="css/header.css" as="style" />
     <link rel="preload" href="css/dropdown-menu.css" as="style" />
 
@@ -111,6 +113,14 @@
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/dropdown-menu.css" />
 
+    <!-- Critical JavaScript -->
+    <script preload src="js/animations.js"></script>
+    <script  src="js/header.js"></script>
+    <script  src="js/dropdown-menu.js"></script>
+    <script  src="js/mobile-menu.js"></script>
+    <script preload src="js/load-header.js"></script>
+
+
     <!-- Non-critical CSS loaded asynchronously -->
     <link
       rel="stylesheet"
@@ -118,13 +128,6 @@
       media="print"
       onload="this.media='all'"
     />
-
-    <!-- Defer JavaScript -->
-    <script defer src="js/header.js"></script>
-    <script defer src="js/dropdown-menu.js"></script>
-    <script defer src="js/animations.js"></script>
-    <script defer src="js/mobile-menu.js"></script>
-    <script defer src="js/load-header.js"></script>
     
     <!-- Custom CMS Script Loader - Header -->
     <script defer src="js/header-scripts-loader.js"></script>
@@ -160,12 +163,6 @@
       />
     </noscript>
 
-    <!-- Load GSAP scripts with defer attribute -->
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"
-      defer
-    ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 
     <!-- Structured Data / JSON-LD -->
     <script type="application/ld+json">
