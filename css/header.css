@@ -60,10 +60,6 @@ header.animate-up {
   animation: slideUp 0.4s cubic-bezier(0.2, 0.88, 0.3, 1) forwards;
 }
 
-.header-placeholder {
-  opacity: 0;
-}
-
 /* Slide-down animation from off-screen to visible */
 @keyframes slideDown {
   from {
@@ -94,7 +90,7 @@ header .container {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  opacity: 0;
+  opacity: 1;
 }
 
 /* Logo styling */
