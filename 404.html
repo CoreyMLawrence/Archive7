@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found - Ashton Gray Development</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon-new.png" type="image/png" />
+
+    <!-- Critical CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/header.css" />
+
+    <style>
+      .error-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      }
+
+      .error-content {
+        max-width: 600px;
+        background: white;
+        padding: 3rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .error-code {
+        font-size: 6rem;
+        font-weight: 900;
+        color: #e74c3c;
+        margin: 0;
+        line-height: 1;
+      }
+
+      .error-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 1rem 0;
+      }
+
+      .error-message {
+        font-size: 1.1rem;
+        color: #7f8c8d;
+        margin: 1rem 0 2rem;
+        line-height: 1.6;
+      }
+
+      .error-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: background 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #2980b9;
+      }
+
+      .btn-secondary {
+        background: #95a5a6;
+      }
+
+      .btn-secondary:hover {
+        background: #7f8c8d;
+      }
+
+      .loading {
+        display: none;
+        margin: 2rem 0;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #3498db;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .suggested-property {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #3498db;
+      }
+
+      .suggested-property h3 {
+        margin: 0 0 0.5rem;
+        color: #2c3e50;
+      }
+
+      .suggested-property p {
+        margin: 0 0 1rem;
+        color: #7f8c8d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-container">
+      <div class="error-content">
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">Page Not Found</h2>
+        <p class="error-message" id="error-message">
+          The page you're looking for doesn't exist.
+        </p>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Looking for similar content...</p>
+        </div>
+
+        <div id="suggested-content"></div>
+
+        <div class="error-actions">
+          <a href="/" class="btn">Go Home</a>
+          <a href="/properties/" class="btn btn-secondary">View Properties</a>
+          <a href="javascript:history.back()" class="btn btn-secondary"
+            >Go Back</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 404 Error Handler - Conditional based on URL slug
+      document.addEventListener('DOMContentLoaded', async function () {
+        const path = window.location.pathname;
+        const pathParts = path.split('/').filter((part) => part);
+        const errorMessage = document.getElementById('error-message');
+        const loading = document.getElementById('loading');
+        const suggestedContent = document.getElementById('suggested-content');
+
+        console.log('404 Error - Path:', path);
+        console.log('Path parts:', pathParts);
+
+        // Immediate redirect for admin URLs
+        if (pathParts.length > 0 && pathParts[0] === 'admin') {
+          console.log('Redirecting admin 404 to /admin');
+          window.location.href = '/admin';
+          return;
+        }
+
+        // Handle different types of 404s based on URL structure
+        if (pathParts.length === 0) {
+          // Root level 404 (shouldn't happen, but just in case)
+          errorMessage.textContent =
+            "The page you're looking for doesn't exist.";
+        } else if (pathParts[0] === 'properties' && pathParts.length > 1) {
+          // Property-specific 404
+          await handlePropertyNotFound(pathParts[1]);
+        } else if (pathParts[0] === 'property' && pathParts.length > 1) {
+          // Property page 404
+          await handlePropertyNotFound(pathParts[1]);
+        } else if (pathParts[0] === 'team') {
+          // Team page 404
+          errorMessage.textContent =
+            "The team page you're looking for doesn't exist.";
+          suggestedContent.innerHTML = `
+                    <div class="suggested-property">
+                        <h3>Our Team</h3>
+                        <p>Learn more about the Ashton Gray Development team.</p>
+                        <a href="/team/" class="btn">View Team</a>
+                    </div>
+                `;
+        } else if (
+          pathParts[0] === 'privacy-policy' ||
+          pathParts[0] === 'terms-of-use'
+        ) {
+          // Legal page 404
+          errorMessage.textContent =
+            "The legal page you're looking for doesn't exist.";
+          suggestedContent.innerHTML = `
+                    <div class="suggested-property">
+                        <h3>Legal Information</h3>
+                        <p>Find our privacy policy and terms of use.</p>
+                        <a href="/privacy-policy/" class="btn">Privacy Policy</a>
+                        <a href="/terms-of-use/" class="btn btn-secondary">Terms of Use</a>
+                    </div>
+                `;
+        } else {
+          // Generic 404 - try to find similar content
+          await handleGenericNotFound(pathParts);
+        }
+      });
+
+      async function handlePropertyNotFound(propertySlug) {
+        const errorMessage = document.getElementById('error-message');
+        const loading = document.getElementById('loading');
+        const suggestedContent = document.getElementById('suggested-content');
+
+        errorMessage.textContent = `The property "${propertySlug}" was not found.`;
+        loading.style.display = 'block';
+
+        try {
+          // Try to load properties data to suggest alternatives
+          const response = await fetch('/properties.json');
+          if (response.ok) {
+            const data = await response.json();
+            const properties = data.properties || [];
+
+            // Find similar properties (by name or location)
+            const similarProperties = properties
+              .filter(
+                (prop) =>
+                  prop.name
+                    .toLowerCase()
+                    .includes(propertySlug.toLowerCase()) ||
+                  prop.city
+                    .toLowerCase()
+                    .includes(propertySlug.toLowerCase()) ||
+                  prop.state.toLowerCase().includes(propertySlug.toLowerCase())
+              )
+              .slice(0, 3);
+
+            if (similarProperties.length > 0) {
+              suggestedContent.innerHTML = `
+                            <div class="suggested-property">
+                                <h3>Similar Properties</h3>
+                                <p>Here are some properties you might be interested in:</p>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                                    ${similarProperties
+                                      .map(
+                                        (prop) => `
+                                        <a href="/properties/${prop.slug}/" class="btn btn-secondary">
+                                            ${prop.name}
+                                        </a>
+                                    `
+                                      )
+                                      .join('')}
+                                </div>
+                            </div>
+                        `;
+            } else {
+              suggestedContent.innerHTML = `
+                            <div class="suggested-property">
+                                <h3>Browse All Properties</h3>
+                                <p>Explore our complete portfolio of medical retail properties.</p>
+                                <a href="/properties/" class="btn">View All Properties</a>
+                            </div>
+                        `;
+            }
+          }
+        } catch (error) {
+          console.error('Error loading properties:', error);
+          suggestedContent.innerHTML = `
+                    <div class="suggested-property">
+                        <h3>Browse Properties</h3>
+                        <p>Explore our portfolio of medical retail properties.</p>
+                        <a href="/properties/" class="btn">View Properties</a>
+                    </div>
+                `;
+        } finally {
+          loading.style.display = 'none';
+        }
+      }
+
+      async function handleGenericNotFound(pathParts) {
+        const errorMessage = document.getElementById('error-message');
+        const loading = document.getElementById('loading');
+        const suggestedContent = document.getElementById('suggested-content');
+
+        errorMessage.textContent = "The page you're looking for doesn't exist.";
+        loading.style.display = 'block';
+
+        // Try to suggest relevant content based on the URL
+        const searchTerm = pathParts.join(' ');
+
+        try {
+          // Try to find relevant properties
+          const response = await fetch('/properties.json');
+          if (response.ok) {
+            const data = await response.json();
+            const properties = data.properties || [];
+
+            // Find properties that might match the search term
+            const relevantProperties = properties
+              .filter(
+                (prop) =>
+                  prop.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  prop.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  prop.state.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  prop.description
+                    .toLowerCase()
+                    .includes(searchTerm.toLowerCase())
+              )
+              .slice(0, 2);
+
+            if (relevantProperties.length > 0) {
+              suggestedContent.innerHTML = `
+                            <div class="suggested-property">
+                                <h3>Related Properties</h3>
+                                <p>You might be looking for one of these properties:</p>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                                    ${relevantProperties
+                                      .map(
+                                        (prop) => `
+                                        <a href="/properties/${prop.slug}/" class="btn btn-secondary">
+                                            ${prop.name}
+                                        </a>
+                                    `
+                                      )
+                                      .join('')}
+                                </div>
+                            </div>
+                        `;
+            } else {
+              suggestedContent.innerHTML = `
+                            <div class="suggested-property">
+                                <h3>Explore Our Site</h3>
+                                <p>Find what you're looking for:</p>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                                    <a href="/properties/" class="btn">Properties</a>
+                                    <a href="/team/" class="btn btn-secondary">Team</a>
+                                    <a href="/#contact" class="btn btn-secondary">Contact</a>
+                                </div>
+                            </div>
+                        `;
+            }
+          }
+        } catch (error) {
+          console.error('Error loading suggestions:', error);
+          suggestedContent.innerHTML = `
+                    <div class="suggested-property">
+                        <h3>Explore Our Site</h3>
+                        <p>Find what you're looking for:</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                            <a href="/properties/" class="btn">Properties</a>
+                            <a href="/team/" class="btn btn-secondary">Team</a>
+                            <a href="/#contact" class="btn btn-secondary">Contact</a>
+                        </div>
+                    </div>
+                `;
+        } finally {
+          loading.style.display = 'none';
+        }
+      }
+    </script>
+  </body>
+</html>
