@@ -79,14 +79,14 @@ jobs:
         run: |
           # Copy built site files to root
           cp -r ./build/_site/* ./ || true
-          
+
           # Copy CMS build to admin directory
           if [ -d "./cms/dist" ]; then
             mkdir -p ./admin
             cp -r ./cms/dist/* ./admin/ || true
             echo "✅ Copied admin build"
           fi
-          
+
           # Ensure .nojekyll exists to disable Jekyll
           touch .nojekyll
 
@@ -111,27 +111,53 @@ jobs:
             echo "changes=true" >> $GITHUB_OUTPUT
           fi
 
+      - name: Check for pending webhooks
+        id: pending-webhooks
+        run: |
+          # Get current run ID
+          CURRENT_RUN_ID="${{ github.run_id }}"
+
+          # Check for other pending sanity-webhook runs (excluding current run)
+          PENDING_RUNS=$(gh api repos/${{ github.repository }}/actions/runs \
+            --jq '.workflow_runs[] | select(.name == "Sanity Webhook - Direct Fast Deploy" and .status == "queued" and .id != '$CURRENT_RUN_ID') | .id' \
+            --silent || echo "")
+
+          if [ -n "$PENDING_RUNS" ]; then
+            echo "⚠️ Other webhook runs are pending, skipping deployment"
+            echo "pending=true" >> $GITHUB_OUTPUT
+            echo "pending_count=$(echo "$PENDING_RUNS" | wc -l)" >> $GITHUB_OUTPUT
+          else
+            echo "✅ No pending webhooks, proceeding with deployment"
+            echo "pending=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Commit and push changes
-        if: steps.changes.outputs.changes == 'true'
+        if: steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'false'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add .
-          
+
           # Create commit message based on build type and trigger
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             TRIGGER_TYPE="🪝 Webhook"
           else
             TRIGGER_TYPE="👤 Manual"
           fi
-          
+
           if [ "${{ steps.build-type.outputs.build_type }}" = "fast" ]; then
             git commit -m "⚡ Fast update: ${TRIGGER_TYPE} - Latest Sanity content [skip ci]"
           else
             git commit -m "🔄 Full rebuild: ${TRIGGER_TYPE} - Updated site with latest content [skip ci]"
           fi
-          
-          git push
+
+          git push --force
+
+      - name: Skip deployment (pending webhooks)
+        if: steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'true'
+        run: |
+          echo "⏭️ Skipping deployment due to pending webhook runs"
+          echo "📊 Pending runs: ${{ steps.pending-webhooks.outputs.pending_count }}"
 
       - name: Build summary
         run: |
@@ -139,7 +165,16 @@ jobs:
           echo "- **Trigger**: ${{ github.event_name == 'repository_dispatch' && '🪝 Sanity Webhook' || '👤 Manual' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Build Type**: ${{ steps.build-type.outputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Admin Cached**: ${{ steps.build-type.outputs.build_type == 'fast' && '✅ Yes' || '❌ No' }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Changes Deployed**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Changes Detected**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes' }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.changes.outputs.changes }}" = "true" ]; then
+            if [ "${{ steps.pending-webhooks.outputs.pending }}" = "true" ]; then
+              echo "- **Deployment Status**: ⏭️ Skipped (pending webhooks: ${{ steps.pending-webhooks.outputs.pending_count }})" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "- **Deployment Status**: ✅ Deployed" >> $GITHUB_STEP_SUMMARY
+            fi
+          else
+            echo "- **Deployment Status**: ❌ No changes to deploy" >> $GITHUB_STEP_SUMMARY
+          fi
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             echo "- **Document Type**: ${{ github.event.client_payload.type || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
             echo "- **Document ID**: ${{ github.event.client_payload.document || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
