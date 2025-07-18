@@ -32,7 +32,28 @@ jobs:
           echo "SANITY_DATASET=${{ secrets.SANITY_DATASET }}" >> $GITHUB_ENV
           echo "SANITY_TOKEN=${{ secrets.SANITY_TOKEN }}" >> $GITHUB_ENV
 
+      - name: Check for newer queued runs
+        id: check-queued
+        run: |
+          # Get current run ID
+          CURRENT_RUN_ID="${{ github.run_id }}"
+
+          # Check for other queued sanity-webhook runs (excluding current run)
+          QUEUED_RUNS=$(gh api repos/${{ github.repository }}/actions/runs \
+            --jq '.workflow_runs[] | select(.name == "Sanity Webhook - Direct Fast Deploy" and .status == "queued" and .id != '$CURRENT_RUN_ID') | .id' \
+            --silent || echo "")
+
+          if [ -n "$QUEUED_RUNS" ]; then
+            echo "⚠️ Newer webhook runs are queued, skipping this run"
+            echo "queued=true" >> $GITHUB_OUTPUT
+            echo "queued_count=$(echo "$QUEUED_RUNS" | wc -l)" >> $GITHUB_OUTPUT
+          else
+            echo "✅ No newer queued runs, proceeding"
+            echo "queued=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Cache admin build
+        if: steps.check-queued.outputs.queued == 'false'
         uses: actions/cache@v3
         with:
           path: |
@@ -43,6 +64,7 @@ jobs:
             admin-build-
 
       - name: Cache build dependencies
+        if: steps.check-queued.outputs.queued == 'false'
         uses: actions/cache@v3
         with:
           path: |
@@ -53,6 +75,7 @@ jobs:
             build-deps-
 
       - name: Install dependencies
+        if: steps.check-queued.outputs.queued == 'false'
         run: |
           npm install
           cd build && npm install
@@ -62,6 +85,7 @@ jobs:
           fi
 
       - name: Determine build type
+        if: steps.check-queued.outputs.queued == 'false'
         id: build-type
         run: |
           if [ "${{ github.event.inputs.force_full_build }}" = "true" ]; then
@@ -73,9 +97,11 @@ jobs:
           fi
 
       - name: Build site
+        if: steps.check-queued.outputs.queued == 'false'
         run: ${{ steps.build-type.outputs.build_command }}
 
       - name: Copy built files to root
+        if: steps.check-queued.outputs.queued == 'false'
         run: |
           # Copy built site files to root
           cp -r ./build/_site/* ./ || true
@@ -91,6 +117,7 @@ jobs:
           touch .nojekyll
 
       - name: Fix admin paths for GitHub Pages
+        if: steps.check-queued.outputs.queued == 'false'
         run: |
           if [ -f "./admin/index.html" ]; then
             # Fix absolute paths to relative paths in admin/index.html
@@ -100,6 +127,7 @@ jobs:
           fi
 
       - name: Check for changes
+        if: steps.check-queued.outputs.queued == 'false'
         id: changes
         run: |
           git add .
@@ -112,6 +140,7 @@ jobs:
           fi
 
       - name: Check for pending webhooks
+        if: steps.check-queued.outputs.queued == 'false'
         id: pending-webhooks
         run: |
           # Get current run ID
@@ -132,7 +161,7 @@ jobs:
           fi
 
       - name: Commit and push changes
-        if: steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'false'
+        if: steps.check-queued.outputs.queued == 'false' && steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'false'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
@@ -154,27 +183,41 @@ jobs:
           git push --force
 
       - name: Skip deployment (pending webhooks)
-        if: steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'true'
+        if: steps.check-queued.outputs.queued == 'false' && steps.changes.outputs.changes == 'true' && steps.pending-webhooks.outputs.pending == 'true'
         run: |
           echo "⏭️ Skipping deployment due to pending webhook runs"
           echo "📊 Pending runs: ${{ steps.pending-webhooks.outputs.pending_count }}"
+
+      - name: Handle skipped run (queued runs)
+        if: steps.check-queued.outputs.queued == 'true'
+        run: |
+          echo "⏭️ Run skipped due to newer queued webhook runs"
+          echo "📊 Queued runs: ${{ steps.check-queued.outputs.queued_count }}"
 
       - name: Build summary
         run: |
           echo "## 🚀 Sanity Webhook - Direct Fast Deploy" >> $GITHUB_STEP_SUMMARY
           echo "- **Trigger**: ${{ github.event_name == 'repository_dispatch' && '🪝 Sanity Webhook' || '👤 Manual' }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Build Type**: ${{ steps.build-type.outputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Admin Cached**: ${{ steps.build-type.outputs.build_type == 'fast' && '✅ Yes' || '❌ No' }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Changes Detected**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes' }}" >> $GITHUB_STEP_SUMMARY
-          if [ "${{ steps.changes.outputs.changes }}" = "true" ]; then
-            if [ "${{ steps.pending-webhooks.outputs.pending }}" = "true" ]; then
-              echo "- **Deployment Status**: ⏭️ Skipped (pending webhooks: ${{ steps.pending-webhooks.outputs.pending_count }})" >> $GITHUB_STEP_SUMMARY
-            else
-              echo "- **Deployment Status**: ✅ Deployed" >> $GITHUB_STEP_SUMMARY
-            fi
+
+          if [ "${{ steps.check-queued.outputs.queued }}" = "true" ]; then
+            echo "- **Status**: ⏭️ **Skipped** - Newer queued runs detected" >> $GITHUB_STEP_SUMMARY
+            echo "- **Reason**: Run canceled due to newer build process" >> $GITHUB_STEP_SUMMARY
+            echo "- **Queued Runs**: ${{ steps.check-queued.outputs.queued_count }}" >> $GITHUB_STEP_SUMMARY
           else
-            echo "- **Deployment Status**: ❌ No changes to deploy" >> $GITHUB_STEP_SUMMARY
+            echo "- **Build Type**: ${{ steps.build-type.outputs.build_type == 'fast' && '⚡ Fast Build' || '🔄 Full Build' }}" >> $GITHUB_STEP_SUMMARY
+            echo "- **Admin Cached**: ${{ steps.build-type.outputs.build_type == 'fast' && '✅ Yes' || '❌ No' }}" >> $GITHUB_STEP_SUMMARY
+            echo "- **Changes Detected**: ${{ steps.changes.outputs.changes == 'true' && '✅ Yes' || '❌ No changes' }}" >> $GITHUB_STEP_SUMMARY
+            if [ "${{ steps.changes.outputs.changes }}" = "true" ]; then
+              if [ "${{ steps.pending-webhooks.outputs.pending }}" = "true" ]; then
+                echo "- **Deployment Status**: ⏭️ Skipped (pending webhooks: ${{ steps.pending-webhooks.outputs.pending_count }})" >> $GITHUB_STEP_SUMMARY
+              else
+                echo "- **Deployment Status**: ✅ Deployed" >> $GITHUB_STEP_SUMMARY
+              fi
+            else
+              echo "- **Deployment Status**: ❌ No changes to deploy" >> $GITHUB_STEP_SUMMARY
+            fi
           fi
+
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             echo "- **Document Type**: ${{ github.event.client_payload.type || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
             echo "- **Document ID**: ${{ github.event.client_payload.document || 'Unknown' }}" >> $GITHUB_STEP_SUMMARY
