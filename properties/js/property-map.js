@@ -151,10 +151,15 @@ function setupSatelliteToggle(map) {
   const SATELLITE_ZOOM_THRESHOLD = 15; // Zoom level to switch to satellite view
 
   let userManuallyChanged = false; // Track if user manually toggled
+  let lastZoomLevel = map.getZoom(); // Track the last zoom level
+  let isInitialLoad = true; // Track if this is the initial load
 
   // Update map type when zoom changes
   map.addListener('zoom_changed', () => {
-    updateMapTypeByZoom(map);
+    const currentZoom = map.getZoom();
+    updateMapTypeByZoom(map, currentZoom, lastZoomLevel);
+    lastZoomLevel = currentZoom;
+    isInitialLoad = false; // Mark as no longer initial load
   });
 
   // Listen for manual toggle button clicks to track user changes
@@ -169,16 +174,19 @@ function setupSatelliteToggle(map) {
     });
   }
 
-  function updateMapTypeByZoom(map) {
-    const currentZoom = map.getZoom();
+  function updateMapTypeByZoom(map, currentZoom, previousZoom) {
     const toggleButton = document.querySelector('.layer-toggle-button');
 
     if (!toggleButton) return;
 
     // Only auto-toggle if user hasn't manually changed recently
     if (!userManuallyChanged) {
-      // If zoom is 15 or below, trigger the same logic as if user pressed the button
-      if (currentZoom <= SATELLITE_ZOOM_THRESHOLD) {
+      // Trigger when zooming OUT to the threshold OR on initial load below threshold
+      if (
+        (currentZoom <= SATELLITE_ZOOM_THRESHOLD &&
+          previousZoom > SATELLITE_ZOOM_THRESHOLD) ||
+        (isInitialLoad && currentZoom <= SATELLITE_ZOOM_THRESHOLD)
+      ) {
         // Simulate a click on the toggle button to trigger the existing logic
         toggleButton.click();
       }
