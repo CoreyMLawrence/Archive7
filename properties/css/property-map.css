@@ -303,6 +303,12 @@ div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='
   display: none !important;
 }
 
+/* Hide specific Google Maps rotation/tilt control container */
+.gmnoprint[data-control-width='40'][data-control-height='40']
+  > div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 4px -1px'][style*='border-radius: 2px'][style*='width: 40px'][style*='height: 40px'] {
+  display: none !important;
+}
+
 .gm-svpc,
 .gm-control-active {
   width: 36px !important;
