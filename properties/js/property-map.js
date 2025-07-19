@@ -9,28 +9,80 @@ import { darkMapStyle } from '../../js/maps/map-styles.js';
 // Constants
 const API_KEY = 'AIzaSyB6b_HBB73DUmJqonbaJXi77iIK28Q3ums';
 
-// Property data for AG 178th and May
-const PROPERTY_DATA = {
-  id: 'ag-178th-and-may',
-  name: 'AG 178th and May',
-  address: 'N May Ave, Edmond, OK 73012',
-  position: { lat: 35.655195, lng: -97.567663 },
-  availability: 'Available',
-  size: '6,000 SF',
-  available_space: '1,000-6,000 SF',
-  description:
-    '• High demand West Edmond area\\n• Dense residential developments behind site\\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee',
-};
-
 // Store map reference
 let propertyMapInstance = null;
+let propertyData = null;
 
 /**
  * Initializes the property map when the page loads
  */
-document.addEventListener('DOMContentLoaded', () => {
-  loadGoogleMapsAPI();
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    // Get the current property ID from the URL
+    const propertyId = getPropertyIdFromUrl();
+
+    // Load property data from properties.json
+    propertyData = await loadPropertyData(propertyId);
+
+    if (propertyData) {
+      loadGoogleMapsAPI();
+    } else {
+      console.error('Property data not found');
+      displayMapError('Property data not found');
+    }
+  } catch (error) {
+    console.error('Error loading property data:', error);
+    displayMapError('Error loading property data');
+  }
 });
+
+/**
+ * Gets the property ID from the current URL
+ */
+function getPropertyIdFromUrl() {
+  const path = window.location.pathname;
+  const segments = path.split('/');
+  // Look for the property ID in the URL path
+  for (let i = 0; i < segments.length; i++) {
+    if (segments[i] === 'properties' && segments[i + 1]) {
+      return segments[i + 1];
+    }
+  }
+  return null;
+}
+
+/**
+ * Loads property data from properties.json
+ */
+async function loadPropertyData(propertyId) {
+  try {
+    const response = await fetch('../../properties.json');
+    const data = await response.json();
+
+    const property = data.properties.find((p) => p.id === propertyId);
+
+    if (property) {
+      return {
+        id: property.id,
+        name: property.name,
+        address: property.address,
+        position: {
+          lat: parseFloat(property.lat),
+          lng: parseFloat(property.lng),
+        },
+        availability: property.availability,
+        size: property.size,
+        available_space: property.available_space,
+        description: property.description,
+      };
+    }
+
+    return null;
+  } catch (error) {
+    console.error('Error fetching property data:', error);
+    return null;
+  }
+}
 
 /**
  * Loads the Google Maps API
@@ -48,6 +100,10 @@ function loadGoogleMapsAPI() {
  */
 window.initPropertyMap = async function () {
   try {
+    if (!propertyData) {
+      throw new Error('Property data not available');
+    }
+
     propertyMapInstance = createPropertyMap();
     const styledMapType = createStyledMap(propertyMapInstance);
 
@@ -58,7 +114,7 @@ window.initPropertyMap = async function () {
     // Animation is now handled by GSAP in property-map-animation.js
   } catch (error) {
     console.error('Error initializing property map:', error);
-    displayMapError();
+    displayMapError('Error initializing map');
   }
 };
 
@@ -68,7 +124,7 @@ window.initPropertyMap = async function () {
 function createPropertyMap() {
   // Map configuration - created here where google object is available
   const MAP_CONFIG = {
-    center: PROPERTY_DATA.position,
+    center: propertyData.position,
     zoom: 13, // More zoomed out than before
     minZoom: 7, // Allow zooming out much farther
     maxZoom: 21, // Reasonable max zoom level
@@ -211,13 +267,13 @@ function addPropertyMarker(map) {
   };
 
   const marker = new google.maps.Marker({
-    position: PROPERTY_DATA.position,
+    position: propertyData.position,
     map: map,
-    title: PROPERTY_DATA.name,
-    propertyStatus: PROPERTY_DATA.availability.toLowerCase(),
+    title: propertyData.name,
+    propertyStatus: propertyData.availability.toLowerCase(),
     icon: {
       path: 'M12,2 C12,2 2,2 2,12 C2,18 12,22 12,30 C12,22 22,18 22,12 C22,2 12,2 12,2 Z',
-      fillColor: getStatusColor(PROPERTY_DATA.availability.toLowerCase()),
+      fillColor: getStatusColor(propertyData.availability.toLowerCase()),
       fillOpacity: 0.94,
       strokeColor: '#FFFFFF',
       strokeWeight: 1.5,
@@ -235,7 +291,7 @@ function addPropertyMarker(map) {
 /**
  * Displays an error message if the map fails to load
  */
-function displayMapError() {
+function displayMapError(message = 'Unable to load map') {
   const mapElement = document.getElementById('property-map');
   if (mapElement) {
     mapElement.innerHTML = `
@@ -251,7 +307,7 @@ function displayMapError() {
         padding: 2rem;
       ">
         <div>
-          <p>Unable to load map</p>
+          <p>${message}</p>
           <p style="font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
             Please check your internet connection and try again.
           </p>
