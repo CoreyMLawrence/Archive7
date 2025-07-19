@@ -10,7 +10,6 @@
   margin-top: 1rem;
   max-width: min(84.5svw, 120rem);
   border-radius: 1.5rem;
-  opacity: 0;
   transition: box-shadow 0.5s ease;
 }
 
@@ -292,6 +291,16 @@ div[style*='position: absolute; right: 0px; bottom: 0px;'] {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   margin: 2px !important;
+}
+
+/* Hide specific Google Maps controls */
+.gm-tilt,
+.gm-fullscreen-control,
+.gm-compass,
+button[aria-label*='Rotate map'],
+div[style*='background-color: rgb(230, 230, 230)'],
+div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='border-radius: 2px'][style*='width: 40px'][style*='height: 122px'] {
+  display: none !important;
 }
 
 .gm-svpc,

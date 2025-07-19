@@ -55,8 +55,7 @@ window.initPropertyMap = async function () {
     setupTiltControl(propertyMapInstance);
     addPropertyMarker(propertyMapInstance);
 
-    // Animate the section after map is loaded
-    animatePropertyMapSection();
+    // Animation is now handled by GSAP in property-map-animation.js
   } catch (error) {
     console.error('Error initializing property map:', error);
     displayMapError();
@@ -72,7 +71,7 @@ function createPropertyMap() {
     center: PROPERTY_DATA.position,
     zoom: 13, // More zoomed out than before
     minZoom: 10,
-    maxZoom: 21,
+    maxZoom: 500,
     mapTypeId: 'roadmap',
     mapTypeControl: false,
     streetViewControl: true,
@@ -202,18 +201,6 @@ function addPropertyMarker(map) {
   });
 
   return marker;
-}
-
-/**
- * Animates the property map section
- */
-function animatePropertyMapSection() {
-  const mapSection = document.querySelector('.property-map-section');
-  if (!mapSection) return;
-
-  // Simple fade in animation
-  mapSection.style.opacity = '1';
-  mapSection.style.transition = 'opacity 0.6s ease-in-out';
 }
 
 /**
