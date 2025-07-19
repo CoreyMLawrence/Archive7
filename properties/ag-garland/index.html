@@ -106,9 +106,11 @@
     <link rel="stylesheet" href="../css/property-contact-modal.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/broker-section.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../css/related-properties.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="../css/property-map.css" media="print" onload="this.media='all'" />
     <script type="module" src="../js/standalone-property-modal.js"></script>
     <script type="module" src="../js/property-contact-modal.js"></script>
     <script type="module" src="../js/broker-section.js"></script>
+    <script type="module" src="../js/property-map.js"></script>
     <script defer src="../../js/load-header.js"></script>
     
     <!-- Custom CMS Script Loader - Header -->
@@ -168,11 +170,11 @@
                 <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
                   
                   <div class="carousel-slide">
-                    <img src="./1.webp?updated=20250718001922" alt="AG Garland" loading="lazy" itemprop="image" />
+                    <img src="./1.webp?updated=20250718230817" alt="AG Garland" loading="lazy" itemprop="image" />
                   </div>
                   
                   <div class="carousel-slide">
-                    <img src="./2.webp?updated=20250718001922" alt="AG Garland" loading="lazy" itemprop="image" />
+                    <img src="./2.webp?updated=20250718230817" alt="AG Garland" loading="lazy" itemprop="image" />
                   </div>
                   
                 </div>
@@ -215,6 +217,28 @@
     </main>
     
     
+    
+    <!-- Property Map Section -->
+    <section class="property-map-section" style="opacity: 0">
+      <div class="property-map-header">
+        <h2 class="property-map-title">Interactive Map</h2>
+      </div>
+
+      <div class="property-map-container">
+        <div class="property-map-wrapper">
+          <div id="property-map" class="property-map"></div>
+
+          <!-- Layer Switcher Control -->
+          <div class="layer-switcher-control">
+            <div class="layer-toggle-button" data-current-mode="dark">
+              <div class="layer-thumbnail satellite-mode">
+                <span class="layer-label">Satellite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     
     <!-- Related Properties Section -->
     
@@ -885,6 +909,7 @@
     <script type="module" src="../../js/maps/modal/property-modal-renderer.js"></script>
     <script type="module" src="../js/related-properties-ui.js"></script>
     <script type="module" src="../js/related-properties-animation.js"></script>
+    <script type="module" src="../js/property-map-animation.js"></script>
     <script src="../../js/user-metrics.js" defer></script>
     
     <!-- Custom CMS Script Loader - Footer -->
