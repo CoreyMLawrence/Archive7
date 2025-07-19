@@ -272,7 +272,6 @@ div[style*='position: absolute; right: 0px; bottom: 0px;'] {
 .gm-svpc,
 .gm-control-active,
 .gm-style-mtc button,
-.gm-fullscreen-control,
 .gmnoprint button {
   border-radius: 4px !important;
   background-color: rgba(18, 18, 18, 0.85) !important;
@@ -284,9 +283,19 @@ div[style*='position: absolute; right: 0px; bottom: 0px;'] {
   margin: 2px !important;
 }
 
+.gm-fullscreen-control {
+  border-radius: 4px !important;
+  background-color: rgba(18, 18, 18, 0.85) !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin: 2px 7px 2px 2px !important;
+}
+
 /* Hide specific Google Maps controls */
 .gm-tilt,
-.gm-fullscreen-control,
 .gm-compass,
 button[aria-label*='Rotate map'],
 div[style*='background-color: rgb(230, 230, 230)'],
@@ -385,7 +394,7 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
 
   .property-map-container {
     padding: 0 1.5rem 1.5rem;
-    height: 28rem;
+    height: 40rem;
   }
 
   .property-map-wrapper {
@@ -406,9 +415,9 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
   }
 
   .layer-toggle-button {
-    width: 50px;
-    height: 50px;
-    border-radius: 10px;
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
   }
 
   .layer-label {
@@ -426,11 +435,11 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
 
   .property-map-container {
     padding: 0 1rem 1rem;
-    height: 32rem;
+    height: 46rem;
   }
 
   .property-map-wrapper {
-    min-height: 400px;
+    min-height: auto;
   }
 
   .property-map-header {
@@ -448,9 +457,9 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
   }
 
   .layer-toggle-button {
-    width: 45px;
-    height: 45px;
-    border-radius: 8px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
   }
 
   .layer-label {
@@ -468,11 +477,11 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
 
   .property-map-container {
     padding: 0 0.75rem 0.75rem;
-    height: 28rem;
+    height: 38rem;
   }
 
   .property-map-wrapper {
-    min-height: 350px;
+    min-height: auto;
   }
 
   .property-map-header {
@@ -490,9 +499,9 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
   }
 
   .layer-toggle-button {
-    width: 40px;
-    height: 40px;
-    border-radius: 6px;
+    width: 75px;
+    height: 75px;
+    border-radius: 12px;
   }
 
   .layer-label {
@@ -502,17 +511,17 @@ div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'
 
 @media (max-width: 360px) {
   .property-map-container {
-    height: 26rem;
+    height: 36rem;
   }
 
   .property-map-wrapper {
-    min-height: 320px;
+    min-height: auto;
   }
 
   .layer-toggle-button {
-    width: 35px;
-    height: 35px;
-    border-radius: 5px;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
   }
 
   .layer-label {
