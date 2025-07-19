@@ -24,19 +24,9 @@
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--white);
-  margin: 0 0 0.5rem 0;
+  margin: 0;
   letter-spacing: -0.02em;
   line-height: 1.2;
-}
-
-.property-map-subtitle {
-  font-size: 0.95rem;
-  color: var(--gradient-blue);
-  font-weight: 600;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.9;
 }
 
 /* Property Map Container - Matching Related Properties */
@@ -311,6 +301,11 @@ div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='
   display: none !important;
 }
 
+/* Hide 1px height separator divs between Google Maps controls */
+div[style*='position: relative'][style*='overflow: hidden'][style*='width: 30px'][style*='height: 1px'][style*='margin: 0px 5px'][style*='background-color: rgb(26, 26, 26)'] {
+  display: none !important;
+}
+
 .gm-svpc,
 .gm-control-active {
   width: 36px !important;
@@ -403,10 +398,6 @@ div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='
     font-size: 1.5rem;
   }
 
-  .property-map-subtitle {
-    font-size: 0.875rem;
-  }
-
   .layer-switcher-control {
     bottom: 15px;
     left: 15px;
@@ -447,10 +438,6 @@ div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='
     font-size: 1.375rem;
   }
 
-  .property-map-subtitle {
-    font-size: 0.8rem;
-  }
-
   .layer-switcher-control {
     bottom: 10px;
     left: 10px;
@@ -489,10 +476,6 @@ div[style*='background-color: rgb(255, 255, 255)'][style*='box-shadow'][style*='
 
   .property-map-title {
     font-size: 1.25rem;
-  }
-
-  .property-map-subtitle {
-    font-size: 0.75rem;
   }
 
   .layer-switcher-control {
