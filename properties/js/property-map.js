@@ -237,14 +237,16 @@ function setupSatelliteToggle(map) {
 
     // Only auto-toggle if user hasn't manually changed recently
     if (!userManuallyChanged) {
-      // Trigger when zooming OUT to the threshold OR on initial load below threshold
-      if (
-        (currentZoom <= SATELLITE_ZOOM_THRESHOLD &&
-          previousZoom > SATELLITE_ZOOM_THRESHOLD) ||
-        (isInitialLoad && currentZoom <= SATELLITE_ZOOM_THRESHOLD)
-      ) {
-        // Simulate a click on the toggle button to trigger the existing logic
-        toggleButton.click();
+      const currentMode = toggleButton.dataset.currentMode;
+      const isCurrentlyDark = currentMode === 'dark';
+
+      // Only trigger when zooming OUT to the threshold AND currently in dark mode
+      // OR on initial load below threshold AND currently in dark mode
+      if (currentZoom <= SATELLITE_ZOOM_THRESHOLD && isCurrentlyDark) {
+        if (previousZoom > SATELLITE_ZOOM_THRESHOLD || isInitialLoad) {
+          // Simulate a click on the toggle button to trigger the existing logic
+          toggleButton.click();
+        }
       }
     }
   }
