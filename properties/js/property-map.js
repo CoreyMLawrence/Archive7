@@ -52,7 +52,7 @@ window.initPropertyMap = async function () {
     const styledMapType = createStyledMap(propertyMapInstance);
 
     setupMapLayerToggle(propertyMapInstance, styledMapType);
-    setupTiltControl(propertyMapInstance);
+    setupSatelliteToggle(propertyMapInstance);
     addPropertyMarker(propertyMapInstance);
 
     // Animation is now handled by GSAP in property-map-animation.js
@@ -70,8 +70,8 @@ function createPropertyMap() {
   const MAP_CONFIG = {
     center: PROPERTY_DATA.position,
     zoom: 13, // More zoomed out than before
-    minZoom: 10,
-    maxZoom: 500,
+    minZoom: 7, // Allow zooming out much farther
+    maxZoom: 21, // Reasonable max zoom level
     mapTypeId: 'roadmap',
     mapTypeControl: false,
     streetViewControl: true,
@@ -145,23 +145,44 @@ function setupMapLayerToggle(map, styledMapType) {
 }
 
 /**
- * Sets up automatic tilt control based on zoom level - Matching Home Page
+ * Sets up automatic satellite toggle based on zoom level - Matching Home Page
  */
-function setupTiltControl(map) {
-  const TILT_ZOOM_THRESHOLD = 17; // Minimum zoom level where tilt is available
+function setupSatelliteToggle(map) {
+  const SATELLITE_ZOOM_THRESHOLD = 15; // Zoom level to switch to satellite view
 
-  // Set initial tilt based on starting zoom
-  updateTiltAngle(map);
+  let userManuallyChanged = false; // Track if user manually toggled
 
-  // Update tilt when zoom changes
+  // Update map type when zoom changes
   map.addListener('zoom_changed', () => {
-    updateTiltAngle(map);
+    updateMapTypeByZoom(map);
   });
 
-  function updateTiltAngle(map) {
+  // Listen for manual toggle button clicks to track user changes
+  const toggleButton = document.querySelector('.layer-toggle-button');
+  if (toggleButton) {
+    toggleButton.addEventListener('click', () => {
+      userManuallyChanged = true;
+      // Reset the flag after a short delay to allow future auto-toggles
+      setTimeout(() => {
+        userManuallyChanged = false;
+      }, 2000); // 2 second delay
+    });
+  }
+
+  function updateMapTypeByZoom(map) {
     const currentZoom = map.getZoom();
-    // Apply 45-degree tilt only when zoom level permits tilting (typically zoom ≥ 17)
-    map.setTilt(currentZoom >= TILT_ZOOM_THRESHOLD ? 45 : 0);
+    const toggleButton = document.querySelector('.layer-toggle-button');
+
+    if (!toggleButton) return;
+
+    // Only auto-toggle if user hasn't manually changed recently
+    if (!userManuallyChanged) {
+      // If zoom is 15 or below, trigger the same logic as if user pressed the button
+      if (currentZoom <= SATELLITE_ZOOM_THRESHOLD) {
+        // Simulate a click on the toggle button to trigger the existing logic
+        toggleButton.click();
+      }
+    }
   }
 }
 
