@@ -16,12 +16,13 @@ foreach ($format in $formats) {
         -c:v libx264 `
         -profile:v high `
         -pix_fmt yuv420p `
-        -crf 24 `
+        -crf 30 `
         -preset veryslow `
         -tune film `
         -b:v 0 `
-        -g 240 -keyint_min 240 `
+        -g 300 -keyint_min 300 `
         -movflags +faststart `
         -an `
+        -y `
         $outputFile
 }
