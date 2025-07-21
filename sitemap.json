@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-21T16:22:46.254Z",
+  "generated": "2025-07-21T20:20:20.297Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -48,7 +48,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-celina",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-21",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
