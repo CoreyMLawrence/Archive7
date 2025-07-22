@@ -1,26 +1,26 @@
 {
   "version": "1.0",
-  "generated": "2025-07-21T20:20:20.297Z",
+  "generated": "2025-07-22T14:56:23.311Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
@@ -90,7 +90,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-happy-valley",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-22",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -335,28 +335,28 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-07-22",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"
