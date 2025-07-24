@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:17:00.086Z",
+  "generated": "2025-07-24T17:29:14.050Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -118,7 +118,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-inspire",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -279,7 +279,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-weatherford",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
