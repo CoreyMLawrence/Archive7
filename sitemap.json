@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:30:56.336Z",
+  "generated": "2025-07-24T17:32:44.055Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -125,7 +125,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jackbe-mustang",
-      "lastmod": "2025-07-10",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -174,7 +174,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-okc-western",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
