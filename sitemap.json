@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:56:28.391Z",
+  "generated": "2025-07-24T18:01:52.477Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -24,6 +24,13 @@
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
+      "lastmod": "2025-07-24",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-avondale-haslet",
@@ -303,13 +310,6 @@
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
       "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
-      "lastmod": "2025-07-24",
-      "changefreq": "monthly",
-      "priority": "0.7",
       "type": "property"
     },
     {
