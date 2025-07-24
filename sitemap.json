@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:42:35.938Z",
+  "generated": "2025-07-24T17:44:23.884Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -104,7 +104,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-huntsville",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -314,7 +314,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jacksonville",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
