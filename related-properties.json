@@ -34,6 +34,17 @@
       "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
     },
     {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 17.635811722443457,
+      "formattedDistance": "18 mi",
+      "availability": "Completed",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
       "id": "ag-jackbe-mustang",
       "name": "AG JackBe Mustang",
       "address": "3100 S Mustang Rd., Yukon, OK 73099",
@@ -54,6 +65,74 @@
       "size": "8,038 SF",
       "available_space": "1,000-8,038 SF",
       "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    }
+  ],
+  "ag-3100-s-mustang-rd": [
+    {
+      "id": "ag-jackbe-mustang",
+      "name": "AG JackBe Mustang",
+      "address": "3100 S Mustang Rd., Yukon, OK 73099",
+      "distanceMiles": 0.0017294733839122412,
+      "formattedDistance": "0 mi",
+      "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-sara-rd",
+      "name": "AG Sara Rd",
+      "address": "Sara Rd & Hwy 152, OKC, OK 73127",
+      "distanceMiles": 2.9867080075930277,
+      "formattedDistance": "3.0 mi",
+      "availability": "Available",
+      "size": "8,038 SF",
+      "available_space": "1,000-8,038 SF",
+      "description": "• Double Drive-through available\n• Highly visible end-cap and inline space available at the corner of Hwy-152 (17,000+ VPD) and Sara Rd (15,000+ VPD)\n• Located next to Walmart (2.8mm annual visits) and newly announced Chick-Fil-A\n• Annual population growth in the 1, 3, & 5-mile radii expected to exceed 18% annually over the next 5 years"
+    },
+    {
+      "id": "ag-okc-western",
+      "name": "AG OKC Western",
+      "address": "6121 N Western Ave Oklahoma City, OK 73118",
+      "distanceMiles": 12.932591579312897,
+      "formattedDistance": "13 mi",
+      "availability": "Available",
+      "size": "5,500 SF",
+      "available_space": "1,000-3,700 SF",
+      "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
+    },
+    {
+      "id": "ag-the-half",
+      "name": "AG The Half",
+      "address": "101 NE 82nd St., OKC, OK 73114",
+      "distanceMiles": 14.655662673640679,
+      "formattedDistance": "15 mi",
+      "availability": "Completed",
+      "size": "20,000 SF",
+      "available_space": "1,000-2,415 SF",
+      "description": "• Mixed-use development with retail and office opportunities  \n• Positioned just off Broadway Extension (105,300 VPD)  \n• Surrounded by new developments including The Elm Hotel and Broadvue Apartments (323 units)  \n• Located in a dense employment hub with nearly 150,000 daytime employees in 5-mile radius  \n"
+    },
+    {
+      "id": "ag-178th-and-may",
+      "name": "AG 178th and May",
+      "address": "N May Ave, Edmond, OK 73012",
+      "distanceMiles": 17.635811722443457,
+      "formattedDistance": "18 mi",
+      "availability": "Available",
+      "size": "6,000 SF",
+      "available_space": "1,000-6,000 SF",
+      "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
+    },
+    {
+      "id": "ag-covell-crossings",
+      "name": "AG Covell Crossings",
+      "address": "4001 E. Covell Rd, Edmond, OK 73034",
+      "distanceMiles": 23.883419206237175,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "9,100 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
     }
   ],
   "ag-avondale-haslet": [
@@ -451,6 +530,17 @@
       "description": "• Ashton Gray at Classen Curve presents a rare opportunity for flagship retail in Oklahoma's highest-income area.\n• In the region's premier open-air retail destination.\n• This is an infill development surrounded by upscale national retailers such as Whole Foods, Trader Joe's, Starbucks, West Elm and Lululemon."
     },
     {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 23.883419206237175,
+      "formattedDistance": "24 mi",
+      "availability": "Completed",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
       "id": "ag-jackbe-mustang",
       "name": "AG JackBe Mustang",
       "address": "3100 S Mustang Rd., Yukon, OK 73099",
@@ -842,6 +932,17 @@
     }
   ],
   "ag-jackbe-mustang": [
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 0.0017294733839122412,
+      "formattedDistance": "0 mi",
+      "availability": "Completed",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
     {
       "id": "ag-sara-rd",
       "name": "AG Sara Rd",
@@ -1435,6 +1536,17 @@
       "distanceMiles": 12.932353237513498,
       "formattedDistance": "13 mi",
       "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 12.932591579312897,
+      "formattedDistance": "13 mi",
+      "availability": "Completed",
       "size": "17,618 SF",
       "available_space": "1,000-17,618 SF",
       "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
@@ -2166,6 +2278,17 @@
       "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
     },
     {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 2.9867080075930277,
+      "formattedDistance": "3.0 mi",
+      "availability": "Completed",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
       "id": "ag-okc-western",
       "name": "AG OKC Western",
       "address": "6121 N Western Ave Oklahoma City, OK 73118",
@@ -2334,6 +2457,17 @@
       "distanceMiles": 14.655494122342217,
       "formattedDistance": "15 mi",
       "availability": "Available",
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "distanceMiles": 14.655662673640679,
+      "formattedDistance": "15 mi",
+      "availability": "Completed",
       "size": "17,618 SF",
       "available_space": "1,000-17,618 SF",
       "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"

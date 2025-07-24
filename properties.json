@@ -15,6 +15,20 @@
       "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
     },
     {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "lat": "35.433849",
+      "lng": "-97.723881",
+      "lot_size": null,
+      "availability": "Completed",
+      "year_built": null,
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "co_tenants": "",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
       "id": "ag-avondale-haslet",
       "name": "AG Avondale Haslet",
       "address": "Avondale-Haslet Rd, Haslet, TX 76052",
