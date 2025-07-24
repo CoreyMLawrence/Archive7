@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:37:14.963Z",
+  "generated": "2025-07-24T17:38:41.267Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -216,7 +216,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-riverview",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -258,7 +258,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-st-petersburg",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
