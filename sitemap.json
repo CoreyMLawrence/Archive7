@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-24T17:40:05.832Z",
+  "generated": "2025-07-24T17:42:35.938Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -160,7 +160,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-ocala",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -237,7 +237,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-sara-rd",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
