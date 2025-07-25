@@ -15,6 +15,20 @@
       "description": "• High demand West Edmond area\n• Dense residential developments behind site\n• Adjacent to Starbucks, Taco Bell and 7 Brew Coffee"
     },
     {
+      "id": "ag-3100-s-mustang-rd",
+      "name": "AG 3100 S Mustang Rd",
+      "address": "Mustang Rd. & SW 29th, Oklahoma City, OK",
+      "lat": "35.433849",
+      "lng": "-97.723881",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "17,618 SF",
+      "available_space": "1,000-17,618 SF",
+      "co_tenants": "",
+      "description": "• Strategically located in one of the most dynamically growing suburbs of the Oklahoma City MSA\n• Positioned at the intersection of Mustang Rd & SW 29th street adjacent to the newly completed John Kilpatrick Turnpike extension\n• Located within Mustang's premier retail development, Brookstone Village. Adjacent retailers include McDonalds, Taco Bell, Summer Moon Coffee, and Ace Hardware\n• Warm Gray Shell Delivery"
+    },
+    {
       "id": "ag-avondale-haslet",
       "name": "AG Avondale Haslet",
       "address": "Avondale-Haslet Rd, Haslet, TX 76052",
@@ -82,7 +96,7 @@
       "size": "8,034 SF",
       "available_space": "1,000-6,500 SF",
       "co_tenants": "TBD",
-      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by"
+      "description": "• Prime positioned retail center on Preston Rd (37,000 VPD)\n• Red hot suburb showing double-digit growth in 1m radius\n• AHHI exceeding 175k in all radii\n• Rated America’s fastest growing area by Costar (June 2024)\n• Co-Tenants: Dumont Coffee"
     },
     {
       "id": "ag-covell-crossings",
@@ -171,7 +185,7 @@
     {
       "id": "ag-happy-valley",
       "name": "AG Happy Valley",
-      "address": "6815 W Happy Valley Rd, Peoria, AZ 85383",
+      "address": "6817 W Happy Valley Rd, Peoria, AZ 85383",
       "lat": "33.71171139383054",
       "lng": "-112.2060242",
       "lot_size": null,
@@ -304,7 +318,7 @@
       "availability": "Available",
       "year_built": null,
       "size": "5,260 SF",
-      "available_space": "0 SF",
+      "available_space": "5,260 SF",
       "co_tenants": "ReBalance Physical Therapy",
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
     },

@@ -2,20 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ashtongray.com/</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/team</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-3100-s-mustang-rd</loc>
+    <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -26,25 +32,25 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-bradfordville</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-broken-arrow</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-celina</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-covell-crossings</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,7 +68,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-freeport</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +80,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-happy-valley</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,7 +92,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-huntsville</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -98,13 +104,13 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-inspire</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-jackbe-mustang</loc>
-    <lastmod>2025-07-10</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -122,43 +128,43 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-mckinney</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-new-port-richey</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-ocala</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-odessa</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-okc-western</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-palmetto</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-panama-city-beach</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -182,7 +188,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-riverview</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -200,7 +206,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-sara-rd</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -218,13 +224,13 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-st-petersburg</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-venice</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -236,7 +242,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-weatherford</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -260,19 +266,19 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-dewey</loc>
-    <lastmod>2025-07-11</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-jacksonville</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-pea-ridge</loc>
-    <lastmod>2025-06-18</lastmod>
+    <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -284,25 +290,25 @@
   </url>
   <url>
     <loc>https://ashtongray.com/map</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/privacy-policy</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/terms-of-use</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/admin</loc>
-    <lastmod>2025-07-19</lastmod>
+    <lastmod>2025-07-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.1</priority>
   </url>

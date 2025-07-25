@@ -1,29 +1,36 @@
 {
   "version": "1.0",
-  "generated": "2025-07-19T16:02:08.591Z",
+  "generated": "2025-07-25T18:05:05.254Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 51,
+  "totalUrls": 52,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-3100-s-mustang-rd",
+      "lastmod": "2025-07-24",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-avondale-haslet",
@@ -34,28 +41,28 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-bradfordville",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-broken-arrow",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-celina",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-21",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-covell-crossings",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -76,7 +83,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-freeport",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -90,7 +97,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-happy-valley",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -104,7 +111,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-huntsville",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -118,14 +125,14 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-inspire",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jackbe-mustang",
-      "lastmod": "2025-07-10",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -146,49 +153,49 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-mckinney",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-21",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-new-port-richey",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-ocala",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-odessa",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-okc-western",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-palmetto",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-panama-city-beach",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -216,7 +223,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-riverview",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -237,7 +244,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-sara-rd",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -258,14 +265,14 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-st-petersburg",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-venice",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-25",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -279,7 +286,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-weatherford",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -307,21 +314,21 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-dewey",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jacksonville",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-pea-ridge",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-07-24",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
@@ -335,28 +342,28 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-07-19",
+      "lastmod": "2025-07-25",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"
