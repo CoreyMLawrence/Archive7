@@ -1,4 +1,10 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import {
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  unlinkSync,
+  renameSync,
+} from 'fs';
 import { join } from 'path';
 import { RelatedProperties } from '../properties/js/related-properties.js';
 
@@ -46,10 +52,44 @@ async function generateRelatedProperties() {
       process.cwd(),
       'related-properties.json'
     );
-    writeFileSync(
-      relatedPropertiesPath,
-      JSON.stringify(relatedPropertiesData, null, 2)
-    );
+
+    try {
+      writeFileSync(
+        relatedPropertiesPath,
+        JSON.stringify(relatedPropertiesData, null, 2)
+      );
+    } catch (error) {
+      console.warn(
+        `⚠️  Failed to write related-properties.json:`,
+        error.message
+      );
+      // Try writing to a temp file first
+      try {
+        const tempPath = relatedPropertiesPath + '.tmp';
+        writeFileSync(tempPath, JSON.stringify(relatedPropertiesData, null, 2));
+
+        // Remove existing file if it exists
+        if (existsSync(relatedPropertiesPath)) {
+          try {
+            unlinkSync(relatedPropertiesPath);
+          } catch (unlinkError) {
+            console.warn(
+              `⚠️  Could not delete existing related-properties.json, attempting overwrite`
+            );
+          }
+        }
+
+        // Rename temp file to final location
+        renameSync(tempPath, relatedPropertiesPath);
+        console.log(`✓ Generated related-properties.json (via temp file)`);
+      } catch (tempError) {
+        console.error(
+          `❌ Failed to write related-properties.json even with temp file:`,
+          tempError.message
+        );
+        throw tempError;
+      }
+    }
 
     // Generate summary statistics
     const propertiesWithRelated = Object.keys(relatedPropertiesData).length;

@@ -1,4 +1,10 @@
-import { writeFileSync, readFileSync, existsSync } from 'fs';
+import {
+  writeFileSync,
+  readFileSync,
+  existsSync,
+  unlinkSync,
+  renameSync,
+} from 'fs';
 import { join } from 'path';
 import { createClient } from '@sanity/client';
 import 'dotenv/config';
@@ -32,12 +38,15 @@ class SEOEnhancer {
           _updatedAt
         }
       `;
-      
+
       const properties = await client.fetch(query);
       console.log(`📊 Found ${properties.length} properties for SEO`);
       return properties;
     } catch (error) {
-      console.warn('⚠️  Could not fetch properties from Sanity:', error.message);
+      console.warn(
+        '⚠️  Could not fetch properties from Sanity:',
+        error.message
+      );
       return this.getPropertiesFromLocal();
     }
   }
@@ -50,7 +59,7 @@ class SEOEnhancer {
         console.warn('⚠️  properties.json not found');
         return [];
       }
-      
+
       const data = JSON.parse(readFileSync(propertiesPath, 'utf8'));
       const properties = data.properties || [];
       console.log(`📊 Found ${properties.length} properties from local JSON`);
@@ -75,7 +84,7 @@ class SEOEnhancer {
   // Generate hidden SEO content for properties index
   async generatePropertiesIndexSEO() {
     console.log('🔍 Generating SEO content for properties index...');
-    
+
     const properties = await this.getProperties();
     if (properties.length === 0) {
       console.warn('⚠️  No properties found for SEO enhancement');
@@ -84,31 +93,33 @@ class SEOEnhancer {
 
     // Create structured data for all properties
     const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Commercial Real Estate Properties",
-      "description": "Premium medical retail properties by Ashton Gray Development",
-      "numberOfItems": properties.length,
-      "itemListElement": properties.map((property, index) => {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Commercial Real Estate Properties',
+      description:
+        'Premium medical retail properties by Ashton Gray Development',
+      numberOfItems: properties.length,
+      itemListElement: properties.map((property, index) => {
         const slug = property.slug?.current || property._id || property.id;
         const propertyId = this.sanitizePropertyId(slug, property.name);
-        
+
         return {
-          "@type": "RealEstateListing",
-          "position": index + 1,
-          "name": property.name,
-          "description": property.description ? 
-            property.description.replace(/\n/g, ' ').substring(0, 160) : 
-            `${property.name} - Commercial real estate property`,
-          "url": `https://ashtongray.com/properties/${propertyId}/`,
-          "address": property.address || '',
-          "floorSize": property.size || '',
-          "offers": {
-            "@type": "Offer",
-            "availability": property.availability === 'Available' ? 'InStock' : 'OutOfStock'
-          }
+          '@type': 'RealEstateListing',
+          position: index + 1,
+          name: property.name,
+          description: property.description
+            ? property.description.replace(/\n/g, ' ').substring(0, 160)
+            : `${property.name} - Commercial real estate property`,
+          url: `https://ashtongray.com/properties/${propertyId}/`,
+          address: property.address || '',
+          floorSize: property.size || '',
+          offers: {
+            '@type': 'Offer',
+            availability:
+              property.availability === 'Available' ? 'InStock' : 'OutOfStock',
+          },
         };
-      })
+      }),
     };
 
     // Create hidden HTML content for search engines
@@ -117,14 +128,15 @@ class SEOEnhancer {
     <div style="display: none;" aria-hidden="true">
       <h2>Commercial Real Estate Properties</h2>
       <p>Explore our portfolio of ${properties.length} premium medical retail properties across multiple markets.</p>
-      ${properties.map(property => {
-        const slug = property.slug?.current || property._id || property.id;
-        const propertyId = this.sanitizePropertyId(slug, property.name);
-        const description = property.description ? 
-          property.description.replace(/\n/g, ' ').substring(0, 150) : 
-          `${property.name} - Commercial real estate property available for lease.`;
-        
-        return `
+      ${properties
+        .map((property) => {
+          const slug = property.slug?.current || property._id || property.id;
+          const propertyId = this.sanitizePropertyId(slug, property.name);
+          const description = property.description
+            ? property.description.replace(/\n/g, ' ').substring(0, 150)
+            : `${property.name} - Commercial real estate property available for lease.`;
+
+          return `
       <article itemscope itemtype="https://schema.org/RealEstateListing">
         <h3 itemprop="name">${property.name}</h3>
         <span itemprop="address">${property.address || ''}</span>
@@ -134,7 +146,8 @@ class SEOEnhancer {
         <meta itemprop="url" content="https://ashtongray.com/properties/${propertyId}/" />
         <a href="/properties/${propertyId}/">View ${property.name}</a>
       </article>`;
-      }).join('')}
+        })
+        .join('')}
     </div>
 
     <!-- Enhanced Structured Data -->
@@ -148,7 +161,7 @@ class SEOEnhancer {
   // Enhance properties index page
   async enhancePropertiesIndex() {
     const indexPath = join(this.rootDir, 'properties', 'index.html');
-    
+
     if (!existsSync(indexPath)) {
       console.warn('⚠️  Properties index.html not found');
       return false;
@@ -156,7 +169,7 @@ class SEOEnhancer {
 
     try {
       let content = readFileSync(indexPath, 'utf8');
-      
+
       // Check if SEO content already exists
       if (content.includes('<!-- SEO: Hidden property list')) {
         console.log('ℹ️  SEO content already exists, updating...');
@@ -169,7 +182,7 @@ class SEOEnhancer {
 
       // Generate new SEO content
       const seoContent = await this.generatePropertiesIndexSEO();
-      
+
       if (!seoContent) {
         console.warn('⚠️  No SEO content generated');
         return false;
@@ -182,16 +195,51 @@ class SEOEnhancer {
         return false;
       }
 
-      const enhancedContent = 
-        content.slice(0, insertionPoint) + 
-        seoContent + 
-        '\n    ' + 
+      const enhancedContent =
+        content.slice(0, insertionPoint) +
+        seoContent +
+        '\n    ' +
         content.slice(insertionPoint);
 
-      writeFileSync(indexPath, enhancedContent, 'utf8');
-      console.log('✅ Properties index enhanced with SEO content');
-      return true;
+      try {
+        writeFileSync(indexPath, enhancedContent, 'utf8');
+        console.log('✅ Properties index enhanced with SEO content');
+        return true;
+      } catch (error) {
+        console.warn(
+          `⚠️  Failed to write properties/index.html:`,
+          error.message
+        );
+        // Try writing to a temp file first
+        try {
+          const tempPath = indexPath + '.tmp';
+          writeFileSync(tempPath, enhancedContent, 'utf8');
 
+          // Remove existing file if it exists
+          if (existsSync(indexPath)) {
+            try {
+              unlinkSync(indexPath);
+            } catch (unlinkError) {
+              console.warn(
+                `⚠️  Could not delete existing properties/index.html, attempting overwrite`
+              );
+            }
+          }
+
+          // Rename temp file to final location
+          renameSync(tempPath, indexPath);
+          console.log(
+            `✅ Properties index enhanced with SEO content (via temp file)`
+          );
+          return true;
+        } catch (tempError) {
+          console.error(
+            `❌ Failed to write properties/index.html even with temp file:`,
+            tempError.message
+          );
+          return false;
+        }
+      }
     } catch (error) {
       console.error('❌ Error enhancing properties index:', error);
       return false;
@@ -201,7 +249,7 @@ class SEOEnhancer {
   // Main enhancement method
   async enhance() {
     console.log('🚀 Starting SEO enhancement...');
-    
+
     try {
       await this.enhancePropertiesIndex();
       console.log('✅ SEO enhancement complete!');

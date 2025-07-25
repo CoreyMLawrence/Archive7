@@ -8,6 +8,7 @@ import {
   unlinkSync,
   readFileSync,
   rmSync,
+  renameSync,
 } from 'fs';
 import { join, extname, dirname } from 'path';
 import { fetch } from 'undici';
@@ -193,6 +194,19 @@ async function processPropertyPDF(
     const pdfUrl = `https://cdn.sanity.io/files/${client.config().projectId}/${client.config().dataset}/${ref.replace('file-', '').replace('-pdf', '.pdf')}`;
     const filename = `${propertyId}.pdf`;
     const hashKey = 'pdf_brochure';
+
+    // Clean up any old PDF files with different names
+    const existingFiles = readdirSync(propertyDir);
+    for (const file of existingFiles) {
+      if (file.endsWith('.pdf') && file !== filename) {
+        try {
+          unlinkSync(join(propertyDir, file));
+          console.log(`🗑️  Removed old PDF: ${file}`);
+        } catch (e) {
+          console.warn(`⚠️  Could not delete old PDF file: ${file}`);
+        }
+      }
+    }
 
     const downloaded = await downloadAssetWithHash(
       pdfUrl,
@@ -480,8 +494,44 @@ async function buildProperties() {
         relatedProperties
       );
       const htmlPath = join(propertyDir, 'index.html');
-      writeFileSync(htmlPath, htmlContent);
-      console.log(`✓ Generated: properties/${propertyId}/index.html`);
+
+      try {
+        writeFileSync(htmlPath, htmlContent);
+        console.log(`✓ Generated: properties/${propertyId}/index.html`);
+      } catch (error) {
+        console.warn(
+          `⚠️  Failed to write HTML for ${propertyId}:`,
+          error.message
+        );
+        // Try to write to a temporary file first, then rename synchronously
+        try {
+          const tempPath = htmlPath + '.tmp';
+          writeFileSync(tempPath, htmlContent);
+
+          // Remove existing file if it exists
+          if (existsSync(htmlPath)) {
+            try {
+              unlinkSync(htmlPath);
+            } catch (unlinkError) {
+              // If we can't delete the existing file, try to overwrite it
+              console.warn(
+                `⚠️  Could not delete existing file for ${propertyId}, attempting overwrite`
+              );
+            }
+          }
+
+          // Rename temp file to final location
+          renameSync(tempPath, htmlPath);
+          console.log(
+            `✓ Generated: properties/${propertyId}/index.html (via temp file)`
+          );
+        } catch (tempError) {
+          console.error(
+            `❌ Failed to write HTML for ${propertyId} even with temp file:`,
+            tempError.message
+          );
+        }
+      }
 
       // Copy property-page.css if it doesn't exist
       const cssPath = join(propertyDir, 'property-page.css');
