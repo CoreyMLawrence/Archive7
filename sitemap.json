@@ -1,26 +1,26 @@
 {
   "version": "1.0",
-  "generated": "2025-07-25T19:00:33.673Z",
+  "generated": "2025-07-29T13:23:19.370Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
@@ -160,7 +160,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-new-port-richey",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -342,28 +342,28 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-07-25",
+      "lastmod": "2025-07-29",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"
