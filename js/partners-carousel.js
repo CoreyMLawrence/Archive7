@@ -345,14 +345,28 @@ document.addEventListener('DOMContentLoaded', async function () {
       );
       const currentCard = element?.closest('.logo-card');
 
-      // Update hover states
-      document.querySelectorAll('.logo-card').forEach((card) => {
-        if (card !== currentCard) {
-          card.dispatchEvent(new Event('mouseleave'));
-        } else {
-          card.dispatchEvent(new Event('mouseenter'));
+      // Process cards in smaller chunks to prevent performance violations
+      const cards = document.querySelectorAll('.logo-card');
+      const processCards = (startIndex = 0) => {
+        const chunkSize = 3; // Process 3 cards at a time to reduce load
+        const endIndex = Math.min(startIndex + chunkSize, cards.length);
+
+        for (let i = startIndex; i < endIndex; i++) {
+          const card = cards[i];
+          if (card !== currentCard) {
+            card.dispatchEvent(new Event('mouseleave'));
+          } else {
+            card.dispatchEvent(new Event('mouseenter'));
+          }
         }
-      });
+
+        // Process next chunk if needed with a small delay
+        if (endIndex < cards.length) {
+          setTimeout(() => processCards(endIndex), 5);
+        }
+      };
+
+      processCards();
 
       // Continue checking on next frame if carousel is visible
       if (carousel.offsetParent !== null) {

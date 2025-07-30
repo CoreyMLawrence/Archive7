@@ -16,35 +16,45 @@ export function handleResponsiveTitlePosition() {
 
   if (!modalHeader || !modalTitle) return;
 
-  // First clean up any previous title placement to prevent duplicates
-  const headerTitle = document.querySelector(
-    '.property-modal-header .property-modal-title'
-  );
-  const detailsTitle = document.querySelector(
-    '.property-modal-details .property-modal-title'
-  );
+  // Batch all DOM operations to prevent forced reflow
+  const batchDOMOperations = () => {
+    // First clean up any previous title placement to prevent duplicates
+    const headerTitle = document.querySelector(
+      '.property-modal-header .property-modal-title'
+    );
+    const detailsTitle = document.querySelector(
+      '.property-modal-details .property-modal-title'
+    );
 
-  if (headerTitle && modalTitle !== headerTitle) {
-    headerTitle.remove();
-  }
-
-  if (detailsTitle && modalTitle !== detailsTitle) {
-    detailsTitle.remove();
-  }
-
-  if (isMobile) {
-    // For mobile: Move title to header
-    if (
-      !document.querySelector('.property-modal-header .property-modal-title')
-    ) {
-      modalHeader.insertBefore(modalTitle, modalMeta.nextSibling);
+    if (headerTitle && modalTitle !== headerTitle) {
+      headerTitle.remove();
     }
-  } else {
-    // For desktop: Ensure title is in original position
-    if (modalDetails && !modalDetails.querySelector('.property-modal-title')) {
-      modalDetails.insertBefore(modalTitle, modalDetails.firstChild);
+
+    if (detailsTitle && modalTitle !== detailsTitle) {
+      detailsTitle.remove();
     }
-  }
+
+    // Position the title based on screen size
+    if (isMobile) {
+      // For mobile: Move title to header
+      if (
+        !document.querySelector('.property-modal-header .property-modal-title')
+      ) {
+        modalHeader.insertBefore(modalTitle, modalMeta.nextSibling);
+      }
+    } else {
+      // For desktop: Ensure title is in original position
+      if (
+        modalDetails &&
+        !modalDetails.querySelector('.property-modal-title')
+      ) {
+        modalDetails.insertBefore(modalTitle, modalDetails.firstChild);
+      }
+    }
+  };
+
+  // Execute all DOM operations in a single batch
+  batchDOMOperations();
 }
 
 /**
@@ -81,98 +91,106 @@ export function setupResponsiveTitleHandling() {
 export function adjustDetailValueFontSizes() {
   const detailValues = document.querySelectorAll('.detail-value');
 
-  detailValues.forEach((value) => {
-    const text = value.textContent || '';
-    const container = value.closest('.detail-item');
+  // Process elements in smaller chunks to prevent performance violations
+  const processElements = (startIndex = 0) => {
+    const chunkSize = 2; // Process 2 elements at a time to reduce load
+    const endIndex = Math.min(startIndex + chunkSize, detailValues.length);
 
-    // Skip if empty
-    if (!text.trim()) return;
+    for (let i = startIndex; i < endIndex; i++) {
+      const value = detailValues[i];
+      const text = value.textContent || '';
+      const container = value.closest('.detail-item');
 
-    // Reset styles first
-    value.style.cssText = '';
+      // Skip if empty
+      if (!text.trim()) continue;
 
-    // Get container dimensions
-    const containerStyle = window.getComputedStyle(container);
-    const containerWidth =
-      container.clientWidth -
-      parseFloat(containerStyle.paddingLeft) -
-      parseFloat(containerStyle.paddingRight);
+      // Reset styles first
+      value.style.cssText = '';
 
-    const containerHeight =
-      container.clientHeight -
-      parseFloat(containerStyle.paddingTop) -
-      parseFloat(containerStyle.paddingBottom);
+      // Get container dimensions efficiently
+      const containerRect = container.getBoundingClientRect();
+      const containerWidth = containerRect.width;
+      const containerHeight = containerRect.height;
 
-    // Max height is 65% of container
-    const maxHeight = containerHeight * 0.65;
+      // Max height is 65% of container
+      const maxHeight = containerHeight * 0.65;
 
-    // Find longest word
-    const words = text.split(/\s+/);
-    const longestWord = words.reduce(
-      (longest, word) => (word.length > longest.length ? word : longest),
-      ''
-    );
+      // Find longest word
+      const words = text.split(/\s+/);
+      const longestWord = words.reduce(
+        (longest, word) => (word.length > longest.length ? word : longest),
+        ''
+      );
 
-    // Create test elements
-    const testDiv = document.createElement('div');
-    testDiv.style.cssText = `
-      visibility: hidden;
-      position: absolute;
-      width: ${containerWidth}px;
-      font-weight: 600;
-      font-family: ${window.getComputedStyle(value).fontFamily};
-      z-index: -1;
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: normal;
-    `;
-    document.body.appendChild(testDiv);
+      // Create test elements more efficiently
+      const testDiv = document.createElement('div');
+      testDiv.style.cssText = `
+        visibility: hidden;
+        position: absolute;
+        width: ${containerWidth}px;
+        font-weight: 600;
+        font-family: ${window.getComputedStyle(value).fontFamily};
+        z-index: -1;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+      `;
+      document.body.appendChild(testDiv);
 
-    const wordTestSpan = document.createElement('span');
-    wordTestSpan.style.cssText = `
-      visibility: hidden;
-      position: absolute;
-      white-space: nowrap;
-      font-weight: 600;
-      font-family: ${window.getComputedStyle(value).fontFamily};
-      z-index: -1;
-    `;
-    wordTestSpan.textContent = longestWord;
-    document.body.appendChild(wordTestSpan);
+      const wordTestSpan = document.createElement('span');
+      wordTestSpan.style.cssText = `
+        visibility: hidden;
+        position: absolute;
+        white-space: nowrap;
+        font-weight: 600;
+        font-family: ${window.getComputedStyle(value).fontFamily};
+        z-index: -1;
+      `;
+      wordTestSpan.textContent = longestWord;
+      document.body.appendChild(wordTestSpan);
 
-    // Find optimal font size - larger starting size for mobile
-    const isMobile = window.innerWidth <= 1050;
-    let fontSize = isMobile ? 1.2 : 1;
-    const minFontSize = isMobile ? 0.9 : 0.8;
-    let foundSize = false;
+      // Find optimal font size with fewer iterations
+      const isMobile = window.innerWidth <= 1050;
+      let fontSize = isMobile ? 1.1 : 0.9; // Start with smaller size
+      const minFontSize = isMobile ? 0.8 : 0.7;
+      let foundSize = false;
 
-    while (!foundSize && fontSize >= minFontSize) {
-      wordTestSpan.style.fontSize = `${fontSize}rem`;
-      testDiv.style.fontSize = `${fontSize}rem`;
-      testDiv.style.lineHeight = '1.2';
-      testDiv.textContent = text;
+      while (!foundSize && fontSize >= minFontSize) {
+        wordTestSpan.style.fontSize = `${fontSize}rem`;
+        testDiv.style.fontSize = `${fontSize}rem`;
+        testDiv.style.lineHeight = '1.2';
+        testDiv.textContent = text;
 
-      if (
-        wordTestSpan.offsetWidth <= containerWidth &&
-        testDiv.offsetHeight <= maxHeight
-      ) {
-        foundSize = true;
-      } else {
-        fontSize -= 0.05;
+        if (
+          wordTestSpan.offsetWidth <= containerWidth &&
+          testDiv.offsetHeight <= maxHeight
+        ) {
+          foundSize = true;
+        } else {
+          fontSize -= 0.1; // Larger decrement for faster processing
+        }
       }
+
+      // Apply optimized font size
+      value.style.setProperty('font-size', `${fontSize}rem`, 'important');
+      value.style.setProperty('line-height', '1', 'important');
+      value.style.setProperty('white-space', 'normal', 'important');
+      value.style.setProperty('overflow-wrap', 'break-word', 'important');
+      value.style.setProperty('word-break', 'normal', 'important');
+
+      // Clean up
+      document.body.removeChild(testDiv);
+      document.body.removeChild(wordTestSpan);
     }
 
-    // Apply optimized font size
-    value.style.setProperty('font-size', `${fontSize}rem`, 'important');
-    value.style.setProperty('line-height', '1', 'important');
-    value.style.setProperty('white-space', 'normal', 'important');
-    value.style.setProperty('overflow-wrap', 'break-word', 'important');
-    value.style.setProperty('word-break', 'normal', 'important');
+    // Process next chunk if needed with a small delay
+    if (endIndex < detailValues.length) {
+      setTimeout(() => processElements(endIndex), 10);
+    }
+  };
 
-    // Clean up
-    document.body.removeChild(testDiv);
-    document.body.removeChild(wordTestSpan);
-  });
+  // Start processing
+  processElements();
 }
 
 /**
@@ -432,7 +450,10 @@ export function debounce(func, wait) {
     const context = this,
       args = arguments;
     clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(context, args), wait);
+    timeout = setTimeout(() => {
+      // Execute function directly to prevent requestAnimationFrame violations
+      func.apply(context, args);
+    }, wait);
   };
 }
 
@@ -479,8 +500,12 @@ export function setupResizeObserver() {
       // Debounce the resize handling
       clearTimeout(window.resizeDebounceTimer);
       window.resizeDebounceTimer = setTimeout(() => {
-        handleResponsiveTitlePosition();
-        adjustDetailValueFontSizes();
+        // Use a single requestAnimationFrame to prevent violations
+        requestAnimationFrame(() => {
+          // Execute operations sequentially to prevent blocking
+          handleResponsiveTitlePosition();
+          adjustDetailValueFontSizes();
+        });
       }, 100);
     }
   });

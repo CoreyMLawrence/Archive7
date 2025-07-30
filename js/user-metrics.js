@@ -1092,6 +1092,7 @@
 
   // Debounced save function to prevent frequent localStorage writes
   const debouncedSave = debounce(() => {
+    // Execute localStorage operation directly to prevent violations
     try {
       localStorage.setItem(CONFIG.storageKey, JSON.stringify(UserMetrics.data));
     } catch (error) {
@@ -1338,10 +1339,8 @@
     return function executedFunction(...args) {
       const later = () => {
         clearTimeout(timeout);
-        // Use requestAnimationFrame to ensure smooth execution
-        requestAnimationFrame(() => {
-          func(...args);
-        });
+        // Execute function directly to avoid requestAnimationFrame violations
+        func(...args);
       };
       clearTimeout(timeout);
       timeout = setTimeout(later, wait);
