@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Debug flag - set to true to enable console logs
+  const DEBUG = false;
+
   // Configuration
   const CONFIG = {
     sessionTimeout: 30 * 60 * 1000, // 30 minutes
@@ -57,14 +60,14 @@
       // Start session timeout monitoring
       startSessionTimeoutCheck();
 
-      console.debug('User Metrics initialized');
+      DEBUG && console.debug('User Metrics initialized');
 
       // Collect approximate location data asynchronously (last to avoid interference)
       setTimeout(() => {
         collectApproximateLocation();
       }, 1000); // Delay 1 second to ensure everything else is set up first
     } catch (error) {
-      console.error('Failed to initialize User Metrics:', error);
+      DEBUG && console.error('Failed to initialize User Metrics:', error);
     }
   }
 
@@ -86,7 +89,7 @@
         const parsedData = JSON.parse(stored);
         UserMetrics.data = { ...UserMetrics.data, ...parsedData };
       } catch (e) {
-        console.warn('Failed to parse stored metrics data');
+        DEBUG && console.warn('Failed to parse stored metrics data');
       }
     }
   }
@@ -121,14 +124,22 @@
             })
           );
 
-          console.debug('Continuing existing session:', UserMetrics.sessionId);
+          DEBUG &&
+            console.debug(
+              'Continuing existing session:',
+              UserMetrics.sessionId
+            );
           return; // Don't create a new session
         } else {
-          console.debug('Session expired, creating new session. Time since last activity:', formatDuration(timeDiff));
+          DEBUG &&
+            console.debug(
+              'Session expired, creating new session. Time since last activity:',
+              formatDuration(timeDiff)
+            );
           endCurrentSession('timeout');
         }
       } catch (e) {
-        console.warn('Failed to parse session data');
+        DEBUG && console.warn('Failed to parse session data');
       }
     }
 
@@ -168,7 +179,7 @@
     };
 
     UserMetrics.data.sessions.push(session);
-    console.debug('New session created:', UserMetrics.sessionId);
+    DEBUG && console.debug('New session created:', UserMetrics.sessionId);
   }
 
   /**
@@ -188,7 +199,7 @@
     const cachedLocation = getCachedLocation();
     if (cachedLocation) {
       UserMetrics.data.technical.approximateLocation = cachedLocation;
-      console.log('✅ Using cached location data:', cachedLocation);
+      DEBUG && console.log('✅ Using cached location data:', cachedLocation);
     } else {
       // Start IP geolocation in the background only if we don't have cached data
       collectApproximateLocation();
@@ -204,10 +215,10 @@
     if (sessionLocation) {
       try {
         const locationData = JSON.parse(sessionLocation);
-        console.log('📋 Found session location cache');
+        DEBUG && console.log('📋 Found session location cache');
         return locationData;
       } catch (e) {
-        console.warn('Failed to parse session location data');
+        DEBUG && console.warn('Failed to parse session location data');
       }
     }
 
@@ -220,11 +231,12 @@
 
         // Use cached data if it's less than 24 hours old
         if (cacheAge < 24 * 60 * 60 * 1000) {
-          console.log(
-            '📋 Found location cache (age: ' +
-              Math.round(cacheAge / (60 * 60 * 1000)) +
-              ' hours)'
-          );
+          DEBUG &&
+            console.log(
+              '📋 Found location cache (age: ' +
+                Math.round(cacheAge / (60 * 60 * 1000)) +
+                ' hours)'
+            );
           return locationData.location;
         }
       } catch (e) {
@@ -387,7 +399,7 @@
           return;
         }
       } catch (e) {
-        console.warn('Failed to parse cached location data');
+        DEBUG && console.warn('Failed to parse cached location data');
       }
     }
 
@@ -395,25 +407,26 @@
     if (sessionLocation) {
       try {
         const locationData = JSON.parse(sessionLocation);
-        console.log('📋 Using session location data');
+        DEBUG && console.log('📋 Using session location data');
         UserMetrics.data.technical.approximateLocation = locationData;
         saveData();
         return;
       } catch (e) {
-        console.warn('Failed to parse session location data');
+        DEBUG && console.warn('Failed to parse session location data');
       }
     }
 
-    console.log('🌍 Starting fresh IP geolocation request to ip-api.com...');
+    DEBUG &&
+      console.log('🌍 Starting fresh IP geolocation request to ip-api.com...');
 
     // Use ip-api.com (free, CORS-enabled, no API key required)
     fetch('http://ip-api.com/json/')
       .then((response) => {
-        console.log('📡 ip-api.com response status:', response.status);
+        DEBUG && console.log('📡 ip-api.com response status:', response.status);
         return response.json();
       })
       .then((data) => {
-        console.log('📍 ip-api.com response data:', data);
+        DEBUG && console.log('📍 ip-api.com response data:', data);
 
         if (data && data.status === 'success') {
           const locationData = {
@@ -432,16 +445,21 @@
           // Add to technical data
           UserMetrics.data.technical.approximateLocation = locationData;
           saveData();
-          console.log('✅ Fresh location collected and cached:', locationData);
+          DEBUG &&
+            console.log(
+              '✅ Fresh location collected and cached:',
+              locationData
+            );
         } else {
-          console.warn('⚠️ ip-api.com returned error or invalid data:', data);
+          DEBUG &&
+            console.warn('⚠️ ip-api.com returned error or invalid data:', data);
           // Try HTTPS version if HTTP failed
           tryHTTPSLocation();
         }
       })
       .catch((error) => {
-        console.warn('❌ ip-api.com (HTTP) failed:', error);
-        console.log('🔄 Trying HTTPS version...');
+        DEBUG && console.warn('❌ ip-api.com (HTTP) failed:', error);
+        DEBUG && console.log('🔄 Trying HTTPS version...');
         tryHTTPSLocation();
       });
   }
@@ -464,9 +482,9 @@
       };
       localStorage.setItem('ag_location_cache', JSON.stringify(cacheData));
 
-      console.log('💾 Location data cached for future use');
+      DEBUG && console.log('💾 Location data cached for future use');
     } catch (error) {
-      console.warn('Failed to cache location data:', error);
+      DEBUG && console.warn('Failed to cache location data:', error);
     }
   }
 
@@ -476,11 +494,12 @@
   function tryHTTPSLocation() {
     fetch('https://ipapi.co/json/')
       .then((response) => {
-        console.log('📡 ipapi.co (HTTPS) response status:', response.status);
+        DEBUG &&
+          console.log('📡 ipapi.co (HTTPS) response status:', response.status);
         return response.json();
       })
       .then((data) => {
-        console.log('📍 ipapi.co (HTTPS) response data:', data);
+        DEBUG && console.log('📍 ipapi.co (HTTPS) response data:', data);
 
         if (data && !data.error) {
           const locationData = {
@@ -498,14 +517,18 @@
 
           UserMetrics.data.technical.approximateLocation = locationData;
           saveData();
-          console.log('✅ HTTPS location collected and cached:', locationData);
+          DEBUG &&
+            console.log(
+              '✅ HTTPS location collected and cached:',
+              locationData
+            );
         } else {
-          console.warn('⚠️ ipapi.co (HTTPS) returned error:', data);
+          DEBUG && console.warn('⚠️ ipapi.co (HTTPS) returned error:', data);
           tryFallbackLocation();
         }
       })
       .catch((error) => {
-        console.warn('❌ HTTPS geolocation failed:', error);
+        DEBUG && console.warn('❌ HTTPS geolocation failed:', error);
         tryFallbackLocation();
       });
   }
@@ -514,15 +537,15 @@
    * Final fallback - just get IP
    */
   function tryFallbackLocation() {
-    console.log('🔄 Trying final fallback: api.ipify.org...');
+    DEBUG && console.log('🔄 Trying final fallback: api.ipify.org...');
 
     fetch('https://api.ipify.org?format=json')
       .then((response) => {
-        console.log('📡 ipify.org response status:', response.status);
+        DEBUG && console.log('📡 ipify.org response status:', response.status);
         return response.json();
       })
       .then((ipData) => {
-        console.log('📍 ipify.org response data:', ipData);
+        DEBUG && console.log('📍 ipify.org response data:', ipData);
 
         if (ipData && ipData.ip) {
           const locationData = {
@@ -541,16 +564,17 @@
 
           UserMetrics.data.technical.approximateLocation = locationData;
           saveData();
-          console.log(
-            '✅ Fallback location data collected and cached:',
-            locationData
-          );
+          DEBUG &&
+            console.log(
+              '✅ Fallback location data collected and cached:',
+              locationData
+            );
         } else {
           setBrowserOnlyLocation();
         }
       })
       .catch((fallbackError) => {
-        console.error('❌ All IP services failed:', fallbackError);
+        DEBUG && console.error('❌ All IP services failed:', fallbackError);
         setBrowserOnlyLocation();
       });
   }
@@ -574,10 +598,11 @@
 
     UserMetrics.data.technical.approximateLocation = locationData;
     saveData();
-    console.log(
-      '🔧 Browser-only location data saved:',
-      UserMetrics.data.technical.approximateLocation
-    );
+    DEBUG &&
+      console.log(
+        '🔧 Browser-only location data saved:',
+        UserMetrics.data.technical.approximateLocation
+      );
   }
 
   /**
@@ -922,12 +947,13 @@
       updateActivity('download');
       saveData();
 
-      console.debug(
-        'Download tracked:',
-        download.filename,
-        'from',
-        download.page
-      );
+      DEBUG &&
+        console.debug(
+          'Download tracked:',
+          download.filename,
+          'from',
+          download.page
+        );
     }
   }
 
@@ -1042,7 +1068,7 @@
     try {
       localStorage.setItem(CONFIG.storageKey, JSON.stringify(UserMetrics.data));
     } catch (error) {
-      console.warn('Failed to save metrics data:', error);
+      DEBUG && console.warn('Failed to save metrics data:', error);
     }
   }
 
@@ -1432,11 +1458,14 @@
 
       if (pageScrollMilestones.length > 0) {
         report.push(`   Scroll Progress:`);
-        const milestones = pageScrollMilestones
-          .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-        
+        const milestones = pageScrollMilestones.sort(
+          (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
         milestones.forEach((m) => {
-          report.push(`     • ${m.depth}% at ${new Date(m.timestamp).toLocaleTimeString()}`);
+          report.push(
+            `     • ${m.depth}% at ${new Date(m.timestamp).toLocaleTimeString()}`
+          );
         });
       }
 
@@ -1597,7 +1626,7 @@
     localStorage.removeItem(CONFIG.storageKey);
     localStorage.removeItem(CONFIG.userIdKey);
     sessionStorage.removeItem(CONFIG.sessionKey);
-    console.log('User metrics data cleared');
+    DEBUG && console.log('User metrics data cleared');
   };
 
   /**
@@ -1627,7 +1656,7 @@
     // Save updated data
     localStorage.setItem(CONFIG.storageKey, JSON.stringify(userData));
 
-    console.log('Current session data cleared');
+    DEBUG && console.log('Current session data cleared');
   };
 
   /**
@@ -1654,7 +1683,11 @@
     const timeSinceLastActivity = now - UserMetrics.lastActivity;
 
     if (timeSinceLastActivity >= CONFIG.sessionTimeout) {
-      console.debug('Session timed out after', formatDuration(timeSinceLastActivity));
+      DEBUG &&
+        console.debug(
+          'Session timed out after',
+          formatDuration(timeSinceLastActivity)
+        );
       endCurrentSession('timeout');
       createSession(); // Start a new session
     }
@@ -1667,24 +1700,29 @@
     if (!UserMetrics.sessionId) return;
 
     const now = new Date();
-    const sessionIndex = UserMetrics.data.sessions.findIndex(s => s.id === UserMetrics.sessionId);
-    
+    const sessionIndex = UserMetrics.data.sessions.findIndex(
+      (s) => s.id === UserMetrics.sessionId
+    );
+
     if (sessionIndex !== -1) {
       const session = UserMetrics.data.sessions[sessionIndex];
       session.endTime = now.toISOString();
       session.endReason = reason;
       session.duration = now - new Date(session.startTime);
-      
-      console.debug(`Session ${UserMetrics.sessionId} ended due to ${reason}. Duration: ${formatDuration(session.duration)}`);
+
+      DEBUG &&
+        console.debug(
+          `Session ${UserMetrics.sessionId} ended due to ${reason}. Duration: ${formatDuration(session.duration)}`
+        );
     }
 
     // Clear session storage
     sessionStorage.removeItem(CONFIG.sessionKey);
-    
+
     // Track session end interaction
     trackInteraction('session_end', {
       reason: reason,
-      sessionDuration: now - UserMetrics.startTime
+      sessionDuration: now - UserMetrics.startTime,
     });
 
     saveData();
@@ -1706,9 +1744,10 @@
       active: timeUntilTimeout > 0,
       sessionId: UserMetrics.sessionId,
       timeSinceLastActivity: formatDuration(timeSinceLastActivity),
-      timeUntilTimeout: timeUntilTimeout > 0 ? formatDuration(timeUntilTimeout) : '0 seconds',
+      timeUntilTimeout:
+        timeUntilTimeout > 0 ? formatDuration(timeUntilTimeout) : '0 seconds',
       sessionDuration: formatDuration(now - UserMetrics.startTime),
-      lastActivity: UserMetrics.lastActivity.toLocaleString()
+      lastActivity: UserMetrics.lastActivity.toLocaleString(),
     };
   };
 
