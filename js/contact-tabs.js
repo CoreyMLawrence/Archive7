@@ -186,11 +186,13 @@ export function setupAudienceTabs(elements) {
                       (field.tagName.toLowerCase() !== 'textarea' ||
                         field.value !== defaultMessages[audienceType])
                     ) {
-                      // Use setTimeout to ensure DOM is updated
-                      setTimeout(() => {
-                        const event = new Event('blur');
-                        field.dispatchEvent(event);
-                      }, 50);
+                      // Use requestAnimationFrame to ensure DOM is updated smoothly
+                      requestAnimationFrame(() => {
+                        setTimeout(() => {
+                          const event = new Event('blur');
+                          field.dispatchEvent(event);
+                        }, 50);
+                      });
                     }
                   }
                 });
@@ -237,22 +239,28 @@ export function setupAudienceTabs(elements) {
   }
 
   // --- Run the tab switching logic for investors, then realestate, in the background ---
-  setTimeout(() => {
-    const investorsTab = document.querySelector(
-      '.audience-tab[data-audience="investors"]'
-    );
-    const realEstateTab = document.querySelector(
-      '.audience-tab[data-audience="realestate"]'
-    );
-    if (investorsTab && realEstateTab) {
-      investorsTab.click();
-      setTimeout(() => {
+  // Use requestAnimationFrame to ensure smooth execution
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      const investorsTab = document.querySelector(
+        '.audience-tab[data-audience="investors"]'
+      );
+      const realEstateTab = document.querySelector(
+        '.audience-tab[data-audience="realestate"]'
+      );
+      if (investorsTab && realEstateTab) {
+        investorsTab.click();
+        // Use requestAnimationFrame for nested setTimeout to prevent violations
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            realEstateTab.click();
+          }, 50);
+        });
+      } else if (realEstateTab) {
         realEstateTab.click();
-      }, 50);
-    } else if (realEstateTab) {
-      realEstateTab.click();
-    }
-  }, 0);
+      }
+    }, 0);
+  });
 }
 
 /**

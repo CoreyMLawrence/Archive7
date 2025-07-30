@@ -2,11 +2,14 @@ document.addEventListener('DOMContentLoaded', function () {
   gsap.registerPlugin(ScrollTrigger);
 
   // Wait 1 second before starting the hero animation
-  setTimeout(() => {
-    animateHero();
-    fadeInHeader();
-    setupHeadingAnimations(); // New function for h2 animations
-  }, 300);
+  // Use requestAnimationFrame to ensure smooth execution
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      animateHero();
+      fadeInHeader();
+      setupHeadingAnimations(); // New function for h2 animations
+    }, 300);
+  });
 
   function animateHero() {
     // Create a timeline for the hero animation with smoother defaults

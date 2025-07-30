@@ -63,9 +63,12 @@
       DEBUG && console.debug('User Metrics initialized');
 
       // Collect approximate location data asynchronously (last to avoid interference)
-      setTimeout(() => {
-        collectApproximateLocation();
-      }, 1000); // Delay 1 second to ensure everything else is set up first
+      // Use requestAnimationFrame to ensure smooth execution
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          collectApproximateLocation();
+        }, 1000); // Delay 1 second to ensure everything else is set up first
+      });
     } catch (error) {
       DEBUG && console.error('Failed to initialize User Metrics:', error);
     }
@@ -625,11 +628,15 @@
    * Setup event listeners for various interactions
    */
   function setupEventListeners() {
-    // Scroll tracking
-    let scrollTimeout;
+    // Scroll tracking - use requestAnimationFrame for better performance
+    let scrollRAF;
     window.addEventListener('scroll', function () {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(trackScroll, 100);
+      if (scrollRAF) {
+        cancelAnimationFrame(scrollRAF);
+      }
+      scrollRAF = requestAnimationFrame(() => {
+        trackScroll();
+      });
     });
 
     // Click tracking
@@ -735,25 +742,46 @@
       const url = originalCreateObjectURL.call(this, blob);
 
       // Set up a listener for when this blob URL might be used for download
-      setTimeout(() => {
-        const links = document.querySelectorAll(`a[href="${url}"]`);
-        links.forEach((link) => {
-          if (link.download || isDownloadLink(link)) {
-            // Track potential blob download
-            const observer = new MutationObserver(() => {
-              if (
-                link.click.toString() !== 'function click() { [native code] }'
-              ) {
-                trackDownload({
-                  href: url,
-                  textContent: link.textContent || 'Generated File',
-                });
+      // Use requestAnimationFrame to ensure smooth execution
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          // Break up DOM operations to prevent blocking
+          const links = document.querySelectorAll(`a[href="${url}"]`);
+          if (links.length > 0) {
+            // Process links in chunks to avoid blocking
+            const processLinks = (startIndex = 0) => {
+              const chunkSize = 5;
+              const endIndex = Math.min(startIndex + chunkSize, links.length);
+
+              for (let i = startIndex; i < endIndex; i++) {
+                const link = links[i];
+                if (link.download || isDownloadLink(link)) {
+                  // Track potential blob download
+                  const observer = new MutationObserver(() => {
+                    if (
+                      link.click.toString() !==
+                      'function click() { [native code] }'
+                    ) {
+                      trackDownload({
+                        href: url,
+                        textContent: link.textContent || 'Generated File',
+                      });
+                    }
+                  });
+                  observer.observe(link, { attributes: true });
+                }
               }
-            });
-            observer.observe(link, { attributes: true });
+
+              // Process next chunk if needed
+              if (endIndex < links.length) {
+                requestAnimationFrame(() => processLinks(endIndex));
+              }
+            };
+
+            processLinks();
           }
-        });
-      }, 100);
+        }, 100);
+      });
 
       return url;
     };
@@ -1062,15 +1090,17 @@
     }
   }
 
-  /**
-   * Save data to localStorage
-   */
-  function saveData() {
+  // Debounced save function to prevent frequent localStorage writes
+  const debouncedSave = debounce(() => {
     try {
       localStorage.setItem(CONFIG.storageKey, JSON.stringify(UserMetrics.data));
     } catch (error) {
       DEBUG && console.warn('Failed to save metrics data:', error);
     }
+  }, 1000); // Save at most once per second
+
+  function saveData() {
+    debouncedSave();
   }
 
   /**
@@ -1308,7 +1338,10 @@
     return function executedFunction(...args) {
       const later = () => {
         clearTimeout(timeout);
-        func(...args);
+        // Use requestAnimationFrame to ensure smooth execution
+        requestAnimationFrame(() => {
+          func(...args);
+        });
       };
       clearTimeout(timeout);
       timeout = setTimeout(later, wait);
