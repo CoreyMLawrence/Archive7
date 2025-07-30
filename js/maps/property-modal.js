@@ -4,6 +4,9 @@
  * Follows Apple/iOS-inspired design pattern from the site's design language
  */
 
+// Debug flag - set to true to enable console logging
+const DEBUG_MODE = false;
+
 import { propertyManager } from './property-service.js';
 import { getPropertyModalTemplate } from './modal/property-modal-template.js';
 import {
@@ -61,7 +64,8 @@ export function initializePropertyModal() {
       setupModalAnimations();
     } else {
       // Fallback to standard animations if GSAP isn't loaded
-      console.log('GSAP animations not available, using CSS transitions.');
+      DEBUG_MODE &&
+        console.log('GSAP animations not available, using CSS transitions.');
     }
 
     // Subscribe to property changes
@@ -97,12 +101,13 @@ function cacheCurrentState(property) {
       pageTitle: document.title,
     };
 
-    console.log('Caching property state:', property.name, property.id);
+    DEBUG_MODE &&
+      console.log('Caching property state:', property.name, property.id);
 
     // Store in sessionStorage (persists for the browser session)
     sessionStorage.setItem('propertyModalCache', JSON.stringify(cache));
   } catch (error) {
-    console.warn('Error caching property state:', error);
+    DEBUG_MODE && console.warn('Error caching property state:', error);
   }
 }
 
@@ -175,7 +180,8 @@ function setupModalEvents() {
   // Download button - default behavior, will be overridden for specific properties
   downloadBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    console.log('Download brochure for:', getActiveProperty()?.name);
+    DEBUG_MODE &&
+      console.log('Download brochure for:', getActiveProperty()?.name);
   });
 
   // Close on escape key
@@ -199,7 +205,7 @@ export function openPropertyModal() {
   // Use the activeProperty from the property manager
   const property = propertyManager.getActiveProperty();
   if (!property) {
-    console.warn('No active property found when opening modal');
+    DEBUG_MODE && console.warn('No active property found when opening modal');
     return;
   }
 
@@ -425,30 +431,32 @@ function restoreCachedState(force = false) {
     const isRecent = Date.now() - cache.timestamp < 300000; // 5 minutes
 
     if (!isRecent) {
-      console.log('Cache expired, removing');
+      DEBUG_MODE && console.log('Cache expired, removing');
       sessionStorage.removeItem('propertyModalCache');
       return false;
     }
 
     if (!cache.propertyId || !cache.modalWasOpen) {
-      console.log('Invalid cache data, removing');
+      DEBUG_MODE && console.log('Invalid cache data, removing');
       sessionStorage.removeItem('propertyModalCache');
       return false;
     }
 
-    console.log(
-      'Restoring cached property modal state:',
-      cache.propertyId,
-      cache.propertyName
-    );
+    DEBUG_MODE &&
+      console.log(
+        'Restoring cached property modal state:',
+        cache.propertyId,
+        cache.propertyName
+      );
 
     // Restore scroll position first (with verification)
     if (typeof cache.scrollPosition === 'number') {
-      console.log('Restoring scroll position:', cache.scrollPosition);
+      DEBUG_MODE &&
+        console.log('Restoring scroll position:', cache.scrollPosition);
       window.scrollTo(0, cache.scrollPosition);
     }
   } catch (error) {
-    console.warn('Error restoring cached state:', error);
+    DEBUG_MODE && console.warn('Error restoring cached state:', error);
     sessionStorage.removeItem('propertyModalCache');
     return false;
   }
@@ -515,14 +523,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => {
     // Only try to restore when page becomes visible again
     if (document.visibilityState === 'visible') {
-      console.log(
-        'Page visibility changed to visible, checking for cached state'
-      );
+      DEBUG_MODE &&
+        console.log(
+          'Page visibility changed to visible, checking for cached state'
+        );
 
       // Don't restore if modal is already open
       const modalOverlay = document.querySelector('.property-modal-overlay');
       if (modalOverlay && modalOverlay.classList.contains('active')) {
-        console.log('Modal already open, skipping restoration');
+        DEBUG_MODE && console.log('Modal already open, skipping restoration');
         return;
       }
 
@@ -543,12 +552,13 @@ window.addEventListener('popstate', (event) => {
 
   // Handle modal closing if it's open
   if (modalOverlay && modalOverlay.classList.contains('active')) {
-    console.log('Modal open during popstate, closing it');
+    DEBUG_MODE && console.log('Modal open during popstate, closing it');
     closePropertyModal(false, true); // Close without updating history, mark as navigation-triggered
   }
   // Check for cached state when navigating back to the page
   else {
-    console.log('Checking for cached modal state during popstate');
+    DEBUG_MODE &&
+      console.log('Checking for cached modal state during popstate');
     setTimeout(() => restoreCachedState(true), 50);
   }
 });
