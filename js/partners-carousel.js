@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', async function () {
+  // Debug flag - set to false to disable all console logs
+  const DEBUG = false;
+
   /**
    * Logo data provider - abstracts the source of logo data
    * This makes it easy to switch to Directus later without changing carousel code
@@ -14,13 +17,14 @@ document.addEventListener('DOMContentLoaded', async function () {
       const response = await fetch('logos/partners.json');
       if (response.ok) {
         const data = await response.json();
-        console.log('Loaded logos from JSON file');
+        DEBUG && console.log('Loaded logos from JSON file');
         return data;
       }
     } catch (error) {
-      console.log(
-        'Could not load logos from API/JSON, falling back to detection'
-      );
+      DEBUG &&
+        console.log(
+          'Could not load logos from API/JSON, falling back to detection'
+        );
     }
 
     // Fallback to dynamic file detection
@@ -70,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     // Final fallback to hardcoded list
     if (logos.length === 0) {
-      console.warn('No logos found, using fallback list');
+      DEBUG && console.warn('No logos found, using fallback list');
       return [
         'image4.png',
         'image5.png',
@@ -89,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   // Get logos using our abstracted data provider
   const allLogos = await getPartnerLogos();
-  console.log(`Found ${allLogos.length} logo files`);
+  DEBUG && console.log(`Found ${allLogos.length} logo files`);
 
   // Helper function to create logo elements with format handling
   function createLogoElement(logo) {
@@ -103,8 +107,8 @@ document.addEventListener('DOMContentLoaded', async function () {
       typeof logo === 'string'
         ? `logos/${logo}`
         : logo.directus_files_id?.filename
-        ? `${logo.directus_files_id.filename_download}` // Directus format
-        : `logos/${logo.filename || logo.path || logo}`;
+          ? `${logo.directus_files_id.filename_download}` // Directus format
+          : `logos/${logo.filename || logo.path || logo}`;
 
     img.src = logoPath;
     img.alt =
