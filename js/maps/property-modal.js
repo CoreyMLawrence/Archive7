@@ -155,15 +155,15 @@ function setupModalEvents() {
     }
   });
 
-  // Contact button - navigate to property page and open contact modal
+  // More Info button - navigate to property page
   contactBtn.addEventListener('click', () => {
     const property = getActiveProperty();
     if (property && property.id) {
       // Cache current state for seamless return navigation
       cacheCurrentState(property);
 
-      // Navigate to the property page with contact modal trigger
-      const propertyUrl = `/properties/${property.id}/?contact=true`;
+      // Navigate to the property page with map flag
+      const propertyUrl = `/properties/${property.id}/?from=map`;
       window.location.href = propertyUrl;
     } else {
       // Fallback to contact section if no property is active

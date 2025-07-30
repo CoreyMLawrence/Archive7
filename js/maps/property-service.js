@@ -5,48 +5,7 @@
  */
 
 // Add mock data as a fallback
-const FALLBACK_PROPERTIES = [
-  {
-    type: 'Commercial Office',
-    address: '123 Main St, Dallas, TX 75201',
-    availability: 'Available',
-    size: '25,000 sq ft',
-    year_built: '2018',
-  },
-  {
-    type: 'Retail Space',
-    address: '456 Commerce Ave, Houston, TX 77002',
-    availability: 'completed',
-    size: '12,000 sq ft',
-    year_built: '2020',
-  },
-  {
-    type: 'Mixed-Use Development',
-    address: '789 Growth Blvd, Austin, TX 78701',
-    availability: 'Coming Soon',
-    lot_size: '3.5 acres',
-  },
-  {
-    type: 'Medical Office Building',
-    address: '555 Healthcare Dr, San Antonio, TX 78229',
-    availability: 'Available',
-    size: '18,500 sq ft',
-    year_built: '2019',
-  },
-  {
-    type: 'Dental Clinic',
-    address: '2100 Memorial Blvd, Oklahoma City, OK 73134',
-    availability: 'completed',
-    size: '6,200 sq ft',
-    year_built: '2021',
-  },
-  {
-    type: 'Wellness Center',
-    address: '8200 Perimeter Park, Jacksonville, FL 32216',
-    availability: 'Coming Soon',
-    lot_size: '1.2 acres',
-  },
-];
+const FALLBACK_PROPERTIES = [];
 
 /**
  * Centralized property data manager - singleton

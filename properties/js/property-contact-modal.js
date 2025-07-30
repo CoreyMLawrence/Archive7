@@ -618,21 +618,13 @@ function getScrollbarWidth() {
 
 /**
  * Check URL parameters and open contact modal if requested
+ * Note: This function is kept for backward compatibility but is no longer used
+ * since the "More Info" button now navigates directly to property pages
  */
 function checkAndOpenContactModal() {
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('contact') === 'true') {
-    // Wait a bit for the page to fully load, then open the modal
-    setTimeout(() => {
-      if (typeof window.openPropertyContactModal === 'function') {
-        window.openPropertyContactModal();
-
-        // Clean up URL parameter
-        const newUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, newUrl);
-      }
-    }, 0);
-  }
+  // This function is deprecated - the contact modal is now only opened
+  // through the "Contact Us" button on individual property pages
+  return;
 }
 
 /**
