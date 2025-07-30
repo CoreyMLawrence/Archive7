@@ -27,7 +27,6 @@ export function initPopupAnimations() {
       nullTargetWarn: false,
     });
 
-    console.log('✓ Popup animations initialized with GSAP optimization');
     isInitialized = true;
   } else {
     console.warn(
@@ -171,17 +170,11 @@ function setupButtonAnimations(popupElement) {
           // Get property ID from button's data attribute
           const propertyId = button.dataset.propertyId;
 
-          // Debug: Log the property ID to see if it's being found
-          console.log('Property ID from button:', propertyId);
-
           // Set active property in propertyManager
           propertyManager.setActiveProperty(propertyId);
 
           // Open the property modal (exactly like clicking the marker)
           openPropertyModal();
-
-          // Log confirmation that click handler ran
-          console.log('More info button clicked, opening modal');
         });
       }
     }

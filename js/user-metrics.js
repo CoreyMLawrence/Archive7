@@ -388,11 +388,12 @@
 
         // Use cached data if it's less than 24 hours old
         if (cacheAge < 24 * 60 * 60 * 1000) {
-          console.log(
-            '📋 Using cached location data (age: ' +
-              Math.round(cacheAge / (60 * 60 * 1000)) +
-              ' hours)'
-          );
+          DEBUG &&
+            console.log(
+              '📋 Using cached location data (age: ' +
+                Math.round(cacheAge / (60 * 60 * 1000)) +
+                ' hours)'
+            );
           UserMetrics.data.technical.approximateLocation =
             locationData.location;
           saveData();

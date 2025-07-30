@@ -8,6 +8,9 @@ import { propertyManager } from './property-service.js';
 import { addPropertiesToMap, setupMapLayerToggle } from './map-ui.js';
 import './map-animation.js';
 
+// Debug configuration
+const DEBUG_MODE = false; // Set to true to enable debug logging
+
 // Constants
 const API_KEY = 'AIzaSyB6b_HBB73DUmJqonbaJXi77iIK28Q3ums';
 // const API_KEY = '';
@@ -40,7 +43,7 @@ const mapCache = {
    */
   saveData(key, data) {
     if (!ENABLE_CACHE) {
-      console.log('📵 Cache disabled, not saving data');
+      DEBUG_MODE ? console.log('📵 Cache disabled, not saving data') : null;
       return;
     }
     try {
@@ -50,7 +53,7 @@ const mapCache = {
         data: data,
       };
       localStorage.setItem(key, JSON.stringify(cacheItem));
-      console.log(`🔒 Map data cached (${key})`);
+      DEBUG_MODE ? console.log(`🔒 Map data cached (${key})`) : null;
     } catch (error) {
       console.warn('Cache save failed:', error);
     }
@@ -63,7 +66,7 @@ const mapCache = {
    */
   getData(key) {
     if (!ENABLE_CACHE) {
-      console.log('📵 Cache disabled, not retrieving data');
+      DEBUG_MODE ? console.log('📵 Cache disabled, not retrieving data') : null;
       return null;
     }
     try {
@@ -77,7 +80,7 @@ const mapCache = {
         cacheItem.version !== CACHE_VERSION ||
         Date.now() - cacheItem.timestamp > CACHE_EXPIRY
       ) {
-        console.log('🔄 Cache expired or version mismatch');
+        DEBUG_MODE ? console.log('🔄 Cache expired or version mismatch') : null;
         localStorage.removeItem(key);
         return null;
       }
@@ -85,7 +88,9 @@ const mapCache = {
       const timeAgo = Math.round(
         (Date.now() - cacheItem.timestamp) / 1000 / 60
       );
-      console.log(`🔓 Using cached map data (${timeAgo} minutes old)`);
+      DEBUG_MODE
+        ? console.log(`🔓 Using cached map data (${timeAgo} minutes old)`)
+        : null;
       return cacheItem.data;
     } catch (error) {
       console.warn('Cache retrieval failed:', error);
@@ -101,7 +106,7 @@ const mapCache = {
     try {
       // Clear only map state cache items (not property data)
       localStorage.removeItem(CACHE_KEY + '_state');
-      console.log('🧹 Map state cache cleared');
+      DEBUG_MODE ? console.log('🧹 Map state cache cleared') : null;
       return true;
     } catch (error) {
       console.warn('Cache clearing failed:', error);
@@ -142,11 +147,13 @@ const mapCache = {
 
     try {
       if (state.center) {
-        console.log(
-          `🔄 Restoring map position: ${state.center.lat.toFixed(
-            4
-          )}, ${state.center.lng.toFixed(4)}, zoom: ${state.zoom}`
-        );
+        DEBUG_MODE
+          ? console.log(
+              `🔄 Restoring map position: ${state.center.lat.toFixed(
+                4
+              )}, ${state.center.lng.toFixed(4)}, zoom: ${state.zoom}`
+            )
+          : null;
         map.setCenter(state.center);
       }
 
@@ -327,7 +334,9 @@ function setupMapLoadNotice() {
  */
 async function initMap() {
   // Log cache status
-  console.log(`🔧 Map cache is ${ENABLE_CACHE ? 'ENABLED' : 'DISABLED'}`);
+  DEBUG_MODE
+    ? console.log(`🔧 Map cache is ${ENABLE_CACHE ? 'ENABLED' : 'DISABLED'}`)
+    : null;
 
   const map = createMap();
   mapInstance = map; // Store reference to map
@@ -354,14 +363,14 @@ async function initMap() {
 
     // If couldn't restore state, use default
     if (!restored) {
-      console.log('📍 Using default map position');
+      DEBUG_MODE ? console.log('📍 Using default map position') : null;
       map.setCenter(DEFAULT_CENTER);
       map.setZoom(DEFAULT_ZOOM);
     }
 
     // Wait for map to be fully rendered, then dispatch loaded event
     google.maps.event.addListenerOnce(map, 'idle', () => {
-      console.log('🗺️ Map fully rendered and idle');
+      DEBUG_MODE ? console.log('🗺️ Map fully rendered and idle') : null;
       window.dispatchEvent(new CustomEvent('mapLoaded'));
     });
   } catch (error) {
