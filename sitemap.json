@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-07-31T01:40:03.391Z",
+  "generated": "2025-07-31T17:46:34.960Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -13,7 +13,7 @@
     },
     {
       "loc": "https://ashtongray.com/team",
-      "lastmod": "2025-07-31",
+      "lastmod": "2025-07-03",
       "changefreq": "monthly",
       "priority": "0.9",
       "type": "page"
@@ -342,21 +342,21 @@
     },
     {
       "loc": "https://ashtongray.com/map",
-      "lastmod": "2025-07-31",
+      "lastmod": "2025-06-15",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/privacy-policy",
-      "lastmod": "2025-07-31",
+      "lastmod": "2025-07-07",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"
     },
     {
       "loc": "https://ashtongray.com/terms-of-use",
-      "lastmod": "2025-07-31",
+      "lastmod": "2025-07-07",
       "changefreq": "yearly",
       "priority": "0.3",
       "type": "legal"

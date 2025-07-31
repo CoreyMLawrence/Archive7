@@ -65,8 +65,11 @@
       // Collect approximate location data asynchronously (last to avoid interference)
       // Use requestAnimationFrame to ensure smooth execution
       requestAnimationFrame(() => {
+        // Break up the work to prevent setTimeout violations
         setTimeout(() => {
-          collectApproximateLocation();
+          requestAnimationFrame(() => {
+            collectApproximateLocation();
+          });
         }, 1000); // Delay 1 second to ensure everything else is set up first
       });
     } catch (error) {
@@ -399,7 +402,10 @@
             );
           UserMetrics.data.technical.approximateLocation =
             locationData.location;
-          saveData();
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            saveData();
+          });
           return;
         }
       } catch (e) {
@@ -413,7 +419,10 @@
         const locationData = JSON.parse(sessionLocation);
         DEBUG && console.log('📋 Using session location data');
         UserMetrics.data.technical.approximateLocation = locationData;
-        saveData();
+        // Use requestAnimationFrame to prevent blocking
+        requestAnimationFrame(() => {
+          saveData();
+        });
         return;
       } catch (e) {
         DEBUG && console.warn('Failed to parse session location data');
@@ -448,7 +457,10 @@
 
           // Add to technical data
           UserMetrics.data.technical.approximateLocation = locationData;
-          saveData();
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            saveData();
+          });
           DEBUG &&
             console.log(
               '✅ Fresh location collected and cached:',
@@ -472,24 +484,27 @@
    * Cache location data for future use
    */
   function cacheLocationData(locationData) {
-    try {
-      // Save to session cache (lasts for current session)
-      sessionStorage.setItem(
-        'ag_session_location',
-        JSON.stringify(locationData)
-      );
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      try {
+        // Save to session cache (lasts for current session)
+        sessionStorage.setItem(
+          'ag_session_location',
+          JSON.stringify(locationData)
+        );
 
-      // Save to long-term cache with timestamp (24-hour expiry)
-      const cacheData = {
-        location: locationData,
-        timestamp: new Date().toISOString(),
-      };
-      localStorage.setItem('ag_location_cache', JSON.stringify(cacheData));
+        // Save to long-term cache with timestamp (24-hour expiry)
+        const cacheData = {
+          location: locationData,
+          timestamp: new Date().toISOString(),
+        };
+        localStorage.setItem('ag_location_cache', JSON.stringify(cacheData));
 
-      DEBUG && console.log('💾 Location data cached for future use');
-    } catch (error) {
-      DEBUG && console.warn('Failed to cache location data:', error);
-    }
+        DEBUG && console.log('💾 Location data cached for future use');
+      } catch (error) {
+        DEBUG && console.warn('Failed to cache location data:', error);
+      }
+    });
   }
 
   /**
@@ -520,7 +535,10 @@
           cacheLocationData(locationData);
 
           UserMetrics.data.technical.approximateLocation = locationData;
-          saveData();
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            saveData();
+          });
           DEBUG &&
             console.log(
               '✅ HTTPS location collected and cached:',
@@ -567,7 +585,10 @@
           cacheLocationData(locationData);
 
           UserMetrics.data.technical.approximateLocation = locationData;
-          saveData();
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            saveData();
+          });
           DEBUG &&
             console.log(
               '✅ Fallback location data collected and cached:',
@@ -601,7 +622,10 @@
     cacheLocationData(locationData);
 
     UserMetrics.data.technical.approximateLocation = locationData;
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
     DEBUG &&
       console.log(
         '🔧 Browser-only location data saved:',
@@ -746,40 +770,42 @@
       requestAnimationFrame(() => {
         setTimeout(() => {
           // Break up DOM operations to prevent blocking
-          const links = document.querySelectorAll(`a[href="${url}"]`);
-          if (links.length > 0) {
-            // Process links in chunks to avoid blocking
-            const processLinks = (startIndex = 0) => {
-              const chunkSize = 5;
-              const endIndex = Math.min(startIndex + chunkSize, links.length);
+          requestAnimationFrame(() => {
+            const links = document.querySelectorAll(`a[href="${url}"]`);
+            if (links.length > 0) {
+              // Process links in chunks to avoid blocking
+              const processLinks = (startIndex = 0) => {
+                const chunkSize = 5;
+                const endIndex = Math.min(startIndex + chunkSize, links.length);
 
-              for (let i = startIndex; i < endIndex; i++) {
-                const link = links[i];
-                if (link.download || isDownloadLink(link)) {
-                  // Track potential blob download
-                  const observer = new MutationObserver(() => {
-                    if (
-                      link.click.toString() !==
-                      'function click() { [native code] }'
-                    ) {
-                      trackDownload({
-                        href: url,
-                        textContent: link.textContent || 'Generated File',
-                      });
-                    }
-                  });
-                  observer.observe(link, { attributes: true });
+                for (let i = startIndex; i < endIndex; i++) {
+                  const link = links[i];
+                  if (link.download || isDownloadLink(link)) {
+                    // Track potential blob download
+                    const observer = new MutationObserver(() => {
+                      if (
+                        link.click.toString() !==
+                        'function click() { [native code] }'
+                      ) {
+                        trackDownload({
+                          href: url,
+                          textContent: link.textContent || 'Generated File',
+                        });
+                      }
+                    });
+                    observer.observe(link, { attributes: true });
+                  }
                 }
-              }
 
-              // Process next chunk if needed
-              if (endIndex < links.length) {
-                requestAnimationFrame(() => processLinks(endIndex));
-              }
-            };
+                // Process next chunk if needed
+                if (endIndex < links.length) {
+                  requestAnimationFrame(() => processLinks(endIndex));
+                }
+              };
 
-            processLinks();
-          }
+              processLinks();
+            }
+          });
         }, 100);
       });
 
@@ -822,7 +848,10 @@
     };
 
     UserMetrics.data.pages.push(pageView);
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
@@ -897,7 +926,10 @@
 
     UserMetrics.data.interactions.push(clickData);
     updateActivity('click');
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
@@ -933,7 +965,10 @@
 
     UserMetrics.data.interactions.push(formData);
     updateActivity('form_submit');
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
@@ -974,7 +1009,10 @@
     if (recentDownloads.length === 0) {
       UserMetrics.data.downloads.push(download);
       updateActivity('download');
-      saveData();
+      // Use requestAnimationFrame to prevent blocking
+      requestAnimationFrame(() => {
+        saveData();
+      });
 
       DEBUG &&
         console.debug(
@@ -1000,7 +1038,10 @@
 
     UserMetrics.data.interactions.push(interaction);
     updateActivity(type);
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
@@ -1061,7 +1102,10 @@
     // End session if user is leaving
     endCurrentSession('page_exit');
 
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
@@ -1092,12 +1136,17 @@
 
   // Debounced save function to prevent frequent localStorage writes
   const debouncedSave = debounce(() => {
-    // Execute localStorage operation directly to prevent violations
-    try {
-      localStorage.setItem(CONFIG.storageKey, JSON.stringify(UserMetrics.data));
-    } catch (error) {
-      DEBUG && console.warn('Failed to save metrics data:', error);
-    }
+    // Use requestAnimationFrame to prevent setTimeout violations
+    requestAnimationFrame(() => {
+      try {
+        localStorage.setItem(
+          CONFIG.storageKey,
+          JSON.stringify(UserMetrics.data)
+        );
+      } catch (error) {
+        DEBUG && console.warn('Failed to save metrics data:', error);
+      }
+    });
   }, 1000); // Save at most once per second
 
   function saveData() {
@@ -1339,8 +1388,10 @@
     return function executedFunction(...args) {
       const later = () => {
         clearTimeout(timeout);
-        // Execute function directly to avoid requestAnimationFrame violations
-        func(...args);
+        // Use requestAnimationFrame to prevent setTimeout violations
+        requestAnimationFrame(() => {
+          func(...args);
+        });
       };
       clearTimeout(timeout);
       timeout = setTimeout(later, wait);
@@ -1758,7 +1809,10 @@
       sessionDuration: now - UserMetrics.startTime,
     });
 
-    saveData();
+    // Use requestAnimationFrame to prevent blocking
+    requestAnimationFrame(() => {
+      saveData();
+    });
   }
 
   /**
