@@ -74,10 +74,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const resetAndPlayVideo = () => {
         if (video) {
           video.currentTime = 0;
-          video.play().catch(err => console.log("Video play prevented:", err));
+          video.play().catch(() => {}); // Silently handle play errors
         }
       };
-      
+
       // Function to pause and reset video
       const resetVideo = () => {
         if (video) {
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
         onEnter: resetAndPlayVideo, // Reset and play when entering section
         onEnterBack: resetAndPlayVideo, // Reset and play when entering from below
         onLeave: resetVideo, // Reset when scrolling past
-        onLeaveBack: resetVideo // Reset when scrolling back up past section
+        onLeaveBack: resetVideo, // Reset when scrolling back up past section
       });
     }
 

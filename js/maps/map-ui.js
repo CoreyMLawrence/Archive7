@@ -119,7 +119,20 @@ function createPropertyMarker(property, map) {
     status = 'completed'; // Map leased to completed for color purposes
   }
 
-  return new google.maps.Marker({
+  // Suppress Google Maps Marker deprecation warning
+  const originalWarn = console.warn;
+  console.warn = function (...args) {
+    const message = args.join(' ');
+    if (
+      message.includes('google.maps.Marker is deprecated') ||
+      message.includes('google.maps.marker.AdvancedMarkerElement')
+    ) {
+      return; // Silently ignore this specific warning
+    }
+    originalWarn.apply(console, args);
+  };
+
+  const marker = new google.maps.Marker({
     position: property.position,
     map,
     title: property.name,
@@ -137,6 +150,11 @@ function createPropertyMarker(property, map) {
     zIndex: 1000,
     animation: google.maps.Animation.DROP,
   });
+
+  // Restore original console.warn
+  console.warn = originalWarn;
+
+  return marker;
 }
 
 /**

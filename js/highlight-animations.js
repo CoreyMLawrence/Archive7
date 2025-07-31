@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '--gradient-color1': colors[0],
         '--gradient-color2': colors[1],
         '--gradient-color3': colors[2],
-        duration: 0.7,
+        duration: 1.25,
         ease: 'expo.out',
         overwrite: 'auto',
       });
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     ScrollTrigger.create({
       trigger: container,
-      start: 'top 70%', // Start animation earlier for better visibility
+      start: 'top 70%',
       end: 'bottom center',
       onUpdate: (self) => {
         if (animating) return;

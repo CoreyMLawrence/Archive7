@@ -10,20 +10,6 @@
 export function initContactAnimations(elements) {
   const { contactSection } = elements;
 
-  // Background glow animations - subtle floating effect
-  const glows = document.querySelectorAll('.contact-glow');
-
-  glows.forEach((glow) => {
-    gsap.to(glow, {
-      x: 'random(-40, 40)',
-      y: 'random(-40, 40)',
-      duration: 'random(25, 35)',
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    });
-  });
-
   // Add form glow elements to each form panel
   document.querySelectorAll('.form-panel').forEach((panel) => {
     // Only add the glow if it doesn't already exist
