@@ -1,6 +1,25 @@
-document.addEventListener('DOMContentLoaded', function () {
-  gsap.registerPlugin(ScrollTrigger);
+/**
+ * Global GSAP Configuration and Performance Optimizations
+ * This file sets up GSAP with optimal performance settings
+ */
 
+// Global GSAP configuration - must be set before any GSAP usage
+if (typeof gsap !== 'undefined') {
+  // Configure GSAP for optimal performance
+  gsap.config({
+    force3D: true, // Force GPU acceleration
+    autoSleep: 60, // Optimize CPU usage
+    nullTargetWarn: false, // Reduce console warnings
+    trialWarn: false, // Disable trial warnings
+  });
+
+  // Register plugins if available
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
   // Wait 1 second before starting the hero animation
   // Use requestAnimationFrame to ensure smooth execution
   requestAnimationFrame(() => {

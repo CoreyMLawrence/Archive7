@@ -652,15 +652,25 @@
    * Setup event listeners for various interactions
    */
   function setupEventListeners() {
-    // Scroll tracking - use requestAnimationFrame for better performance
-    let scrollRAF;
+    // Scroll tracking - use throttling for better performance
+    let scrollTimeout;
+    let lastScrollTime = 0;
+    const scrollThrottle = 100; // Throttle to 100ms
+
     window.addEventListener('scroll', function () {
-      if (scrollRAF) {
-        cancelAnimationFrame(scrollRAF);
+      const now = Date.now();
+
+      // Only track scroll if enough time has passed
+      if (now - lastScrollTime >= scrollThrottle) {
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout);
+        }
+
+        scrollTimeout = setTimeout(() => {
+          trackScroll();
+          lastScrollTime = now;
+        }, 50); // Small delay to batch scroll events
       }
-      scrollRAF = requestAnimationFrame(() => {
-        trackScroll();
-      });
     });
 
     // Click tracking
@@ -766,48 +776,43 @@
       const url = originalCreateObjectURL.call(this, blob);
 
       // Set up a listener for when this blob URL might be used for download
-      // Use requestAnimationFrame to ensure smooth execution
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          // Break up DOM operations to prevent blocking
-          requestAnimationFrame(() => {
-            const links = document.querySelectorAll(`a[href="${url}"]`);
-            if (links.length > 0) {
-              // Process links in chunks to avoid blocking
-              const processLinks = (startIndex = 0) => {
-                const chunkSize = 5;
-                const endIndex = Math.min(startIndex + chunkSize, links.length);
+      // Use setTimeout for better performance
+      setTimeout(() => {
+        const links = document.querySelectorAll(`a[href="${url}"]`);
+        if (links.length > 0) {
+          // Process links in chunks to avoid blocking
+          const processLinks = (startIndex = 0) => {
+            const chunkSize = 5;
+            const endIndex = Math.min(startIndex + chunkSize, links.length);
 
-                for (let i = startIndex; i < endIndex; i++) {
-                  const link = links[i];
-                  if (link.download || isDownloadLink(link)) {
-                    // Track potential blob download
-                    const observer = new MutationObserver(() => {
-                      if (
-                        link.click.toString() !==
-                        'function click() { [native code] }'
-                      ) {
-                        trackDownload({
-                          href: url,
-                          textContent: link.textContent || 'Generated File',
-                        });
-                      }
+            for (let i = startIndex; i < endIndex; i++) {
+              const link = links[i];
+              if (link.download || isDownloadLink(link)) {
+                // Track potential blob download
+                const observer = new MutationObserver(() => {
+                  if (
+                    link.click.toString() !==
+                    'function click() { [native code] }'
+                  ) {
+                    trackDownload({
+                      href: url,
+                      textContent: link.textContent || 'Generated File',
                     });
-                    observer.observe(link, { attributes: true });
                   }
-                }
-
-                // Process next chunk if needed
-                if (endIndex < links.length) {
-                  requestAnimationFrame(() => processLinks(endIndex));
-                }
-              };
-
-              processLinks();
+                });
+                observer.observe(link, { attributes: true });
+              }
             }
-          });
-        }, 100);
-      });
+
+            // Process next chunk if needed with setTimeout
+            if (endIndex < links.length) {
+              setTimeout(() => processLinks(endIndex), 10);
+            }
+          };
+
+          processLinks();
+        }
+      }, 100);
 
       return url;
     };
@@ -848,8 +853,8 @@
     };
 
     UserMetrics.data.pages.push(pageView);
-    // Use requestAnimationFrame to prevent blocking
-    requestAnimationFrame(() => {
+    // Use microtask to prevent blocking
+    Promise.resolve().then(() => {
       saveData();
     });
   }
@@ -1038,8 +1043,8 @@
 
     UserMetrics.data.interactions.push(interaction);
     updateActivity(type);
-    // Use requestAnimationFrame to prevent blocking
-    requestAnimationFrame(() => {
+    // Use microtask to prevent blocking
+    Promise.resolve().then(() => {
       saveData();
     });
   }
@@ -1102,8 +1107,8 @@
     // End session if user is leaving
     endCurrentSession('page_exit');
 
-    // Use requestAnimationFrame to prevent blocking
-    requestAnimationFrame(() => {
+    // Use microtask to prevent blocking
+    Promise.resolve().then(() => {
       saveData();
     });
   }
@@ -1136,17 +1141,22 @@
 
   // Debounced save function to prevent frequent localStorage writes
   const debouncedSave = debounce(() => {
-    // Use requestAnimationFrame to prevent setTimeout violations
-    requestAnimationFrame(() => {
-      try {
-        localStorage.setItem(
-          CONFIG.storageKey,
-          JSON.stringify(UserMetrics.data)
-        );
-      } catch (error) {
-        DEBUG && console.warn('Failed to save metrics data:', error);
-      }
-    });
+    // Use a more efficient approach that doesn't block the main thread
+    try {
+      // Prepare the data string outside of requestAnimationFrame
+      const dataString = JSON.stringify(UserMetrics.data);
+
+      // Use a microtask to avoid blocking the main thread
+      Promise.resolve().then(() => {
+        try {
+          localStorage.setItem(CONFIG.storageKey, dataString);
+        } catch (error) {
+          DEBUG && console.warn('Failed to save metrics data:', error);
+        }
+      });
+    } catch (error) {
+      DEBUG && console.warn('Failed to prepare metrics data:', error);
+    }
   }, 1000); // Save at most once per second
 
   function saveData() {
@@ -1388,8 +1398,8 @@
     return function executedFunction(...args) {
       const later = () => {
         clearTimeout(timeout);
-        // Use requestAnimationFrame to prevent setTimeout violations
-        requestAnimationFrame(() => {
+        // Use microtask to prevent blocking
+        Promise.resolve().then(() => {
           func(...args);
         });
       };
@@ -1809,8 +1819,8 @@
       sessionDuration: now - UserMetrics.startTime,
     });
 
-    // Use requestAnimationFrame to prevent blocking
-    requestAnimationFrame(() => {
+    // Use microtask to prevent blocking
+    Promise.resolve().then(() => {
       saveData();
     });
   }

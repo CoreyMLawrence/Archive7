@@ -193,35 +193,50 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     // Initialize a counter to track position
     let rotationCounter = 0;
+    let lastRotationTime = Date.now();
+    const rotationInterval = 30000; // 30 seconds
 
-    // Set up the rotation interval
-    setInterval(() => {
-      rotationCounter++;
+    // Use requestAnimationFrame for smoother performance
+    function rotateRows() {
+      const currentTime = Date.now();
 
-      // Calculate new positions based on counter
-      const positions = [];
+      // Only rotate if enough time has passed
+      if (currentTime - lastRotationTime >= rotationInterval) {
+        rotationCounter++;
+        lastRotationTime = currentTime;
 
-      // This will cycle through the positions in a round-robin pattern
-      for (let i = 0; i < 3; i++) {
-        positions.push((i + rotationCounter) % 3);
+        // Calculate new positions based on counter
+        const positions = [];
+
+        // This will cycle through the positions in a round-robin pattern
+        for (let i = 0; i < 3; i++) {
+          positions.push((i + rotationCounter) % 3);
+        }
+
+        // Apply positions with optimized transition
+        rings.forEach((ring, i) => {
+          // Map position 0->top, 1->middle, 2->bottom
+          const newPosition = positions[i] * 150; // 150px between each row
+
+          // Use transform instead of top for better performance
+          ring.style.transition =
+            'transform 2s cubic-bezier(0.25, 0.1, 0.25, 1)';
+          ring.style.transform = `translateY(${newPosition}px)`;
+
+          // Ensure the animation keeps running while we reposition
+          const inner = ring.querySelector('.carousel-ring-inner');
+          if (inner) {
+            inner.style.animationPlayState = 'running';
+          }
+        });
       }
 
-      // Apply positions with slow transition
-      rings.forEach((ring, i) => {
-        // Map position 0->top, 1->middle, 2->bottom
-        const newPosition = positions[i] * 150; // 150px between each row
+      // Continue the loop and store frame ID for cleanup
+      window.carouselRotationFrame = requestAnimationFrame(rotateRows);
+    }
 
-        // Ensure smooth transition between positions
-        ring.style.transition = 'top 2s cubic-bezier(0.25, 0.1, 0.25, 1)';
-        ring.style.top = `${newPosition}px`;
-
-        // Ensure the animation keeps running while we reposition
-        const inner = ring.querySelector('.carousel-ring-inner');
-        if (inner) {
-          inner.style.animationPlayState = 'running';
-        }
-      });
-    }, 30000); // Rotate every 30 seconds
+    // Start the rotation loop
+    requestAnimationFrame(rotateRows);
   }
 
   // Simple fade-in and slide-up animations for partners section
@@ -271,40 +286,69 @@ document.addEventListener('DOMContentLoaded', async function () {
     const carousel = document.querySelector('.logo-carousel');
     if (!carousel) return;
 
+    // Use more efficient observer options
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const rings = entry.target.querySelectorAll('.carousel-ring-inner');
-          if (entry.isIntersecting) {
-            // Resume animations when visible
-            rings.forEach((ring) => {
-              ring.style.animationPlayState = 'running';
-            });
-          } else {
-            // Pause animations when not visible to save resources
-            rings.forEach((ring) => {
-              ring.style.animationPlayState = 'paused';
-            });
-          }
+          const shouldAnimate = entry.isIntersecting;
+
+          // Batch DOM updates to reduce reflows
+          rings.forEach((ring) => {
+            ring.style.animationPlayState = shouldAnimate
+              ? 'running'
+              : 'paused';
+          });
         });
       },
-      { threshold: 0.1 }
+      {
+        threshold: 0.1,
+        rootMargin: '50px', // Start observing slightly before element comes into view
+      }
     );
 
     observer.observe(carousel);
+
+    // Return observer for cleanup
+    return observer;
   }
+
+  // Cleanup function to dispose of all animations and observers
+  function cleanupCarousel() {
+    // Kill all GSAP animations
+    gsap.killTweensOf('.logo-card');
+    gsap.killTweensOf('.carousel-ring');
+
+    // Clear any remaining timeouts
+    if (window.carouselRotationFrame) {
+      cancelAnimationFrame(window.carouselRotationFrame);
+    }
+
+    // Disconnect observers
+    if (window.carouselObserver) {
+      window.carouselObserver.disconnect();
+    }
+  }
+
+  // Store observer reference for cleanup
+  window.carouselObserver = optimizeCarouselPerformance();
+
+  // Cleanup on page unload
+  window.addEventListener('beforeunload', cleanupCarousel);
+
   function setupCardHoverEffects() {
     document.querySelectorAll('.logo-card').forEach((card) => {
-      // Set initial CSS variables and states
+      // Set initial CSS variables and states with performance optimizations
       gsap.set(card, {
         '--center-opacity': 0.6,
         '--edge-opacity': 0.3,
         transformOrigin: 'center',
         boxShadow: 'none',
         y: 0,
+        willChange: 'transform, box-shadow', // Optimize for GPU acceleration
       });
 
-      // Create a unified timeline for synchronized animations
+      // Create a unified timeline for synchronized animations with optimized properties
       const hoverTimeline = gsap
         .timeline({ paused: true })
         .to(card, {
@@ -314,21 +358,38 @@ document.addEventListener('DOMContentLoaded', async function () {
           boxShadow:
             '0 15px 35px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.3)',
           duration: 0.2,
-          ease: 'linear',
+          ease: 'power2.out', // More efficient easing
+          overwrite: 'auto', // Prevent animation conflicts
         })
         .to(
           card.querySelector('img'),
           {
             scale: 1.05,
             duration: 0.3,
-            ease: 'linear',
+            ease: 'power2.out',
+            overwrite: 'auto',
           },
           0
-        ); // The '0' means this animation starts at the same time as the card animation
+        );
 
-      // Handle mouse events
-      card.addEventListener('mouseenter', () => hoverTimeline.play());
-      card.addEventListener('mouseleave', () => hoverTimeline.reverse());
+      // Handle mouse events with debouncing
+      let hoverTimeout = null;
+
+      card.addEventListener('mouseenter', () => {
+        if (hoverTimeout) {
+          clearTimeout(hoverTimeout);
+        }
+        hoverTimeline.play();
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (hoverTimeout) {
+          clearTimeout(hoverTimeout);
+        }
+        hoverTimeout = setTimeout(() => {
+          hoverTimeline.reverse();
+        }, 50); // Small delay to prevent flickering
+      });
     });
   }
 
@@ -336,55 +397,72 @@ document.addEventListener('DOMContentLoaded', async function () {
     const carousel = document.querySelector('.logo-carousel');
     if (!carousel) return;
 
-    // Check hover state every frame during animation
-    function checkHover() {
-      // Get current mouse position and element under it
+    // Track mouse position with throttling
+    let lastKnownMouseX = 0;
+    let lastKnownMouseY = 0;
+    let isMouseMoving = false;
+    let mouseMoveTimeout = null;
+    let currentHoveredCard = null;
+
+    // Throttled mouse move handler
+    document.addEventListener('mousemove', (e) => {
+      lastKnownMouseX = e.clientX;
+      lastKnownMouseY = e.clientY;
+
+      if (!isMouseMoving) {
+        isMouseMoving = true;
+        // Only check hover when mouse is actually moving
+        checkHoverOnce();
+      }
+
+      // Clear existing timeout
+      if (mouseMoveTimeout) {
+        clearTimeout(mouseMoveTimeout);
+      }
+
+      // Set timeout to stop checking after mouse stops moving
+      mouseMoveTimeout = setTimeout(() => {
+        isMouseMoving = false;
+      }, 100); // Stop checking 100ms after mouse stops moving
+    });
+
+    // Efficient single hover check
+    function checkHoverOnce() {
+      // Only check if carousel is visible and mouse is moving
+      if (!carousel.offsetParent || !isMouseMoving) {
+        return;
+      }
+
+      // Use more efficient element detection
       const element = document.elementFromPoint(
         lastKnownMouseX,
         lastKnownMouseY
       );
-      const currentCard = element?.closest('.logo-card');
+      const newHoveredCard = element?.closest('.logo-card');
 
-      // Process cards in smaller chunks to prevent performance violations
-      const cards = document.querySelectorAll('.logo-card');
-      const processCards = (startIndex = 0) => {
-        const chunkSize = 3; // Process 3 cards at a time to reduce load
-        const endIndex = Math.min(startIndex + chunkSize, cards.length);
-
-        for (let i = startIndex; i < endIndex; i++) {
-          const card = cards[i];
-          if (card !== currentCard) {
-            card.dispatchEvent(new Event('mouseleave'));
-          } else {
-            card.dispatchEvent(new Event('mouseenter'));
-          }
+      // Only update if hover state changed
+      if (newHoveredCard !== currentHoveredCard) {
+        // Remove hover from previous card
+        if (currentHoveredCard) {
+          currentHoveredCard.dispatchEvent(new Event('mouseleave'));
         }
 
-        // Process next chunk if needed with a small delay
-        if (endIndex < cards.length) {
-          setTimeout(() => processCards(endIndex), 5);
+        // Add hover to new card
+        if (newHoveredCard) {
+          newHoveredCard.dispatchEvent(new Event('mouseenter'));
         }
-      };
 
-      processCards();
+        currentHoveredCard = newHoveredCard;
+      }
 
-      // Continue checking on next frame if carousel is visible
-      if (carousel.offsetParent !== null) {
-        requestAnimationFrame(checkHover);
+      // Continue checking only if mouse is still moving
+      if (isMouseMoving) {
+        requestAnimationFrame(checkHoverOnce);
       }
     }
 
-    // Track mouse position
-    let lastKnownMouseX = 0;
-    let lastKnownMouseY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      lastKnownMouseX = e.clientX;
-      lastKnownMouseY = e.clientY;
-    });
-
-    // Start the continuous check
-    checkHover();
+    // Initial check
+    checkHoverOnce();
   }
 
   setupContinuousHoverCheck();

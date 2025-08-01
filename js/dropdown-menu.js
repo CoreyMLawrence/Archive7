@@ -58,23 +58,40 @@ const DropdownMenu = {
     // Mark as initialized
     this.isInitialized = true;
 
-    // Initialize desktop dropdowns
-    this.initDesktopDropdowns();
-
-    // Initialize mobile dropdowns
-    this.initMobileDropdowns();
+    // Use requestIdleCallback for better performance during initialization
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(
+        () => {
+          // Initialize desktop dropdowns
+          this.initDesktopDropdowns();
+          // Initialize mobile dropdowns
+          this.initMobileDropdowns();
+        },
+        { timeout: 200 }
+      );
+    } else {
+      // Fallback for browsers without requestIdleCallback
+      setTimeout(() => {
+        // Initialize desktop dropdowns
+        this.initDesktopDropdowns();
+        // Initialize mobile dropdowns
+        this.initMobileDropdowns();
+      }, 50);
+    }
   },
 
   cacheElements() {
-    // Desktop dropdowns (visible on larger screens)
-    this.elements.desktopDropdowns = Array.from(
-      document.querySelectorAll('.nav-item.has-dropdown')
+    // Use more efficient DOM queries with single selectors
+    const desktopDropdowns = document.querySelectorAll(
+      '.nav-item.has-dropdown'
+    );
+    const mobileDropdowns = document.querySelectorAll(
+      '.mobile-nav-item.has-dropdown'
     );
 
-    // Mobile dropdowns (visible on smaller screens)
-    this.elements.mobileDropdowns = Array.from(
-      document.querySelectorAll('.mobile-nav-item.has-dropdown')
-    );
+    // Convert to arrays only if needed
+    this.elements.desktopDropdowns = Array.from(desktopDropdowns);
+    this.elements.mobileDropdowns = Array.from(mobileDropdowns);
   },
 
   initDesktopDropdowns() {
@@ -149,13 +166,14 @@ const DropdownMenu = {
 
   setDesktopDropdownInitialState(menu, content) {
     if (typeof gsap !== 'undefined') {
-      // Use GSAP for initial state with scale animation
+      // Use GSAP for initial state with optimized properties
       gsap.set(menu, {
         opacity: 0,
         visibility: 'hidden',
         pointerEvents: 'none',
         scale: 0.8,
         transformOrigin: 'top center',
+        force3D: true, // Force GPU acceleration
       });
       gsap.set(content, {
         y: -20,
@@ -163,20 +181,23 @@ const DropdownMenu = {
         opacity: 0,
         filter: 'blur(8px)',
         transformOrigin: 'top center',
+        force3D: true, // Force GPU acceleration
       });
     } else {
-      // CSS fallback
-      menu.style.opacity = '0';
-      menu.style.visibility = 'hidden';
-      menu.style.pointerEvents = 'none';
-      content.style.filter = 'blur(8px)';
-      content.style.opacity = '0';
+      // CSS fallback with batched operations
+      requestAnimationFrame(() => {
+        menu.style.opacity = '0';
+        menu.style.visibility = 'hidden';
+        menu.style.pointerEvents = 'none';
+        content.style.filter = 'blur(8px)';
+        content.style.opacity = '0';
+      });
     }
   },
 
   setMobileDropdownInitialState(content) {
     if (typeof gsap !== 'undefined') {
-      // Use GSAP for initial state
+      // Use GSAP for initial state with optimized properties
       gsap.set(content, {
         height: 0,
         opacity: 0,
@@ -184,11 +205,14 @@ const DropdownMenu = {
         scale: 0.9,
         overflow: 'hidden',
         transformOrigin: 'top center',
+        force3D: true, // Force GPU acceleration
       });
     } else {
-      // CSS fallback
-      content.style.maxHeight = '0';
-      content.style.opacity = '0';
+      // CSS fallback with batched operations
+      requestAnimationFrame(() => {
+        content.style.maxHeight = '0';
+        content.style.opacity = '0';
+      });
     }
   },
 
@@ -217,13 +241,16 @@ const DropdownMenu = {
         this.hideDesktopDropdown(this.state.activeDesktopDropdown);
       }
 
-      // Show this dropdown after a short delay
+      // Show this dropdown after a short delay with optimized timeout
       const showTimeout = setTimeout(() => {
         if (
           isHovering &&
           this.state.hoverTimeouts.get(dropdown) === showTimeout
         ) {
-          this.showDesktopDropdown(dropdown, menu, content);
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            this.showDesktopDropdown(dropdown, menu, content);
+          });
           this.state.hoverTimeouts.delete(dropdown);
         }
       }, this.config.desktopHoverDelay);
@@ -241,13 +268,16 @@ const DropdownMenu = {
       isHovering = false;
       this.clearDropdownTimeout(dropdown);
 
-      // Hide dropdown after a delay
+      // Hide dropdown after a delay with optimized timeout
       const hideTimeout = setTimeout(() => {
         if (
           !isHovering &&
           this.state.hoverTimeouts.get(dropdown) === hideTimeout
         ) {
-          this.hideDesktopDropdown(dropdown, menu, content);
+          // Use requestAnimationFrame to prevent blocking
+          requestAnimationFrame(() => {
+            this.hideDesktopDropdown(dropdown, menu, content);
+          });
           this.state.hoverTimeouts.delete(dropdown);
         }
       }, this.config.desktopHideDelay);
@@ -387,31 +417,34 @@ const DropdownMenu = {
         // Kill any existing animation
         tl.kill();
 
-        // Create new timeline with cool scale animation
+        // Create new timeline with optimized animations
         const newTl = gsap.timeline({
           onComplete: () => {
             this.state.isAnimating.delete(dropdown);
           },
         });
 
-        // First, make the menu visible
+        // Batch DOM operations to reduce reflows
         newTl
           .set(menu, {
             visibility: 'visible',
             pointerEvents: 'all',
+            force3D: true, // Force GPU acceleration
           })
-          // Animate menu with scale and opacity
+          // Animate menu with optimized properties
           .to(
             menu,
             {
               opacity: 1,
               scale: 1,
               duration: this.config.animationDuration * 0.8,
-              ease: 'back.out(1.7)',
+              ease: 'power2.out', // More efficient easing
+              force3D: true,
+              overwrite: 'auto', // Prevent animation conflicts
             },
             0
           )
-          // Animate content with smooth blur removal and elegant motion
+          // Animate content with optimized properties
           .to(
             content,
             {
@@ -420,7 +453,9 @@ const DropdownMenu = {
               opacity: 1,
               filter: 'blur(0px)',
               duration: this.config.animationDuration * 1.0,
-              ease: 'power3.out',
+              ease: 'power2.out',
+              force3D: true,
+              overwrite: 'auto',
             },
             0.1
           );
@@ -429,13 +464,15 @@ const DropdownMenu = {
         this.state.animations.set(dropdown, newTl);
       }
     } else {
-      // CSS fallback
-      menu.style.visibility = 'visible';
-      menu.style.pointerEvents = 'all';
-      menu.style.opacity = '1';
-      content.style.filter = 'blur(0px)';
-      content.style.opacity = '1';
-      this.state.isAnimating.delete(dropdown);
+      // CSS fallback with batched operations
+      requestAnimationFrame(() => {
+        menu.style.visibility = 'visible';
+        menu.style.pointerEvents = 'all';
+        menu.style.opacity = '1';
+        content.style.filter = 'blur(0px)';
+        content.style.opacity = '1';
+        this.state.isAnimating.delete(dropdown);
+      });
     }
   },
 
@@ -462,14 +499,14 @@ const DropdownMenu = {
         // Kill any existing animation
         tl.kill();
 
-        // Create new timeline for hiding with scale animation
+        // Create new timeline for hiding with optimized animations
         const newTl = gsap.timeline({
           onComplete: () => {
             this.state.isAnimating.delete(dropdown);
           },
         });
 
-        // Animate content with smooth blur application and scale down
+        // Animate content with optimized properties
         newTl
           .to(
             content,
@@ -479,11 +516,13 @@ const DropdownMenu = {
               opacity: 0,
               filter: 'blur(8px)',
               duration: this.config.animationDuration * 0.8,
-              ease: 'power3.in',
+              ease: 'power2.in', // More efficient easing
+              force3D: true,
+              overwrite: 'auto',
             },
             0
           )
-          // Animate menu with scale down and opacity
+          // Animate menu with optimized properties
           .to(
             menu,
             {
@@ -491,25 +530,30 @@ const DropdownMenu = {
               scale: 0.8,
               duration: this.config.animationDuration * 0.6,
               ease: 'power2.in',
+              force3D: true,
+              overwrite: 'auto',
             },
             0.1
           )
           .set(menu, {
             visibility: 'hidden',
             pointerEvents: 'none',
+            force3D: true,
           });
 
         // Store the new timeline
         this.state.animations.set(dropdown, newTl);
       }
     } else {
-      // CSS fallback
-      menu.style.opacity = '0';
-      menu.style.visibility = 'hidden';
-      menu.style.pointerEvents = 'none';
-      content.style.filter = 'blur(8px)';
-      content.style.opacity = '0';
-      this.state.isAnimating.delete(dropdown);
+      // CSS fallback with batched operations
+      requestAnimationFrame(() => {
+        menu.style.opacity = '0';
+        menu.style.visibility = 'hidden';
+        menu.style.pointerEvents = 'none';
+        content.style.filter = 'blur(8px)';
+        content.style.opacity = '0';
+        this.state.isAnimating.delete(dropdown);
+      });
     }
   },
 
@@ -720,25 +764,56 @@ function initializeDropdownMenu() {
   const hasDropdowns = document.querySelector('.has-dropdown');
 
   if (hasDropdowns) {
-    DropdownMenu.init();
-    dropdownMenuInitialized = true;
+    // Use requestIdleCallback for better performance
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(
+        () => {
+          DropdownMenu.init();
+          dropdownMenuInitialized = true;
+        },
+        { timeout: 100 }
+      );
+    } else {
+      // Fallback for browsers without requestIdleCallback
+      setTimeout(() => {
+        DropdownMenu.init();
+        dropdownMenuInitialized = true;
+      }, 50);
+    }
   }
 }
 
 // Initialize when header is loaded (for pages using dynamic header loading)
 document.addEventListener('headerLoaded', () => {
-  // Small delay to ensure DOM elements are fully ready
-  setTimeout(() => initializeDropdownMenu(), 100);
+  // Use requestIdleCallback for better performance
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => initializeDropdownMenu(), { timeout: 100 });
+  } else {
+    // Fallback with shorter delay
+    setTimeout(() => initializeDropdownMenu(), 50);
+  }
 });
 
 // Fallback: Initialize when DOM is ready (for pages with static header)
 document.addEventListener('DOMContentLoaded', () => {
   // Only try to initialize if we haven't already initialized via headerLoaded
-  setTimeout(() => {
-    if (!dropdownMenuInitialized) {
-      initializeDropdownMenu();
-    }
-  }, 400); // Longer delay to ensure headerLoaded has had a chance to fire
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(
+      () => {
+        if (!dropdownMenuInitialized) {
+          initializeDropdownMenu();
+        }
+      },
+      { timeout: 200 }
+    );
+  } else {
+    // Fallback with shorter delay
+    setTimeout(() => {
+      if (!dropdownMenuInitialized) {
+        initializeDropdownMenu();
+      }
+    }, 100); // Reduced delay
+  }
 });
 
 // Close dropdowns when clicking outside
