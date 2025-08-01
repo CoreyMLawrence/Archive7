@@ -57,7 +57,7 @@ function openAccordionItem(item) {
   // Create mathematically precise animation
   const tl = gsap.timeline({
     id: itemId,
-    defaults: { ease: 'power2.inOut', force3D: true },
+    defaults: { ease: 'power2.inOut' },
     onComplete: () => {
       // Set final state
       content.style.height = targetHeight + 'px';
@@ -84,33 +84,41 @@ function openAccordionItem(item) {
   animationManager.accordionAnimations.set(itemId, tl);
 
   // Mathematical progression from 0 to target height
-  tl.to({}, {
-    duration: animationDuration,
-    ease: 'power2.inOut',
-    onUpdate: function() {
-      const progress = this.progress(); // 0 to 1
-      
-      // Height increases mathematically from 0 to targetHeight
-      const currentHeight = targetHeight * progress;
-      content.style.height = currentHeight + 'px';
-      content.style.opacity = progress;
-    }
-  })
-  .to(chevron, {
-    rotation: 180,
-    duration: animationDuration,
-    ease: 'power2.inOut'
-  }, 0) // Start at same time
-  .fromTo(textElement, 
-    { opacity: 0, y: 10 },
+  tl.to(
+    {},
     {
-      opacity: 1,
-      y: 0,
-      duration: animationDuration * 0.4,
-      ease: 'power2.out'
-    }, 
-    animationDuration * 0.6 // Start when accordion is 60% open
-  );
+      duration: animationDuration,
+      ease: 'power2.inOut',
+      onUpdate: function () {
+        const progress = this.progress(); // 0 to 1
+
+        // Height increases mathematically from 0 to targetHeight
+        const currentHeight = targetHeight * progress;
+        content.style.height = currentHeight + 'px';
+        content.style.opacity = progress;
+      },
+    }
+  )
+    .to(
+      chevron,
+      {
+        rotation: 180,
+        duration: animationDuration,
+        ease: 'power2.inOut',
+      },
+      0
+    ) // Start at same time
+    .fromTo(
+      textElement,
+      { opacity: 0, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: animationDuration * 0.4,
+        ease: 'power2.out',
+      },
+      animationDuration * 0.6 // Start when accordion is 60% open
+    );
 }
 
 /**
@@ -133,7 +141,6 @@ function closeAccordionItem(item) {
   // Create mathematically precise closing animation
   const tl = gsap.timeline({
     id: itemId,
-    defaults: { force3D: true },
     onComplete: () => {
       item.classList.remove('active');
       content.style.height = '0px';
@@ -157,32 +164,43 @@ function closeAccordionItem(item) {
   animationManager.accordionAnimations.set(itemId, tl);
 
   // Mathematical progression from current height to 0
-  tl.to({}, {
-    duration: animationDuration,
-    ease: 'power2.inOut',
-    onUpdate: function() {
-      const progress = this.progress(); // 0 to 1
-      
-      // Height decreases mathematically from currentHeight to 0
-      const remainingHeight = currentHeight * (1 - progress);
-      content.style.height = remainingHeight + 'px';
-      content.style.opacity = (1 - progress);
-    },
-    onComplete: () => {
-      item.classList.remove('active');
+  tl.to(
+    {},
+    {
+      duration: animationDuration,
+      ease: 'power2.inOut',
+      onUpdate: function () {
+        const progress = this.progress(); // 0 to 1
+
+        // Height decreases mathematically from currentHeight to 0
+        const remainingHeight = currentHeight * (1 - progress);
+        content.style.height = remainingHeight + 'px';
+        content.style.opacity = 1 - progress;
+      },
+      onComplete: () => {
+        item.classList.remove('active');
+      },
     }
-  })
-  .to(chevron, {
-    rotation: 0,
-    duration: animationDuration,
-    ease: 'power2.inOut'
-  }, 0) // Start at same time
-  .to(textElement, {
-    opacity: 0,
-    y: -10,
-    duration: animationDuration * 0.3, // Quick fade at start
-    ease: 'power2.in'
-  }, 0); // Start immediately
+  )
+    .to(
+      chevron,
+      {
+        rotation: 0,
+        duration: animationDuration,
+        ease: 'power2.inOut',
+      },
+      0
+    ) // Start at same time
+    .to(
+      textElement,
+      {
+        opacity: 0,
+        y: -10,
+        duration: animationDuration * 0.3, // Quick fade at start
+        ease: 'power2.in',
+      },
+      0
+    ); // Start immediately
 }
 
 /**
@@ -437,11 +455,11 @@ function recalculateContentHeight(content) {
 
   // Measure after ensuring layout is complete - use just the content height
   const contentHeight = inner.scrollHeight;
-  
+
   // Add mobile padding that we set in CSS (1rem top + 0.75rem bottom = 1.75rem total)
   const isMobile = window.innerWidth < 1050;
   const mobilePadding = isMobile ? 28 : 0; // 1.75rem ≈ 28px at typical font sizes
-  
+
   // Store the content height with mobile padding accounted for
   contentHeights.set(content, contentHeight + mobilePadding);
 
@@ -503,10 +521,13 @@ function handleResponsiveAccordion() {
           mobileMetricsContainer.appendChild(metricGroupClone);
 
           // Ensure all mobile metric elements are at full opacity
-          const mobileMetricValues = metricGroupClone.querySelectorAll('.metric-value');
-          const mobileMetricLabels = metricGroupClone.querySelectorAll('.metric-label');
-          const mobileMetricTagline = metricGroupClone.querySelector('.metric-tagline');
-          
+          const mobileMetricValues =
+            metricGroupClone.querySelectorAll('.metric-value');
+          const mobileMetricLabels =
+            metricGroupClone.querySelectorAll('.metric-label');
+          const mobileMetricTagline =
+            metricGroupClone.querySelector('.metric-tagline');
+
           // Set all mobile metrics to full opacity and proper positioning
           mobileMetricValues.forEach((element) => {
             element.style.opacity = '1';
@@ -519,12 +540,12 @@ function handleResponsiveAccordion() {
               element.textContent = '208k+';
             }
           });
-          
+
           mobileMetricLabels.forEach((element) => {
             element.style.opacity = '1';
             element.style.transform = 'translateY(0px)';
           });
-          
+
           if (mobileMetricTagline) {
             mobileMetricTagline.style.opacity = '1';
             mobileMetricTagline.style.transform = 'translateY(0px)';
@@ -578,18 +599,20 @@ function debounce(func, wait) {
 // Comprehensive resize handler
 function handleResize() {
   const isMobile = window.innerWidth < 1050;
-  
+
   // Update metric formatting first
   updateMetricValueFormatting();
-  
+
   // Handle responsive accordion layout changes
   handleResponsiveAccordion();
-  
+
   // Recalculate all content heights for new screen size
   recalculateAllContentHeights();
-  
+
   // Update heights for currently active accordion items
-  const activeAccordionItems = document.querySelectorAll('.accordion-item.active');
+  const activeAccordionItems = document.querySelectorAll(
+    '.accordion-item.active'
+  );
   activeAccordionItems.forEach((item) => {
     const content = item.querySelector('.accordion-content');
     if (content) {
@@ -600,61 +623,65 @@ function handleResize() {
       }
     }
   });
-  
+
   // Handle tab-based metrics restoration when switching from mobile to desktop
   if (!isMobile) {
     // Find the currently active tab
     const activeTab = document.querySelector('.tab-button.active');
     const activeTabId = activeTab ? activeTab.getAttribute('data-tab') : '';
-    
+
     // Handle all tab contents
     const tabContents = document.querySelectorAll('[data-tab-content]');
     tabContents.forEach((tabContent) => {
       const tabId = tabContent.getAttribute('data-tab-content');
       const isActiveTab = tabId === activeTabId;
-      
+
       // Find accordion boxes within this tab content
       const accordionBoxes = tabContent.querySelectorAll('.accordion-box');
       accordionBoxes.forEach((box) => {
         const metricGroups = box.querySelectorAll('.metric-group');
         const accordionItems = box.querySelectorAll('.accordion-item');
         const metricsContainer = box.querySelector('.metrics-container');
-        
+
         // Ensure metrics container is properly set up for desktop
         if (metricsContainer) {
           metricsContainer.style.display = 'flex';
           metricsContainer.style.visibility = 'visible';
           metricsContainer.style.opacity = '1';
         }
-        
+
         // Restore proper state for each metric group
         metricGroups.forEach((group, index) => {
           const correspondingAccordionItem = accordionItems[index];
-          
+
           // Reset positioning for desktop
           group.style.position = 'absolute';
           group.style.top = '0';
           group.style.left = '0';
           group.style.width = '100%';
           group.style.height = '100%';
-          
+
           // For active tab: set visibility based on active accordion item
           // For inactive tabs: hide all metrics
-          if (isActiveTab && correspondingAccordionItem && correspondingAccordionItem.classList.contains('active')) {
+          if (
+            isActiveTab &&
+            correspondingAccordionItem &&
+            correspondingAccordionItem.classList.contains('active')
+          ) {
             group.style.visibility = 'visible';
             group.style.opacity = '1';
             group.classList.add('active');
-            
+
             // Ensure all metric children are visible with proper final state
             const metricValues = group.querySelectorAll('.metric-value');
             const metricLabels = group.querySelectorAll('.metric-label');
             const metricTagline = group.querySelector('.metric-tagline');
-            
-            metricValues.forEach(el => {
+
+            metricValues.forEach((el) => {
               el.style.opacity = '1';
               el.style.transform = 'translateY(0px) scale(1)';
             });
-            metricLabels.forEach(el => {
+            metricLabels.forEach((el) => {
               el.style.opacity = '1';
               el.style.transform = 'translateY(0px)';
             });
@@ -667,17 +694,17 @@ function handleResize() {
             group.style.visibility = 'hidden';
             group.style.opacity = '0';
             group.classList.remove('active');
-            
+
             // Reset metric children to initial state for clean future animations
             const metricValues = group.querySelectorAll('.metric-value');
             const metricLabels = group.querySelectorAll('.metric-label');
             const metricTagline = group.querySelector('.metric-tagline');
-            
-            metricValues.forEach(el => {
+
+            metricValues.forEach((el) => {
               el.style.opacity = '0';
               el.style.transform = 'translateY(30px) scale(0.9)';
             });
-            metricLabels.forEach(el => {
+            metricLabels.forEach((el) => {
               el.style.opacity = '0';
               el.style.transform = 'translateY(20px)';
             });
