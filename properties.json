@@ -309,6 +309,20 @@
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
     },
     {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "lat": "32.563200",
+      "lng": "-97.116273",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "co_tenants": "",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
+    },
+    {
       "id": "ag-mckinney",
       "name": "AG McKinney",
       "address": "6130 VIRGINIA PKWY, MCKINNEY, TX 75071",

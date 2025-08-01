@@ -192,6 +192,17 @@
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
     },
     {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 32.721280560159805,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
+    },
+    {
       "id": "ag-plano",
       "name": "AG Plano",
       "address": "Broadway Dr. Plano, TX 75024",
@@ -302,6 +313,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 27.554082165422912,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     },
     {
       "id": "ag-plano",
@@ -699,6 +721,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 49.83982278667737,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     }
   ],
   "ag-freeport": [
@@ -824,6 +857,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 39.27795899515283,
+      "formattedDistance": "39 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     },
     {
       "id": "ag-bluemound-tx",
@@ -1036,6 +1080,17 @@
   ],
   "ag-mansfield": [
     {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 0.4092300171181519,
+      "formattedDistance": "0 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
+    },
+    {
       "id": "ag-watauga",
       "name": "AG Watauga",
       "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
@@ -1144,6 +1199,118 @@
       "size": "5,260 SF",
       "available_space": "5,260 SF",
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
+    }
+  ],
+  "ag-mansfield-2": [
+    {
+      "id": "ag-mansfield",
+      "name": "AG Mansfield",
+      "address": "145 N. US 287, MANSFIELD, TX 76063",
+      "distanceMiles": 0.4092300171181519,
+      "formattedDistance": "0 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000 - 10,000 SF",
+      "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-watauga",
+      "name": "AG Watauga",
+      "address": "4440 NW EXPRESSWAY, OKLAHOMA CITY, OK",
+      "distanceMiles": 23.796233010033944,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "3,000 SF",
+      "available_space": "1,000 - 3,000 SF",
+      "description": "• Steps away from Old Denton Highway\n• Very dense residential area\n• Great pocket of North Fort Worth"
+    },
+    {
+      "id": "ag-bluemound-tx",
+      "name": "AG Blue Mound, TX",
+      "address": "Blue Mound Rd & US HWY 287",
+      "distanceMiles": 27.554082165422912,
+      "formattedDistance": "28 mi",
+      "availability": "Available",
+      "size": "16,000 SF ",
+      "available_space": "1,200-16,000 SF",
+      "description": "Strong positioning in rapidly expanding corridor of North Fort Worth. \nAnchored by new Presidium 1,100-unit multifamily completed. \nClose proximity to new Kroger, Costco, and WinCo Foods. \nSeveral housing developments in surrounding area including Fossil Park (1,300 lots), Berkshire (750 lots), HPI Development (600+ multifamily units)"
+    },
+    {
+      "id": "ag-roanoke",
+      "name": "AG Roanoke",
+      "address": "1550 N US Hwy 377 Roanoke, TX 76262",
+      "distanceMiles": 32.03237524001795,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "10,212 SF",
+      "available_space": "1,000 - 10,212 SF",
+      "description": "• Drive thru with frontage visibility to Hwy 377 (28,000 VPD)\n• Strong retail corridor with limited inventory among a host of national brands\n• Red hot suburb showing over 20% growth within 3 miles\n• Strong, affluent AHHI in 3 mile radius exceeding $150k+ with growing residential development"
+    },
+    {
+      "id": "ag-avondale-haslet",
+      "name": "AG Avondale Haslet",
+      "address": "Avondale-Haslet Rd, Haslet, TX 76052",
+      "distanceMiles": 32.721280560159805,
+      "formattedDistance": "33 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-6,800 SF",
+      "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
+    },
+    {
+      "id": "northlake-tx",
+      "name": "AG Northlake, TX",
+      "address": "7251 CANYON FALLS RD, NORTHLAKE, TX 76226",
+      "distanceMiles": 35.22850134054053,
+      "formattedDistance": "35 mi",
+      "availability": "Available",
+      "size": "8,250 SF",
+      "available_space": "1,000 - 8,250 SF",
+      "description": "• Canyon Falls residential development\n• 1.4 miles from I-35\n• Livano Canyon Falls Multi-Family 300 units delivered"
+    },
+    {
+      "id": "ag-garland",
+      "name": "AG Garland",
+      "address": "President George Bush Tpke, Garland, TX 75040",
+      "distanceMiles": 39.27795899515283,
+      "formattedDistance": "39 mi",
+      "availability": "Available",
+      "size": "11,400 SF",
+      "available_space": "1,500 - 7,400 SF",
+      "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
+    },
+    {
+      "id": "ag-plano",
+      "name": "AG Plano",
+      "address": "Broadway Dr. Plano, TX 75024",
+      "distanceMiles": 40.47001267112375,
+      "formattedDistance": "40 mi",
+      "availability": "Available",
+      "size": "7,000 SF",
+      "available_space": "1,000 - 7,000 SF",
+      "description": "• Infill Plano location directly across Preston Rd (63,000 VPD) from Capital One HQ2\n• Rare opportunity for medical office or freestanding retail within dense Legacy West submarket\n• Affluent and dense demographic profile - AHHI exceeds $125k in all radii"
+    },
+    {
+      "id": "ag-prosper",
+      "name": "AG Prosper",
+      "address": "1200 S Coit Rd, Prosper, TX 75078",
+      "distanceMiles": 49.7553949003092,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "11,378 SF",
+      "available_space": "1,000-5,500 SF",
+      "description": "• End-cap and Inline space available\n• Highly desirable positioning along Hwy 380 (42,000+ VPD) and Coit Rd (10,000+ VPD)\n• Robust demographic profile - 15% annual growth projected over the next 5 years in all radii"
+    },
+    {
+      "id": "ag-fate",
+      "name": "AG Fate",
+      "address": "I-30 & Memorial Pkwy, Fate, TX 75189",
+      "distanceMiles": 49.83982278667737,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "10,000 SF",
+      "available_space": "1,000-5,000 SF",
+      "description": "• Prime in-line space available directly adjacent to Fate Village a recently delivered Brook-shire's anchored town center\n• Explosive growth & demographic profile - AHHI exceeding $100,000 in all radii with 7.0%+ annual population growth projected\n• Visibility from I-30 (100,000+ VPD)"
     }
   ],
   "ag-mckinney": [
@@ -1471,6 +1638,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 35.22850134054053,
+      "formattedDistance": "35 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     },
     {
       "id": "ag-princeton",
@@ -1824,6 +2002,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 40.47001267112375,
+      "formattedDistance": "40 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     }
   ],
   "ag-princeton": [
@@ -2059,6 +2248,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 49.7553949003092,
+      "formattedDistance": "50 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     }
   ],
   "ag-riverview": [
@@ -2206,6 +2406,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 32.03237524001795,
+      "formattedDistance": "32 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     },
     {
       "id": "ag-mckinney",
@@ -2563,6 +2774,17 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
+    },
+    {
+      "id": "ag-mansfield-2",
+      "name": "AG Mansfield II",
+      "address": "132 US Hwy 287 Mansfield, TX 76063",
+      "distanceMiles": 23.796233010033944,
+      "formattedDistance": "24 mi",
+      "availability": "Available",
+      "size": "5,095 SF",
+      "available_space": "2,095",
+      "description": "• Prime shop space located on Hwy 287 frontage across from brand new HEB power center\n• Center is anchored by Kohl's and Hobby Lobby\n• Excellent demographic profile - AHHI exceeding $110K\n• Co-tenants: Dentist"
     },
     {
       "id": "ag-plano",
