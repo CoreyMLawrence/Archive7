@@ -49,7 +49,7 @@ export const LOADING_SPINNER = {
             <circle class="spinner-circle" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
           </svg>
         </div>`,
-  title: 'Loading Images...',
+  title: '',
 };
 
 /**

@@ -9,5 +9,11 @@
   "image_1": "5e5cf0cf2278e5ec9bf6608bd60f5364",
   "image_2": "86ccc09b0833ed1b2f5f9391d4466a20",
   "image_3": "4b60d62f9892aa669bdc3c1aaeb8b7ca",
-  "image_4": "d121f8157010025b6c55a830613cfcd3"
+  "image_4": "d121f8157010025b6c55a830613cfcd3",
+  "_mediaAssetIds": [
+    "image-0708d91adf0af5ccaa9b91033f646e7f457c3b36-3864x2314-webp",
+    "image-6a37c0f69e16cd82435fbd53bb91ff091a447dee-5472x3648-webp",
+    "image-387b24bc9f0525e047b9b5201b9034f8862c0e90-1024x683-webp",
+    "image-e48b5654b23c870c41f739129ee90ebdfc63a405-1551x995-webp"
+  ]
 }

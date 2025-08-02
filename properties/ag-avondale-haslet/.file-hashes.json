@@ -1,7 +1,10 @@
 {
   "pdf_brochure": "c45eec91a2066fc22fab15a69e191847",
-  "image_1": "941b9c93526179aa1cc104a3ec671a0d",
   "_imageAssetIds": [
+    "image-607058ff5ca93f72cabfa5d12e6eb8a2249c0ff9-1920x1080-webp"
+  ],
+  "image_1": "941b9c93526179aa1cc104a3ec671a0d",
+  "_mediaAssetIds": [
     "image-607058ff5ca93f72cabfa5d12e6eb8a2249c0ff9-1920x1080-webp"
   ]
 }
