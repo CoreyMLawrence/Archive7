@@ -523,6 +523,24 @@
   border-radius: 0; /* Remove border radius from images */
 }
 
+/* Video styling - same as images */
+.carousel-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* Video controls styling - remove dark overlay */
+.carousel-slide video::-webkit-media-controls {
+  background: transparent;
+}
+
+.carousel-slide video::-webkit-media-controls-panel {
+  background: transparent;
+}
+
 .carousel-placeholder {
   width: 100%;
   height: 100%;

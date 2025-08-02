@@ -18,7 +18,8 @@
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+  transition:
+    opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1),
     visibility 0.35s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: opacity, visibility;
 }
@@ -43,7 +44,8 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   transform: scale(0.95);
   opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+  transition:
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform, opacity;
   -webkit-mask-image: -webkit-radial-gradient(
@@ -52,11 +54,23 @@
   ); /* Safari fix for border-radius */
 }
 
-/* Ensure consistent border radius handling for fullscreen images */
+/* Ensure consistent border radius handling for fullscreen images and videos */
 .carousel-fullscreen-container .carousel-container,
 .carousel-fullscreen-container .carousel-slide,
-.carousel-fullscreen-container .carousel-slide img {
+.carousel-fullscreen-container .carousel-slide img,
+.carousel-fullscreen-container .carousel-slide video {
   border-radius: 12px !important;
+}
+
+/* Video controls in fullscreen mode - remove dark overlay */
+.carousel-fullscreen-container .carousel-slide video::-webkit-media-controls {
+  background: transparent;
+}
+
+.carousel-fullscreen-container
+  .carousel-slide
+  video::-webkit-media-controls-panel {
+  background: transparent;
 }
 
 .carousel-fullscreen-overlay.active .carousel-fullscreen-container {
@@ -80,7 +94,9 @@
   justify-content: center;
   cursor: pointer;
   z-index: 15;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);

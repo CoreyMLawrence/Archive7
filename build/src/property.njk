@@ -173,10 +173,14 @@
           <div class="property-modal-media-section">
             <div class="property-modal-media">
               <div class="property-modal-carousel">
-                <div class="carousel-container" data-has-static-images="true">                  <!-- Static image slides -->
-                  {% for image in property.images %}
+                <div class="carousel-container" data-has-static-media="true">                  <!-- Static media slides -->
+                  {% for item in property.media %}
                   <div class="carousel-slide">
-                    <img src="./{{ image.filename }}?updated={{ buildTimestamp }}" alt="{{ image.alt or property.name }}" loading="lazy" itemprop="image" />
+                    {% if item.type == 'video' %}
+                    <video src="./{{ item.filename }}?updated={{ buildTimestamp }}" controls muted playsinline preload="metadata" alt="{{ property.name }} Video {{ loop.index }}" loading="lazy"></video>
+                    {% else %}
+                    <img src="./{{ item.filename }}?updated={{ buildTimestamp }}" alt="{{ item.alt or property.name }}" loading="lazy" itemprop="image" />
+                    {% endif %}
                   </div>
                   {% endfor %}
                 </div>
@@ -190,7 +194,7 @@
                 </div>
                 <div class="carousel-nav" data-has-static-dots="true">
                   <!-- Static carousel dots -->
-                  {% for image in property.images %}
+                  {% for item in property.media %}
                   <div class="carousel-dot{% if loop.index0 == 0 %} active{% endif %}" data-slide="{{ loop.index0 }}"></div>
                   {% endfor %}
                 </div>

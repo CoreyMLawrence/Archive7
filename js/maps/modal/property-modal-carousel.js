@@ -53,6 +53,18 @@ export const LOADING_SPINNER = {
 };
 
 /**
+ * Check if a file is a video based on its extension
+ * @param {string} filePath - The file path to check
+ * @returns {boolean} - True if the file is a video
+ */
+function isVideoFile(filePath) {
+  if (!filePath) return false;
+  const videoExtensions = ['.mp4', '.webm', '.ogg', '.mov'];
+  const lowerPath = filePath.toLowerCase();
+  return videoExtensions.some((ext) => lowerPath.endsWith(ext));
+}
+
+/**
  * Create and render carousel content
  * @param {Array} items - Array of carousel items to render
  * @param {boolean} isImageArray - Whether the items are direct image paths
@@ -90,11 +102,25 @@ export function renderCarouselContent(items, isImageArray = false) {
     slide.dataset.index = index;
 
     if (isImageArray) {
-      // For image arrays (like San Antonio)
-      const img = document.createElement('img');
-      img.src = item;
-      img.alt = 'Property Image ' + (index + 1);
-      slide.appendChild(img);
+      // Check if this is a video file
+      if (isVideoFile(item)) {
+        // Create video element
+        const video = document.createElement('video');
+        video.src = item;
+        video.alt = 'Property Video ' + (index + 1);
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.controls = true; // Show standard HTML5 controls
+
+        slide.appendChild(video);
+      } else {
+        // For image files
+        const img = document.createElement('img');
+        img.src = item;
+        img.alt = 'Property Image ' + (index + 1);
+        slide.appendChild(img);
+      }
     } else {
       // For placeholder items
       slide.innerHTML = `
@@ -156,10 +182,39 @@ export function handleCarouselScroll() {
   if (activeCarouselIndex !== slideIndex) {
     updateActiveCarouselDot(slideIndex);
     activeCarouselIndex = slideIndex;
+
+    // Auto-play video if the new active slide contains a video
+    autoPlayActiveVideo(slideIndex);
   }
 
   // Also update dots to show transition between slides
   updateCarouselDotsProgress(currentPosition);
+}
+
+/**
+ * Auto-play video in the active slide
+ * @param {number} slideIndex - The index of the active slide
+ */
+function autoPlayActiveVideo(slideIndex) {
+  const slides = document.querySelectorAll('.carousel-slide');
+  if (!slides[slideIndex]) return;
+
+  const activeSlide = slides[slideIndex];
+  const video = activeSlide.querySelector('video');
+
+  if (video) {
+    // Pause all other videos first
+    document.querySelectorAll('.carousel-slide video').forEach((v) => {
+      if (v !== video) {
+        v.pause();
+      }
+    });
+
+    // Auto-play the active video
+    video.play().catch((error) => {
+      console.log('Auto-play prevented by browser:', error);
+    });
+  }
 }
 
 /**
@@ -265,12 +320,15 @@ export function showCarouselSlide(index) {
     behavior: 'smooth',
   });
 
-  // After 250ms, update dots
+  // After 250ms, update dots and auto-play video
   setTimeout(() => {
     updateActiveCarouselDot(index);
     updateCarouselDotsProgress(index);
     activeCarouselIndex = index;
     isButtonNavigation = false;
+
+    // Auto-play video in the new active slide
+    autoPlayActiveVideo(index);
   }, 250);
 }
 

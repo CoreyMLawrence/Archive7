@@ -127,7 +127,7 @@ export default {
     },
     {
       name: 'images',
-      title: 'Property Images',
+      title: 'Property Media',
       type: 'array',
       of: [
         {
@@ -136,10 +136,18 @@ export default {
             hotspot: true,
           },
         },
+        {
+          type: 'file',
+          title: 'Video',
+          options: {
+            accept: 'video/mp4,video/webm,video/ogg,video/mov',
+          },
+        },
       ],
-      description: 'Array of property images for carousel display',
+      description:
+        'Array of property images and videos for carousel display (order matters - will be numbered sequentially)',
       validation: (Rule) =>
-        Rule.required().min(1).error('At least one image is required'),
+        Rule.required().min(1).error('At least one media item is required'),
     },
     {
       name: 'brochure',

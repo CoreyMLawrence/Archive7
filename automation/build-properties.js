@@ -100,15 +100,15 @@ async function downloadAssetWithHash(
   }
 }
 
-// Helper function to process property images
-async function processPropertyImages(images, propertyDir, fileHashes) {
-  if (!images || !Array.isArray(images)) images = [];
+// Helper function to process property media (images and videos)
+async function processPropertyMedia(media, propertyDir, fileHashes) {
+  if (!media || !Array.isArray(media)) media = [];
 
   // Build the new asset ID list from Sanity
-  const newAssetIds = images.map(
-    (img) => img?.asset?._ref || img?.asset?._id || ''
+  const newAssetIds = media.map(
+    (item) => item?.asset?._ref || item?.asset?._id || ''
   );
-  const prevAssetIds = fileHashes._imageAssetIds || [];
+  const prevAssetIds = fileHashes._mediaAssetIds || [];
   let forceRedownload = false;
 
   // If the asset ID list or order has changed (including removals), force redownload
@@ -117,65 +117,117 @@ async function processPropertyImages(images, propertyDir, fileHashes) {
     newAssetIds.some((id, i) => id !== prevAssetIds[i])
   ) {
     forceRedownload = true;
-    // Remove all existing numbered image files
+    // Remove all existing numbered media files
     const existingFiles = readdirSync(propertyDir);
     for (const file of existingFiles) {
-      if (/^\d+\.webp$/.test(file)) {
+      if (/^\d+\.(webp|mp4|webm|ogg|mov)$/.test(file)) {
         try {
           unlinkSync(join(propertyDir, file));
         } catch (e) {
-          console.warn(`⚠️  Could not delete old image file: ${file}`);
+          console.warn(`⚠️  Could not delete old media file: ${file}`);
         }
       }
     }
-    // Also remove old image hashes for removed images
+    // Also remove old media hashes for removed files
     Object.keys(fileHashes).forEach((key) => {
-      if (/^image_\d+$/.test(key)) {
+      if (/^(image|video)_\d+$/.test(key)) {
         delete fileHashes[key];
       }
     });
   }
 
-  const processedImages = [];
-  for (let i = 0; i < images.length; i++) {
-    const image = images[i];
-    if (!image || !image.asset || !image.asset._ref) continue;
+  const processedMedia = [];
+  for (let i = 0; i < media.length; i++) {
+    const item = media[i];
+    if (!item || !item.asset || !item.asset._ref) continue;
+
     try {
-      const imageUrl = urlFor(image).format('webp').quality(90).url();
-      const filename = `${i + 1}.webp`;
-      const hashKey = `image_${i + 1}`;
-      let downloaded = null;
-      if (forceRedownload) {
-        downloaded = await downloadAssetWithHash(
-          imageUrl,
-          filename,
-          propertyDir,
-          null
-        );
+      // Check if this is a video file
+      const isVideo =
+        item._type === 'file' || item.asset._ref.includes('file-');
+
+      if (isVideo) {
+        // Process video file
+        const ref = item.asset._ref || item.asset._id;
+        const videoUrl = `https://cdn.sanity.io/files/${client.config().projectId}/${client.config().dataset}/${ref.replace('file-', '').replace('-mp4', '.mp4').replace('-webm', '.webm').replace('-ogg', '.ogg').replace('-mov', '.mov')}`;
+
+        // Determine file extension from the URL
+        let extension = 'mp4'; // default
+        if (videoUrl.includes('.webm')) extension = 'webm';
+        else if (videoUrl.includes('.ogg')) extension = 'ogg';
+        else if (videoUrl.includes('.mov')) extension = 'mov';
+
+        const filename = `${i + 1}.${extension}`;
+        const hashKey = `video_${i + 1}`;
+
+        let downloaded = null;
+        if (forceRedownload) {
+          downloaded = await downloadAssetWithHash(
+            videoUrl,
+            filename,
+            propertyDir,
+            null
+          );
+        } else {
+          downloaded = await downloadAssetWithHash(
+            videoUrl,
+            filename,
+            propertyDir,
+            fileHashes[hashKey]
+          );
+        }
+
+        if (downloaded) {
+          processedMedia.push({
+            filename: downloaded,
+            type: 'video',
+            index: i,
+          });
+          // Update hash
+          fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+        }
       } else {
-        downloaded = await downloadAssetWithHash(
-          imageUrl,
-          filename,
-          propertyDir,
-          fileHashes[hashKey]
-        );
-      }
-      if (downloaded) {
-        processedImages.push({
-          filename: downloaded,
-          alt: image.alt || '',
-          index: i,
-        });
-        // Update hash
-        fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+        // Process image file
+        const imageUrl = urlFor(item).format('webp').quality(90).url();
+        const filename = `${i + 1}.webp`;
+        const hashKey = `image_${i + 1}`;
+
+        let downloaded = null;
+        if (forceRedownload) {
+          downloaded = await downloadAssetWithHash(
+            imageUrl,
+            filename,
+            propertyDir,
+            null
+          );
+        } else {
+          downloaded = await downloadAssetWithHash(
+            imageUrl,
+            filename,
+            propertyDir,
+            fileHashes[hashKey]
+          );
+        }
+
+        if (downloaded) {
+          processedMedia.push({
+            filename: downloaded,
+            type: 'image',
+            alt: item.alt || '',
+            index: i,
+          });
+          // Update hash
+          fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+        }
       }
     } catch (error) {
-      console.warn(`⚠️  Failed to process image ${i + 1}:`, error.message);
+      console.warn(`⚠️  Failed to process media item ${i + 1}:`, error.message);
     }
   }
+
   // Always update the asset ID list for next build
-  fileHashes._imageAssetIds = newAssetIds;
-  return processedImages;
+  fileHashes._mediaAssetIds = newAssetIds;
+  return processedMedia;
 }
 
 // Helper function to process property PDF
@@ -281,7 +333,7 @@ nunjucks.configure(join(process.cwd(), 'build', 'src'), { autoescape: true });
 // Generate property page HTML using Nunjucks template
 function renderPropertyHTML(
   property,
-  images,
+  media,
   pdfFilename,
   broker,
   brokerImageFilename,
@@ -290,7 +342,7 @@ function renderPropertyHTML(
   const templateData = {
     property: {
       ...property,
-      images: images,
+      media: media,
       brochure: pdfFilename ? true : false,
       broker: broker
         ? {
@@ -421,8 +473,8 @@ async function buildProperties() {
 
       console.log(`\n🏠 Processing: ${sanityProperty.name}`);
 
-      // Process images
-      const images = await processPropertyImages(
+      // Process media (images and videos)
+      const media = await processPropertyMedia(
         sanityProperty.images,
         propertyDir,
         fileHashes
@@ -487,7 +539,7 @@ async function buildProperties() {
       // Generate the HTML page using Nunjucks template
       const htmlContent = renderPropertyHTML(
         propertyData,
-        images,
+        media,
         pdfFilename,
         sanityProperty.broker,
         brokerImageFilename,

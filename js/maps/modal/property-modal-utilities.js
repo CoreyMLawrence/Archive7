@@ -290,12 +290,12 @@ function getRootPath() {
 }
 
 /**
- * Dynamically fetches images from property directory with path awareness
+ * Dynamically fetches media (images and videos) from property directory with path awareness
  * @param {Object} property - The property data
- * @returns {Promise<Array<string>>} Array of image URLs
+ * @returns {Promise<Array<string>>} Array of media URLs
  */
 export async function fetchPropertyImages(property) {
-  // If static images exist, skip all dynamic loading and placeholders
+  // If static media exists, skip all dynamic loading and placeholders
   if (hasStaticImages()) {
     return [];
   }
@@ -303,24 +303,24 @@ export async function fetchPropertyImages(property) {
     return [getRootPath() + 'images/placeholder.jpg'];
   }
 
-  // Set the correct image directory based on property ID and current page location
+  // Set the correct media directory based on property ID and current page location
   const rootPath = getRootPath();
-  const imageDirectory = `${rootPath}properties/${property.id}`;
+  const mediaDirectory = `${rootPath}properties/${property.id}`;
 
   try {
     // Use a Set to eliminate duplicate URLs
     const uniqueUrls = new Set();
 
     // Use XMLHttpRequest with error logging suppressed instead of fetch or Image
-    const checkImageSilently = (url) => {
+    const checkMediaSilently = (url) => {
       return new Promise((resolve) => {
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = () => {
           if (xhr.readyState === 4) {
             if (xhr.status === 200) {
-              resolve(url); // Image exists
+              resolve(url); // Media exists
             } else {
-              resolve(false); // Image doesn't exist
+              resolve(false); // Media doesn't exist
             }
           }
         };
@@ -335,23 +335,25 @@ export async function fetchPropertyImages(property) {
       });
     };
 
-    // Check for sequential numbered images (1.webp, 2.webp, etc.)
-    const extensions = ['webp', 'jpg', 'jpeg', 'png'];
-    const imageTasks = [];
+    // Check for sequential numbered media files (1.webp, 2.webp, 1.mp4, etc.)
+    const imageExtensions = ['webp', 'jpg', 'jpeg', 'png'];
+    const videoExtensions = ['mp4', 'webm', 'ogg', 'mov'];
+    const allExtensions = [...imageExtensions, ...videoExtensions];
+    const mediaTasks = [];
 
     // Try numbered files (based on the directory structure)
     for (let i = 1; i <= 10; i++) {
-      for (const ext of extensions) {
-        imageTasks.push(checkImageSilently(`${imageDirectory}/${i}.${ext}`));
+      for (const ext of allExtensions) {
+        mediaTasks.push(checkMediaSilently(`${mediaDirectory}/${i}.${ext}`));
       }
     }
 
-    // Execute all image checks and suppress all console output
+    // Execute all media checks and suppress all console output
     const originalConsoleError = console.error;
     console.error = () => {}; // Suppress all console errors during this operation
 
     // Execute checks in limited batches to reduce network traffic
-    const results = await Promise.all(imageTasks);
+    const results = await Promise.all(mediaTasks);
 
     // Restore console
     console.error = originalConsoleError;
@@ -360,33 +362,37 @@ export async function fetchPropertyImages(property) {
     results.filter(Boolean).forEach((url) => uniqueUrls.add(url));
 
     // Convert Set to array
-    const uniqueImageArray = Array.from(uniqueUrls);
+    const uniqueMediaArray = Array.from(uniqueUrls);
 
-    if (uniqueImageArray.length > 0) {
-      return uniqueImageArray.sort((a, b) => {
-        // Sort images by their numeric filename
+    if (uniqueMediaArray.length > 0) {
+      return uniqueMediaArray.sort((a, b) => {
+        // Sort media by their numeric filename
         const numA = parseInt(a.split('/').pop().split('.')[0]);
         const numB = parseInt(b.split('/').pop().split('.')[0]);
         return numA - numB;
       });
     }
 
-    // No images found, use placeholder
+    // No media found, use placeholder
     return [getRootPath() + 'images/placeholder.jpg'];
   } catch (error) {
-    console.warn('Error fetching property images:', error);
+    console.warn('Error fetching property media:', error);
     // Silent fail with placeholder
     return [getRootPath() + 'images/placeholder.jpg'];
   }
 }
 
 /**
- * Checks if static images already exist in the carousel container
+ * Checks if static media (images or videos) already exist in the carousel container
  * @returns {boolean}
  */
 export function hasStaticImages() {
   const carouselContainer = document.querySelector('.carousel-container');
-  return !!(carouselContainer && /<img\s/i.test(carouselContainer.innerHTML));
+  return !!(
+    carouselContainer &&
+    (/<img\s/i.test(carouselContainer.innerHTML) ||
+      /<video\s/i.test(carouselContainer.innerHTML))
+  );
 }
 
 /**
