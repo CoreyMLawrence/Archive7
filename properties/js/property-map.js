@@ -130,7 +130,7 @@ function createPropertyMap() {
   const MAP_CONFIG = {
     center: propertyData.position,
     zoom: 13, // More zoomed out than before
-    minZoom: 7, // Allow zooming out much farther
+    minZoom: 5, // Allow zooming out much farther
     maxZoom: 21, // Reasonable max zoom level
     mapTypeId: 'roadmap',
     mapTypeControl: false,
