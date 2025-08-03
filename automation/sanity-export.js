@@ -142,7 +142,7 @@ async function downloadAsset(
       // Only calculate hash if we really need to verify
       if (homepageHashes[hashKey]) {
         // Skip console log for unchanged files to reduce CI output
-        return `${directory}/${filename}`;
+        return `build/src/${directory}/${filename}`;
       }
     }
 
@@ -189,7 +189,7 @@ async function downloadAsset(
     }
 
     console.log(`✓ Downloaded: ${directory}/${filename}`);
-    return `${directory}/${filename}`;
+    return `build/src/${directory}/${filename}`;
   } catch (error) {
     console.warn(`⚠️  Failed to download ${filename}:`, error.message);
     return null;

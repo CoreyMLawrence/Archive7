@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="{{ property.description | striptags | replace('\n', ' ') | truncate(150) }}" />
     <meta name="twitter:image" content="https://ashtongray.com/properties/{{ property.id }}/1.webp" />
     
-    <link rel="icon" href="../../build/src/sanity-images/site-favicon.png" type="image/png" />
+    <link rel="icon" href="../../sanity-images/site-favicon.png" type="image/png" />
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -285,7 +285,7 @@
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
               <img 
-                src="{{ footer.logo.image.url or '../../build/src/sanity-images/site-logo.webp' }}" 
+                src="{{ footer.logo.image.url or '../../sanity-images/site-logo.webp' }}" 
                 alt="{{ footer.logo.alt or 'Ashton Gray Logo' }}" 
               />
             </div>
