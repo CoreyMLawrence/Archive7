@@ -491,17 +491,64 @@ async function exportContent() {
           videos: heroVideos,
         },
 
-        // Process service images (unified structure or fallback to old structure)
-        serviceImages: await processServiceImages(
-          homepage.servicesSection?.serviceImages || homepage.serviceImages,
-          homepageHashes
-        ),
-
-        // Ensure servicesSection structure is properly populated with processed videos
+        // Process service images for the new servicesSection structure
         servicesSection: {
           ...homepage.servicesSection,
           mainServices: {
             ...homepage.servicesSection?.mainServices,
+            leasingService: {
+              ...homepage.servicesSection?.mainServices?.leasingService,
+              image: homepage.servicesSection?.mainServices?.leasingService
+                ?.image
+                ? await processImageField(
+                    homepage.servicesSection.mainServices.leasingService.image,
+                    'service-leasing',
+                    homepageHashes
+                  )
+                : null,
+            },
+            developmentService: {
+              ...homepage.servicesSection?.mainServices?.developmentService,
+              mainImage: homepage.servicesSection?.mainServices
+                ?.developmentService?.mainImage
+                ? await processImageField(
+                    homepage.servicesSection.mainServices.developmentService
+                      .mainImage,
+                    'service-development-main',
+                    homepageHashes
+                  )
+                : null,
+              smallImage1: homepage.servicesSection?.mainServices
+                ?.developmentService?.smallImage1
+                ? await processImageField(
+                    homepage.servicesSection.mainServices.developmentService
+                      .smallImage1,
+                    'service-development-small1',
+                    homepageHashes
+                  )
+                : null,
+              smallImage2: homepage.servicesSection?.mainServices
+                ?.developmentService?.smallImage2
+                ? await processImageField(
+                    homepage.servicesSection.mainServices.developmentService
+                      .smallImage2,
+                    'service-development-small2',
+                    homepageHashes
+                  )
+                : null,
+            },
+            constructionService: {
+              ...homepage.servicesSection?.mainServices?.constructionService,
+              image: homepage.servicesSection?.mainServices?.constructionService
+                ?.image
+                ? await processImageField(
+                    homepage.servicesSection.mainServices.constructionService
+                      .image,
+                    'service-construction',
+                    homepageHashes
+                  )
+                : null,
+            },
             siteSelectionService: {
               ...homepage.servicesSection?.mainServices?.siteSelectionService,
               video: homepage.servicesSection?.mainServices

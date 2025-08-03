@@ -33,7 +33,7 @@
     />
     <meta
       property="og:image"
-      content="{{ sanity.siteImages.socialImage.url or 'images/service-leasing.webp' }}"
+      content="{{ sanity.siteImages.socialImage.url or 'build/src/sanity-images/service-leasing.webp' }}"
     />
     <meta property="og:image:alt" content="Ashton Gray Development - Medical Retail Properties" />
     <meta property="og:image:width" content="1200" />
@@ -55,7 +55,7 @@
     />
     <meta
       property="twitter:image"
-      content="{{ sanity.siteImages.socialImage.url or 'images/service-leasing.webp' }}"
+      content="{{ sanity.siteImages.socialImage.url or 'build/src/sanity-images/service-leasing.webp' }}"
     />
     <meta property="twitter:image:alt" content="Ashton Gray Development - Medical Retail Properties" />
     
@@ -80,8 +80,8 @@
     <link as="font" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" type="font/woff2" crossorigin />
     
     <!-- Favicon and App Icons -->
-    <link rel="icon" href="{{ sanity.siteImages.favicon.url or 'images/favicon-new.png' }}?updated={{ sanity.buildTimestamp }}" type="image/png" />
-    <link rel="apple-touch-icon" href="{{ sanity.siteImages.appleTouchIcon.url or 'images/favicon-new.png' }}?updated={{ sanity.buildTimestamp }}" />
+    <link rel="icon" href="{{ sanity.siteImages.favicon.url or 'build/src/sanity-images/site-favicon.png' }}?updated={{ sanity.buildTimestamp }}" type="image/png" />
+    <link rel="apple-touch-icon" href="{{ sanity.siteImages.appleTouchIcon.url or 'build/src/sanity-images/site-favicon.png' }}?updated={{ sanity.buildTimestamp }}" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -172,8 +172,8 @@
       "name": "Ashton Gray Development",
       "alternateName": "Ashton Gray",
       "url": "https://ashtongray.com",
-      "logo": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}",
-      "image": "https://ashtongray.com/{{ sanity.siteImages.socialImage.url or 'images/service-leasing.webp' }}",
+      "logo": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'build/src/sanity-images/site-logo.webp' }}",
+      "image": "https://ashtongray.com/{{ sanity.siteImages.socialImage.url or 'build/src/sanity-images/service-leasing.webp' }}",
       "description": "{{ sanity.metaDescription or 'Ashton Gray - Medical Retail Development Reimagined. We build and own premier medical spaces so healthcare providers can focus on patients, not property.' }}",
       "address": {
         "@type": "PostalAddress",
@@ -242,7 +242,7 @@
         "name": "Ashton Gray Development",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}"
+          "url": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'build/src/sanity-images/site-logo.webp' }}"
         }
       },
       "potentialAction": {
@@ -263,7 +263,7 @@
       "@type": "RealEstateAgent",
       "name": "Ashton Gray Development",
       "url": "https://ashtongray.com",
-      "logo": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'images/AG-Horizontal-Logo-White.webp' }}",
+      "logo": "https://ashtongray.com/{{ sanity.siteImages.logo.url or 'build/src/sanity-images/site-logo.webp' }}",
       "description": "{{ sanity.metaDescription or 'Ashton Gray - Medical Retail Development Reimagined. We build and own premier medical spaces so healthcare providers can focus on patients, not property.' }}",
       "address": [
         {
@@ -552,21 +552,21 @@
             playsinline
             id="heroVideo"
             preload="auto"
-            poster="{{ sanity.hero.videos.poster.url or 'videos/first_frame.webp' }}?updated={{ sanity.buildTimestamp }}"
+            poster="{{ sanity.hero.videos.poster.url or 'build/src/sanity-images/hero-poster.webp' }}?updated={{ sanity.buildTimestamp }}"
             aria-label="Hero background video showcasing medical retail development"
           >
             <source
-              src="{{ sanity.hero.videos.mobile.url or 'videos/hero_mobile.mp4' }}"
+              src="{{ sanity.hero.videos.mobile.url or 'sanity-videos/hero-mobile.mp4' }}"
               type="video/mp4"
               media="(max-width: 767px)"
             />
             <source
-              src="{{ sanity.hero.videos.tablet.url or 'videos/hero_tablet.mp4' }}"
+              src="{{ sanity.hero.videos.tablet.url or 'sanity-videos/hero-tablet.mp4' }}"
               type="video/mp4"
               media="(min-width: 768px) and (max-width: 1199px)"
             />
             <source
-              src="{{ sanity.hero.videos.desktop.url or 'videos/hero_desktop.mp4' }}"
+              src="{{ sanity.hero.videos.desktop.url or 'sanity-videos/hero-desktop.mp4' }}"
               type="video/mp4"
               media="(min-width: 1200px)"
             />
@@ -1053,7 +1053,7 @@
             <img
               id="leasing-image"
               class="service-image"
-              src="{{ sanity.servicesSection.mainServices.leasingService.image.url or 'images/service-leasing.webp' }}?updated={{ sanity.buildTimestamp }}"
+              src="{{ sanity.servicesSection.mainServices.leasingService.image.url or 'build/src/sanity-images/service-leasing.webp' }}?updated={{ sanity.buildTimestamp }}"
               width="800"
               height="600"
               alt="{{ sanity.servicesSection.mainServices.leasingService.image.alt or 'Aerial view of a completed medical retail property with visible tenants' }}"
@@ -1079,7 +1079,7 @@
             <div class="collage-main">
               <img
                 class="development-image service-image"
-                src="{{ sanity.servicesSection.mainServices.developmentService.mainImage.url or 'images/service-development-small2.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.mainImage.url or 'build/src/sanity-images/service-development-main.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="640"
                 height="480"
                 alt="{{ sanity.servicesSection.mainServices.developmentService.mainImage.alt or 'Modern dental office building developed by Ashton Gray' }}"
@@ -1089,7 +1089,7 @@
             <div class="collage-side">
               <img
                 class="development-image collage-small"
-                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage1.url or 'images/service-development-small.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage1.url or 'build/src/sanity-images/service-development-small1.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="320"
                 height="240"
                 alt="{{ sanity.servicesSection.mainServices.developmentService.smallImage1.alt or 'Exterior view of recently completed dental facility' }}"
@@ -1097,7 +1097,7 @@
               />
               <img
                 class="development-image collage-small"
-                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage2.url or 'images/service-development-large.webp' }}?updated={{ sanity.buildTimestamp }}"
+                src="{{ sanity.servicesSection.mainServices.developmentService.smallImage2.url or 'build/src/sanity-images/service-development-small2.webp' }}?updated={{ sanity.buildTimestamp }}"
                 width="320"
                 height="240"
                 alt="{{ sanity.servicesSection.mainServices.developmentService.smallImage2.alt or 'Medical office building development project' }}"
@@ -1122,7 +1122,7 @@
               <div class="construction-image">
                 <img
                   id="construction-image"
-                  src="{{ sanity.servicesSection.mainServices.constructionService.image.url or 'images/ground-breaking.webp' }}?updated={{ sanity.buildTimestamp }}"
+                  src="{{ sanity.servicesSection.mainServices.constructionService.image.url or 'build/src/sanity-images/service-construction.webp' }}?updated={{ sanity.buildTimestamp }}"
                   width="900"
                   height="600"
                   alt="{{ sanity.servicesSection.mainServices.constructionService.image.alt or 'Ground breaking ceremony for new medical development project' }}"
@@ -1159,7 +1159,7 @@
               playsinline
               class="site-selection-media"
             >
-              <source src="{{ sanity.servicesSection.mainServices.siteSelectionService.video.url or 'videos/site-selection.mp4' }}" type="video/mp4" />
+              <source src="{{ sanity.servicesSection.mainServices.siteSelectionService.video.url or 'sanity-videos/service-siteselection.mp4' }}" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -1782,7 +1782,7 @@
           <div class="footer-column" data-animation="fade-up">
             <div class="footer-logo">
               <img
-                src="{{ footer.logo.image.url or 'images/AG-Horizontal-Logo-White.webp' }}"
+                src="{{ footer.logo.image.url or 'build/src/sanity-images/site-logo.webp' }}"
                 alt="{{ footer.logo.alt or 'Ashton Gray Logo' }}"
               />
             </div>
