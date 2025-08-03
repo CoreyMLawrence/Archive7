@@ -12,6 +12,7 @@ const API_KEY = 'AIzaSyB6b_HBB73DUmJqonbaJXi77iIK28Q3ums';
 // Store map reference
 let propertyMapInstance = null;
 let propertyData = null;
+let allPropertiesData = [];
 
 /**
  * Initializes the property map when the page loads
@@ -21,14 +22,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Get the current property ID from the URL
     const propertyId = getPropertyIdFromUrl();
 
-    // Load property data from properties.json
-    propertyData = await loadPropertyData(propertyId);
+    // Load all property data from properties.json
+    const allProperties = await loadAllPropertyData();
 
-    if (propertyData) {
-      loadGoogleMapsAPI();
+    if (allProperties.length > 0) {
+      // Find the current property
+      propertyData = allProperties.find((p) => p.id === propertyId);
+
+      if (propertyData) {
+        allPropertiesData = allProperties;
+        loadGoogleMapsAPI();
+      } else {
+        console.error('Current property data not found');
+        displayMapError('Property data not found');
+      }
     } else {
-      console.error('Property data not found');
-      displayMapError('Property data not found');
+      console.error('No property data found');
+      displayMapError('No property data found');
     }
   } catch (error) {
     console.error('Error loading property data:', error);
@@ -52,35 +62,29 @@ function getPropertyIdFromUrl() {
 }
 
 /**
- * Loads property data from properties.json
+ * Loads all property data from properties.json
  */
-async function loadPropertyData(propertyId) {
+async function loadAllPropertyData() {
   try {
     const response = await fetch('../../properties.json');
     const data = await response.json();
 
-    const property = data.properties.find((p) => p.id === propertyId);
-
-    if (property) {
-      return {
-        id: property.id,
-        name: property.name,
-        address: property.address,
-        position: {
-          lat: parseFloat(property.lat),
-          lng: parseFloat(property.lng),
-        },
-        availability: property.availability,
-        size: property.size,
-        available_space: property.available_space,
-        description: property.description,
-      };
-    }
-
-    return null;
+    return data.properties.map((property) => ({
+      id: property.id,
+      name: property.name,
+      address: property.address,
+      position: {
+        lat: parseFloat(property.lat),
+        lng: parseFloat(property.lng),
+      },
+      availability: property.availability,
+      size: property.size,
+      available_space: property.available_space,
+      description: property.description,
+    }));
   } catch (error) {
     console.error('Error fetching property data:', error);
-    return null;
+    return [];
   }
 }
 
@@ -109,7 +113,7 @@ window.initPropertyMap = async function () {
 
     setupMapLayerToggle(propertyMapInstance, styledMapType);
     setupSatelliteToggle(propertyMapInstance);
-    addPropertyMarker(propertyMapInstance);
+    addAllPropertyMarkers(propertyMapInstance);
 
     // Animation is now handled by GSAP in property-map-animation.js
   } catch (error) {
@@ -253,9 +257,9 @@ function setupSatelliteToggle(map) {
 }
 
 /**
- * Adds the property marker to the map - Using Home Page Marker Style
+ * Adds all property markers to the map - Using Home Page Marker Style
  */
-function addPropertyMarker(map) {
+function addAllPropertyMarkers(map) {
   // Import getStatusColor function for marker styling
   const getStatusColor = (status) => {
     const colors = {
@@ -268,26 +272,36 @@ function addPropertyMarker(map) {
     return colors[status] || '#4285f4';
   };
 
-  const marker = new google.maps.Marker({
-    position: propertyData.position,
-    map: map,
-    title: propertyData.name,
-    propertyStatus: propertyData.availability.toLowerCase(),
-    icon: {
-      path: 'M12,2 C12,2 2,2 2,12 C2,18 12,22 12,30 C12,22 22,18 22,12 C22,2 12,2 12,2 Z',
-      fillColor: getStatusColor(propertyData.availability.toLowerCase()),
-      fillOpacity: 0.94,
-      strokeColor: '#FFFFFF',
-      strokeWeight: 1.5,
-      scale: 1.25,
-      anchor: new google.maps.Point(12, 30),
-      labelOrigin: new google.maps.Point(0, 0),
-    },
-    zIndex: 1000,
-    animation: google.maps.Animation.DROP,
-  });
+  allPropertiesData.forEach((property) => {
+    const isCurrentProperty = property.id === propertyData.id;
 
-  return marker;
+    const marker = new google.maps.Marker({
+      position: property.position,
+      map: map,
+      title: property.name,
+      propertyStatus: property.availability.toLowerCase(),
+      icon: {
+        path: 'M12,2 C12,2 2,2 2,12 C2,18 12,22 12,30 C12,22 22,18 22,12 C22,2 12,2 12,2 Z',
+        fillColor: getStatusColor(property.availability.toLowerCase()),
+        fillOpacity: isCurrentProperty ? 0.94 : 0.7, // Current property more opaque
+        strokeColor: '#FFFFFF',
+        strokeWeight: isCurrentProperty ? 1.5 : 1, // Current property thicker stroke
+        scale: isCurrentProperty ? 1.25 : 1, // Current property larger
+        anchor: new google.maps.Point(12, 30),
+        labelOrigin: new google.maps.Point(0, 0),
+      },
+      zIndex: isCurrentProperty ? 1000 : 500, // Current property on top
+      animation: isCurrentProperty ? google.maps.Animation.DROP : null, // Only animate current property
+    });
+
+    // Add click listener for navigation
+    marker.addListener('click', () => {
+      if (!isCurrentProperty) {
+        // Navigate to the property page
+        window.location.href = `../${property.id}/`;
+      }
+    });
+  });
 }
 
 /**
