@@ -14,5 +14,15 @@
   "sanity-videos/hero-tablet.mp4": "425849b7c34bc368faa96c92d9615e07",
   "sanity-videos/hero-tablet.mp4_assetId": "file-5a5b91e4c2bf2161fd1751e098a8e11714eff60e-mp4",
   "sanity-videos/service-siteselection.mp4": "9bb5b56a9365548ccb59d4bf37e98c7b",
-  "sanity-videos/service-siteselection.mp4_assetId": "file-d81ff05bc6dc7f403099e854b93c635349048935-mp4"
+  "sanity-videos/service-siteselection.mp4_assetId": "file-d81ff05bc6dc7f403099e854b93c635349048935-mp4",
+  "sanity-images/service-leasing.webp": "721362d92b9206826d58e8c2b74ae431",
+  "sanity-images/service-leasing.webp_assetId": "image-eeadbdeb8755a812e1ea7189848b672b9c0ebbb4-4032x3024-webp",
+  "sanity-images/service-development-main.webp": "63b3b9455f2fe2963b8be2e2010826f5",
+  "sanity-images/service-development-main.webp_assetId": "image-9faf2ddc74c4db09dbb006b9bf37a2770e079c31-1621x1080-webp",
+  "sanity-images/service-development-small1.webp": "8b33dcda83d9a26876abe7c746f68481",
+  "sanity-images/service-development-small1.webp_assetId": "image-b4c0cb25fdfe2be40ec49b16750cabf10a66c01d-3600x2400-webp",
+  "sanity-images/service-development-small2.webp": "52e7ba8611269eed21335c22198b9b6a",
+  "sanity-images/service-development-small2.webp_assetId": "image-e40b7b79f5627fa8c026c7d443d844706b2aa8ee-4024x2260-webp",
+  "sanity-images/service-construction.webp": "9090c791180b1771ecd3facd91187774",
+  "sanity-images/service-construction.webp_assetId": "image-139ded3e630ed1bf0720e2f2aabb49a1166765be-2048x1536-webp"
 }
