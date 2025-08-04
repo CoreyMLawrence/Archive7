@@ -74,8 +74,8 @@ function initMapLegend() {
   // Scroll -> position updates (batched with rAF)
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Start the intro animation immediately (same look)
-  legendTimeline.play(0);
+  // Don't start animation on load - let ScrollTrigger handle it
+  // The legend will animate when the user scrolls to the map section
 }
 
 /* ---------- Helpers ---------- */
@@ -194,7 +194,10 @@ function createLegendTimeline() {
           const btn = getActiveButton();
           return btn ? btn.offsetLeft : 0;
         },
-        opacity: 1,
+        opacity: () => {
+          // Hide indicator if map area is not close
+          return isSectionInDesignatedArea() ? 1 : 0;
+        },
         duration: 0.5,
         ease: 'power2.out',
       },
@@ -226,9 +229,11 @@ function createScrollTrigger() {
     start: 'top 25%',
     end: 'bottom 25%',
     onEnter: () => {
-      // Reset to beginning and play forward
-      if (legendTimeline) {
-        legendTimeline.progress(0).invalidate().play();
+      // Only animate if section is actually in the designated area
+      if (isSectionInDesignatedArea()) {
+        if (legendTimeline) {
+          legendTimeline.progress(0).invalidate().play();
+        }
       }
     },
     onLeave: () => {
@@ -237,9 +242,11 @@ function createScrollTrigger() {
       }
     },
     onEnterBack: () => {
-      // Reset to beginning and play forward
-      if (legendTimeline) {
-        legendTimeline.progress(0).invalidate().play();
+      // Only animate if section is actually in the designated area
+      if (isSectionInDesignatedArea()) {
+        if (legendTimeline) {
+          legendTimeline.progress(0).invalidate().play();
+        }
       }
     },
     onLeaveBack: () => {
@@ -345,9 +352,26 @@ function applyPosition(position) {
 
 /* ---------- Public API kept for compatibility ---------- */
 
+// Check if map section is in the designated viewport area
+function isSectionInDesignatedArea() {
+  if (!mapSection) return false;
+
+  const sectionRect = mapSection.getBoundingClientRect();
+  const viewportHeight = window.innerHeight;
+
+  // Check if section is within the designated area (25% from top to 25% from bottom)
+  const topBoundary = viewportHeight * 0.25;
+  const bottomBoundary = viewportHeight * 0.75;
+
+  return sectionRect.top < bottomBoundary && sectionRect.bottom > topBoundary;
+}
+
 function animateLegendEnter() {
   if (!legendTimeline) return;
-  legendTimeline.progress(0).invalidate().play();
+  // Only animate if section is in designated area
+  if (isSectionInDesignatedArea()) {
+    legendTimeline.progress(0).invalidate().play();
+  }
 }
 
 function animateLegendExit() {
