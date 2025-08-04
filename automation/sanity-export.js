@@ -12,6 +12,7 @@ import { join, extname } from 'path';
 import { fetch } from 'undici';
 import crypto from 'crypto';
 import 'dotenv/config';
+import { processVideos } from './process-videos.js';
 
 // Create Sanity client
 const client = createClient({
@@ -771,8 +772,14 @@ async function exportContent() {
       );
     }
 
-    // Export any images/assets for optimization (future enhancement)
-    console.log('🖼️  Asset optimization will be added in future versions');
+    // Process videos with FFmpeg optimization
+    console.log('🎬 Processing videos with FFmpeg...');
+    try {
+      processVideos();
+    } catch (error) {
+      console.warn('⚠️  Video processing failed:', error.message);
+      console.log('💡 Videos will be used as-is from Sanity');
+    }
 
     console.log('✅ Content export complete!');
   } catch (error) {
