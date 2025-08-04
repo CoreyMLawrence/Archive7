@@ -22,6 +22,9 @@ if ! command -v ffmpeg &> /dev/null; then
 fi
 
 # Process each video in the source directory
+processed_count=0
+failed_count=0
+
 for input in "$SRC_DIR"/*.mp4; do
     # Skip if no files found
     if [ ! -f "$input" ]; then
@@ -44,13 +47,15 @@ for input in "$SRC_DIR"/*.mp4; do
             "desktop:1920"
         )
         
+        format_success=true
+        
         for format in "${formats[@]}"; do
             IFS=':' read -r format_name width <<< "$format"
             output_file="$DEST_DIR/${base_name}-${format_name}.mp4"
             
             echo "  📱 Creating ${format_name} version (${width}px width)..."
             
-            ffmpeg -i "$input" \
+            if ffmpeg -i "$input" \
                 -vf "scale=w=${width}:-2:force_original_aspect_ratio=decrease,fps=24" \
                 -map 0:v:0 -map_metadata -1 \
                 -c:v libx264 \
@@ -63,20 +68,31 @@ for input in "$SRC_DIR"/*.mp4; do
                 -g 300 -keyint_min 300 \
                 -movflags +faststart \
                 -an \
-                -y "$output_file" 2>/dev/null || {
-                    echo "  ⚠️  Failed to create ${format_name} version, using original"
-                    cp "$input" "$output_file"
-                }
+                -y "$output_file" 2>/dev/null; then
+                echo "  ✅ Created ${format_name} version"
+            else
+                echo "  ⚠️  Failed to create ${format_name} version, using original"
+                cp "$input" "$output_file"
+                format_success=false
+            fi
         done
         
         # Remove the original file since we now have format-specific versions
         rm -f "$input"
         
+        if [ "$format_success" = true ]; then
+            ((processed_count++))
+        else
+            ((failed_count++))
+        fi
+        
     else
         # For non-hero videos, just optimize the single file
         echo "  🔧 Optimizing single video..."
         
-        ffmpeg -i "$input" \
+        temp_file="$TEMP_DIR/${filename}_optimized.mp4"
+        
+        if ffmpeg -i "$input" \
             -vf "scale=w=1920:-2:force_original_aspect_ratio=decrease,fps=24" \
             -map 0:v:0 -map_metadata -1 \
             -c:v libx264 \
@@ -89,15 +105,21 @@ for input in "$SRC_DIR"/*.mp4; do
             -g 300 -keyint_min 300 \
             -movflags +faststart \
             -an \
-            -y "$TEMP_DIR/${filename}_optimized.mp4" 2>/dev/null || {
-                echo "  ⚠️  Failed to optimize, keeping original"
-                cp "$input" "$TEMP_DIR/${filename}_optimized.mp4"
-            }
-        
-        # Replace original with optimized version
-        mv "$TEMP_DIR/${filename}_optimized.mp4" "$input"
+            -y "$temp_file" 2>/dev/null; then
+            # Replace original with optimized version
+            mv "$temp_file" "$input"
+            echo "  ✅ Optimized video"
+            ((processed_count++))
+        else
+            echo "  ⚠️  Failed to optimize, keeping original"
+            # Remove temp file if it exists
+            rm -f "$temp_file" 2>/dev/null || true
+            ((failed_count++))
+        fi
     fi
 done
+
+echo "✅ Video processing summary: $processed_count processed, $failed_count failed"
 
 # Clean up temp directory
 rm -rf "$TEMP_DIR"
