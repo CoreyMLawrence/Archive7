@@ -72,7 +72,12 @@ for input in "$SRC_DIR"/*.mp4; do
                 echo "  ✅ Created ${format_name} version"
             else
                 echo "  ⚠️  Failed to create ${format_name} version, using original"
-                cp "$input" "$output_file"
+                # Use platform-appropriate copy command
+                if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
+                    cp "$input" "$output_file" 2>/dev/null || copy "$input" "$output_file" 2>/dev/null
+                else
+                    cp "$input" "$output_file"
+                fi
                 format_success=false
             fi
         done

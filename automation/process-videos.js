@@ -1,6 +1,14 @@
 import { execSync } from 'child_process';
-import { existsSync, readdirSync, statSync, readFileSync } from 'fs';
+import {
+  existsSync,
+  readdirSync,
+  statSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+} from 'fs';
 import { join } from 'path';
+import crypto from 'crypto';
 
 /**
  * Video processing integration with sanity-export.js
@@ -38,6 +46,16 @@ function processVideos() {
     return;
   }
 
+  // Helper function to calculate file hash (same as sanity-export.js)
+  function calculateFileHash(filePath) {
+    try {
+      const fileBuffer = readFileSync(filePath);
+      return crypto.createHash('md5').update(fileBuffer).digest('hex');
+    } catch (error) {
+      return null;
+    }
+  }
+
   // Filter files that have actually changed
   const changedFiles = [];
   for (const file of files) {
@@ -46,13 +64,13 @@ function processVideos() {
 
     // Check if file exists and calculate its hash
     if (existsSync(filePath)) {
-      const stats = statSync(filePath);
-      const fileSize = stats.size;
-      const fileTime = stats.mtime.getTime();
-
-      // Simple change detection: check if file size or modification time changed
+      const currentHash = calculateFileHash(filePath);
       const lastHash = homepageHashes[hashKey];
-      const currentHash = `${fileSize}-${fileTime}`;
+
+      if (!currentHash) {
+        console.log(`⚠️  Could not calculate hash for ${file}, skipping`);
+        continue;
+      }
 
       if (!lastHash || lastHash !== currentHash) {
         changedFiles.push(file);
@@ -165,14 +183,18 @@ function processVideos() {
             console.log(
               `  ⚠️  Failed to create ${format.name} version, using original`
             );
-            // Copy original as fallback
-            execSync(`cp "${inputPath}" "${outputFile}"`, { stdio: 'pipe' });
+            // Copy original as fallback (Windows compatible)
+            const copyCommand = process.platform === 'win32' ? 'copy' : 'cp';
+            execSync(`"${copyCommand}" "${inputPath}" "${outputFile}"`, {
+              stdio: 'pipe',
+            });
           }
         }
 
         // Remove the original file since we now have format-specific versions
         try {
-          execSync(`rm -f "${inputPath}"`, { stdio: 'pipe' });
+          const removeCommand = process.platform === 'win32' ? 'del' : 'rm -f';
+          execSync(`"${removeCommand}" "${inputPath}"`, { stdio: 'pipe' });
         } catch (error) {
           // Ignore errors removing original file
         }
@@ -211,7 +233,9 @@ function processVideos() {
           console.log('  ⚠️  Failed to optimize, keeping original');
           // Remove temp file if it exists
           try {
-            execSync(`rm -f "${tempFile}"`, { stdio: 'pipe' });
+            const removeCommand =
+              process.platform === 'win32' ? 'del' : 'rm -f';
+            execSync(`"${removeCommand}" "${tempFile}"`, { stdio: 'pipe' });
           } catch (e) {
             // Ignore errors
           }
@@ -219,10 +243,37 @@ function processVideos() {
       }
 
       processedCount++;
+
+      // Update hash for the processed file
+      const processedFilePath = join(videoDir, file);
+      if (existsSync(processedFilePath)) {
+        const newHash = calculateFileHash(processedFilePath);
+        if (newHash) {
+          homepageHashes[`sanity-videos/${file}`] = newHash;
+        }
+      }
     } catch (error) {
       console.warn(`⚠️  Failed to process ${file}:`, error.message);
       failedCount++;
     }
+  }
+
+  // Save updated hashes
+  try {
+    const hashFile = join(
+      process.cwd(),
+      'build',
+      'src',
+      '.homepage-hashes.json'
+    );
+    const hashDir = join(process.cwd(), 'build', 'src');
+    if (!existsSync(hashDir)) {
+      mkdirSync(hashDir, { recursive: true });
+    }
+    writeFileSync(hashFile, JSON.stringify(homepageHashes, null, 2));
+    console.log('💾 Updated video processing hashes');
+  } catch (error) {
+    console.warn('⚠️  Failed to save updated hashes:', error.message);
   }
 
   console.log(
