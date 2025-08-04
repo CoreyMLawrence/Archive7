@@ -19,6 +19,7 @@ import { generateTimestamp } from './image-timestamp-utils.js';
 import { SitemapGenerator } from './sitemap-generator.js';
 import { SEOEnhancer } from './seo-enhancer.js';
 import { generateRelatedProperties } from './generate-related-properties.js';
+import { processVideos } from './process-videos.js';
 
 // Create Sanity client
 const client = createClient({
@@ -623,6 +624,15 @@ async function buildProperties() {
     }
 
     console.log('\n🎉 Property build complete!');
+
+    // Process videos with FFmpeg optimization
+    console.log('\n🎬 Processing property videos with FFmpeg...');
+    try {
+      processVideos();
+    } catch (error) {
+      console.warn('⚠️  Property video processing failed:', error.message);
+      console.log('💡 Property videos will be used as-is from Sanity');
+    }
 
     // Enhance SEO for properties index
     console.log('\n🚀 Enhancing SEO...');
