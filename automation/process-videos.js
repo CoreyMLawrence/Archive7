@@ -41,6 +41,88 @@ function processVideos(videoData = null) {
     }
   }
 
+  // Helper function to analyze video properties
+  function analyzeVideo(videoPath) {
+    try {
+      const result = execSync(
+        `ffprobe -v quiet -print_format json -show_format -show_streams "${videoPath}"`,
+        { stdio: 'pipe', encoding: 'utf8' }
+      );
+      return JSON.parse(result);
+    } catch (error) {
+      console.log(`  ⚠️  Could not analyze video: ${error.message}`);
+      return null;
+    }
+  }
+
+  // Helper function to check if video needs optimization
+  function needsOptimization(videoPath) {
+    const analysis = analyzeVideo(videoPath);
+    if (!analysis) return true; // If we can't analyze, assume it needs optimization
+
+    try {
+      const videoStream = analysis.streams.find(
+        (s) => s.codec_type === 'video'
+      );
+      if (!videoStream) return true;
+
+      const format = analysis.format;
+      const width = parseInt(videoStream.width);
+      const height = parseInt(videoStream.height);
+      const codec = videoStream.codec_name;
+      const bitrate = parseInt(format.bit_rate);
+      const filesize = parseInt(format.size);
+
+      // Check if already web-optimized
+      const isWebOptimized =
+        codec === 'h264' &&
+        videoStream.profile &&
+        (videoStream.profile.includes('High') ||
+          videoStream.profile.includes('Main'));
+
+      // Check if already small enough (width <= 1080)
+      const isSmallEnough = width <= 1080;
+
+      // Check if already has faststart (web optimized)
+      const hasFaststart =
+        format.tags &&
+        (format.tags.compatible_brands || '').includes('isom') &&
+        (format.tags.compatible_brands || '').includes('mp42');
+
+      // Check if bitrate is reasonable (not too high)
+      const isReasonableBitrate = !bitrate || bitrate < 5000000; // 5Mbps
+
+      console.log(`  📊 Video analysis:`);
+      console.log(`     Resolution: ${width}x${height}`);
+      console.log(
+        `     Codec: ${codec} (${videoStream.profile || 'unknown profile'})`
+      );
+      console.log(
+        `     Bitrate: ${bitrate ? Math.round(bitrate / 1000000) + 'Mbps' : 'unknown'}`
+      );
+      console.log(`     File size: ${Math.round(filesize / 1024 / 1024)}MB`);
+      console.log(`     Web optimized: ${isWebOptimized ? 'Yes' : 'No'}`);
+      console.log(`     Small enough: ${isSmallEnough ? 'Yes' : 'No'}`);
+      console.log(`     Has faststart: ${hasFaststart ? 'Yes' : 'No'}`);
+
+      // If video is already optimized, skip processing
+      if (
+        isWebOptimized &&
+        isSmallEnough &&
+        hasFaststart &&
+        isReasonableBitrate
+      ) {
+        console.log(`  ✅ Video is already optimized, skipping`);
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      console.log(`  ⚠️  Error analyzing video: ${error.message}`);
+      return true; // If analysis fails, assume it needs optimization
+    }
+  }
+
   // Find videos that have changed by checking the hash file
   const changedVideos = [];
 
@@ -184,6 +266,12 @@ function processVideos(videoData = null) {
       const filename = video.file.replace(/\.(mp4|webm|mov|ogg)$/, '');
       const fileExt = video.file.match(/\.(mp4|webm|mov|ogg)$/)?.[1] || 'mp4';
 
+      // Check if video actually needs optimization
+      if (!needsOptimization(inputPath)) {
+        processedCount++;
+        continue;
+      }
+
       // Check if this is a hero video (needs multiple formats)
       if (video.directory === 'sanity-videos' && filename.startsWith('hero-')) {
         const baseName = filename.replace(/-mobile|-tablet|-desktop/, '');
@@ -255,9 +343,36 @@ function processVideos(videoData = null) {
         );
 
         try {
+          // Get video dimensions to determine scaling
+          const analysis = analyzeVideo(inputPath);
+          let scaleFilter =
+            'scale=w=1920:-2:force_original_aspect_ratio=decrease';
+
+          if (analysis) {
+            const videoStream = analysis.streams.find(
+              (s) => s.codec_type === 'video'
+            );
+            if (videoStream) {
+              const width = parseInt(videoStream.width);
+              const height = parseInt(videoStream.height);
+
+              // Only scale down, never up
+              if (width <= 1920 && height <= 1080) {
+                console.log(
+                  `  ℹ️  Video is already ${width}x${height}, keeping original size`
+                );
+                scaleFilter = 'scale=w=iw:h=ih'; // Keep original size
+              } else {
+                console.log(
+                  `  📏 Scaling down from ${width}x${height} to max 1920x1080`
+                );
+              }
+            }
+          }
+
           execSync(
             `ffmpeg -i "${inputPath}" \
-            -vf "scale=w=1920:-2:force_original_aspect_ratio=decrease,fps=24" \
+            -vf "${scaleFilter},fps=24" \
             -map 0:v:0 -map_metadata -1 \
             -c:v libx264 \
             -profile:v high \
