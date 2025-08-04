@@ -7,7 +7,7 @@ import {
   writeFileSync,
   mkdirSync,
 } from 'fs';
-import { join } from 'path';
+import { join, dirname } from 'path';
 import crypto from 'crypto';
 
 /**
@@ -16,17 +16,10 @@ import crypto from 'crypto';
  * to optimize them using FFmpeg
  */
 
-function processVideos() {
+function processVideos(videoData = null) {
   console.log('🎬 Starting video processing integration...');
 
-  const videoDir = join(process.cwd(), 'build', 'src', 'sanity-videos');
   const hashFile = join(process.cwd(), 'build', 'src', '.homepage-hashes.json');
-
-  // Check if video directory exists
-  if (!existsSync(videoDir)) {
-    console.log('ℹ️  No video directory found, skipping processing');
-    return;
-  }
 
   // Load existing hashes to check for changes
   let homepageHashes = {};
@@ -36,14 +29,6 @@ function processVideos() {
     } catch (error) {
       console.warn('⚠️  Failed to load homepage hashes:', error.message);
     }
-  }
-
-  // Check if there are any MP4 files
-  const files = readdirSync(videoDir).filter((file) => file.endsWith('.mp4'));
-
-  if (files.length === 0) {
-    console.log('ℹ️  No MP4 files found in video directory');
-    return;
   }
 
   // Helper function to calculate file hash (same as sanity-export.js)
@@ -56,38 +41,99 @@ function processVideos() {
     }
   }
 
-  // Filter files that have actually changed
-  const changedFiles = [];
-  for (const file of files) {
-    const filePath = join(videoDir, file);
-    const hashKey = `sanity-videos/${file}`;
+  // Find videos that have changed by checking the hash file
+  const changedVideos = [];
 
-    // Check if file exists and calculate its hash
-    if (existsSync(filePath)) {
-      const currentHash = calculateFileHash(filePath);
-      const lastHash = homepageHashes[hashKey];
+  // Check sanity-videos directory
+  const sanityVideosDir = join(process.cwd(), 'build', 'src', 'sanity-videos');
+  if (existsSync(sanityVideosDir)) {
+    const sanityVideos = readdirSync(sanityVideosDir).filter(
+      (file) =>
+        file.endsWith('.mp4') || file.endsWith('.webm') || file.endsWith('.mov')
+    );
 
-      if (!currentHash) {
-        console.log(`⚠️  Could not calculate hash for ${file}, skipping`);
-        continue;
-      }
+    for (const file of sanityVideos) {
+      const filePath = join(sanityVideosDir, file);
+      const hashKey = `sanity-videos/${file}`;
 
-      if (!lastHash || lastHash !== currentHash) {
-        changedFiles.push(file);
-        console.log(`🔄 Video changed: ${file}`);
-      } else {
-        console.log(`✓ Video unchanged: ${file}`);
+      if (existsSync(filePath)) {
+        const currentHash = calculateFileHash(filePath);
+        const lastHash = homepageHashes[hashKey];
+
+        if (!currentHash) {
+          console.log(`⚠️  Could not calculate hash for ${file}, skipping`);
+          continue;
+        }
+
+        if (!lastHash || lastHash !== currentHash) {
+          changedVideos.push({
+            file,
+            directory: 'sanity-videos',
+            fullPath: filePath,
+            hashKey,
+          });
+          console.log(`🔄 Video changed: sanity-videos/${file}`);
+        } else {
+          console.log(`✓ Video unchanged: sanity-videos/${file}`);
+        }
       }
     }
   }
 
-  if (changedFiles.length === 0) {
+  // Check property directories for videos
+  const propertiesDir = join(process.cwd(), 'properties');
+  if (existsSync(propertiesDir)) {
+    const propertyDirs = readdirSync(propertiesDir).filter((dir) => {
+      const propertyPath = join(propertiesDir, dir);
+      return existsSync(propertyPath) && statSync(propertyPath).isDirectory();
+    });
+
+    for (const propertyDir of propertyDirs) {
+      const propertyPath = join(propertiesDir, propertyDir);
+      const propertyVideos = readdirSync(propertyPath).filter(
+        (file) =>
+          file.endsWith('.mp4') ||
+          file.endsWith('.webm') ||
+          file.endsWith('.mov') ||
+          file.endsWith('.ogg')
+      );
+
+      for (const file of propertyVideos) {
+        const filePath = join(propertyPath, file);
+        const hashKey = `properties/${propertyDir}/${file}`;
+
+        if (existsSync(filePath)) {
+          const currentHash = calculateFileHash(filePath);
+          const lastHash = homepageHashes[hashKey];
+
+          if (!currentHash) {
+            console.log(`⚠️  Could not calculate hash for ${file}, skipping`);
+            continue;
+          }
+
+          if (!lastHash || lastHash !== currentHash) {
+            changedVideos.push({
+              file,
+              directory: `properties/${propertyDir}`,
+              fullPath: filePath,
+              hashKey,
+            });
+            console.log(`🔄 Video changed: properties/${propertyDir}/${file}`);
+          } else {
+            console.log(`✓ Video unchanged: properties/${propertyDir}/${file}`);
+          }
+        }
+      }
+    }
+  }
+
+  if (changedVideos.length === 0) {
     console.log('ℹ️  No videos have changed, skipping processing');
     return;
   }
 
   console.log(
-    `📹 Found ${changedFiles.length} changed video file(s) to process`
+    `📹 Found ${changedVideos.length} changed video file(s) to process`
   );
 
   try {
@@ -130,17 +176,18 @@ function processVideos() {
   let processedCount = 0;
   let failedCount = 0;
 
-  for (const file of changedFiles) {
+  for (const video of changedVideos) {
     try {
-      console.log(`🎥 Processing: ${file}`);
+      console.log(`🎥 Processing: ${video.directory}/${video.file}`);
 
-      // Run FFmpeg for this specific file
-      const inputPath = join(videoDir, file);
-      const filename = file.replace('.mp4', '');
+      const inputPath = video.fullPath;
+      const filename = video.file.replace(/\.(mp4|webm|mov|ogg)$/, '');
+      const fileExt = video.file.match(/\.(mp4|webm|mov|ogg)$/)?.[1] || 'mp4';
 
       // Check if this is a hero video (needs multiple formats)
-      if (filename.startsWith('hero-')) {
+      if (video.directory === 'sanity-videos' && filename.startsWith('hero-')) {
         const baseName = filename.replace(/-mobile|-tablet|-desktop/, '');
+        const videoDir = join(process.cwd(), 'build', 'src', 'sanity-videos');
 
         // Define formats for hero videos
         const formats = [
@@ -202,7 +249,10 @@ function processVideos() {
         // For non-hero videos, just optimize the single file
         console.log('  🔧 Optimizing single video...');
 
-        const tempFile = join(videoDir, `${filename}_optimized.mp4`);
+        const tempFile = join(
+          dirname(inputPath),
+          `${filename}_optimized.${fileExt}`
+        );
 
         try {
           execSync(
@@ -245,15 +295,17 @@ function processVideos() {
       processedCount++;
 
       // Update hash for the processed file
-      const processedFilePath = join(videoDir, file);
-      if (existsSync(processedFilePath)) {
-        const newHash = calculateFileHash(processedFilePath);
+      if (existsSync(inputPath)) {
+        const newHash = calculateFileHash(inputPath);
         if (newHash) {
-          homepageHashes[`sanity-videos/${file}`] = newHash;
+          homepageHashes[video.hashKey] = newHash;
         }
       }
     } catch (error) {
-      console.warn(`⚠️  Failed to process ${file}:`, error.message);
+      console.warn(
+        `⚠️  Failed to process ${video.directory}/${video.file}:`,
+        error.message
+      );
       failedCount++;
     }
   }
