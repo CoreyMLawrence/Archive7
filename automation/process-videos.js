@@ -150,12 +150,12 @@ function processVideos(videoData = null) {
   const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB in bytes
   let largeFiles = [];
 
-  for (const file of changedFiles) {
-    const filePath = join(videoDir, file);
+  for (const video of changedVideos) {
+    const filePath = video.fullPath;
     const stats = statSync(filePath);
 
     if (stats.size > MAX_FILE_SIZE) {
-      largeFiles.push({ file, size: stats.size });
+      largeFiles.push({ file: video.file, size: stats.size });
     }
   }
 
