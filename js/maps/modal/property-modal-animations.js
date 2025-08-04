@@ -3,6 +3,9 @@
  * Uses performance optimized GSAP with requestAnimationFrame for smooth animations
  */
 
+// Import the map legend refresh function
+import { refreshMapLegendScrollTrigger } from '../../map-legend.js';
+
 // Export this variable so it can be accessed from property-modal.js
 let modalTimeline;
 
@@ -70,6 +73,11 @@ export function setupModalAnimations() {
 
     // Play the animation
     modalTimeline.play(0);
+
+    // Refresh map legend ScrollTrigger after modal opens (layout shift)
+    if (typeof refreshMapLegendScrollTrigger === 'function') {
+      refreshMapLegendScrollTrigger();
+    }
   };
 
   window.closePropertyModalAnimation = function () {
@@ -101,6 +109,11 @@ export function setupModalAnimations() {
         }
 
         document.body.style.overflow = '';
+
+        // Refresh map legend ScrollTrigger after modal closes (layout shift)
+        if (typeof refreshMapLegendScrollTrigger === 'function') {
+          refreshMapLegendScrollTrigger();
+        }
       });
   };
 

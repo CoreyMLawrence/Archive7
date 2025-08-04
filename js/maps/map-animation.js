@@ -2,6 +2,9 @@
  * @fileoverview Handles animations for the map section, separate from map loading
  */
 
+// Import the map legend refresh function
+import { refreshMapLegendScrollTrigger } from '../map-legend.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   // console.log('Map animation module loaded');
 
@@ -92,6 +95,11 @@ function animateMapSection() {
       onComplete: () => {
         // console.log('Map expansion complete, adding shimmer');
         setTimeout(() => addShimmerEffect(mapWrapper), 100);
+
+        // Refresh map legend ScrollTrigger after layout changes
+        if (typeof refreshMapLegendScrollTrigger === 'function') {
+          refreshMapLegendScrollTrigger();
+        }
       },
     },
     '-=0.5' // Start slightly before the container animation finishes

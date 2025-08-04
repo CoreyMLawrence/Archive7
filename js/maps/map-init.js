@@ -6,6 +6,7 @@
 import { darkMapStyle } from './map-styles.js';
 import { propertyManager } from './property-service.js';
 import { addPropertiesToMap, setupMapLayerToggle } from './map-ui.js';
+import { refreshMapLegendScrollTrigger } from '../map-legend.js';
 import './map-animation.js';
 
 // Debug configuration
@@ -372,6 +373,11 @@ async function initMap() {
     google.maps.event.addListenerOnce(map, 'idle', () => {
       DEBUG_MODE ? console.log('🗺️ Map fully rendered and idle') : null;
       window.dispatchEvent(new CustomEvent('mapLoaded'));
+
+      // Refresh map legend ScrollTrigger after map is fully loaded
+      if (typeof refreshMapLegendScrollTrigger === 'function') {
+        refreshMapLegendScrollTrigger();
+      }
     });
   } catch (error) {
     console.error('❌ Error loading map data:', error);
