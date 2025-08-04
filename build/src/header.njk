@@ -58,8 +58,8 @@
       <div class="menu-actions">
         <img
           id="menu-indicator-down"
-          src="/sanity-images/site-menu-icon.webp"
-          alt="{{ sanity.headerSettings.mobile.menuIcon.alt or 'Menu Icon' }}"
+          src="{{ sanity.headerSettings.mobile.menuIcon.image.url or '/images/icons/down.svg' }}"
+          alt="{{ sanity.headerSettings.mobile.menuIcon.alt or 'Menu Toggle' }}"
         />
         <div class="email-button-container">
           <a href="{% if sanity.headerSettings.mobile.ctaButton.href[0] == '#' %}/{{ sanity.headerSettings.mobile.ctaButton.href }}{% else %}{{ sanity.headerSettings.mobile.ctaButton.href }}{% endif %}" class="cta-mobile">{{ sanity.headerSettings.mobile.ctaButton.text or 'CONTACT' }}</a>
