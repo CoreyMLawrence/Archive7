@@ -276,8 +276,11 @@ function processVideos(videoData = null) {
             }
           );
 
-          // Replace original with optimized version
-          execSync(`mv "${tempFile}" "${inputPath}"`, { stdio: 'pipe' });
+          // Replace original with optimized version (Windows compatible)
+          const moveCommand = process.platform === 'win32' ? 'move' : 'mv';
+          execSync(`"${moveCommand}" "${tempFile}" "${inputPath}"`, {
+            stdio: 'pipe',
+          });
           console.log('  ✅ Optimized video');
         } catch (error) {
           console.log('  ⚠️  Failed to optimize, keeping original');
