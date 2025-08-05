@@ -16,7 +16,7 @@ import crypto from 'crypto';
  * to optimize them using FFmpeg
  */
 
-function processVideos(videoData = null) {
+async function processVideos(videoData = null) {
   console.log('🎬 Starting video processing integration...');
 
   const hashFile = join(process.cwd(), 'build', 'src', '.homepage-hashes.json');
@@ -350,14 +350,16 @@ function processVideos(videoData = null) {
         // For non-hero videos, just optimize the single file
         console.log('  🔧 Optimizing single video...');
 
-        const tempFile = join(
-          dirname(inputPath),
-          `${filename}_optimized.${fileExt}`
-        );
+        // Rename input file to temporary name
+        const tempInputPath = join(dirname(inputPath), `temp_input.${fileExt}`);
+        const moveCommand = process.platform === 'win32' ? 'move' : 'mv';
+        execSync(`"${moveCommand}" "${inputPath}" "${tempInputPath}"`, {
+          stdio: 'pipe',
+        });
 
         try {
           // Get video dimensions to determine scaling
-          const analysis = analyzeVideo(inputPath);
+          const analysis = analyzeVideo(tempInputPath);
           let scaleFilter =
             'scale=w=1920:-2:force_original_aspect_ratio=decrease';
 
@@ -384,7 +386,7 @@ function processVideos(videoData = null) {
           }
 
           execSync(
-            `ffmpeg -i "${inputPath}" \
+            `ffmpeg -i "${tempInputPath}" \
             -vf "${scaleFilter},fps=24" \
             -map 0:v:0 -map_metadata -1 \
             -c:v libx264 \
@@ -397,40 +399,44 @@ function processVideos(videoData = null) {
             -g 300 -keyint_min 300 \
             -movflags +faststart \
             -an \
-            -y "${tempFile}"`,
+            -y "${inputPath}"`,
             {
               stdio: 'pipe',
               cwd: process.cwd(),
             }
           );
 
-          // Replace original with optimized version (Windows compatible)
+          // Verify the optimization worked
+          if (existsSync(inputPath)) {
+            const finalStats = statSync(inputPath);
+            console.log(
+              `  ✅ Optimized video created (${Math.round(finalStats.size / 1024 / 1024)}MB)`
+            );
+          } else {
+            throw new Error('Optimized file was not created');
+          }
+
+          // Clean up temporary input file
           try {
-            // First delete the original file
             const deleteCommand =
               process.platform === 'win32' ? 'del' : 'rm -f';
-            execSync(`"${deleteCommand}" "${inputPath}"`, { stdio: 'pipe' });
-
-            // Then rename the optimized file to the original name
-            const moveCommand = process.platform === 'win32' ? 'move' : 'mv';
-            execSync(`"${moveCommand}" "${tempFile}" "${inputPath}"`, {
+            execSync(`"${deleteCommand}" "${tempInputPath}"`, {
               stdio: 'pipe',
             });
-
-            console.log('  ✅ Optimized video and replaced original');
-          } catch (error) {
-            console.log('  ⚠️  Failed to replace original file, keeping both');
-            // If replacement fails, at least we have the optimized version
+          } catch (cleanupError) {
+            console.log('  ⚠️  Could not clean up temporary input file');
           }
         } catch (error) {
-          console.log('  ⚠️  Failed to optimize, keeping original');
-          // Remove temp file if it exists
+          console.log(`  ⚠️  Failed to optimize: ${error.message}`);
+
+          // Restore original file if optimization failed
           try {
-            const removeCommand =
-              process.platform === 'win32' ? 'del' : 'rm -f';
-            execSync(`"${removeCommand}" "${tempFile}"`, { stdio: 'pipe' });
-          } catch (e) {
-            // Ignore errors
+            execSync(`"${moveCommand}" "${tempInputPath}" "${inputPath}"`, {
+              stdio: 'pipe',
+            });
+            console.log('  ✅ Restored original file');
+          } catch (restoreError) {
+            console.log('  ⚠️  Could not restore original file');
           }
         }
       }

@@ -628,7 +628,7 @@ async function buildProperties() {
     // Process videos with FFmpeg optimization
     console.log('\n🎬 Processing property videos with FFmpeg...');
     try {
-      processVideos();
+      await processVideos();
     } catch (error) {
       console.warn('⚠️  Property video processing failed:', error.message);
       console.log('💡 Property videos will be used as-is from Sanity');

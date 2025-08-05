@@ -775,7 +775,7 @@ async function exportContent() {
     // Process videos with FFmpeg optimization
     console.log('🎬 Processing videos with FFmpeg...');
     try {
-      processVideos();
+      await processVideos();
     } catch (error) {
       console.warn('⚠️  Video processing failed:', error.message);
       console.log('💡 Videos will be used as-is from Sanity');
