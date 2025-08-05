@@ -80,8 +80,8 @@ async function processVideos(videoData = null) {
         (videoStream.profile.includes('High') ||
           videoStream.profile.includes('Main'));
 
-      // Check if already small enough (width <= 1080)
-      const isSmallEnough = width <= 1080;
+      // Check if already small enough (fits within 1920x1080)
+      const isSmallEnough = width <= 1920 && height <= 1080;
 
       // Check if already has faststart (web optimized)
       // Look for moov atom at the beginning of the file
@@ -480,13 +480,8 @@ async function processVideos(videoData = null) {
 
       processedCount++;
 
-      // Update hash for the processed file
-      if (existsSync(inputPath)) {
-        const newHash = calculateFileHash(inputPath);
-        if (newHash) {
-          homepageHashes[video.hashKey] = newHash;
-        }
-      }
+      // Don't update hash - keep original CMS file hash to avoid re-processing
+      // The optimized file replaces the original, but we want to track the original hash
     } catch (error) {
       console.warn(
         `⚠️  Failed to process ${video.directory}/${video.file}:`,

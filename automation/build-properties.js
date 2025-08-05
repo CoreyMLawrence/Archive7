@@ -61,6 +61,22 @@ function calculateFileHash(filePath) {
   }
 }
 
+// Helper function to calculate hash from URL without downloading
+async function calculateUrlHash(url) {
+  if (!url) return null;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+
+    const arrayBuffer = await response.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    return crypto.createHash('md5').update(buffer).digest('hex');
+  } catch (error) {
+    return null;
+  }
+}
+
 // Helper function to download and save an asset with hash check
 async function downloadAssetWithHash(
   url,
@@ -72,13 +88,13 @@ async function downloadAssetWithHash(
 
   const filePath = join(propertyDir, filename);
 
-  // Check if file exists and hash matches
-  if (existsSync(filePath) && expectedHash) {
-    const currentHash = calculateFileHash(filePath);
-    if (currentHash === expectedHash) {
-      console.log(`✓ File unchanged: ${filename}`);
-      return filename;
-    }
+  // Calculate hash from URL first (before downloading)
+  const urlHash = await calculateUrlHash(url);
+
+  // If we have an expected hash and it matches the URL hash, skip download
+  if (expectedHash && urlHash && urlHash === expectedHash) {
+    console.log(`✓ File unchanged: ${filename}`);
+    return filename;
   }
 
   try {
@@ -159,7 +175,8 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
         else if (videoUrl.includes('.mov')) extension = 'mov';
 
         const filename = `${i + 1}.${extension}`;
-        const hashKey = `video_${i + 1}`;
+        const propertyId = propertyDir.split('/').pop();
+        const hashKey = `properties/${propertyId}/${filename}`;
 
         let downloaded = null;
         if (forceRedownload) {
@@ -184,8 +201,12 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
             type: 'video',
             index: i,
           });
-          // Update hash
-          fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+          // For videos, update hash to the URL hash (original file hash)
+          // This ensures we track the original file, not the optimized version
+          const urlHash = await calculateUrlHash(videoUrl);
+          if (urlHash) {
+            fileHashes[hashKey] = urlHash;
+          }
         }
       } else {
         // Process image file
@@ -215,10 +236,12 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
             filename: downloaded,
             type: 'image',
             alt: item.alt || '',
-            index: i,
           });
-          // Update hash
-          fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+          // Update hash to the URL hash (original file hash)
+          const urlHash = await calculateUrlHash(imageUrl);
+          if (urlHash) {
+            fileHashes[hashKey] = urlHash;
+          }
         }
       }
     } catch (error) {
@@ -269,7 +292,11 @@ async function processPropertyPDF(
     );
 
     if (downloaded) {
-      fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+      // Update hash to the URL hash (original file hash)
+      const urlHash = await calculateUrlHash(pdfUrl);
+      if (urlHash) {
+        fileHashes[hashKey] = urlHash;
+      }
       return filename;
     }
   } catch (error) {
@@ -296,7 +323,11 @@ async function processBrokerImage(broker, propertyDir, fileHashes) {
     );
 
     if (downloaded) {
-      fileHashes[hashKey] = calculateFileHash(join(propertyDir, filename));
+      // Update hash to the URL hash (original file hash)
+      const urlHash = await calculateUrlHash(imageUrl);
+      if (urlHash) {
+        fileHashes[hashKey] = urlHash;
+      }
       return filename;
     }
   } catch (error) {
