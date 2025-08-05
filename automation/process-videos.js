@@ -405,11 +405,23 @@ function processVideos(videoData = null) {
           );
 
           // Replace original with optimized version (Windows compatible)
-          const moveCommand = process.platform === 'win32' ? 'move' : 'mv';
-          execSync(`"${moveCommand}" "${tempFile}" "${inputPath}"`, {
-            stdio: 'pipe',
-          });
-          console.log('  ✅ Optimized video');
+          try {
+            // First delete the original file
+            const deleteCommand =
+              process.platform === 'win32' ? 'del' : 'rm -f';
+            execSync(`"${deleteCommand}" "${inputPath}"`, { stdio: 'pipe' });
+
+            // Then rename the optimized file to the original name
+            const moveCommand = process.platform === 'win32' ? 'move' : 'mv';
+            execSync(`"${moveCommand}" "${tempFile}" "${inputPath}"`, {
+              stdio: 'pipe',
+            });
+
+            console.log('  ✅ Optimized video and replaced original');
+          } catch (error) {
+            console.log('  ⚠️  Failed to replace original file, keeping both');
+            // If replacement fails, at least we have the optimized version
+          }
         } catch (error) {
           console.log('  ⚠️  Failed to optimize, keeping original');
           // Remove temp file if it exists
