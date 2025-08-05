@@ -11,8 +11,6 @@ window.globalImagePreloader = imagePreloader;
 // Robust function to get the best thumbnail for a property
 async function getPropertyThumbnail(propertyId) {
   try {
-    console.log(`🔍 Looking for thumbnail for property: ${propertyId}`);
-
     // Look for image files in order of preference: webp, jpg, png
     const imageExtensions = ['webp', 'jpg', 'jpeg', 'png'];
     let bestImage = null;
@@ -27,7 +25,6 @@ async function getPropertyThumbnail(propertyId) {
           const response = await fetch(imagePath, { method: 'HEAD' });
           if (response.ok) {
             bestImage = imagePath;
-            console.log(`✅ Found image: ${imagePath}`);
             break;
           }
         } catch (e) {
@@ -41,8 +38,6 @@ async function getPropertyThumbnail(propertyId) {
     if (bestImage) {
       return bestImage;
     }
-
-    console.log(`📹 No images found for ${propertyId}, looking for videos...`);
 
     // If no images found, look for video files to generate thumbnail
     const videoExtensions = ['mp4', 'webm', 'mov'];
@@ -58,7 +53,6 @@ async function getPropertyThumbnail(propertyId) {
           const response = await fetch(videoPath, { method: 'HEAD' });
           if (response.ok) {
             videoFile = videoPath;
-            console.log(`✅ Found video: ${videoPath}`);
             break;
           }
         } catch (e) {
@@ -70,11 +64,9 @@ async function getPropertyThumbnail(propertyId) {
 
     // If we found a video, create a thumbnail
     if (videoFile) {
-      console.log(`🎬 Creating thumbnail from video: ${videoFile}`);
       return await createVideoThumbnail(videoFile, propertyId);
     }
 
-    console.log(`⚠️ No media found for ${propertyId}, using fallback`);
     // Final fallback to hardcoded 1.webp
     return `./${propertyId}/1.webp`;
   } catch (error) {
@@ -185,7 +177,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Listen for cache clear events to reset the grid
     document.addEventListener('cacheCleared', () => {
       // Reset any grid-specific state if needed
-      console.log('🔄 Grid cache cleared - resetting state');
       // Ensure IS_FROM_CACHE is false so animations always play
       window.IS_FROM_CACHE = false;
       // Re-run animations to ensure search box animates
