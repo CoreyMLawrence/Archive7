@@ -242,10 +242,10 @@ async function processVideos(videoData = null) {
     try {
       // Check if we're in a container/environment that supports apt
       if (process.platform === 'linux') {
-        // Update package list
-        execSync('apt update', { stdio: 'pipe' });
-        // Install FFmpeg
-        execSync('apt install -y ffmpeg', { stdio: 'pipe' });
+        // Update package list with sudo
+        execSync('sudo apt update', { stdio: 'pipe' });
+        // Install FFmpeg with sudo
+        execSync('sudo apt install -y ffmpeg', { stdio: 'pipe' });
         console.log('✅ FFmpeg installed successfully');
         ffmpegInstalled = true;
       } else {
