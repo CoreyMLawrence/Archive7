@@ -418,11 +418,14 @@ async function processVideos(videoData = null) {
 
           // Clean up temporary input file
           try {
-            const deleteCommand =
-              process.platform === 'win32' ? 'del' : 'rm -f';
-            execSync(`"${deleteCommand}" "${tempInputPath}"`, {
-              stdio: 'pipe',
-            });
+            if (existsSync(tempInputPath)) {
+              const deleteCommand =
+                process.platform === 'win32' ? 'del' : 'rm -f';
+              execSync(`"${deleteCommand}" "${tempInputPath}"`, {
+                stdio: 'pipe',
+              });
+              console.log('  🗑️  Cleaned up temporary input file');
+            }
           } catch (cleanupError) {
             console.log('  ⚠️  Could not clean up temporary input file');
           }
