@@ -8,6 +8,147 @@ const imagePreloader = new window.PropertyImagePreloader();
 window.imagePreloader = imagePreloader;
 window.globalImagePreloader = imagePreloader;
 
+// Robust function to get the best thumbnail for a property
+async function getPropertyThumbnail(propertyId) {
+  try {
+    console.log(`🔍 Looking for thumbnail for property: ${propertyId}`);
+
+    // Look for image files in order of preference: webp, jpg, png
+    const imageExtensions = ['webp', 'jpg', 'jpeg', 'png'];
+    let bestImage = null;
+
+    // Check for numbered image files (1.webp, 2.webp, etc.)
+    // Start with the most common files first for better performance
+    for (let i = 1; i <= 3; i++) {
+      // Check first 3 files only
+      for (const ext of imageExtensions) {
+        const imagePath = `./${propertyId}/${i}.${ext}`;
+        try {
+          const response = await fetch(imagePath, { method: 'HEAD' });
+          if (response.ok) {
+            bestImage = imagePath;
+            console.log(`✅ Found image: ${imagePath}`);
+            break;
+          }
+        } catch (e) {
+          // Continue to next extension
+        }
+      }
+      if (bestImage) break;
+    }
+
+    // If we found an image, use it
+    if (bestImage) {
+      return bestImage;
+    }
+
+    console.log(`📹 No images found for ${propertyId}, looking for videos...`);
+
+    // If no images found, look for video files to generate thumbnail
+    const videoExtensions = ['mp4', 'webm', 'mov'];
+    let videoFile = null;
+
+    // Check for numbered video files
+    // Start with the most common files first for better performance
+    for (let i = 1; i <= 3; i++) {
+      // Check first 3 files only
+      for (const ext of videoExtensions) {
+        const videoPath = `./${propertyId}/${i}.${ext}`;
+        try {
+          const response = await fetch(videoPath, { method: 'HEAD' });
+          if (response.ok) {
+            videoFile = videoPath;
+            console.log(`✅ Found video: ${videoPath}`);
+            break;
+          }
+        } catch (e) {
+          // Continue to next extension
+        }
+      }
+      if (videoFile) break;
+    }
+
+    // If we found a video, create a thumbnail
+    if (videoFile) {
+      console.log(`🎬 Creating thumbnail from video: ${videoFile}`);
+      return await createVideoThumbnail(videoFile, propertyId);
+    }
+
+    console.log(`⚠️ No media found for ${propertyId}, using fallback`);
+    // Final fallback to hardcoded 1.webp
+    return `./${propertyId}/1.webp`;
+  } catch (error) {
+    console.warn(`❌ Failed to get thumbnail for ${propertyId}:`, error);
+    // Fallback to hardcoded 1.webp
+    return `./${propertyId}/1.webp`;
+  }
+}
+
+// Function to create video thumbnail using canvas
+async function createVideoThumbnail(videoPath, propertyId) {
+  return new Promise((resolve) => {
+    const video = document.createElement('video');
+    video.crossOrigin = 'anonymous';
+    video.muted = true;
+    video.preload = 'metadata';
+
+    video.onloadedmetadata = () => {
+      // Seek to 1 second or 25% of video duration, whichever is shorter
+      const seekTime = Math.min(1, video.duration * 0.25);
+      video.currentTime = seekTime;
+    };
+
+    video.onseeked = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Use higher resolution for better quality
+        const maxWidth = 800; // Increased from 400 for better quality
+        const aspectRatio = video.videoWidth / video.videoHeight;
+        const width = Math.min(maxWidth, video.videoWidth);
+        const height = width / aspectRatio;
+
+        // Set canvas size with device pixel ratio for crisp rendering
+        const devicePixelRatio = window.devicePixelRatio || 1;
+        canvas.width = width * devicePixelRatio;
+        canvas.height = height * devicePixelRatio;
+
+        // Scale the context to account for device pixel ratio
+        ctx.scale(devicePixelRatio, devicePixelRatio);
+
+        // Enable image smoothing for better quality
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Draw video frame to canvas at full quality
+        ctx.drawImage(video, 0, 0, width, height);
+
+        // Convert to data URL with higher quality
+        const thumbnailUrl = canvas.toDataURL('image/webp', 0.95); // Increased quality from 0.8
+
+        // Clean up
+        video.remove();
+        canvas.remove();
+
+        resolve(thumbnailUrl);
+      } catch (error) {
+        console.warn(`Failed to create thumbnail for ${propertyId}:`, error);
+        // Fallback to hardcoded 1.webp
+        resolve(`./${propertyId}/1.webp`);
+      }
+    };
+
+    video.onerror = () => {
+      console.warn(`Failed to load video for thumbnail: ${videoPath}`);
+      video.remove();
+      resolve(`./${propertyId}/1.webp`);
+    };
+
+    video.src = videoPath;
+  });
+}
+
 // Properties Grid Logic
 document.addEventListener('DOMContentLoaded', async () => {
   try {
@@ -27,7 +168,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const properties = data.properties || [];
 
     // Create property grid
-    createPropertyGrid(properties);
+    await createPropertyGrid(properties);
 
     // Initialize image preloading after grid is created
     imagePreloader.init(properties);
@@ -56,7 +197,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-function createPropertyGrid(properties) {
+async function createPropertyGrid(properties) {
   const grid = document.getElementById('properties-grid');
 
   if (properties.length === 0) {
@@ -68,22 +209,29 @@ function createPropertyGrid(properties) {
   // Clear loading spinner
   grid.innerHTML = '';
 
-  // Create property cards
-  properties.forEach((property, index) => {
-    const card = createPropertyCard(property, index);
+  // Create property cards asynchronously
+  for (let i = 0; i < properties.length; i++) {
+    const property = properties[i];
+    const card = await createPropertyCard(property, i);
     grid.appendChild(card);
-  });
+  }
 }
 
-function createPropertyCard(property, index) {
+async function createPropertyCard(property, index) {
   const card = document.createElement('a');
   card.className = 'property-card';
   card.href = `./${property.id}/`;
   // Remove initial inline styles - let GSAP handle them
   card.setAttribute('data-property-id', property.id);
 
-  // Create image source - try 1.webp first, fallback to placeholder
-  const imageSrc = `./${property.id}/1.webp`;
+  // Get the best thumbnail for this property
+  let imageSrc;
+  try {
+    imageSrc = await getPropertyThumbnail(property.id);
+  } catch (error) {
+    console.warn(`Failed to get thumbnail for ${property.id}:`, error);
+    imageSrc = `./${property.id}/1.webp`; // Fallback
+  }
 
   // Determine badge class based on availability status
   let badgeClass = '';
