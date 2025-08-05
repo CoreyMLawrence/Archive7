@@ -84,10 +84,21 @@ function processVideos(videoData = null) {
       const isSmallEnough = width <= 1080;
 
       // Check if already has faststart (web optimized)
+      // Look for moov atom at the beginning of the file
       const hasFaststart =
-        format.tags &&
-        (format.tags.compatible_brands || '').includes('isom') &&
-        (format.tags.compatible_brands || '').includes('mp42');
+        format.tags && (format.tags.compatible_brands || '').includes('isom');
+
+      // Alternative check: if moov is at the beginning (first 1000 bytes)
+      let moovAtStart = false;
+      try {
+        const header = readFileSync(videoPath, { start: 0, end: 1000 });
+        const moovIndex = header.indexOf('moov');
+        moovAtStart = moovIndex > 0 && moovIndex < 1000;
+      } catch (e) {
+        // Ignore read errors
+      }
+
+      const hasFaststartOptimized = hasFaststart || moovAtStart;
 
       // Check if bitrate is reasonable (not too high)
       const isReasonableBitrate = !bitrate || bitrate < 5000000; // 5Mbps
@@ -103,13 +114,15 @@ function processVideos(videoData = null) {
       console.log(`     File size: ${Math.round(filesize / 1024 / 1024)}MB`);
       console.log(`     Web optimized: ${isWebOptimized ? 'Yes' : 'No'}`);
       console.log(`     Small enough: ${isSmallEnough ? 'Yes' : 'No'}`);
-      console.log(`     Has faststart: ${hasFaststart ? 'Yes' : 'No'}`);
+      console.log(
+        `     Has faststart: ${hasFaststartOptimized ? 'Yes' : 'No'}`
+      );
 
       // If video is already optimized, skip processing
       if (
         isWebOptimized &&
         isSmallEnough &&
-        hasFaststart &&
+        hasFaststartOptimized &&
         isReasonableBitrate
       ) {
         console.log(`  ✅ Video is already optimized, skipping`);
