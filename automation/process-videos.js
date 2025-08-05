@@ -419,8 +419,14 @@ async function processVideos(videoData = null) {
           // Clean up temporary input file
           try {
             if (existsSync(tempInputPath)) {
+              // Ensure file is writable before deletion
+              if (process.platform !== 'win32') {
+                execSync(`chmod 644 "${tempInputPath}"`, { stdio: 'pipe' });
+              }
+
+              // Use rm -f to force deletion
               const deleteCommand =
-                process.platform === 'win32' ? 'del' : 'rm -f';
+                process.platform === 'win32' ? 'del /f' : 'rm -f';
               execSync(`"${deleteCommand}" "${tempInputPath}"`, {
                 stdio: 'pipe',
               });
@@ -428,6 +434,17 @@ async function processVideos(videoData = null) {
             }
           } catch (cleanupError) {
             console.log('  ⚠️  Could not clean up temporary input file');
+            // Try one more time with force
+            try {
+              if (existsSync(tempInputPath)) {
+                execSync(`rm -f "${tempInputPath}"`, { stdio: 'pipe' });
+                console.log('  🗑️  Force cleaned up temporary input file');
+              }
+            } catch (forceError) {
+              console.log(
+                '  ⚠️  Could not force clean up temporary input file'
+              );
+            }
           }
         } catch (error) {
           console.log(`  ⚠️  Failed to optimize: ${error.message}`);
