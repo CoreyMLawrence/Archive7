@@ -231,14 +231,31 @@ async function processVideos(videoData = null) {
     `📹 Found ${changedVideos.length} changed video file(s) to process`
   );
 
+  // Check if FFmpeg is available and install if needed
+  let ffmpegInstalled = false;
   try {
-    // Check if FFmpeg is available
     execSync('ffmpeg -version', { stdio: 'pipe' });
     console.log('✅ FFmpeg is available');
+    ffmpegInstalled = true;
   } catch (error) {
-    console.log('⚠️  FFmpeg not found, skipping video processing');
-    console.log('💡 Videos will be used as-is from Sanity');
-    return;
+    console.log('⚠️  FFmpeg not found, attempting to install...');
+    try {
+      // Check if we're in a container/environment that supports apt
+      if (process.platform === 'linux') {
+        // Update package list
+        execSync('apt update', { stdio: 'pipe' });
+        // Install FFmpeg
+        execSync('apt install -y ffmpeg', { stdio: 'pipe' });
+        console.log('✅ FFmpeg installed successfully');
+        ffmpegInstalled = true;
+      } else {
+        throw new Error('Not in a Linux environment that supports apt');
+      }
+    } catch (installError) {
+      console.log('⚠️  Failed to install FFmpeg:', installError.message);
+      console.log('💡 Videos will be used as-is from Sanity');
+      return;
+    }
   }
 
   // Check file sizes and warn if they exceed GitHub's limit (100MB)
