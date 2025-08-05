@@ -1,5 +1,5 @@
 // Simple test data file
-export default function() {
+module.exports = function () {
   return {
     title: 'SIMPLE TEST DATA',
     hero: {
@@ -7,8 +7,8 @@ export default function() {
         line1: 'SIMPLE',
         line2: 'TEST',
         line3: 'DATA',
-        line4: 'WORKS'
-      }
-    }
-  }
-}
+        line4: 'WORKS',
+      },
+    },
+  };
+};
