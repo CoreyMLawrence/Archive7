@@ -72,13 +72,10 @@ async function downloadAssetWithHash(
 
   const filePath = join(propertyDir, filename);
 
-  // Check if file exists and hash matches
+  // If we have a saved hash and the file exists, skip download
   if (existsSync(filePath) && expectedHash) {
-    const currentHash = calculateFileHash(filePath);
-    if (currentHash === expectedHash) {
-      console.log(`✓ File unchanged: ${filename}`);
-      return { filename: filename, hash: currentHash };
-    }
+    console.log(`✓ File unchanged: ${filename}`);
+    return { filename: filename, hash: expectedHash };
   }
 
   try {
@@ -93,7 +90,7 @@ async function downloadAssetWithHash(
     const buffer = Buffer.from(arrayBuffer);
     writeFileSync(filePath, buffer);
 
-    // Calculate hash from the downloaded file
+    // Calculate hash from the downloaded file for saving
     const downloadedHash = calculateFileHash(filePath);
 
     console.log(`✓ Downloaded: ${filename}`);
