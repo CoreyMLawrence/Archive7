@@ -61,22 +61,6 @@ function calculateFileHash(filePath) {
   }
 }
 
-// Helper function to calculate hash from URL without downloading
-async function calculateUrlHash(url) {
-  if (!url) return null;
-
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-
-    const arrayBuffer = await response.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    return crypto.createHash('md5').update(buffer).digest('hex');
-  } catch (error) {
-    return null;
-  }
-}
-
 // Helper function to download and save an asset with hash check
 async function downloadAssetWithHash(
   url,
@@ -84,17 +68,17 @@ async function downloadAssetWithHash(
   propertyDir,
   expectedHash = null
 ) {
-  if (!url) return null;
+  if (!url) return { filename: null, hash: null };
 
   const filePath = join(propertyDir, filename);
 
-  // Calculate hash from URL first (before downloading)
-  const urlHash = await calculateUrlHash(url);
-
-  // If we have an expected hash and it matches the URL hash, skip download
-  if (expectedHash && urlHash && urlHash === expectedHash) {
-    console.log(`✓ File unchanged: ${filename}`);
-    return filename;
+  // Check if file exists and hash matches
+  if (existsSync(filePath) && expectedHash) {
+    const currentHash = calculateFileHash(filePath);
+    if (currentHash === expectedHash) {
+      console.log(`✓ File unchanged: ${filename}`);
+      return { filename: filename, hash: currentHash };
+    }
   }
 
   try {
@@ -102,18 +86,21 @@ async function downloadAssetWithHash(
     const response = await fetch(url);
     if (!response.ok) {
       console.warn(`⚠️  Failed to download ${filename}: ${response.status}`);
-      return null;
+      return { filename: null, hash: null };
     }
 
     const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     writeFileSync(filePath, buffer);
 
+    // Calculate hash from the downloaded file
+    const downloadedHash = calculateFileHash(filePath);
+
     console.log(`✓ Downloaded: ${filename}`);
-    return filename;
+    return { filename: filename, hash: downloadedHash };
   } catch (error) {
     console.warn(`⚠️  Failed to download ${filename}:`, error.message);
-    return null;
+    return { filename: null, hash: null };
   }
 }
 
@@ -178,16 +165,16 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
         const propertyId = propertyDir.split('/').pop();
         const hashKey = `properties/${propertyId}/${filename}`;
 
-        let downloaded = null;
+        let downloadResult = null;
         if (forceRedownload) {
-          downloaded = await downloadAssetWithHash(
+          downloadResult = await downloadAssetWithHash(
             videoUrl,
             filename,
             propertyDir,
             null
           );
         } else {
-          downloaded = await downloadAssetWithHash(
+          downloadResult = await downloadAssetWithHash(
             videoUrl,
             filename,
             propertyDir,
@@ -195,17 +182,15 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
           );
         }
 
-        if (downloaded) {
+        if (downloadResult && downloadResult.filename) {
           processedMedia.push({
-            filename: downloaded,
+            filename: downloadResult.filename,
             type: 'video',
             index: i,
           });
-          // For videos, update hash to the URL hash (original file hash)
-          // This ensures we track the original file, not the optimized version
-          const urlHash = await calculateUrlHash(videoUrl);
-          if (urlHash) {
-            fileHashes[hashKey] = urlHash;
+          // Update hash from the download result
+          if (downloadResult.hash) {
+            fileHashes[hashKey] = downloadResult.hash;
           }
         }
       } else {
@@ -214,16 +199,16 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
         const filename = `${i + 1}.webp`;
         const hashKey = `image_${i + 1}`;
 
-        let downloaded = null;
+        let downloadResult = null;
         if (forceRedownload) {
-          downloaded = await downloadAssetWithHash(
+          downloadResult = await downloadAssetWithHash(
             imageUrl,
             filename,
             propertyDir,
             null
           );
         } else {
-          downloaded = await downloadAssetWithHash(
+          downloadResult = await downloadAssetWithHash(
             imageUrl,
             filename,
             propertyDir,
@@ -231,16 +216,15 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
           );
         }
 
-        if (downloaded) {
+        if (downloadResult && downloadResult.filename) {
           processedMedia.push({
-            filename: downloaded,
+            filename: downloadResult.filename,
             type: 'image',
             alt: item.alt || '',
           });
-          // Update hash to the URL hash (original file hash)
-          const urlHash = await calculateUrlHash(imageUrl);
-          if (urlHash) {
-            fileHashes[hashKey] = urlHash;
+          // Update hash from the download result
+          if (downloadResult.hash) {
+            fileHashes[hashKey] = downloadResult.hash;
           }
         }
       }
@@ -284,20 +268,19 @@ async function processPropertyPDF(
       }
     }
 
-    const downloaded = await downloadAssetWithHash(
+    const downloadResult = await downloadAssetWithHash(
       pdfUrl,
       filename,
       propertyDir,
       fileHashes[hashKey]
     );
 
-    if (downloaded) {
-      // Update hash to the URL hash (original file hash)
-      const urlHash = await calculateUrlHash(pdfUrl);
-      if (urlHash) {
-        fileHashes[hashKey] = urlHash;
+    if (downloadResult && downloadResult.filename) {
+      // Update hash from the download result
+      if (downloadResult.hash) {
+        fileHashes[hashKey] = downloadResult.hash;
       }
-      return filename;
+      return downloadResult.filename;
     }
   } catch (error) {
     console.warn('⚠️  Failed to process PDF:', error.message);
@@ -315,20 +298,19 @@ async function processBrokerImage(broker, propertyDir, fileHashes) {
     const filename = 'broker-photo.webp';
     const hashKey = 'broker_photo';
 
-    const downloaded = await downloadAssetWithHash(
+    const downloadResult = await downloadAssetWithHash(
       imageUrl,
       filename,
       propertyDir,
       fileHashes[hashKey]
     );
 
-    if (downloaded) {
-      // Update hash to the URL hash (original file hash)
-      const urlHash = await calculateUrlHash(imageUrl);
-      if (urlHash) {
-        fileHashes[hashKey] = urlHash;
+    if (downloadResult && downloadResult.filename) {
+      // Update hash from the download result
+      if (downloadResult.hash) {
+        fileHashes[hashKey] = downloadResult.hash;
       }
-      return filename;
+      return downloadResult.filename;
     }
   } catch (error) {
     console.warn('⚠️  Failed to process broker image:', error.message);
