@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-05T15:43:24.848Z",
+  "generated": "2025-08-06T01:17:02.499Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -20,7 +20,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-08-05",
+      "lastmod": "2025-08-06",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
@@ -174,7 +174,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-odessa",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-05",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
