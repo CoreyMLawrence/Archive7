@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:20:17.369Z",
+  "generated": "2025-08-07T00:24:14.689Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -188,21 +188,21 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-palmetto",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-panama-city-beach",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-plano",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -216,7 +216,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-prosper",
-      "lastmod": "2025-07-11",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -321,7 +321,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-pea-ridge",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
