@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:11:23.146Z",
+  "generated": "2025-08-07T00:13:14.798Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -321,7 +321,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jacksonville",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
