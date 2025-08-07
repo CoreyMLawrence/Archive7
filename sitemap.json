@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:03:21.570Z",
+  "generated": "2025-08-07T00:05:12.425Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -55,21 +55,21 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-celina",
-      "lastmod": "2025-07-21",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-covell-crossings",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-cypress",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
