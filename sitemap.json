@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:13:14.798Z",
+  "generated": "2025-08-07T00:15:13.937Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 52,
+  "totalUrls": 51,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -139,7 +139,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-kyle",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -287,13 +287,6 @@
     {
       "loc": "https://ashtongray.com/properties/ag-weatherford",
       "lastmod": "2025-07-24",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
-    },
-    {
-      "loc": "https://ashtongray.com/properties/new-braunfels",
-      "lastmod": "2025-06-21",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
