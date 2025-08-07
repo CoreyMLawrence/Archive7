@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T21:11:33.064Z",
+  "generated": "2025-08-07T21:13:39.577Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -118,7 +118,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-hwy-281-san-antonio",
-      "lastmod": "2025-07-08",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
