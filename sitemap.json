@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T16:23:45.230Z",
+  "generated": "2025-08-07T16:28:46.810Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -48,7 +48,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-broken-arrow",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
