@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:05:12.425Z",
+  "generated": "2025-08-07T00:08:16.950Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 52,
   "urls": [
@@ -76,21 +76,21 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-fate",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-freeport",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-garland",
-      "lastmod": "2025-06-18",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
