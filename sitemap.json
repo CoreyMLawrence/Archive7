@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-07T00:15:13.937Z",
+  "generated": "2025-08-07T00:17:56.277Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -160,14 +160,14 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-new-port-richey",
-      "lastmod": "2025-07-29",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-ocala",
-      "lastmod": "2025-07-24",
+      "lastmod": "2025-08-07",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"

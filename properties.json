@@ -337,20 +337,6 @@
       "description": "• Surrounded by medical office parks\n• NWC of Virginia Pkwy & Ridge Rd\n• Average household income in 3 mi. radius is over $150,000"
     },
     {
-      "id": "new-braunfels",
-      "name": "AG New Braunfels",
-      "address": "2144 FM 1101 New Braunfels, TX 78130",
-      "lat": "29.715405",
-      "lng": "-98.070168",
-      "lot_size": null,
-      "availability": "Available",
-      "year_built": null,
-      "size": "16,000 SF",
-      "available_space": "1,000 - 16,000 SF",
-      "co_tenants": "TBD",
-      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
-    },
-    {
       "id": "ag-new-port-richey",
       "name": "AG New Port Richey",
       "address": "Little Rd., New Port Richey, FL 34654",

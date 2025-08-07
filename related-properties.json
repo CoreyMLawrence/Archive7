@@ -918,17 +918,6 @@
   ],
   "ag-hwy-281-san-antonio": [
     {
-      "id": "new-braunfels",
-      "name": "AG New Braunfels",
-      "address": "2144 FM 1101 New Braunfels, TX 78130",
-      "distanceMiles": 23.10952890725434,
-      "formattedDistance": "23 mi",
-      "availability": "Available",
-      "size": "16,000 SF",
-      "available_space": "1,000 - 16,000 SF",
-      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
-    },
-    {
       "id": "potranco-rd-san-antonio-tx",
       "name": "Potranco Rd - San Antonio, TX",
       "address": "Potranco Rd & Hwy 211 | San Antonio, TX 78245",
@@ -1044,17 +1033,6 @@
     }
   ],
   "ag-kyle": [
-    {
-      "id": "new-braunfels",
-      "name": "AG New Braunfels",
-      "address": "2144 FM 1101 New Braunfels, TX 78130",
-      "distanceMiles": 25.55965806669847,
-      "formattedDistance": "26 mi",
-      "availability": "Available",
-      "size": "16,000 SF",
-      "available_space": "1,000 - 16,000 SF",
-      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
-    },
     {
       "id": "ag-round-rock",
       "name": "AG Round Rock",
@@ -1445,41 +1423,6 @@
       "size": "10,000 SF",
       "available_space": "1,000 - 10,000 SF",
       "description": "• Great visibility fronting Hwy 287\n• Directly across from new HEB\n• Surrounded by national users"
-    }
-  ],
-  "new-braunfels": [
-    {
-      "id": "ag-hwy-281-san-antonio",
-      "name": "AG Hwy 281 San Antonio",
-      "address": "25219 US Hwy 281 N San Antonio, TX 78260",
-      "distanceMiles": 23.10952890725434,
-      "formattedDistance": "23 mi",
-      "availability": "Available",
-      "size": "10,000 SF",
-      "available_space": "3,200 SF",
-      "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
-    },
-    {
-      "id": "ag-kyle",
-      "name": "AG Kyle",
-      "address": "Amberwood S., Kyle, TX 78640",
-      "distanceMiles": 25.55965806669847,
-      "formattedDistance": "26 mi",
-      "availability": "Available",
-      "size": "11,000 SF",
-      "available_space": "1,000 - 8,500 SF",
-      "description": "• Adjacent to brand new Crunch Fitness anchoring the power center\n• Retail center located off of I-35 connecting Austin & San Antonio\n• Strategically located in a new construction power center with strong national anchors like Frost Bank\n• Well positioned next to national retail brands like Frost Bank, Starbucks, Texas Roadhouse"
-    },
-    {
-      "id": "potranco-rd-san-antonio-tx",
-      "name": "Potranco Rd - San Antonio, TX",
-      "address": "Potranco Rd & Hwy 211 | San Antonio, TX 78245",
-      "distanceMiles": 47.725832528434175,
-      "formattedDistance": "48 mi",
-      "availability": "Available",
-      "size": "11,980 SF",
-      "available_space": "1,433 - 3,414 SF",
-      "description": "• Excellent AHHI exceeding $115,000 near multiple residential communities\n• Highly desirable retail frontage in Potranco Rd Corridor (28,000+ VPD)\n• Located adjacent to brand new Chick-fil-A, HEB, and QuickTrip"
     }
   ],
   "ag-new-port-richey": [
@@ -2864,17 +2807,6 @@
       "size": "10,000 SF",
       "available_space": "3,200 SF",
       "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
-    },
-    {
-      "id": "new-braunfels",
-      "name": "AG New Braunfels",
-      "address": "2144 FM 1101 New Braunfels, TX 78130",
-      "distanceMiles": 47.725832528434175,
-      "formattedDistance": "48 mi",
-      "availability": "Available",
-      "size": "16,000 SF",
-      "available_space": "1,000 - 16,000 SF",
-      "description": "• Booming growth metrics in the area in excess of 39%\n• Site is adjacent to 128 bed Resolute Baptist Hospital\n• Dense multifamily growth planned in the corridor\n• Strong retail presence with new Starbucks and Freiheit Village"
     }
   ]
 }
