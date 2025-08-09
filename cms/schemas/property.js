@@ -33,6 +33,16 @@ export default {
   type: 'document',
   icon: PropertyIcon, // << Added icon here
   fields: [
+    // Pin-only toggle FIRST
+    {
+      name: 'pinOnly',
+      title: 'Pin Only',
+      type: 'boolean',
+      description:
+        'If checked, this property will be shown only as a map pin and does not require full content.',
+      initialValue: false,
+    },
+    // Then the rest of the fields
     {
       name: 'id',
       title: 'Property ID',
@@ -48,15 +58,6 @@ export default {
           .error(
             'Property ID must be lowercase letters, numbers, and hyphens only'
           ),
-    },
-    // Inserted: Pin-only toggle
-    {
-      name: 'pinOnly',
-      title: 'Pin Only',
-      type: 'boolean',
-      description:
-        'If checked, this property will be shown only as a map pin and does not require full content.',
-      initialValue: false,
     },
     {
       name: 'name',
@@ -94,6 +95,7 @@ export default {
       ],
       validation: (Rule) => Rule.required(),
     },
+    // Availability - hide and relax validation when pinOnly
     {
       name: 'availability',
       title: 'Availability',
@@ -105,41 +107,54 @@ export default {
           { title: 'Completed', value: 'Completed' },
         ],
       },
-      validation: (Rule) => Rule.required(),
+      hidden: ({ document }) => !!document?.pinOnly,
+      validation: (Rule) =>
+        Rule.custom((val, context) => {
+          if (context?.document?.pinOnly) return true;
+          return val ? true : 'Availability is required';
+        }),
     },
+    // Size - hide when pinOnly
     {
       name: 'size',
       title: 'Size',
       type: 'string',
       description: 'Total size of the property (e.g., 10,000 SF)',
+      hidden: ({ document }) => !!document?.pinOnly,
       validation: (Rule) =>
         Rule.custom((size, context) => {
           if (context?.document?.pinOnly) return true;
           return size ? true : 'Size is required';
         }),
     },
+    // Available Space - hide when pinOnly
     {
       name: 'available_space',
       title: 'Available Space',
       type: 'string',
       description: 'Available space range (e.g., 1,000-6,800 SF)',
+      hidden: ({ document }) => !!document?.pinOnly,
       validation: (Rule) =>
         Rule.custom((val, context) => {
           if (context?.document?.pinOnly) return true;
           return val ? true : 'Available space is required';
         }),
     },
+    // Co-tenants - hide when pinOnly
     {
       name: 'co_tenants',
       title: 'Co-tenants',
       type: 'string',
       description: 'Current co-tenants or "TBD" if none',
+      hidden: ({ document }) => !!document?.pinOnly,
     },
+    // Description - hide when pinOnly
     {
       name: 'description',
       title: 'Description',
       type: 'text',
       description: 'Detailed description of the property with bullet points',
+      hidden: ({ document }) => !!document?.pinOnly,
       validation: (Rule) =>
         Rule.custom((desc, context) => {
           if (context?.document?.pinOnly) return true;
@@ -148,6 +163,7 @@ export default {
             : 'Description is required';
         }),
     },
+    // Property Media - hide when pinOnly
     {
       name: 'images',
       title: 'Property Media',
@@ -169,6 +185,7 @@ export default {
       ],
       description:
         'Array of property images and videos for carousel display (order matters - will be numbered sequentially)',
+      hidden: ({ document }) => !!document?.pinOnly,
       validation: (Rule) =>
         Rule.custom((images, context) => {
           if (context?.document?.pinOnly) return true;
@@ -177,6 +194,7 @@ export default {
             : 'At least one media item is required';
         }),
     },
+    // Brochure - hide when pinOnly
     {
       name: 'brochure',
       title: 'Property Brochure',
@@ -185,13 +203,16 @@ export default {
       options: {
         accept: '.pdf',
       },
+      hidden: ({ document }) => !!document?.pinOnly,
     },
+    // Assigned Broker - hide when pinOnly
     {
       name: 'broker',
       title: 'Assigned Broker',
       type: 'reference',
       to: [{ type: 'broker' }],
       description: 'Select the broker assigned to this property',
+      hidden: ({ document }) => !!document?.pinOnly,
     },
   ],
   preview: {
