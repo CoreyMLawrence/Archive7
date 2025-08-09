@@ -49,6 +49,15 @@ export default {
             'Property ID must be lowercase letters, numbers, and hyphens only'
           ),
     },
+    // Inserted: Pin-only toggle
+    {
+      name: 'pinOnly',
+      title: 'Pin Only',
+      type: 'boolean',
+      description:
+        'If checked, this property will be shown only as a map pin and does not require full content.',
+      initialValue: false,
+    },
     {
       name: 'name',
       title: 'Property Name',
@@ -103,14 +112,22 @@ export default {
       title: 'Size',
       type: 'string',
       description: 'Total size of the property (e.g., 10,000 SF)',
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) =>
+        Rule.custom((size, context) => {
+          if (context?.document?.pinOnly) return true;
+          return size ? true : 'Size is required';
+        }),
     },
     {
       name: 'available_space',
       title: 'Available Space',
       type: 'string',
       description: 'Available space range (e.g., 1,000-6,800 SF)',
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) =>
+        Rule.custom((val, context) => {
+          if (context?.document?.pinOnly) return true;
+          return val ? true : 'Available space is required';
+        }),
     },
     {
       name: 'co_tenants',
@@ -123,7 +140,13 @@ export default {
       title: 'Description',
       type: 'text',
       description: 'Detailed description of the property with bullet points',
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) =>
+        Rule.custom((desc, context) => {
+          if (context?.document?.pinOnly) return true;
+          return desc && String(desc).trim().length > 0
+            ? true
+            : 'Description is required';
+        }),
     },
     {
       name: 'images',
@@ -147,7 +170,12 @@ export default {
       description:
         'Array of property images and videos for carousel display (order matters - will be numbered sequentially)',
       validation: (Rule) =>
-        Rule.required().min(1).error('At least one media item is required'),
+        Rule.custom((images, context) => {
+          if (context?.document?.pinOnly) return true;
+          return Array.isArray(images) && images.length > 0
+            ? true
+            : 'At least one media item is required';
+        }),
     },
     {
       name: 'brochure',

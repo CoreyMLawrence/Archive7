@@ -24,7 +24,7 @@ const client = createClient({
 
 async function exportPropertiesJson() {
   try {
-    const query = `*[_type == "property"] | order(name asc) {
+    const query = `*[_type == "property" && pinOnly != true] | order(name asc) {
       _id,
       name,
       slug,
@@ -42,13 +42,13 @@ async function exportPropertiesJson() {
     const uniqueProperties = new Map();
     properties.forEach((p) => {
       const id = sanitizePropertyId(p.slug?.current, p.name);
-      
+
       // Skip properties with empty description
       if (!p.description || p.description.trim() === '') {
         console.warn(`⚠️  Property ${p.name} has empty description, skipping`);
         return;
       }
-      
+
       if (!uniqueProperties.has(id)) {
         uniqueProperties.set(id, {
           id,
@@ -62,12 +62,12 @@ async function exportPropertiesJson() {
           size: p.size || '',
           available_space: p.available_space || '',
           co_tenants: p.co_tenants || '',
-          description: p.description || ''
+          description: p.description || '',
         });
       }
     });
     const processed = {
-      properties: Array.from(uniqueProperties.values())
+      properties: Array.from(uniqueProperties.values()),
     };
     const outPath = join(process.cwd(), 'properties.json');
     writeFileSync(outPath, JSON.stringify(processed, null, 2));
@@ -75,6 +75,44 @@ async function exportPropertiesJson() {
   } catch (err) {
     console.error('❌ Failed to export properties.json:', err);
     process.exit(1);
+  }
+}
+
+async function exportPinOnlyPropertiesJson() {
+  try {
+    const query = `*[_type == "property" && pinOnly == true] | order(name asc) {
+      _id,
+      name,
+      slug,
+      address,
+      coordinates { lat, lng },
+      availability
+    }`;
+    const pinProps = await client.fetch(query);
+    const uniquePins = new Map();
+    pinProps.forEach((p) => {
+      const id = sanitizePropertyId(p.slug?.current, p.name);
+      if (!uniquePins.has(id)) {
+        uniquePins.set(id, {
+          id,
+          name: p.name,
+          address: p.address || '',
+          lat: p.coordinates?.lat || '',
+          lng: p.coordinates?.lng || '',
+          availability: p.availability || 'Available',
+        });
+      }
+    });
+
+    const outPath = join(process.cwd(), 'pin-only-properties.json');
+    writeFileSync(
+      outPath,
+      JSON.stringify({ properties: Array.from(uniquePins.values()) }, null, 2)
+    );
+    console.log('✅ pin-only-properties.json exported from CMS.');
+  } catch (err) {
+    console.error('❌ Failed to export pin-only-properties.json:', err);
+    // Do not exit(1) to avoid affecting build; this is not part of default build flow
   }
 }
 

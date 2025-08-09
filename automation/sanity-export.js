@@ -425,7 +425,7 @@ async function exportContent() {
     const [homepage, properties, trackingScripts] = await Promise.all([
       client.fetch(`*[_type == "homepage"][0]`),
       client.fetch(
-        `*[_type == "property" && !(_id in path("drafts.**"))] | order(name asc)`
+        `*[_type == "property" && !(_id in path("drafts.**")) && pinOnly != true] | order(name asc)`
       ),
       client.fetch(
         `*[_type == "trackingScript" && !(_id in path("drafts.**")) && enabled == true] | order(scriptName asc)`

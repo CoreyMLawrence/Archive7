@@ -8,6 +8,8 @@ import { propertyManager } from './property-service.js';
 import { addPropertiesToMap, setupMapLayerToggle } from './map-ui.js';
 import { refreshMapLegendScrollTrigger } from '../map-legend.js';
 import './map-animation.js';
+import { addPinOnlyMarkersToMap } from './pin-only-service.js';
+import { getStatusColor } from './map-styles.js';
 
 // Debug configuration
 const DEBUG_MODE = false; // Set to true to enable debug logging
@@ -358,6 +360,9 @@ async function initMap() {
     // Add properties to map using our centralized property manager
     // Always fetch fresh property data - don't cache property data
     const bounds = await addPropertiesToMap(map);
+
+    // Add pin-only markers to the map
+    await addPinOnlyMarkersToMap(map, getStatusColor);
 
     // Try to restore previous map state from cache (only position/zoom/map type)
     const restored = mapCache.restoreMapState(map);
