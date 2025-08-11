@@ -12,7 +12,7 @@ import {
 } from 'fs';
 import { join, extname, dirname } from 'path';
 import { fetch } from 'undici';
-import crypto from 'crypto';
+
 import nunjucks from 'nunjucks';
 import 'dotenv/config';
 import { generateTimestamp } from './image-timestamp-utils.js';
@@ -51,31 +51,35 @@ function sanitizePropertyId(slug, name) {
     .replace(/^-|-$/g, '');
 }
 
-// Helper function to calculate file hash
-function calculateFileHash(filePath) {
+// Helper function to get CMS asset hash from Sanity
+async function getCMSAssetHash(assetRef) {
+  if (!assetRef) return null;
+
   try {
-    const fileBuffer = readFileSync(filePath);
-    return crypto.createHash('md5').update(fileBuffer).digest('hex');
+    // Get the asset metadata from Sanity to get the hash
+    const asset = await client.getDocument(assetRef);
+    return asset?.sha1hash || asset?._id || assetRef;
   } catch (error) {
-    return null;
+    // Fallback to using the asset ref as hash if we can't fetch metadata
+    return assetRef;
   }
 }
 
-// Helper function to download and save an asset with hash check
-async function downloadAssetWithHash(
+// Helper function to download and save an asset with CMS hash check
+async function downloadAssetWithCMSHash(
   url,
   filename,
   propertyDir,
-  expectedHash = null
+  cmsHash = null
 ) {
   if (!url) return { filename: null, hash: null };
 
   const filePath = join(propertyDir, filename);
 
-  // If we have a saved hash and the file exists, skip download
-  if (existsSync(filePath) && expectedHash) {
+  // If we have a CMS hash and the file exists, skip download
+  if (existsSync(filePath) && cmsHash) {
     console.log(`✓ File unchanged: ${filename}`);
-    return { filename: filename, hash: expectedHash };
+    return { filename: filename, hash: cmsHash };
   }
 
   try {
@@ -90,11 +94,8 @@ async function downloadAssetWithHash(
     const buffer = Buffer.from(arrayBuffer);
     writeFileSync(filePath, buffer);
 
-    // Calculate hash from the downloaded file for saving
-    const downloadedHash = calculateFileHash(filePath);
-
     console.log(`✓ Downloaded: ${filename}`);
-    return { filename: filename, hash: downloadedHash };
+    return { filename: filename, hash: cmsHash };
   } catch (error) {
     console.warn(`⚠️  Failed to download ${filename}:`, error.message);
     return { filename: null, hash: null };
@@ -105,44 +106,17 @@ async function downloadAssetWithHash(
 async function processPropertyMedia(media, propertyDir, fileHashes) {
   if (!media || !Array.isArray(media)) media = [];
 
-  // Build the new asset ID list from Sanity
-  const newAssetIds = media.map(
-    (item) => item?.asset?._ref || item?.asset?._id || ''
-  );
-  const prevAssetIds = fileHashes._mediaAssetIds || [];
-  let forceRedownload = false;
-
-  // If the asset ID list or order has changed (including removals), force redownload
-  if (
-    newAssetIds.length !== prevAssetIds.length ||
-    newAssetIds.some((id, i) => id !== prevAssetIds[i])
-  ) {
-    forceRedownload = true;
-    // Remove all existing numbered media files
-    const existingFiles = readdirSync(propertyDir);
-    for (const file of existingFiles) {
-      if (/^\d+\.(webp|mp4|webm|ogg|mov)$/.test(file)) {
-        try {
-          unlinkSync(join(propertyDir, file));
-        } catch (e) {
-          console.warn(`⚠️  Could not delete old media file: ${file}`);
-        }
-      }
-    }
-    // Also remove old media hashes for removed files
-    Object.keys(fileHashes).forEach((key) => {
-      if (/^(image|video)_\d+$/.test(key)) {
-        delete fileHashes[key];
-      }
-    });
-  }
-
   const processedMedia = [];
+
   for (let i = 0; i < media.length; i++) {
     const item = media[i];
     if (!item || !item.asset || !item.asset._ref) continue;
 
     try {
+      // Get CMS hash for this asset
+      const cmsHash = await getCMSAssetHash(item.asset._ref);
+      const hashKey = `media_${i + 1}`;
+
       // Check if this is a video file
       const isVideo =
         item._type === 'file' || item.asset._ref.includes('file-');
@@ -159,25 +133,13 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
         else if (videoUrl.includes('.mov')) extension = 'mov';
 
         const filename = `${i + 1}.${extension}`;
-        const propertyId = propertyDir.split('/').pop();
-        const hashKey = `properties/${propertyId}/${filename}`;
 
-        let downloadResult = null;
-        if (forceRedownload) {
-          downloadResult = await downloadAssetWithHash(
-            videoUrl,
-            filename,
-            propertyDir,
-            null
-          );
-        } else {
-          downloadResult = await downloadAssetWithHash(
-            videoUrl,
-            filename,
-            propertyDir,
-            fileHashes[hashKey]
-          );
-        }
+        const downloadResult = await downloadAssetWithCMSHash(
+          videoUrl,
+          filename,
+          propertyDir,
+          fileHashes[hashKey] === cmsHash ? cmsHash : null
+        );
 
         if (downloadResult && downloadResult.filename) {
           processedMedia.push({
@@ -185,33 +147,20 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
             type: 'video',
             index: i,
           });
-          // Update hash from the download result
-          if (downloadResult.hash) {
-            fileHashes[hashKey] = downloadResult.hash;
-          }
+          // Store the CMS hash
+          fileHashes[hashKey] = cmsHash;
         }
       } else {
         // Process image file
         const imageUrl = urlFor(item).format('webp').quality(90).url();
         const filename = `${i + 1}.webp`;
-        const hashKey = `image_${i + 1}`;
 
-        let downloadResult = null;
-        if (forceRedownload) {
-          downloadResult = await downloadAssetWithHash(
-            imageUrl,
-            filename,
-            propertyDir,
-            null
-          );
-        } else {
-          downloadResult = await downloadAssetWithHash(
-            imageUrl,
-            filename,
-            propertyDir,
-            fileHashes[hashKey]
-          );
-        }
+        const downloadResult = await downloadAssetWithCMSHash(
+          imageUrl,
+          filename,
+          propertyDir,
+          fileHashes[hashKey] === cmsHash ? cmsHash : null
+        );
 
         if (downloadResult && downloadResult.filename) {
           processedMedia.push({
@@ -219,10 +168,8 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
             type: 'image',
             alt: item.alt || '',
           });
-          // Update hash from the download result
-          if (downloadResult.hash) {
-            fileHashes[hashKey] = downloadResult.hash;
-          }
+          // Store the CMS hash
+          fileHashes[hashKey] = cmsHash;
         }
       }
     } catch (error) {
@@ -230,8 +177,6 @@ async function processPropertyMedia(media, propertyDir, fileHashes) {
     }
   }
 
-  // Always update the asset ID list for next build
-  fileHashes._mediaAssetIds = newAssetIds;
   return processedMedia;
 }
 
@@ -248,9 +193,12 @@ async function processPropertyPDF(
     const ref = pdfAsset.asset._ref || pdfAsset.asset._id;
     if (!ref) return null;
 
+    // Get CMS hash for PDF asset
+    const cmsHash = await getCMSAssetHash(ref);
+    const hashKey = 'pdf_brochure';
+
     const pdfUrl = `https://cdn.sanity.io/files/${client.config().projectId}/${client.config().dataset}/${ref.replace('file-', '').replace('-pdf', '.pdf')}`;
     const filename = `${propertyId}.pdf`;
-    const hashKey = 'pdf_brochure';
 
     // Clean up any old PDF files with different names
     const existingFiles = readdirSync(propertyDir);
@@ -265,18 +213,16 @@ async function processPropertyPDF(
       }
     }
 
-    const downloadResult = await downloadAssetWithHash(
+    const downloadResult = await downloadAssetWithCMSHash(
       pdfUrl,
       filename,
       propertyDir,
-      fileHashes[hashKey]
+      fileHashes[hashKey] === cmsHash ? cmsHash : null
     );
 
     if (downloadResult && downloadResult.filename) {
-      // Update hash from the download result
-      if (downloadResult.hash) {
-        fileHashes[hashKey] = downloadResult.hash;
-      }
+      // Store the CMS hash
+      fileHashes[hashKey] = cmsHash;
       return downloadResult.filename;
     }
   } catch (error) {
@@ -291,22 +237,23 @@ async function processBrokerImage(broker, propertyDir, fileHashes) {
   if (!broker || !broker.photo || !broker.photo.asset) return null;
 
   try {
-    const imageUrl = urlFor(broker.photo).format('webp').quality(90).url();
-    const filename = 'broker-photo.webp';
+    // Get CMS hash for broker photo
+    const cmsHash = await getCMSAssetHash(broker.photo.asset._ref);
     const hashKey = 'broker_photo';
 
-    const downloadResult = await downloadAssetWithHash(
+    const imageUrl = urlFor(broker.photo).format('webp').quality(90).url();
+    const filename = 'broker-photo.webp';
+
+    const downloadResult = await downloadAssetWithCMSHash(
       imageUrl,
       filename,
       propertyDir,
-      fileHashes[hashKey]
+      fileHashes[hashKey] === cmsHash ? cmsHash : null
     );
 
     if (downloadResult && downloadResult.filename) {
-      // Update hash from the download result
-      if (downloadResult.hash) {
-        fileHashes[hashKey] = downloadResult.hash;
-      }
+      // Store the CMS hash
+      fileHashes[hashKey] = cmsHash;
       return downloadResult.filename;
     }
   } catch (error) {
