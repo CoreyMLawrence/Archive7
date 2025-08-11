@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-08-11T01:25:47.343Z",
+  "generated": "2025-08-11T16:49:48.661Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -356,7 +356,7 @@
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-08-09",
+      "lastmod": "2025-08-11",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"

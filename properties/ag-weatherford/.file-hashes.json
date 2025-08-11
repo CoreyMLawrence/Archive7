@@ -1,5 +1,5 @@
 {
-  "pdf_brochure": "135ec0e406b06e4c6c173dcf0f4497c8",
+  "pdf_brochure": "d0f879adaacb59640d8e3bffd87abec4",
   "_imageAssetIds": [
     "image-8baeb61083fb92dcb0ff406e6d9d48123ac6d8b3-1490x875-webp",
     "image-9187cbc2afae7c0ccb0d5bd37d79a3fff5f4a377-1599x935-webp",
@@ -12,5 +12,6 @@
     "image-8baeb61083fb92dcb0ff406e6d9d48123ac6d8b3-1490x875-webp",
     "image-9187cbc2afae7c0ccb0d5bd37d79a3fff5f4a377-1599x935-webp",
     "image-b82ffd790ca3359eb0e41d71f211c2254973330a-1231x778-webp"
-  ]
+  ],
+  "pdf_brochure_assetId": "file-d5f4314cd224a668ccd73215cc0c3e7e6acc372f-pdf"
 }

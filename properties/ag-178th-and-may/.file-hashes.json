@@ -1,5 +1,5 @@
 {
-  "pdf_brochure": "bbfa1c0949e149afa643a273c562f8ef",
+  "pdf_brochure": "cd1183a577630b7ac5f0bf9d8370fd51",
   "_imageAssetIds": [
     "image-c6175444fb74a263ccada85bf1ef64cb8aba6323-1323x772-webp",
     "image-3ac6ab4a76c1d48e61c90a086655af3a16821c4f-1060x899-webp"
@@ -11,5 +11,6 @@
   ],
   "properties/ag-178th-and-may/3.mp4": "bf253f85a5101faf99e1d3a0a7272586",
   "image_1": "5d4d62d9410fd788bb70ccbee7871362",
-  "image_2": "788d9ed5ca3769ea274e673afe07eac8"
+  "image_2": "788d9ed5ca3769ea274e673afe07eac8",
+  "pdf_brochure_assetId": "file-d8824d0a5ac8a1e746432cca1ceef864d8b83de9-pdf"
 }
