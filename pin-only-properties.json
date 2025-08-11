@@ -7,6 +7,246 @@
       "lat": "35.2043017",
       "lng": "-89.8322547",
       "availability": "Completed"
+    },
+    {
+      "id": "b896cace-0c3e-4006-af58-4814dbc098a2",
+      "name": "AG AIM OK RE Holdings, LLC",
+      "address": "112 SW 134th, Oklahoma City, OK",
+      "lat": "35.3336683",
+      "lng": "-97.5144205",
+      "availability": ""
+    },
+    {
+      "id": "56690aca-45a8-4e17-8706-752a52d051bd",
+      "name": "AG Anna RE Holdings, LLC",
+      "address": "601 S Ferguson Parkway, Anna, TX",
+      "lat": "33.3460651",
+      "lng": "-96.5703459",
+      "availability": ""
+    },
+    {
+      "id": "26a5aa78-07a7-46d5-859d-5310c7105c6b",
+      "name": "AG Carrollton RE Holdings, LLC",
+      "address": "1920 Parker Rd, Carrollton, TX",
+      "lat": "33.0440615",
+      "lng": "-96.8815549",
+      "availability": ""
+    },
+    {
+      "id": "07d1cdb8-255f-49d5-a715-583046b4045f",
+      "name": "AG Clark RE Holdings, LLC",
+      "address": "7811 E 71st Street South, Tulsa, OK",
+      "lat": "36.0603923",
+      "lng": "-95.7117198",
+      "availability": ""
+    },
+    {
+      "id": "d3d18a13-8cc9-449d-810e-3ba94362256e",
+      "name": "AG Edinburg RE Holdings, LLC",
+      "address": "4649 S Jackson Rd, Edinburg, TX",
+      "lat": "26.2606022",
+      "lng": "-98.1967162",
+      "availability": ""
+    },
+    {
+      "id": "563a3e02-41d9-4372-9a7b-d2726de06da6",
+      "name": "AG Enid RE Holdings, LLC",
+      "address": "5202 W Owen K Garriott, Enid, OK",
+      "lat": "36.3914603",
+      "lng": "-97.9440219",
+      "availability": ""
+    },
+    {
+      "id": "9ed99464-159c-4aa4-840d-05240379f983",
+      "name": "AG Gulf Breeze RE Holdings, LLC",
+      "address": "4354 Gulf Breeze Parkway, Gulf Breeze, FL",
+      "lat": "30.3940905",
+      "lng": "-87.0442780",
+      "availability": ""
+    },
+    {
+      "id": "ad65f67b-4760-4de8-bad6-0b1c69a3fc1f",
+      "name": "AG Mustang RE Holdings, LLC",
+      "address": "1233 East Hwy 152, Mustang, OK",
+      "lat": "35.3925285",
+      "lng": "-97.7023749",
+      "availability": ""
+    },
+    {
+      "id": "0dd31d56-6e09-48da-9fb3-8c5e7575efaa",
+      "name": "AG Ponca City RE Holdings, LLC",
+      "address": "115 Patton Drive, Ponca City, OK",
+      "lat": "36.7261857",
+      "lng": "-97.0123750",
+      "availability": ""
+    },
+    {
+      "id": "03f3a9b0-9304-4467-aade-657c214e16c4",
+      "name": "AG Quail Springs RE Holdings, LLC",
+      "address": "14424 N May Ave, Oklahoma City, OK",
+      "lat": "35.6177477",
+      "lng": "-97.5666248",
+      "availability": ""
+    },
+    {
+      "id": "5a53bd27-e638-49ac-ac97-a0e63fc4f2b2",
+      "name": "AG Santa Fe RE Holdings, LLC",
+      "address": "138 SW 134th, Oklahoma City, OK",
+      "lat": "35.3338687",
+      "lng": "-97.5148951",
+      "availability": ""
+    },
+    {
+      "id": "029d3c8b-28d0-4faf-a36c-6b835ad04820",
+      "name": "AG Sunnyvale RE Holdings, LLC",
+      "address": "480 US Hwy 80, Sunnyvale, TX",
+      "lat": "32.7832640",
+      "lng": "-96.5601677",
+      "availability": ""
+    },
+    {
+      "id": "eb1c828c-ba2c-49d5-b6b3-551249a189a5",
+      "name": "AG Waterloo RE Holdings, LLC",
+      "address": "5401 E Covell Rd, Edmond, OK",
+      "lat": "35.6823606",
+      "lng": "-97.4104854",
+      "availability": ""
+    },
+    {
+      "id": "c7d957c0-afb9-4752-8322-48fa37d22f44",
+      "name": "AG Western RE Holdings, LLC",
+      "address": "11521 S Western Ave, Oklahoma City, OK",
+      "lat": "35.3525843",
+      "lng": "-97.5305494",
+      "availability": ""
+    },
+    {
+      "id": "0c65c6a4-867a-4df0-9972-fb2a5cfa5db4",
+      "name": "AGMOD RE Holdings, LLC",
+      "address": "2233 NW 178th St, Edmond, OK",
+      "lat": "35.6534881",
+      "lng": "-97.5530929",
+      "availability": ""
+    },
+    {
+      "id": "91c3787f-7ff8-4e13-8790-af582c0e363f",
+      "name": "AGRIGGS RE Holdings, LLC",
+      "address": "901 E Main Street, Yukon, OK",
+      "lat": "35.5082423",
+      "lng": "-97.7274550",
+      "availability": ""
+    },
+    {
+      "id": "eb2cd721-ba7b-4090-b99f-8d7074f0a229",
+      "name": "AGTKA RE Holdings, LLC",
+      "address": "2319 N 9th St, Broken Arrow, OK",
+      "lat": "36.0745023",
+      "lng": "-95.7788406",
+      "availability": ""
+    },
+    {
+      "id": "3a4cf3ce-5071-40bd-a260-7bcf9ab54058",
+      "name": "Fountain Square RE Holdings, LLC",
+      "address": "1439 S Western Ave, Stillwater, OK",
+      "lat": "36.1055095",
+      "lng": "-97.0869678",
+      "availability": ""
+    },
+    {
+      "id": "65f1e1f6-1c74-451e-8ace-fa5989e476f9",
+      "name": "Glenpool RE Holdings, LLC",
+      "address": "12100 S Yukon Ave, Glenpool, OK",
+      "lat": "35.9877852",
+      "lng": "-96.0202024",
+      "availability": ""
+    },
+    {
+      "id": "1c1504a8-1506-4756-8f19-2b619ee3213a",
+      "name": "Harvard RE Holdings, LLC",
+      "address": "3516 E 31st St, Tulsa, OK",
+      "lat": "36.1182989",
+      "lng": "-95.9373872",
+      "availability": ""
+    },
+    {
+      "id": "35f5b8e0-bada-489c-afc8-0534446020b4",
+      "name": "Moore Medical RE Holdings, LLC",
+      "address": "1110 Magnolia Ct, Moore, OK",
+      "lat": "35.3109346",
+      "lng": "-97.4957130",
+      "availability": ""
+    },
+    {
+      "id": "9cf8f72a-7fff-452b-aa91-010e20ef16e2",
+      "name": "North Park Dr. RE Holdings, LLC",
+      "address": "5700 N Park Dr, Watauga, TX",
+      "lat": "32.8862217",
+      "lng": "-97.2609374",
+      "availability": ""
+    },
+    {
+      "id": "ad89f997-fee4-4c21-96da-297b6d543c9d",
+      "name": "Piedmont RE Holdings, LLC",
+      "address": "12000 NW Expressway, Yukon, OK",
+      "lat": "35.6029813",
+      "lng": "-97.7455589",
+      "availability": ""
+    },
+    {
+      "id": "9f4e6ca9-d417-43b5-a9fe-15e1a7136711",
+      "name": "Riverwest RE Holdings, LLC",
+      "address": "152 Alexander Blvd, Sand Springs, OK",
+      "lat": "36.1346348",
+      "lng": "-96.1163108",
+      "availability": ""
+    },
+    {
+      "id": "4874c5a6-7a6d-41cd-bfe0-4b579f4fb430",
+      "name": "TAG Glenpool RE Holdings, LLC",
+      "address": "12190 S. Waco Ave., Glenpool, OK",
+      "lat": "35.9862526",
+      "lng": "-96.0199978",
+      "availability": ""
+    },
+    {
+      "id": "8d2c850a-3c78-4719-b930-e2d63ceffa1b",
+      "name": "TAG Mustang RE Holdings, LLC",
+      "address": "1709 S Mustang Rd, Mustang, OK",
+      "lat": "35.4487733",
+      "lng": "-97.7277774",
+      "availability": ""
+    },
+    {
+      "id": "1fc1fca4-c89d-428a-98b9-4357d518916d",
+      "name": "TAG Norman RE Holdings, LLC",
+      "address": "3075 Classen Blvd, Norman, OK",
+      "lat": "35.1814427",
+      "lng": "-97.4186357",
+      "availability": ""
+    },
+    {
+      "id": "1b918494-2fdb-4698-b51b-ebb02d763038",
+      "name": "Wimberley Walker RE Holdings, LLC",
+      "address": "101 Twilight Trail, Wimberley, TX",
+      "lat": "30.0000738",
+      "lng": "-98.1058481",
+      "availability": ""
+    },
+    {
+      "id": "095d9e61-5d7f-4856-b4d7-5e9f2e6ef93c",
+      "name": "Woodland RE Holdings, LLC",
+      "address": "216 W Covell Rd, Edmond, OK",
+      "lat": "35.6812705",
+      "lng": "-97.4842525",
+      "availability": ""
+    },
+    {
+      "id": "4a0b1206-9cbd-4aa3-995e-6501090e7bb8",
+      "name": "Yukon RE Holdings, LLC",
+      "address": "1728 Professional Circle, Yukon, OK",
+      "lat": "35.4804539",
+      "lng": "-97.7714956",
+      "availability": ""
     }
   ]
 }
