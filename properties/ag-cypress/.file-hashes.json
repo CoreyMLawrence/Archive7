@@ -1,5 +1,5 @@
 {
-  "pdf_brochure": "281b0c6cd06ca13fd8f5ebec1c44b07f",
+  "pdf_brochure": "file-b717bcca7aa68790ebbd37183d96254506c02ff7-pdf",
   "_imageAssetIds": [
     "image-36c739cfed919099966889156e1016905d3d5bdb-1920x1080-webp",
     "image-790f224f077bba51a91db0c0de8b0ef8e262e171-1920x1080-webp"
@@ -10,5 +10,7 @@
     "image-36c739cfed919099966889156e1016905d3d5bdb-1920x1080-webp",
     "image-790f224f077bba51a91db0c0de8b0ef8e262e171-1920x1080-webp"
   ],
-  "pdf_brochure_assetId": "file-b717bcca7aa68790ebbd37183d96254506c02ff7-pdf"
+  "pdf_brochure_assetId": "file-b717bcca7aa68790ebbd37183d96254506c02ff7-pdf",
+  "media_1": "image-36c739cfed919099966889156e1016905d3d5bdb-1920x1080-webp",
+  "media_2": "image-790f224f077bba51a91db0c0de8b0ef8e262e171-1920x1080-webp"
 }
