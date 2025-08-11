@@ -81,10 +81,11 @@ export function addPinOnlyMarkersToMap(map, getStatusColor) {
   const PIN_ONLY_GRAY = '#9aa0a6';
 
   return fetchPinOnlyProperties().then((pins) => {
-    pins.forEach((p) => {
+    // Create all markers first but don't add them to the map yet
+    const markers = pins.map((p) => {
       const marker = new google.maps.Marker({
         position: p.position,
-        map,
+        map: null, // Don't add to map yet
         title: p.name,
         propertyStatus: p.status,
         clickable: false, // default cursor, no pointer
@@ -99,8 +100,20 @@ export function addPinOnlyMarkersToMap(map, getStatusColor) {
           anchor: new google.maps.Point(12, 30),
         },
         zIndex: 500,
+        animation: google.maps.Animation.DROP,
       });
-      state.markers.push({ marker, property: p });
+      return { marker, property: p };
+    });
+
+    // Store markers for filtering
+    state.markers = markers;
+
+    // Use requestAnimationFrame to ensure all markers are added to the map at the same time
+    // This will sync them with the regular property markers
+    requestAnimationFrame(() => {
+      markers.forEach(({ marker }) => {
+        marker.setMap(map);
+      });
     });
 
     return state.markers;
