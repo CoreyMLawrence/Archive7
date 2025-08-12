@@ -892,6 +892,30 @@
       "description": "• 27%+ population growth rate over the next 5+ years with 140,000+ AHHI\n• Positioned next to market’s primary town center anchored by Walmart and new Lowe’s\n• Strong multifamily growth rate with emerging suburbs under development"
     }
   ],
+  "ag-georgetown": [
+    {
+      "id": "ag-round-rock",
+      "name": "AG Round Rock",
+      "address": "16225 Ranch Rd 620 N Austin, TX 78717",
+      "distanceMiles": 13.641913116036717,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "8,064 SF",
+      "available_space": "1,000 - 4,064 SF",
+      "description": "• Medtail center positioned on US FM 620\n• Located in high traffic corridor of Round Rock\n• Strategically located between I-35 & US Hwy 45\n• Strong national retailer presence in the corridor featuring HEB, Chick-Fil-A, and Starbucks"
+    },
+    {
+      "id": "ag-kyle",
+      "name": "AG Kyle",
+      "address": "Amberwood S., Kyle, TX 78640",
+      "distanceMiles": 46.14264306799574,
+      "formattedDistance": "46 mi",
+      "availability": "Available",
+      "size": "11,000 SF",
+      "available_space": "1,000 - 8,500 SF",
+      "description": "• Adjacent to brand new Crunch Fitness anchoring the power center\n• Retail center located off of I-35 connecting Austin & San Antonio\n• Strategically located in a new construction power center with strong national anchors like Frost Bank\n• Well positioned next to national retail brands like Frost Bank, Starbucks, Texas Roadhouse"
+    }
+  ],
   "ag-humble": [
     {
       "id": "ag-spring",
@@ -1054,6 +1078,17 @@
       "size": "10,000 SF",
       "available_space": "3,200 SF",
       "description": "• Just SE of Timberwood Park, a new residential development with 3,263 platted lots\n• Median home price = $302K\n• $180M expansion recently completed immediately across the site along Hwy 281\n• Co-Tenants: Timberwood Orthodontics, Pieper Smiles, PJ’s Coffee\n"
+    },
+    {
+      "id": "ag-georgetown",
+      "name": "AG Georgetown",
+      "address": "Williams Dr & Verde Vista Rd Georgetown, TX 78633",
+      "distanceMiles": 46.14264306799574,
+      "formattedDistance": "46 mi",
+      "availability": "Available",
+      "size": "7,500 SF",
+      "available_space": "1,000 - 7,500",
+      "description": "Booming community showing 5-year population growth in excess of 40%\nStrong positioning at signalized intersection high-traffic corridor\nAdjacent to brand new Sprouts power center with numerous national brands"
     }
   ],
   "ag-mansfield": [
@@ -2407,6 +2442,17 @@
     }
   ],
   "ag-round-rock": [
+    {
+      "id": "ag-georgetown",
+      "name": "AG Georgetown",
+      "address": "Williams Dr & Verde Vista Rd Georgetown, TX 78633",
+      "distanceMiles": 13.641913116036717,
+      "formattedDistance": "14 mi",
+      "availability": "Available",
+      "size": "7,500 SF",
+      "available_space": "1,000 - 7,500",
+      "description": "Booming community showing 5-year population growth in excess of 40%\nStrong positioning at signalized intersection high-traffic corridor\nAdjacent to brand new Sprouts power center with numerous national brands"
+    },
     {
       "id": "ag-kyle",
       "name": "AG Kyle",

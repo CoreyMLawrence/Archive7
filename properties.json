@@ -183,6 +183,20 @@
       "description": "• Strong national co-tenancy to drive surrounding foot traffic.\n• Positioned fronting President George-Bush Hwy, direct visibility to 100,000 cars per day\n• The population within a 1-mile radius increased 32% from 2010 to 2020\n• Warm Gray Shell Delivery"
     },
     {
+      "id": "ag-georgetown",
+      "name": "AG Georgetown",
+      "address": "Williams Dr & Verde Vista Rd Georgetown, TX 78633",
+      "lat": "30.689659",
+      "lng": "-97.724248",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "7,500 SF",
+      "available_space": "1,000 - 7,500",
+      "co_tenants": "",
+      "description": "Booming community showing 5-year population growth in excess of 40%\nStrong positioning at signalized intersection high-traffic corridor\nAdjacent to brand new Sprouts power center with numerous national brands"
+    },
+    {
       "id": "ag-happy-valley",
       "name": "AG Happy Valley",
       "address": "6817 W Happy Valley Rd, Peoria, AZ 85383",
