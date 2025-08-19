@@ -1056,6 +1056,32 @@
       "description": "• Retail shop space positioned adjacent to Oklahoma City MSA's second Whole Foods anchored development scheduled to open in late 2026\n• Above average household incomes and population growth projected- AHHI exceeding $120,000 in radii with projected population growth of 3.0% annually\n• Positioned in bustling growth corridor of Edmond, OK, one of America's best suburbs\n• Established retail trade home to Starbucks, Crest Foods, Braum's, Qdoba, and a host of future quick service and fast causal outparcel operators"
     }
   ],
+  "ag-jacksonville": [
+    {
+      "id": "ag-jacksonville-bartram",
+      "name": "AG Jacksonville Bartram",
+      "address": "Race Track Rd Jacksonville, Florida",
+      "distanceMiles": 9.26221328285056,
+      "formattedDistance": "9.3 mi",
+      "availability": "Available",
+      "size": "10,500 SF",
+      "available_space": "1,200-10,500 SF",
+      "description": "End-cap with drive-thru available\nPositioned next to a 1,600 acre mixed-use master plan community under development directly south\nAdjacent to Durbin Pavilion - a power center with over 650,000 SF of anchors, junior box retail, and shadowed anchored shop space including Walmart and Home Depot\nExcellent AHHI exceeding $140K near multiple residential communities"
+    }
+  ],
+  "ag-jacksonville-bartram": [
+    {
+      "id": "ag-jacksonville",
+      "name": "AG Jacksonville",
+      "address": "7746 Gate Pwky, Jacksonville, FL 32256",
+      "distanceMiles": 9.26221328285056,
+      "formattedDistance": "9.3 mi",
+      "availability": "Completed",
+      "size": "10,500 SF",
+      "available_space": "1,000-10,500 SF",
+      "description": "• End-cap with drive-thru available\n• Positioned adjacent to nation's premier retail destination, St. Johns Town Center averaging 7 million annual visits\n• Located at the entrance of northern Florida's only Ikea Store.\n• Booming demographic profile - Greater than 2.1% annual population growth projected annually"
+    }
+  ],
   "ag-kyle": [
     {
       "id": "ag-round-rock",

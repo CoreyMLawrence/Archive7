@@ -295,6 +295,20 @@
       "description": "• End-cap with drive-thru available\n• Positioned adjacent to nation's premier retail destination, St. Johns Town Center averaging 7 million annual visits\n• Located at the entrance of northern Florida's only Ikea Store.\n• Booming demographic profile - Greater than 2.1% annual population growth projected annually"
     },
     {
+      "id": "ag-jacksonville-bartram",
+      "name": "AG Jacksonville Bartram",
+      "address": "Race Track Rd Jacksonville, Florida",
+      "lat": "30.104996",
+      "lng": "-81.509558",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "10,500 SF",
+      "available_space": "1,200-10,500 SF",
+      "co_tenants": "",
+      "description": "End-cap with drive-thru available\nPositioned next to a 1,600 acre mixed-use master plan community under development directly south\nAdjacent to Durbin Pavilion - a power center with over 650,000 SF of anchors, junior box retail, and shadowed anchored shop space including Walmart and Home Depot\nExcellent AHHI exceeding $140K near multiple residential communities"
+    },
+    {
       "id": "ag-kyle",
       "name": "AG Kyle",
       "address": "Amberwood S., Kyle, TX 78640",
