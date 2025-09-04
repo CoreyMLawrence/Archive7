@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-09-04T19:08:32.884Z",
+  "generated": "2025-09-04T19:40:15.043Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -167,7 +167,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-ocala",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-04",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
