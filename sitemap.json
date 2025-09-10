@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-09-10T21:00:43.385Z",
+  "generated": "2025-09-10T22:01:48.814Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -230,7 +230,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-roanoke",
-      "lastmod": "2025-08-27",
+      "lastmod": "2025-09-10",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
