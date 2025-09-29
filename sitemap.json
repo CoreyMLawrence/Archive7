@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-09-29T21:43:37.787Z",
+  "generated": "2025-09-29T21:45:11.652Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -195,7 +195,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-panama-city-beach",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
