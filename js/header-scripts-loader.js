@@ -20,7 +20,7 @@
     console.log('Header Scripts Loader Debug:', {
       currentPath,
       pathSegments,
-      segmentCount: pathSegments.length
+      segmentCount: pathSegments.length,
     });
 
     if (pathSegments.length <= 1) {
