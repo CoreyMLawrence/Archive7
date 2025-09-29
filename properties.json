@@ -197,6 +197,20 @@
       "description": "Booming community showing 5-year population growth in excess of 40%\nStrong positioning at signalized intersection high-traffic corridor\nAdjacent to brand new Sprouts power center with numerous national brands"
     },
     {
+      "id": "ag-goldentriangle-tx",
+      "name": "AG Golden Triangle",
+      "address": "Golden Triangle Blvd. & Park Vista Blvd Fort Worth, TX 76244",
+      "lat": "32.933141",
+      "lng": " -97.266808",
+      "lot_size": null,
+      "availability": "Available",
+      "year_built": null,
+      "size": "7,700 SF",
+      "available_space": "1,200-7,700 SF",
+      "co_tenants": "",
+      "description": "• Prime retail center positioned on Golden Triangle Blvd. (18,356 VPD)\n• Strong retail presence in corridor including numerous national brands\n• Healthy average household incomes totaling nearly $200K\n• Shadow anchored by Walmart Super center"
+    },
+    {
       "id": "ag-happy-valley",
       "name": "AG Happy Valley",
       "address": "6817 W Happy Valley Rd, Peoria, AZ 85383",
@@ -484,7 +498,7 @@
       "lat": "33.086861",
       "lng": "-96.804001",
       "lot_size": null,
-      "availability": "Available",
+      "availability": "Leased",
       "year_built": null,
       "size": "7,000 SF",
       "available_space": "1,000 - 7,000 SF",
