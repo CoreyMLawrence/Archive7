@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-09-29T21:35:11.432Z",
+  "generated": "2025-09-29T21:43:37.787Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -167,14 +167,14 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-ocala",
-      "lastmod": "2025-09-04",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-odessa",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -188,7 +188,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-palmetto",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -216,7 +216,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-riverview",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -237,7 +237,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-sara-rd",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -251,14 +251,14 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-springdale",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-st-petersburg",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -279,7 +279,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-weatherford",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -307,7 +307,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-jacksonville",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"
