@@ -9,25 +9,19 @@ function loadHeader() {
   const currentPath = window.location.pathname;
   const pathSegments = currentPath
     .split('/')
-    .filter((segment) => segment.length > 0);
+    .filter((segment) => segment !== '');
 
-  // Remove the last segment if it's a file (has extension) or if we're in a subdirectory
-  if (pathSegments.length > 0) {
-    const lastSegment = pathSegments[pathSegments.length - 1];
-    if (lastSegment.includes('.') || pathSegments.length > 1) {
-      pathSegments.pop();
-    }
+  let headerPath;
+
+  if (pathSegments.length <= 1) {
+    // Root level or single directory (e.g., "/" or "/properties")
+    headerPath = '/components/header.html';
+  } else {
+    // Multiple levels deep - calculate relative path
+    const depth = pathSegments.length;
+    const backPath = '../'.repeat(depth);
+    headerPath = `${backPath}components/header.html`;
   }
-
-  // Build relative path to components directory
-  const relativePath =
-    pathSegments.length > 0
-      ? '../'.repeat(pathSegments.length) + 'components/header.html'
-      : 'components/header.html';
-
-  const headerPath = relativePath;
-
-  // console.log('Loading header from:', headerPath);
 
   fetch(headerPath)
     .then((response) => response.text())

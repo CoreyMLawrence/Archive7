@@ -8,8 +8,33 @@
 
   // Load header scripts dynamically
   function loadHeaderScripts() {
-    // Use absolute path from site root - this works for both development and production
-    const headerScriptsPath = '/components/header-scripts.html';
+    // Calculate the correct path based on current page location
+    const currentPath = window.location.pathname;
+    let headerScriptsPath;
+
+    // Determine depth based on path segments (excluding empty segments)
+    const pathSegments = currentPath
+      .split('/')
+      .filter((segment) => segment !== '');
+
+    console.log('Header Scripts Loader Debug:', {
+      currentPath,
+      pathSegments,
+      segmentCount: pathSegments.length
+    });
+
+    if (pathSegments.length <= 1) {
+      // Root level or single directory (e.g., "/" or "/properties")
+      headerScriptsPath = '/components/header-scripts.html';
+    } else {
+      // Multiple levels deep - calculate relative path
+      // For /properties/property-name/ we need to go back 2 levels: ../../
+      const depth = pathSegments.length;
+      const backPath = '../'.repeat(depth);
+      headerScriptsPath = `${backPath}components/header-scripts.html`;
+    }
+
+    console.log('Calculated header scripts path:', headerScriptsPath);
 
     fetch(headerScriptsPath)
       .then((response) => {
