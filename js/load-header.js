@@ -5,8 +5,27 @@ function loadHeader() {
 
   if (!headerPlaceholder || !mobileMenu) return;
 
-  // Use absolute path from site root - this works for both development and production
-  const headerPath = '/components/header.html';
+  // Calculate relative path to components directory based on current page location
+  const currentPath = window.location.pathname;
+  const pathSegments = currentPath
+    .split('/')
+    .filter((segment) => segment.length > 0);
+
+  // Remove the last segment if it's a file (has extension) or if we're in a subdirectory
+  if (pathSegments.length > 0) {
+    const lastSegment = pathSegments[pathSegments.length - 1];
+    if (lastSegment.includes('.') || pathSegments.length > 1) {
+      pathSegments.pop();
+    }
+  }
+
+  // Build relative path to components directory
+  const relativePath =
+    pathSegments.length > 0
+      ? '../'.repeat(pathSegments.length) + 'components/header.html'
+      : 'components/header.html';
+
+  const headerPath = relativePath;
 
   // console.log('Loading header from:', headerPath);
 
