@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-09-29T21:32:02.682Z",
+  "generated": "2025-09-29T21:35:11.432Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 51,
   "urls": [
@@ -76,7 +76,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-fate",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -118,7 +118,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-hwy-281-san-antonio",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -201,13 +201,6 @@
       "type": "property"
     },
     {
-      "loc": "https://ashtongray.com/properties/ag-plano",
-      "lastmod": "2025-08-07",
-      "changefreq": "monthly",
-      "priority": "0.8",
-      "type": "property"
-    },
-    {
       "loc": "https://ashtongray.com/properties/ag-princeton",
       "lastmod": "2025-06-18",
       "changefreq": "monthly",
@@ -216,7 +209,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-prosper",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -237,7 +230,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-round-rock",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -251,7 +244,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-spring",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -300,7 +293,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/potranco-rd-san-antonio-tx",
-      "lastmod": "2025-08-07",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
@@ -322,6 +315,13 @@
     {
       "loc": "https://ashtongray.com/properties/ag-pea-ridge",
       "lastmod": "2025-08-07",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/properties/ag-plano",
+      "lastmod": "2025-09-29",
       "changefreq": "monthly",
       "priority": "0.7",
       "type": "property"

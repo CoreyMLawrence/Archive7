@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-fate</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-hwy-281-san-antonio</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -169,12 +169,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ashtongray.com/properties/ag-plano</loc>
-    <lastmod>2025-08-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://ashtongray.com/properties/ag-princeton</loc>
     <lastmod>2025-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -182,7 +176,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-prosper</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -200,7 +194,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-round-rock</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -212,7 +206,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-spring</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -254,7 +248,7 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/potranco-rd-san-antonio-tx</loc>
-    <lastmod>2025-08-07</lastmod>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -273,6 +267,12 @@
   <url>
     <loc>https://ashtongray.com/properties/ag-pea-ridge</loc>
     <lastmod>2025-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/properties/ag-plano</loc>
+    <lastmod>2025-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
