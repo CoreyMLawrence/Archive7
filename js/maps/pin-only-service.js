@@ -79,7 +79,7 @@ export function addPinOnlyMarkersToMap(map, getStatusColor) {
   document.addEventListener('mapFilterChanged', listener);
 
   // Material-ish neutral gray for pin-only markers
-  const PIN_ONLY_GRAY = '#9aa0a6';
+  const PIN_ONLY_GRAY = '#4fe7af';
 
   return fetchPinOnlyProperties().then((pins) => {
     // Create all markers first but don't add them to the map yet
