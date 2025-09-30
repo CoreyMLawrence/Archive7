@@ -7,34 +7,53 @@
   'use strict';
 
   // Load header scripts dynamically
+
   function loadHeaderScripts() {
-    // Calculate the correct path based on current page location
-    const currentPath = window.location.pathname;
+    // Determine the base URL for fetching header-scripts.html
     let headerScriptsPath;
-
-    // Determine depth based on path segments (excluding empty segments)
-    const pathSegments = currentPath
-      .split('/')
-      .filter((segment) => segment !== '');
-
-    console.log('Header Scripts Loader Debug:', {
-      currentPath,
-      pathSegments,
-      segmentCount: pathSegments.length,
-    });
-
-    if (pathSegments.length <= 1) {
-      // Root level or single directory (e.g., "/" or "/properties")
-      headerScriptsPath = '/components/header-scripts.html';
-    } else {
-      // Multiple levels deep - calculate relative path
-      // For /properties/property-name/ we need to go back 2 levels: ../../
-      const depth = pathSegments.length;
-      const backPath = '../'.repeat(depth);
-      headerScriptsPath = `${backPath}components/header-scripts.html`;
+    // Find the script tag for this file
+    const scripts = document.getElementsByTagName('script');
+    let thisScriptSrc = '';
+    for (let i = 0; i < scripts.length; i++) {
+      if (scripts[i].src && scripts[i].src.includes('header-scripts-loader.js')) {
+        thisScriptSrc = scripts[i].src;
+        break;
+      }
     }
-
-    console.log('Calculated header scripts path:', headerScriptsPath);
+    try {
+      const scriptUrl = new URL(thisScriptSrc, window.location.origin);
+      const isRemote = scriptUrl.origin !== window.location.origin;
+      if (isRemote) {
+        // Use the remote origin as base
+        headerScriptsPath = scriptUrl.origin + '/components/header-scripts.html';
+      } else {
+        // Local logic as before
+        const currentPath = window.location.pathname;
+        const pathSegments = currentPath
+          .split('/')
+          .filter((segment) => segment !== '');
+        if (pathSegments.length <= 1) {
+          headerScriptsPath = '/components/header-scripts.html';
+        } else {
+          const depth = pathSegments.length;
+          const backPath = '../'.repeat(depth);
+          headerScriptsPath = `${backPath}components/header-scripts.html`;
+        }
+      }
+    } catch (e) {
+      // Fallback to local logic
+      const currentPath = window.location.pathname;
+      const pathSegments = currentPath
+        .split('/')
+        .filter((segment) => segment !== '');
+      if (pathSegments.length <= 1) {
+        headerScriptsPath = '/components/header-scripts.html';
+      } else {
+        const depth = pathSegments.length;
+        const backPath = '../'.repeat(depth);
+        headerScriptsPath = `${backPath}components/header-scripts.html`;
+      }
+    }
 
     fetch(headerScriptsPath)
       .then((response) => {

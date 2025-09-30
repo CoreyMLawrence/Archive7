@@ -5,22 +5,51 @@ function loadHeader() {
 
   if (!headerPlaceholder || !mobileMenu) return;
 
-  // Calculate relative path to components directory based on current page location
-  const currentPath = window.location.pathname;
-  const pathSegments = currentPath
-    .split('/')
-    .filter((segment) => segment !== '');
 
+  // Determine the base URL for fetching components
   let headerPath;
-
-  if (pathSegments.length <= 1) {
-    // Root level or single directory (e.g., "/" or "/properties")
-    headerPath = '/components/header.html';
-  } else {
-    // Multiple levels deep - calculate relative path
-    const depth = pathSegments.length;
-    const backPath = '../'.repeat(depth);
-    headerPath = `${backPath}components/header.html`;
+  // Find the script tag for this file
+  const scripts = document.getElementsByTagName('script');
+  let thisScriptSrc = '';
+  for (let i = 0; i < scripts.length; i++) {
+    if (scripts[i].src && scripts[i].src.includes('load-header.js')) {
+      thisScriptSrc = scripts[i].src;
+      break;
+    }
+  }
+  try {
+    const scriptUrl = new URL(thisScriptSrc, window.location.origin);
+    const isRemote = scriptUrl.origin !== window.location.origin;
+    if (isRemote) {
+      // Use the remote origin as base
+      headerPath = scriptUrl.origin + '/components/header.html';
+    } else {
+      // Local logic as before
+      const currentPath = window.location.pathname;
+      const pathSegments = currentPath
+        .split('/')
+        .filter((segment) => segment !== '');
+      if (pathSegments.length <= 1) {
+        headerPath = '/components/header.html';
+      } else {
+        const depth = pathSegments.length;
+        const backPath = '../'.repeat(depth);
+        headerPath = `${backPath}components/header.html`;
+      }
+    }
+  } catch (e) {
+    // Fallback to local logic
+    const currentPath = window.location.pathname;
+    const pathSegments = currentPath
+      .split('/')
+      .filter((segment) => segment !== '');
+    if (pathSegments.length <= 1) {
+      headerPath = '/components/header.html';
+    } else {
+      const depth = pathSegments.length;
+      const backPath = '../'.repeat(depth);
+      headerPath = `${backPath}components/header.html`;
+    }
   }
 
   fetch(headerPath)
