@@ -5,7 +5,6 @@ function loadHeader() {
 
   if (!headerPlaceholder || !mobileMenu) return;
 
-
   // Determine the base URL for fetching components
   let headerPath;
   // Find the script tag for this file

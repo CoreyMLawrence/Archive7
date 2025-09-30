@@ -15,7 +15,10 @@
     const scripts = document.getElementsByTagName('script');
     let thisScriptSrc = '';
     for (let i = 0; i < scripts.length; i++) {
-      if (scripts[i].src && scripts[i].src.includes('header-scripts-loader.js')) {
+      if (
+        scripts[i].src &&
+        scripts[i].src.includes('header-scripts-loader.js')
+      ) {
         thisScriptSrc = scripts[i].src;
         break;
       }
@@ -25,7 +28,8 @@
       const isRemote = scriptUrl.origin !== window.location.origin;
       if (isRemote) {
         // Use the remote origin as base
-        headerScriptsPath = scriptUrl.origin + '/components/header-scripts.html';
+        headerScriptsPath =
+          scriptUrl.origin + '/components/header-scripts.html';
       } else {
         // Local logic as before
         const currentPath = window.location.pathname;
