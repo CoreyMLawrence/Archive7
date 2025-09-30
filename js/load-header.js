@@ -61,19 +61,24 @@ function loadHeader() {
       // If loading from remote, fix relative paths
       const scriptUrl = new URL(thisScriptSrc, window.location.origin);
       const isRemote = scriptUrl.origin !== window.location.origin;
-      
+
       if (isRemote) {
         // Fix relative paths in images, links, etc.
         const images = tempDiv.querySelectorAll('img[src^="/"]');
-        images.forEach(img => {
+        images.forEach((img) => {
           img.src = scriptUrl.origin + img.getAttribute('src');
         });
-        
+
         const links = tempDiv.querySelectorAll('a[href^="/"]');
-        links.forEach(link => {
+        links.forEach((link) => {
           // Don't modify navigation links, only resource links
           const href = link.getAttribute('href');
-          if (href.includes('.') || href.startsWith('/assets') || href.startsWith('/images') || href.startsWith('/sanity-images')) {
+          if (
+            href.includes('.') ||
+            href.startsWith('/assets') ||
+            href.startsWith('/images') ||
+            href.startsWith('/sanity-images')
+          ) {
             link.href = scriptUrl.origin + href;
           }
         });
