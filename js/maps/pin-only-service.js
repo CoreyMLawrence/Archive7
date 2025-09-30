@@ -12,6 +12,7 @@ function normalizeStatus(avail) {
 
 async function fetchFromLocalJson() {
   const paths = [
+    'https://ashtongray.com/pin-only-properties.json',
     './pin-only-properties.json',
     '../pin-only-properties.json',
     '/pin-only-properties.json',
