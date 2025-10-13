@@ -27,6 +27,12 @@ const CURRENT_DATE = new Date().toISOString().split('T')[0];
 const PRIORITIES = {
   homepage: 1.0,
   main_pages: 0.9,
+  blog_index: 0.9,
+  blog_pillar_posts: 0.85,
+  blog_featured_posts: 0.8,
+  blog_posts: 0.7,
+  blog_categories: 0.6,
+  blog_authors: 0.5,
   properties_index: 0.8,
   individual_properties: 0.7,
   legal_pages: 0.3,
@@ -37,6 +43,10 @@ const PRIORITIES = {
 const CHANGE_FREQUENCIES = {
   homepage: 'weekly',
   main_pages: 'monthly',
+  blog_index: 'weekly',
+  blog_posts: 'monthly',
+  blog_categories: 'weekly',
+  blog_authors: 'monthly',
   properties_index: 'weekly',
   individual_properties: 'monthly',
   legal_pages: 'yearly',
@@ -93,6 +103,44 @@ class SitemapGenerator {
       );
       console.log('📁 Falling back to local properties.json...');
       return this.getPropertiesFromLocal();
+    }
+  }
+
+  // Get blog data from JSON files
+  async getBlogData() {
+    try {
+      console.log('📝 Loading blog data for sitemap...');
+      const dataDir = join(this.rootDir, 'build', 'src', '_data');
+
+      let posts = [];
+      let authors = [];
+      let categories = [];
+
+      // Try to load blog posts
+      const postsPath = join(dataDir, 'blog-posts.json');
+      if (existsSync(postsPath)) {
+        posts = JSON.parse(readFileSync(postsPath, 'utf8'));
+      }
+
+      // Try to load authors
+      const authorsPath = join(dataDir, 'blog-authors.json');
+      if (existsSync(authorsPath)) {
+        authors = JSON.parse(readFileSync(authorsPath, 'utf8'));
+      }
+
+      // Try to load categories
+      const categoriesPath = join(dataDir, 'blog-categories.json');
+      if (existsSync(categoriesPath)) {
+        categories = JSON.parse(readFileSync(categoriesPath, 'utf8'));
+      }
+
+      console.log(
+        `📊 Found ${posts.length} posts, ${authors.length} authors, ${categories.length} categories`
+      );
+      return { posts, authors, categories };
+    } catch (error) {
+      console.warn('⚠️  Could not load blog data:', error.message);
+      return { posts: [], authors: [], categories: [] };
     }
   }
 
@@ -177,6 +225,13 @@ class SitemapGenerator {
         priority: PRIORITIES.properties_index,
         changefreq: CHANGE_FREQUENCIES.properties_index,
       },
+
+      // Blog pages
+      {
+        path: 'blog',
+        priority: PRIORITIES.blog_index,
+        changefreq: CHANGE_FREQUENCIES.blog_index,
+      },
     ];
 
     staticPages.forEach((page) => {
@@ -231,6 +286,68 @@ class SitemapGenerator {
       } else {
         console.log(`⚠️  Property directory not found: ${propertyId}`);
       }
+    }
+  }
+
+  // Scan for blog pages
+  async scanBlogPages() {
+    console.log('📝 Scanning blog pages...');
+
+    const { posts, authors, categories } = await this.getBlogData();
+
+    // Add individual blog posts
+    for (const post of posts) {
+      if (!post.slug) continue;
+
+      const lastmod = post._updatedAt
+        ? post._updatedAt.split('T')[0]
+        : post.publishedAt
+          ? post.publishedAt.split('T')[0]
+          : CURRENT_DATE;
+
+      // Determine priority based on post attributes
+      let priority = PRIORITIES.blog_posts;
+      if (post.pillarContent) {
+        priority = PRIORITIES.blog_pillar_posts;
+      } else if (post.featured) {
+        priority = PRIORITIES.blog_featured_posts;
+      }
+
+      this.addUrl(
+        `blog/post/${post.slug}`,
+        priority,
+        CHANGE_FREQUENCIES.blog_posts,
+        lastmod
+      );
+      console.log(`✓ Added blog post: ${post.title} (${post.slug})`);
+    }
+
+    // Add category pages
+    for (const category of categories) {
+      if (!category.slug) continue;
+
+      this.addUrl(
+        `blog/category/${category.slug}`,
+        PRIORITIES.blog_categories,
+        CHANGE_FREQUENCIES.blog_categories,
+        CURRENT_DATE
+      );
+      console.log(
+        `✓ Added blog category: ${category.title} (${category.slug})`
+      );
+    }
+
+    // Add author pages
+    for (const author of authors) {
+      if (!author.slug) continue;
+
+      this.addUrl(
+        `blog/author/${author.slug}`,
+        PRIORITIES.blog_authors,
+        CHANGE_FREQUENCIES.blog_authors,
+        CURRENT_DATE
+      );
+      console.log(`✓ Added blog author: ${author.name} (${author.slug})`);
     }
   }
 
@@ -349,6 +466,10 @@ Disallow: *.xlsx$
   // Classify URL type for better organization
   classifyUrlType(url) {
     if (url === BASE_URL || url === `${BASE_URL}/`) return 'homepage';
+    if (url.includes('/blog/post/')) return 'blog-post';
+    if (url.includes('/blog/category/')) return 'blog-category';
+    if (url.includes('/blog/author/')) return 'blog-author';
+    if (url.includes('/blog')) return 'blog-index';
     if (url.includes('/properties/') && url.split('/').length > 4)
       return 'property';
     if (url.includes('/properties')) return 'properties-index';
@@ -367,6 +488,7 @@ Disallow: *.xlsx$
       // Scan all page types
       this.scanStaticPages();
       await this.scanPropertyPages();
+      await this.scanBlogPages();
       this.scanAdditionalPages();
 
       // Generate files

@@ -1,0 +1,112 @@
+[
+  {
+    "_createdAt": "2025-10-13T21:01:17Z",
+    "_id": "5a8837c7-83e3-430d-b4c5-4b684d0b982e",
+    "_updatedAt": "2025-10-13T21:45:38Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "c05efb9eaa40",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6e26c846980c",
+            "_type": "span",
+            "marks": [],
+            "text": "This is a sample post created to test the full publishing flow from Sanity to Eleventy. The goal is to confirm that images, metadata, author details, and related post logic all render properly within the new blog architecture."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e4c4f6e3c38b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0f1cd8080119",
+            "_type": "span",
+            "marks": [],
+            "text": "As part of this test, I’m checking that excerpts display correctly on listing pages, that featured images include alt text for accessibility, and that the author card links to the archive page."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "67dd9c7cab92",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "81c000e90a5e",
+            "_type": "span",
+            "marks": [],
+            "text": "Once verified, this post will serve as a baseline for future content styling, structured data, and SEO validation across all Ashton Gray blog entries."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "2cc009fe-d410-407f-8ff4-6216af76dce8",
+        "color": "#2563eb",
+        "description": "News, insights, and case studies on Ashton Gray’s healthcare-anchored retail and mixed-use development projects—covering site selection, design, construction, and delivery.",
+        "slug": "development",
+        "title": "Development"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "A brief walkthrough post to test layout, SEO data, and content flow in the new Eleventy + Sanity blog system.",
+    "featured": false,
+    "featuredSnippet": "This post explains how Ashton Gray integrates Sanity CMS with Eleventy to create a fast, SEO-friendly blog for healthcare real estate development. It covers setup, structure, and performance testing for future content publishing.",
+    "focusKeyword": "real estate development blog",
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "testing alt text",
+      "asset": {
+        "_id": "image-2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375-webp",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1.7777777777777777,
+            "height": 3375,
+            "width": 6000
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375.webp"
+      },
+      "assetId": "image-2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375-webp",
+      "caption": "Tax Efficient caption",
+      "localPath": "sanity-images/blog/testing-title.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-10-13T21:01:13.042Z",
+    "relatedPosts": null,
+    "seoDescription": "Inside Ashton Gray’s Sanity setup—how the team builds a fast, SEO-optimized blog platform for healthcare real estate development and content delivery.",
+    "seoTitle": "Testing Eleventy + Sanity for Real Estate Development",
+    "slug": "testing-title",
+    "title": "Testing title",
+    "wordCount": 94,
+    "readingTime": 1,
+    "publishedAtFormatted": "October 13, 2025",
+    "publishedAtISO": "2025-10-13T21:01:13.042Z"
+  }
+]

@@ -1,6 +1,7 @@
 # Blog Implementation Build Plan for Ashton Gray Website
 
-**Status**: Phase 1 In Progress  
+**Status**: Phase 2 Complete ✅  
+**Current Phase**: Phase 3 - Eleventy Templates (Ready to Start)  
 **Target Launch**: Week 8 (Full Blog System)  
 **Performance Target**: LCP < 1.5s, INP < 100ms, CLS < 0.05
 
@@ -81,7 +82,138 @@
 
 ---
 
-## Phase 2: Data Export & Build Integration (Week 2)
+## Phase 2: Data Export & Build Integration (Week 2) ✅ COMPLETE
+
+### 2.1 Create Blog Export Script ✅
+
+**File Created:**
+
+- `automation/blog-export.js` (574 lines)
+
+**Features Implemented:**
+
+- ✅ GROQ queries for posts, authors, categories, settings
+- ✅ Export to JSON files in `build/src/_data/`
+- ✅ Hash-based change detection (CMS asset ID tracking)
+- ✅ Image asset download with optimization
+  - Blog post featured images (1200px width, WebP format)
+  - Inline content images (1000px width, WebP format)
+  - Author profile images (400x400px, cropped, WebP format)
+  - Blog settings OG image (1200x630px, WebP format)
+- ✅ Author image processing with hotspot cropping
+- ✅ Category data export with color codes
+- ✅ Blog settings export with all configurations
+- ✅ Word count calculation from Portable Text
+- ✅ Reading time estimation (200 words/min)
+- ✅ Date formatting (ISO and localized)
+- ✅ Blog statistics generation
+
+**JSON Outputs Created:**
+
+- `build/src/_data/blog-posts.json` - All published posts with enhanced metadata
+- `build/src/_data/blog-authors.json` - Author profiles with images
+- `build/src/_data/blog-categories.json` - Category taxonomy
+- `build/src/_data/blog-settings.json` - Global blog configuration
+- `build/src/_data/blog-stats.json` - Blog analytics and statistics
+- `.blog-hashes.json` - Asset change tracking (root level)
+
+**Asset Management:**
+
+- Downloads only changed assets (CMS asset ID comparison)
+- Generates optimized WebP images for all blog content
+- Stores images in organized directories:
+  - `build/src/sanity-images/blog/` - Post images
+  - `build/src/sanity-images/authors/` - Author images
+- Preserves local paths for Eleventy template use
+
+### 2.2 Update Build Scripts ✅
+
+**Files Modified:**
+
+- `package.json` - Updated build scripts with blog export
+- `automation/sitemap-generator.js` - Added blog URL generation
+
+**New Build Flow:**
+
+```
+export-properties-json →
+export-pin-only-properties-json →
+export-header →
+blog-export → ✅ (NEW)
+sanity-export →
+build-properties →
+eleventy build →
+copy-built-files →
+sitemap-generator → (enhanced with blog URLs)
+cms build
+```
+
+**New Package Scripts:**
+
+- `npm run build:blog` - Run blog export independently
+- Enhanced `npm run build` - Includes blog export
+- Enhanced `npm run build:local` - Includes blog export
+- Enhanced `npm run build:fast` - Includes blog export
+
+### 2.3 Enhanced Sitemap Generator ✅
+
+**Updates to sitemap-generator.js:**
+
+- ✅ Added blog URL priorities and change frequencies
+- ✅ New `getBlogData()` function to load blog JSON files
+- ✅ New `scanBlogPages()` function to process:
+  - Blog index page (/blog/)
+  - Individual blog posts (/blog/post/[slug]/)
+  - Category archives (/blog/category/[slug]/)
+  - Author archives (/blog/author/[slug]/)
+- ✅ Dynamic priority based on post attributes:
+  - Pillar content: 0.85 priority
+  - Featured posts: 0.80 priority
+  - Regular posts: 0.70 priority
+  - Categories: 0.60 priority
+  - Authors: 0.50 priority
+- ✅ Enhanced URL classification for blog types
+- ✅ Proper lastmod dates from post publish/update times
+
+**Sitemap Enhancements:**
+
+- Blog index with weekly change frequency
+- Post-specific priorities for better SEO
+- Category and author page inclusion
+- Integrated with existing property and static page logic
+
+### 2.4 Create Blog Asset Directories ✅
+
+**Directories Created:**
+
+- `build/src/sanity-images/blog/` - Blog post images (with .gitkeep)
+- `build/src/sanity-images/authors/` - Author profile images (with .gitkeep)
+- `blog/` - Root blog directory for final output (with .gitkeep)
+- `blog/post/` - Individual post pages
+- `blog/category/` - Category archive pages
+- `blog/author/` - Author archive pages
+
+**Directory Structure:**
+
+```
+website2.0/
+├── blog/
+│   ├── .gitkeep
+│   ├── post/         (generated blog post pages)
+│   ├── category/     (generated category archives)
+│   └── author/       (generated author archives)
+└── build/
+    └── src/
+        └── sanity-images/
+            ├── blog/     (post featured & inline images)
+            │   └── .gitkeep
+            └── authors/  (author profile images)
+                └── .gitkeep
+```
+
+---
+
+## Phase 3: Eleventy Templates (Week 3-4) 🔄 READY TO START
 
 ### 2.1 Create Blog Export Script
 

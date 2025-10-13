@@ -1,0 +1,51 @@
+[
+  {
+    "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+    "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+    "bioLong": [
+      {
+        "_key": "4ca92e717bb2",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a9f9fa00bf7c",
+            "_type": "span",
+            "marks": [],
+            "text": "Corey Lawrence is a developer and creative strategist who builds elegant, efficient web systems for modern brands. With a background in both front-end development and AI integration, he’s led full-scale projects spanning content management, static-site architecture, and performance optimization. His work blends design precision with technical depth, helping teams communicate clearly and scale intelligently. Beyond his technical work, Corey is passionate about craftsmanship in storytelling, human-centered design, and the small creative details that bring digital spaces to life."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "email": "cmlawrence445@gmail.com",
+    "expertise": [
+      "Web Development",
+      "AI Integration",
+      "Digital Marketing Systmes",
+      "Brand Design & Storytelling"
+    ],
+    "featured": false,
+    "image": {
+      "alt": "Corey Lawrence, Full-Stack Developer and AI Consultant",
+      "asset": {
+        "_id": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 576,
+            "width": 576
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576.png"
+      },
+      "assetId": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "localPath": "sanity-images/authors/corey-lawrence.webp"
+    },
+    "linkedin": "https://linkedin.com/in/corey-m-lawrence",
+    "name": "Corey Lawrence",
+    "role": "Full-Stack Developer & AI Consultant",
+    "slug": "corey-lawrence"
+  }
+]
