@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-10-14T00:38:52.569Z",
+  "generated": "2025-10-14T02:00:31.117Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 54,
   "urls": [
@@ -16,7 +16,7 @@
       "lastmod": "2025-10-14",
       "changefreq": "weekly",
       "priority": "0.9",
-      "type": "blog-index"
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/team",
@@ -300,10 +300,10 @@
     },
     {
       "loc": "https://ashtongray.com/blog/post/testing-title",
-      "lastmod": "2025-10-13",
+      "lastmod": "2025-10-14",
       "changefreq": "monthly",
       "priority": "0.7",
-      "type": "blog-post"
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/properties/ag-dewey",
@@ -345,14 +345,14 @@
       "lastmod": "2025-10-14",
       "changefreq": "weekly",
       "priority": "0.6",
-      "type": "blog-category"
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/blog/author/corey-lawrence",
       "lastmod": "2025-10-14",
       "changefreq": "monthly",
       "priority": "0.5",
-      "type": "blog-author"
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/map",

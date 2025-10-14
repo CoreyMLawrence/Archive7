@@ -30,22 +30,20 @@ function copyBuiltFiles() {
       console.log('✅ Copied index.html to root');
     }
 
-    // Copy blog folder
-    const blogSourcePath = join(buildSitePath, 'blog');
-    const blogTargetPath = join(process.cwd(), 'blog');
-
-    if (existsSync(blogSourcePath)) {
-      // Ensure blog directory exists
-      if (!existsSync(blogTargetPath)) {
-        mkdirSync(blogTargetPath, { recursive: true });
+    // Copy learn folder
+    const learnSourcePath = join(buildSitePath, 'learn');
+    const learnTargetPath = join(process.cwd(), 'learn');
+    
+    if (existsSync(learnSourcePath)) {
+      // Ensure learn directory exists
+      if (!existsSync(learnTargetPath)) {
+        mkdirSync(learnTargetPath, { recursive: true });
       }
-
-      // Copy entire blog directory recursively
-      cpSync(blogSourcePath, blogTargetPath, { recursive: true });
-      console.log('✅ Copied blog folder to root');
-    }
-
-    console.log('🎉 Main file copy complete!');
+      
+      // Copy entire learn directory recursively
+      cpSync(learnSourcePath, learnTargetPath, { recursive: true });
+      console.log('✅ Copied learn folder to root');
+    }    console.log('🎉 Main file copy complete!');
   } catch (error) {
     console.error('❌ Error copying built files:', error);
     process.exit(1);

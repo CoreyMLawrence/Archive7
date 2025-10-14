@@ -466,10 +466,10 @@ Disallow: *.xlsx$
   // Classify URL type for better organization
   classifyUrlType(url) {
     if (url === BASE_URL || url === `${BASE_URL}/`) return 'homepage';
-    if (url.includes('/blog/post/')) return 'blog-post';
-    if (url.includes('/blog/category/')) return 'blog-category';
-    if (url.includes('/blog/author/')) return 'blog-author';
-    if (url.includes('/blog')) return 'blog-index';
+    if (url.includes('/learn/post/')) return 'learn-post';
+    if (url.includes('/learn/category/')) return 'learn-category';
+    if (url.includes('/learn/author/')) return 'learn-author';
+    if (url.includes('/learn')) return 'learn-index';
     if (url.includes('/properties/') && url.split('/').length > 4)
       return 'property';
     if (url.includes('/properties')) return 'properties-index';

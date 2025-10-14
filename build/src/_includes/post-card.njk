@@ -2,7 +2,7 @@
 {% macro render(post, variant='default') %}
 <article class="post-card post-card--{{ variant }}">
   {% if post.mainImage and post.mainImage.localPath %}
-  <a href="/blog/post/{{ post.slug }}/" class="post-card__image-link">
+  <a href="/learn/post/{{ post.slug }}/" class="post-card__image-link">
     <div class="post-card__image">
       <img 
         src="/{{ post.mainImage.localPath }}" 
@@ -31,7 +31,7 @@
     </div>
     
     <h3 class="post-card__title">
-      <a href="/blog/post/{{ post.slug }}/">{{ post.title }}</a>
+      <a href="/learn/post/{{ post.slug }}/">{{ post.title }}</a>
     </h3>
     
     {% if post.excerpt %}

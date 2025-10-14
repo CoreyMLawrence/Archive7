@@ -3,7 +3,7 @@ pagination:
   data: blogAuthors
   size: 1
   alias: author
-permalink: /blog/author/{{ author.slug }}/index.html
+permalink: /learn/author/{{ author.slug }}/index.html
 ---
 
 {% import "./_includes/post-card.njk" as postCard %}
@@ -22,7 +22,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
   
   {# Open Graph / Facebook #}
   <meta property="og:type" content="profile">
-  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/learn/author/{{ author.slug }}/">
   <meta property="og:title" content="{{ author.name }} | Ashton Gray">
   <meta property="og:description" content="{{ author.bio }}">
   {% if author.image and author.image.localPath %}
@@ -33,7 +33,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
   
   {# Twitter #}
   <meta property="twitter:card" content="summary">
-  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/learn/author/{{ author.slug }}/">
   <meta property="twitter:title" content="{{ author.name }} | Ashton Gray">
   <meta property="twitter:description" content="{{ author.bio }}">
   {% if author.image and author.image.localPath %}
@@ -41,7 +41,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
   {% endif %}
   
   {# Canonical URL #}
-  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  <link rel="canonical" href="{{ sanity.siteUrl }}/learn/author/{{ author.slug }}/">
   
   {# Stylesheets #}
   <link rel="stylesheet" href="/css/styles.css">
@@ -56,7 +56,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
     {% if author.bio %}"description": "{{ author.bio }}",{% endif %}
     {% if author.image and author.image.localPath %}"image": "{{ sanity.siteUrl }}/{{ author.image.localPath }}",{% endif %}
     {% if author.title %}"jobTitle": "{{ author.title }}",{% endif %}
-    "url": "{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/",
+    "url": "{{ sanity.siteUrl }}/learn/author/{{ author.slug }}/",
     "worksFor": {
       "@type": "Organization",
       "name": "Ashton Gray"
@@ -95,13 +95,13 @@ permalink: /blog/author/{{ author.slug }}/index.html
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": "{{ sanity.siteUrl }}/blog/"
+        "item": "{{ sanity.siteUrl }}/learn/"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "{{ author.name }}",
-        "item": "{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/"
+        "item": "{{ sanity.siteUrl }}/learn/author/{{ author.slug }}/"
       }
     ]
   }
@@ -118,7 +118,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
           <a href="/">Home</a>
         </li>
         <li class="breadcrumbs__item">
-          <a href="/blog/">Blog</a>
+          <a href="/learn/">Blog</a>
         </li>
         <li class="breadcrumbs__item" aria-current="page">
           {{ author.name }}
@@ -229,7 +229,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
         <p class="empty-state__description">
           {{ author.name }} hasn't published any articles yet. Check back soon!
         </p>
-        <a href="/blog/" class="btn btn--primary">View All Articles</a>
+        <a href="/learn/" class="btn btn--primary">View All Articles</a>
       </div>
     </section>
     {% endif %}
@@ -245,7 +245,7 @@ permalink: /blog/author/{{ author.slug }}/index.html
           {% if otherAuthor._id != author._id and authorCount < 3 %}
           {% set authorCount = authorCount + 1 %}
           {% set otherAuthorPostCount = blogPosts | postsByAuthor(otherAuthor._id) | length %}
-          <a href="/blog/author/{{ otherAuthor.slug }}/" class="author-card">
+          <a href="/learn/author/{{ otherAuthor.slug }}/" class="author-card">
             {% if otherAuthor.image and otherAuthor.image.localPath %}
             <img 
               src="/{{ otherAuthor.image.localPath }}" 

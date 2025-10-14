@@ -3,7 +3,7 @@ pagination:
   data: blogCategories
   size: 1
   alias: category
-permalink: /blog/category/{{ category.slug }}/index.html
+permalink: /learn/category/{{ category.slug }}/index.html
 ---
 
 {% import "./_includes/post-card.njk" as postCard %}
@@ -24,7 +24,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
   
   {# Open Graph / Facebook #}
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/learn/category/{{ category.slug }}/">
   <meta property="og:title" content="{{ category.title }} | Ashton Gray Blog">
   <meta property="og:description" content="{{ category.metaDescription or category.description }}">
   {% if categoryPosts[0] and categoryPosts[0].mainImage %}
@@ -33,7 +33,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
   
   {# Twitter #}
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/learn/category/{{ category.slug }}/">
   <meta property="twitter:title" content="{{ category.title }} | Ashton Gray Blog">
   <meta property="twitter:description" content="{{ category.metaDescription or category.description }}">
   {% if categoryPosts[0] and categoryPosts[0].mainImage %}
@@ -41,7 +41,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
   {% endif %}
   
   {# Canonical URL #}
-  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  <link rel="canonical" href="{{ sanity.siteUrl }}/learn/category/{{ category.slug }}/">
   
   {# Stylesheets #}
   <link rel="stylesheet" href="/css/styles.css">
@@ -54,7 +54,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
     "@type": "CollectionPage",
     "name": "{{ category.title }}",
     "description": "{{ category.description or ('Articles about ' + category.title) }}",
-    "url": "{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/",
+    "url": "{{ sanity.siteUrl }}/learn/category/{{ category.slug }}/",
     "publisher": {
       "@type": "Organization",
       "name": "Ashton Gray",
@@ -82,13 +82,13 @@ permalink: /blog/category/{{ category.slug }}/index.html
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": "{{ sanity.siteUrl }}/blog/"
+        "item": "{{ sanity.siteUrl }}/learn/"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "{{ category.title }}",
-        "item": "{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/"
+        "item": "{{ sanity.siteUrl }}/learn/category/{{ category.slug }}/"
       }
     ]
   }
@@ -105,7 +105,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
           <a href="/">Home</a>
         </li>
         <li class="breadcrumbs__item">
-          <a href="/blog/">Blog</a>
+          <a href="/learn/">Blog</a>
         </li>
         <li class="breadcrumbs__item" aria-current="page">
           {{ category.title }}
@@ -135,7 +135,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
         </div>
         
         {# All Categories Link #}
-        <a href="/blog/" class="category-header__back">
+        <a href="/learn/" class="category-header__back">
           ← View all categories
         </a>
       </div>
@@ -164,7 +164,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
         <p class="empty-state__description">
           We haven't published any articles in this category yet. Check back soon!
         </p>
-        <a href="/blog/" class="btn btn--primary">View All Articles</a>
+        <a href="/learn/" class="btn btn--primary">View All Articles</a>
       </div>
     </section>
     {% endif %}
@@ -178,7 +178,7 @@ permalink: /blog/category/{{ category.slug }}/index.html
           {% for cat in blogCategories %}
           {% if cat._id != category._id %}
           {% set catPostCount = blogPosts | postsByCategory(cat._id) | length %}
-          <a href="/blog/category/{{ cat.slug }}/" class="category-card" style="border-color: {{ cat.color }};">
+          <a href="/learn/category/{{ cat.slug }}/" class="category-card" style="border-color: {{ cat.color }};">
             <div class="category-card__icon" style="background-color: {{ cat.color }}20; color: {{ cat.color }};">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>

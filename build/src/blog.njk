@@ -3,7 +3,7 @@ pagination:
   data: blogPosts
   size: 12
   alias: posts
-permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html
+permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html
 ---
 
 {% import "./_includes/post-card.njk" as postCard %}
@@ -21,7 +21,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
   
   {# Open Graph / Facebook #}
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
   <meta property="og:title" content="{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }} | {% endif %}Ashton Gray Blog">
   <meta property="og:description" content="Expert insights on medical retail development, healthcare real estate, and commercial property investment.">
   {% if blogPosts[0] and blogPosts[0].mainImage %}
@@ -30,7 +30,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
   
   {# Twitter #}
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
   <meta property="twitter:title" content="{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }} | {% endif %}Ashton Gray Blog">
   <meta property="twitter:description" content="Expert insights on medical retail development, healthcare real estate, and commercial property investment.">
   {% if blogPosts[0] and blogPosts[0].mainImage %}
@@ -38,7 +38,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
   {% endif %}
   
   {# Canonical URL #}
-  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  <link rel="canonical" href="{{ sanity.siteUrl }}/learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
   
   {# Pagination Links #}
   {% if pagination.previousPageHref %}
@@ -59,7 +59,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
     "@type": "Blog",
     "name": "Ashton Gray Blog",
     "description": "Expert insights on medical retail development and healthcare real estate",
-    "url": "{{ sanity.siteUrl }}/blog/",
+    "url": "{{ sanity.siteUrl }}/learn/",
     "publisher": {
       "@type": "Organization",
       "name": "Ashton Gray",
@@ -84,9 +84,9 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
         {# Category Filter #}
         {% if blogCategories.length > 0 %}
         <div class="blog-hero__filters">
-          <a href="/blog/" class="filter-btn filter-btn--active">All Posts</a>
+          <a href="/learn/" class="filter-btn filter-btn--active">All Posts</a>
           {% for category in blogCategories %}
-          <a href="/blog/category/{{ category.slug }}/" class="filter-btn" style="border-color: {{ category.color }};">
+          <a href="/learn/category/{{ category.slug }}/" class="filter-btn" style="border-color: {{ category.color }};">
             {{ category.title }}
           </a>
           {% endfor %}
@@ -110,7 +110,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
       <div class="container">
         <article class="featured-post__card">
           {% if featuredPost.mainImage and featuredPost.mainImage.localPath %}
-          <a href="/blog/post/{{ featuredPost.slug }}/" class="featured-post__image-link">
+          <a href="/learn/post/{{ featuredPost.slug }}/" class="featured-post__image-link">
             <div class="featured-post__image">
               <img 
                 src="/{{ featuredPost.mainImage.localPath }}" 
@@ -139,7 +139,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
             </div>
             
             <h2 class="featured-post__title">
-              <a href="/blog/post/{{ featuredPost.slug }}/">{{ featuredPost.title }}</a>
+              <a href="/learn/post/{{ featuredPost.slug }}/">{{ featuredPost.title }}</a>
             </h2>
             
             {% if featuredPost.excerpt %}
@@ -164,7 +164,7 @@ permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber
             </div>
             {% endif %}
             
-            <a href="/blog/post/{{ featuredPost.slug }}/" class="featured-post__cta btn btn--primary">
+            <a href="/learn/post/{{ featuredPost.slug }}/" class="featured-post__cta btn btn--primary">
               Read Full Article
             </a>
           </div>

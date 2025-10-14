@@ -3,7 +3,7 @@ pagination:
   data: blogPosts
   size: 1
   alias: post
-permalink: /blog/post/{{ post.slug }}/index.html
+permalink: /learn/post/{{ post.slug }}/index.html
 ---
 
 {% import "./_includes/author-bio.njk" as authorBio %}
@@ -23,7 +23,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
   
   {# Open Graph / Facebook #}
   <meta property="og:type" content="article">
-  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/">
   <meta property="og:title" content="{{ post.title }}">
   <meta property="og:description" content="{{ post.excerpt or post.metaDescription }}">
   {% if post.mainImage and post.mainImage.localPath %}
@@ -41,7 +41,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
   
   {# Twitter #}
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/">
   <meta property="twitter:title" content="{{ post.title }}">
   <meta property="twitter:description" content="{{ post.excerpt or post.metaDescription }}">
   {% if post.mainImage and post.mainImage.localPath %}
@@ -49,7 +49,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
   {% endif %}
   
   {# Canonical URL #}
-  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  <link rel="canonical" href="{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/">
   
   {# Stylesheets #}
   <link rel="stylesheet" href="/css/styles.css">
@@ -72,7 +72,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
       "name": "{{ post.author.name }}",
       {% if post.author.image and post.author.image.localPath %}"image": "{{ sanity.siteUrl }}/{{ post.author.image.localPath }}",{% endif %}
       "jobTitle": "{{ post.author.title or 'Author' }}",
-      "url": "{{ sanity.siteUrl }}/blog/author/{{ post.author.slug }}/"
+      "url": "{{ sanity.siteUrl }}/learn/author/{{ post.author.slug }}/"
     },
     "publisher": {
       "@type": "Organization",
@@ -84,7 +84,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+      "@id": "{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/"
     },
     {% if post.wordCount %}"wordCount": {{ post.wordCount }},{% endif %}
     "articleSection": "{{ post.categories[0].title or 'Blog' }}",
@@ -108,27 +108,27 @@ permalink: /blog/post/{{ post.slug }}/index.html
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": "{{ sanity.siteUrl }}/blog/"
+        "item": "{{ sanity.siteUrl }}/learn/"
       },
       {% if post.categories.length > 0 %}
       {
         "@type": "ListItem",
         "position": 3,
         "name": "{{ post.categories[0].title }}",
-        "item": "{{ sanity.siteUrl }}/blog/category/{{ post.categories[0].slug }}/"
+        "item": "{{ sanity.siteUrl }}/learn/category/{{ post.categories[0].slug }}/"
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": "{{ post.title }}",
-        "item": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+        "item": "{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/"
       }
       {% else %}
       {
         "@type": "ListItem",
         "position": 3,
         "name": "{{ post.title }}",
-        "item": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+        "item": "{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/"
       }
       {% endif %}
     ]
@@ -151,11 +151,11 @@ permalink: /blog/post/{{ post.slug }}/index.html
           <a href="/">Home</a>
         </li>
         <li class="breadcrumbs__item">
-          <a href="/blog/">Blog</a>
+          <a href="/learn/">Blog</a>
         </li>
         {% if post.categories.length > 0 %}
         <li class="breadcrumbs__item">
-          <a href="/blog/category/{{ post.categories[0].slug }}/">{{ post.categories[0].title }}</a>
+          <a href="/learn/category/{{ post.categories[0].slug }}/">{{ post.categories[0].title }}</a>
         </li>
         {% endif %}
         <li class="breadcrumbs__item" aria-current="page">
@@ -169,7 +169,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
       <div class="container post-header__container">
         <div class="post-header__meta">
           {% if post.categories and post.categories.length > 0 %}
-          <a href="/blog/category/{{ post.categories[0].slug }}/" class="post-header__category" style="color: {{ post.categories[0].color }};">
+          <a href="/learn/category/{{ post.categories[0].slug }}/" class="post-header__category" style="color: {{ post.categories[0].color }};">
             {{ post.categories[0].title }}
           </a>
           {% endif %}
@@ -193,7 +193,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
         {% if post.author %}
         <div class="post-header__author">
           {% if post.author.image and post.author.image.localPath %}
-          <a href="/blog/author/{{ post.author.slug }}/">
+          <a href="/learn/author/{{ post.author.slug }}/">
             <img 
               src="/{{ post.author.image.localPath }}" 
               alt="{{ post.author.name }}"
@@ -202,7 +202,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
           </a>
           {% endif %}
           <div class="post-header__author-info">
-            <a href="/blog/author/{{ post.author.slug }}/" class="post-header__author-name">
+            <a href="/learn/author/{{ post.author.slug }}/" class="post-header__author-name">
               {{ post.author.name }}
             </a>
             {% if post.author.title %}
@@ -216,7 +216,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
         <div class="post-header__share">
           <span class="post-header__share-label">Share:</span>
           <a 
-            href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/" 
+            href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/learn/post/{{ post.slug }}/" 
             target="_blank" 
             rel="noopener noreferrer"
             class="share-btn share-btn--linkedin"
@@ -227,7 +227,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
             </svg>
           </a>
           <a 
-            href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/&text={{ post.title }}" 
+            href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/learn/post/{{ post.slug }}/&text={{ post.title }}" 
             target="_blank" 
             rel="noopener noreferrer"
             class="share-btn share-btn--twitter"
@@ -239,7 +239,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
           </a>
           <button 
             class="share-btn share-btn--copy"
-            data-url="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+            data-url="{{ sanity.siteUrl }}/learn/post/{{ post.slug }}/"
             aria-label="Copy link"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -277,7 +277,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
           <div class="post-tags">
             <span class="post-tags__label">Topics:</span>
             {% for category in post.categories %}
-            <a href="/blog/category/{{ category.slug }}/" class="post-tag" style="border-color: {{ category.color }};">
+            <a href="/learn/category/{{ category.slug }}/" class="post-tag" style="border-color: {{ category.color }};">
               {{ category.title }}
             </a>
             {% endfor %}
@@ -314,7 +314,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
               <h3 class="sidebar-share__title">Share this article</h3>
               <div class="sidebar-share__buttons">
                 <a 
-                  href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/" 
+                  href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/learn/post/{{ post.slug }}/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   class="share-btn share-btn--linkedin share-btn--large"
@@ -322,7 +322,7 @@ permalink: /blog/post/{{ post.slug }}/index.html
                   LinkedIn
                 </a>
                 <a 
-                  href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/&text={{ post.title }}" 
+                  href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/learn/post/{{ post.slug }}/&text={{ post.title }}" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   class="share-btn share-btn--twitter share-btn--large"
