@@ -33,17 +33,18 @@ function copyBuiltFiles() {
     // Copy learn folder
     const learnSourcePath = join(buildSitePath, 'learn');
     const learnTargetPath = join(process.cwd(), 'learn');
-    
+
     if (existsSync(learnSourcePath)) {
       // Ensure learn directory exists
       if (!existsSync(learnTargetPath)) {
         mkdirSync(learnTargetPath, { recursive: true });
       }
-      
+
       // Copy entire learn directory recursively
       cpSync(learnSourcePath, learnTargetPath, { recursive: true });
       console.log('✅ Copied learn folder to root');
-    }    console.log('🎉 Main file copy complete!');
+    }
+    console.log('🎉 Main file copy complete!');
   } catch (error) {
     console.error('❌ Error copying built files:', error);
     process.exit(1);
