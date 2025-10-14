@@ -1,0 +1,61 @@
+{# Post card component for blog listings #}
+{% macro render(post, variant='default') %}
+<article class="post-card post-card--{{ variant }}">
+  {% if post.mainImage and post.mainImage.localPath %}
+  <a href="/blog/post/{{ post.slug }}/" class="post-card__image-link">
+    <div class="post-card__image">
+      <img 
+        src="/{{ post.mainImage.localPath }}" 
+        alt="{{ post.mainImage.alt or post.title }}"
+        loading="lazy"
+      />
+    </div>
+  </a>
+  {% endif %}
+  
+  <div class="post-card__content">
+    <div class="post-card__meta">
+      {% if post.categories and post.categories.length > 0 %}
+      <span class="post-card__category" style="color: {{ post.categories[0].color }};">
+        {{ post.categories[0].title }}
+      </span>
+      {% endif %}
+      
+      <time class="post-card__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
+        {{ post.publishedAt | formatDate('short') }}
+      </time>
+      
+      {% if post.readingTime %}
+      <span class="post-card__reading-time">{{ post.readingTime }} min read</span>
+      {% endif %}
+    </div>
+    
+    <h3 class="post-card__title">
+      <a href="/blog/post/{{ post.slug }}/">{{ post.title }}</a>
+    </h3>
+    
+    {% if post.excerpt %}
+    <p class="post-card__excerpt">{{ post.excerpt | excerpt(150) }}</p>
+    {% endif %}
+    
+    {% if post.author %}
+    <div class="post-card__author">
+      {% if post.author.image and post.author.image.localPath %}
+      <img 
+        src="/{{ post.author.image.localPath }}" 
+        alt="{{ post.author.name }}"
+        class="post-card__author-image"
+        loading="lazy"
+      />
+      {% endif %}
+      <div class="post-card__author-info">
+        <span class="post-card__author-name">{{ post.author.name }}</span>
+        {% if post.author.title %}
+        <span class="post-card__author-title">{{ post.author.title }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

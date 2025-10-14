@@ -1,0 +1,48 @@
+<!-- Ashton Gray Footer Component -->
+<!-- This component uses Eleventy data from footer.json -->
+<div class="footer-container">
+  <div class="footer-grid">
+    <div class="footer-column" data-animation="fade-up">
+      <div class="footer-logo">
+        <img src="{{ footer.logo.image.url }}" alt="{{ footer.logo.alt }}" />
+      </div>
+      <p class="footer-tagline">{{ footer.tagline }}</p>
+    </div>
+    <div class="footer-column" data-animation="fade-up">
+      <h4 class="footer-heading">Quick Links</h4>
+      <ul class="footer-links">
+        {% for link in footer.quickLinks %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="footer-column" data-animation="fade-up">
+      <h4 class="footer-heading">Services</h4>
+      <ul class="footer-links">
+        {% for service in footer.services %}
+        <li><a href="{{ service.url }}">{{ service.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="footer-column" data-animation="fade-up">
+      <h4 class="footer-heading">Contact</h4>
+      <div class="footer-locations">
+        {% for location in footer.locations %}
+        <address class="footer-address">
+          {{ location.address | replace("\n", "<br />") | safe }}
+        </address>
+        {% endfor %}
+      </div>
+      <a href="tel:+1{{ footer.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ footer.phone }}</a>
+      {% if footer.socialLinks.length > 0 %}
+      <div class="footer-social">
+        {% for social in footer.socialLinks %}
+        <a href="{{ social.url }}" {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %} aria-label="{{ social.ariaLabel }}" class="social-link">
+          <i class="{{ social.icon }}"></i>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

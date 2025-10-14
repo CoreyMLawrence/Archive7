@@ -1,0 +1,303 @@
+---
+pagination:
+  data: blogAuthors
+  size: 1
+  alias: author
+permalink: /blog/author/{{ author.slug }}/index.html
+---
+
+{% import "./_includes/post-card.njk" as postCard %}
+
+{% set authorPosts = blogPosts | postsByAuthor(author._id) %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  {# SEO Meta Tags #}
+  <title>{{ author.name }} | Ashton Gray Blog</title>
+  <meta name="description" content="{{ author.bio or (author.name + ', ' + (author.title or 'Author') + ' at Ashton Gray. Expert in medical retail development.') }}">
+  
+  {# Open Graph / Facebook #}
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  <meta property="og:title" content="{{ author.name }} | Ashton Gray">
+  <meta property="og:description" content="{{ author.bio }}">
+  {% if author.image and author.image.localPath %}
+  <meta property="og:image" content="{{ sanity.siteUrl }}/{{ author.image.localPath }}">
+  {% endif %}
+  <meta property="profile:first_name" content="{{ author.name.split(' ')[0] }}">
+  <meta property="profile:last_name" content="{{ author.name.split(' ')[1] or '' }}">
+  
+  {# Twitter #}
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  <meta property="twitter:title" content="{{ author.name }} | Ashton Gray">
+  <meta property="twitter:description" content="{{ author.bio }}">
+  {% if author.image and author.image.localPath %}
+  <meta property="twitter:image" content="{{ sanity.siteUrl }}/{{ author.image.localPath }}">
+  {% endif %}
+  
+  {# Canonical URL #}
+  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/">
+  
+  {# Stylesheets #}
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  
+  {# Structured Data - Person #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ author.name }}",
+    {% if author.bio %}"description": "{{ author.bio }}",{% endif %}
+    {% if author.image and author.image.localPath %}"image": "{{ sanity.siteUrl }}/{{ author.image.localPath }}",{% endif %}
+    {% if author.title %}"jobTitle": "{{ author.title }}",{% endif %}
+    "url": "{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Ashton Gray"
+    },
+    {% if author.socialLinks %}
+    "sameAs": [
+      {% if author.socialLinks.linkedin %}"{{ author.socialLinks.linkedin }}"{% if author.socialLinks.twitter or author.socialLinks.email %},{% endif %}{% endif %}
+      {% if author.socialLinks.twitter %}"{{ author.socialLinks.twitter }}"{% if author.socialLinks.email %},{% endif %}{% endif %}
+      {% if author.socialLinks.email %}"mailto:{{ author.socialLinks.email }}"{% endif %}
+    ],
+    {% endif %}
+    {% if author.expertise and author.expertise.length > 0 %}
+    "knowsAbout": [
+      {% for item in author.expertise %}
+      "{{ item }}"{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ],
+    {% endif %}
+    "articleCount": {{ authorPosts.length }}
+  }
+  </script>
+  
+  {# Structured Data - Breadcrumb #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ sanity.siteUrl }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "{{ sanity.siteUrl }}/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ author.name }}",
+        "item": "{{ sanity.siteUrl }}/blog/author/{{ author.slug }}/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  {% include "./components/header.html" %}
+  
+  <main class="author-page">
+    {# Breadcrumbs #}
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a href="/">Home</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a href="/blog/">Blog</a>
+        </li>
+        <li class="breadcrumbs__item" aria-current="page">
+          {{ author.name }}
+        </li>
+      </ol>
+    </nav>
+    
+    {# Author Header #}
+    <header class="author-header">
+      <div class="container">
+        <div class="author-header__content">
+          {% if author.image and author.image.localPath %}
+          <div class="author-header__image">
+            <img 
+              src="/{{ author.image.localPath }}" 
+              alt="{{ author.name }}"
+            />
+          </div>
+          {% endif %}
+          
+          <div class="author-header__info">
+            <h1 class="author-header__name">{{ author.name }}</h1>
+            
+            {% if author.title %}
+            <p class="author-header__title">{{ author.title }}</p>
+            {% endif %}
+            
+            {% if author.bio %}
+            <p class="author-header__bio">{{ author.bio }}</p>
+            {% endif %}
+            
+            {% if author.expertise and author.expertise.length > 0 %}
+            <div class="author-header__expertise">
+              <strong>Areas of Expertise:</strong>
+              <ul class="author-header__expertise-list">
+                {% for item in author.expertise %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+            
+            {# Social Links #}
+            {% if author.socialLinks %}
+            <div class="author-header__social">
+              {% if author.socialLinks.linkedin %}
+              <a href="{{ author.socialLinks.linkedin }}" target="_blank" rel="noopener noreferrer" class="social-btn social-btn--linkedin" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                LinkedIn
+              </a>
+              {% endif %}
+              
+              {% if author.socialLinks.twitter %}
+              <a href="{{ author.socialLinks.twitter }}" target="_blank" rel="noopener noreferrer" class="social-btn social-btn--twitter" aria-label="Twitter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                </svg>
+                Twitter
+              </a>
+              {% endif %}
+              
+              {% if author.socialLinks.email %}
+              <a href="mailto:{{ author.socialLinks.email }}" class="social-btn social-btn--email" aria-label="Email">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                Email
+              </a>
+              {% endif %}
+            </div>
+            {% endif %}
+            
+            <div class="author-header__stats">
+              <div class="stat">
+                <span class="stat__value">{{ authorPosts.length }}</span>
+                <span class="stat__label">{{ 'Article' if authorPosts.length === 1 else 'Articles' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    {# Author's Posts #}
+    {% if authorPosts.length > 0 %}
+    <section class="author-posts">
+      <div class="container">
+        <h2 class="author-posts__title">Articles by {{ author.name }}</h2>
+        <div class="author-posts__grid">
+          {% for post in authorPosts %}
+          {{ postCard.render(post) }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% else %}
+    <section class="author-empty container">
+      <div class="empty-state">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h2 class="empty-state__title">No Articles Yet</h2>
+        <p class="empty-state__description">
+          {{ author.name }} hasn't published any articles yet. Check back soon!
+        </p>
+        <a href="/blog/" class="btn btn--primary">View All Articles</a>
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Other Authors #}
+    {% if blogAuthors.length > 1 %}
+    <section class="other-authors">
+      <div class="container">
+        <h2 class="other-authors__title">Meet Our Other Authors</h2>
+        <div class="other-authors__grid">
+          {% set authorCount = 0 %}
+          {% for otherAuthor in blogAuthors %}
+          {% if otherAuthor._id != author._id and authorCount < 3 %}
+          {% set authorCount = authorCount + 1 %}
+          {% set otherAuthorPostCount = blogPosts | postsByAuthor(otherAuthor._id) | length %}
+          <a href="/blog/author/{{ otherAuthor.slug }}/" class="author-card">
+            {% if otherAuthor.image and otherAuthor.image.localPath %}
+            <img 
+              src="/{{ otherAuthor.image.localPath }}" 
+              alt="{{ otherAuthor.name }}"
+              class="author-card__image"
+            />
+            {% endif %}
+            <div class="author-card__content">
+              <h3 class="author-card__name">{{ otherAuthor.name }}</h3>
+              {% if otherAuthor.title %}
+              <p class="author-card__title">{{ otherAuthor.title }}</p>
+              {% endif %}
+              {% if otherAuthor.bio %}
+              <p class="author-card__bio">{{ otherAuthor.bio | excerpt(100) }}</p>
+              {% endif %}
+              <span class="author-card__count">{{ otherAuthorPostCount }} {% if otherAuthorPostCount == 1 %}article{% else %}articles{% endif %}</span>
+            </div>
+          </a>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Newsletter CTA #}
+    <section class="author-newsletter">
+      <div class="container">
+        <div class="newsletter-card">
+          <h2 class="newsletter-card__title">Follow {{ author.name }}'s Insights</h2>
+          <p class="newsletter-card__description">
+            Subscribe to receive notifications when {{ author.name }} publishes new articles and expert analysis.
+          </p>
+          
+          <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Enter your email" 
+              required 
+              class="newsletter-card__input"
+            />
+            <button type="submit" class="newsletter-card__submit btn btn--primary">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  {% include "./components/footer.html" %}
+  {% include "./components/footer-scripts.html" %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+{# Pagination component for blog listings #}
+{% macro render(pagination) %}
+{% if pagination.hrefs.length > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  <ul class="pagination__list">
+    {% if pagination.previousPageHref %}
+    <li class="pagination__item">
+      <a href="{{ pagination.previousPageHref }}" class="pagination__link pagination__link--prev" rel="prev">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Previous
+      </a>
+    </li>
+    {% endif %}
+    
+    {% for href in pagination.hrefs %}
+    <li class="pagination__item">
+      <a 
+        href="{{ href }}" 
+        class="pagination__link {% if pagination.pageNumber == loop.index0 %}pagination__link--active{% endif %}"
+        {% if pagination.pageNumber == loop.index0 %}aria-current="page"{% endif %}
+      >
+        {{ loop.index }}
+      </a>
+    </li>
+    {% endfor %}
+    
+    {% if pagination.nextPageHref %}
+    <li class="pagination__item">
+      <a href="{{ pagination.nextPageHref }}" class="pagination__link pagination__link--next" rel="next">
+        Next
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endmacro %}

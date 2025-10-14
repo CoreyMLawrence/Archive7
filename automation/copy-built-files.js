@@ -5,14 +5,35 @@ function copyBuiltFiles() {
   console.log('📋 Copying built files to root...');
   
   try {
-    const sourcePath = join(process.cwd(), 'build', '_site', 'index.html');
+    const buildSitePath = join(process.cwd(), 'build', '_site');
+    
+    if (!existsSync(buildSitePath)) {
+      console.log('ℹ️ Build site files not found, skipping...');
+      return;
+    }
+    
+    // Copy index.html
+    const sourcePath = join(buildSitePath, 'index.html');
     const targetPath = join(process.cwd(), 'index.html');
     
     if (existsSync(sourcePath)) {
       copyFileSync(sourcePath, targetPath);
       console.log('✅ Copied index.html to root');
-    } else {
-      console.log('ℹ️ Main site files not found, skipping...');
+    }
+    
+    // Copy blog folder
+    const blogSourcePath = join(buildSitePath, 'blog');
+    const blogTargetPath = join(process.cwd(), 'blog');
+    
+    if (existsSync(blogSourcePath)) {
+      // Ensure blog directory exists
+      if (!existsSync(blogTargetPath)) {
+        mkdirSync(blogTargetPath, { recursive: true });
+      }
+      
+      // Copy entire blog directory recursively
+      cpSync(blogSourcePath, blogTargetPath, { recursive: true });
+      console.log('✅ Copied blog folder to root');
     }
     
     console.log('🎉 Main file copy complete!');

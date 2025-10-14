@@ -1,0 +1,229 @@
+---
+pagination:
+  data: blogPosts
+  size: 12
+  alias: posts
+permalink: /blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html
+---
+
+{% import "./_includes/post-card.njk" as postCard %}
+{% import "./_includes/pagination.njk" as paginationComponent %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  {# SEO Meta Tags #}
+  <title>{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }} | {% endif %}Ashton Gray Blog - Medical Retail Development Insights</title>
+  <meta name="description" content="Expert insights on medical retail development, healthcare real estate, and commercial property investment from the Ashton Gray team.">
+  
+  {# Open Graph / Facebook #}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  <meta property="og:title" content="{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }} | {% endif %}Ashton Gray Blog">
+  <meta property="og:description" content="Expert insights on medical retail development, healthcare real estate, and commercial property investment.">
+  {% if blogPosts[0] and blogPosts[0].mainImage %}
+  <meta property="og:image" content="{{ sanity.siteUrl }}/{{ blogPosts[0].mainImage.localPath }}">
+  {% endif %}
+  
+  {# Twitter #}
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  <meta property="twitter:title" content="{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }} | {% endif %}Ashton Gray Blog">
+  <meta property="twitter:description" content="Expert insights on medical retail development, healthcare real estate, and commercial property investment.">
+  {% if blogPosts[0] and blogPosts[0].mainImage %}
+  <meta property="twitter:image" content="{{ sanity.siteUrl }}/{{ blogPosts[0].mainImage.localPath }}">
+  {% endif %}
+  
+  {# Canonical URL #}
+  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}">
+  
+  {# Pagination Links #}
+  {% if pagination.previousPageHref %}
+  <link rel="prev" href="{{ sanity.siteUrl }}{{ pagination.previousPageHref }}">
+  {% endif %}
+  {% if pagination.nextPageHref %}
+  <link rel="next" href="{{ sanity.siteUrl }}{{ pagination.nextPageHref }}">
+  {% endif %}
+  
+  {# Stylesheets #}
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  
+  {# Structured Data #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Ashton Gray Blog",
+    "description": "Expert insights on medical retail development and healthcare real estate",
+    "url": "{{ sanity.siteUrl }}/blog/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ashton Gray",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ sanity.siteUrl }}/logos/ashton-gray-logo.png"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  {% include "./components/header.html" %}
+  
+  <main class="blog-page">
+    {# Hero Section #}
+    <section class="blog-hero">
+      <div class="container">
+        <h1 class="blog-hero__title">Ashton Gray Insights</h1>
+        <p class="blog-hero__subtitle">Expert perspectives on medical retail development, healthcare real estate trends, and commercial property investment strategies.</p>
+        
+        {# Category Filter #}
+        {% if blogCategories.length > 0 %}
+        <div class="blog-hero__filters">
+          <a href="/blog/" class="filter-btn filter-btn--active">All Posts</a>
+          {% for category in blogCategories %}
+          <a href="/blog/category/{{ category.slug }}/" class="filter-btn" style="border-color: {{ category.color }};">
+            {{ category.title }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    
+    {# Featured Post (First page only) #}
+    {% if pagination.pageNumber == 0 and posts.length > 0 %}
+    {% set featuredPost = null %}
+    {% for post in posts %}
+      {% if post.featured and not featuredPost %}
+        {% set featuredPost = post %}
+      {% endif %}
+    {% endfor %}
+    {% if not featuredPost %}
+      {% set featuredPost = posts[0] %}
+    {% endif %}
+    <section class="featured-post">
+      <div class="container">
+        <article class="featured-post__card">
+          {% if featuredPost.mainImage and featuredPost.mainImage.localPath %}
+          <a href="/blog/post/{{ featuredPost.slug }}/" class="featured-post__image-link">
+            <div class="featured-post__image">
+              <img 
+                src="/{{ featuredPost.mainImage.localPath }}" 
+                alt="{{ featuredPost.mainImage.alt or featuredPost.title }}"
+                loading="eager"
+              />
+            </div>
+          </a>
+          {% endif %}
+          
+          <div class="featured-post__content">
+            <div class="featured-post__meta">
+              {% if featuredPost.categories and featuredPost.categories.length > 0 %}
+              <span class="featured-post__category" style="color: {{ featuredPost.categories[0].color }};">
+                {{ featuredPost.categories[0].title }}
+              </span>
+              {% endif %}
+              
+              <time datetime="{{ featuredPost.publishedAt | formatDate('iso') }}">
+                {{ featuredPost.publishedAt | formatDate('long') }}
+              </time>
+              
+              {% if featuredPost.readingTime %}
+              <span class="featured-post__reading-time">{{ featuredPost.readingTime }} min read</span>
+              {% endif %}
+            </div>
+            
+            <h2 class="featured-post__title">
+              <a href="/blog/post/{{ featuredPost.slug }}/">{{ featuredPost.title }}</a>
+            </h2>
+            
+            {% if featuredPost.excerpt %}
+            <p class="featured-post__excerpt">{{ featuredPost.excerpt }}</p>
+            {% endif %}
+            
+            {% if featuredPost.author %}
+            <div class="featured-post__author">
+              {% if featuredPost.author.image and featuredPost.author.image.localPath %}
+              <img 
+                src="/{{ featuredPost.author.image.localPath }}" 
+                alt="{{ featuredPost.author.name }}"
+                loading="eager"
+              />
+              {% endif %}
+              <div>
+                <span class="featured-post__author-name">{{ featuredPost.author.name }}</span>
+                {% if featuredPost.author.title %}
+                <span class="featured-post__author-title">{{ featuredPost.author.title }}</span>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            
+            <a href="/blog/post/{{ featuredPost.slug }}/" class="featured-post__cta btn btn--primary">
+              Read Full Article
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Post Grid #}
+    <section class="blog-grid">
+      <div class="container">
+        {% if pagination.pageNumber > 0 %}
+        <h2 class="blog-grid__title">Page {{ pagination.pageNumber + 1 }}</h2>
+        {% endif %}
+        
+        <div class="blog-grid__posts">
+          {% for post in posts %}
+            {% if pagination.pageNumber > 0 or loop.index0 > 0 %}
+            {{ postCard.render(post) }}
+            {% endif %}
+          {% endfor %}
+        </div>
+        
+        {# Pagination #}
+        {{ paginationComponent.render(pagination) }}
+      </div>
+    </section>
+    
+    {# Newsletter CTA #}
+    <section class="blog-newsletter">
+      <div class="container">
+        <div class="newsletter-card">
+          <h2 class="newsletter-card__title">Stay Informed on Medical Retail Trends</h2>
+          <p class="newsletter-card__description">
+            Get expert insights delivered directly to your inbox. Subscribe to receive our latest articles on healthcare real estate development and investment opportunities.
+          </p>
+          
+          <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Enter your email" 
+              required 
+              class="newsletter-card__input"
+            />
+            <button type="submit" class="newsletter-card__submit btn btn--primary">
+              Subscribe
+            </button>
+          </form>
+          
+          <p class="newsletter-card__privacy">
+            We respect your privacy. Unsubscribe at any time.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  {% include "./components/footer.html" %}
+  {% include "./components/footer-scripts.html" %}
+</body>
+</html>

@@ -1,0 +1,385 @@
+---
+pagination:
+  data: blogPosts
+  size: 1
+  alias: post
+permalink: /blog/post/{{ post.slug }}/index.html
+---
+
+{% import "./_includes/author-bio.njk" as authorBio %}
+{% import "./_includes/post-card.njk" as postCard %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  {# SEO Meta Tags #}
+  <title>{{ post.title }} | Ashton Gray Blog</title>
+  <meta name="description" content="{{ post.excerpt or post.metaDescription or (post.title + ' - Expert insights on medical retail development from Ashton Gray') }}">
+  <meta name="keywords" content="{{ post.metaKeywords or 'medical retail, healthcare real estate, commercial development' }}">
+  <meta name="author" content="{{ post.author.name }}">
+  
+  {# Open Graph / Facebook #}
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.excerpt or post.metaDescription }}">
+  {% if post.mainImage and post.mainImage.localPath %}
+  <meta property="og:image" content="{{ sanity.siteUrl }}/{{ post.mainImage.localPath }}">
+  <meta property="og:image:alt" content="{{ post.mainImage.alt or post.title }}">
+  {% endif %}
+  <meta property="article:published_time" content="{{ post.publishedAt | formatDate('iso') }}">
+  {% if post.updatedAt %}
+  <meta property="article:modified_time" content="{{ post.updatedAt | formatDate('iso') }}">
+  {% endif %}
+  <meta property="article:author" content="{{ post.author.name }}">
+  {% for category in post.categories %}
+  <meta property="article:tag" content="{{ category.title }}">
+  {% endfor %}
+  
+  {# Twitter #}
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  <meta property="twitter:title" content="{{ post.title }}">
+  <meta property="twitter:description" content="{{ post.excerpt or post.metaDescription }}">
+  {% if post.mainImage and post.mainImage.localPath %}
+  <meta property="twitter:image" content="{{ sanity.siteUrl }}/{{ post.mainImage.localPath }}">
+  {% endif %}
+  
+  {# Canonical URL #}
+  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/">
+  
+  {# Stylesheets #}
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  
+  {# Structured Data - Article #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ post.title }}",
+    "description": "{{ post.excerpt or post.metaDescription }}",
+    "image": {% if post.mainImage and post.mainImage.localPath %}"{{ sanity.siteUrl }}/{{ post.mainImage.localPath }}"{% else %}null{% endif %},
+    "datePublished": "{{ post.publishedAt | formatDate('iso') }}",
+    {% if post.updatedAt %}"dateModified": "{{ post.updatedAt | formatDate('iso') }}",{% endif %}
+    "author": {
+      "@type": "Person",
+      "name": "{{ post.author.name }}",
+      {% if post.author.image and post.author.image.localPath %}"image": "{{ sanity.siteUrl }}/{{ post.author.image.localPath }}",{% endif %}
+      "jobTitle": "{{ post.author.title or 'Author' }}",
+      "url": "{{ sanity.siteUrl }}/blog/author/{{ post.author.slug }}/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ashton Gray",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ sanity.siteUrl }}/logos/ashton-gray-logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+    },
+    {% if post.wordCount %}"wordCount": {{ post.wordCount }},{% endif %}
+    "articleSection": "{{ post.categories[0].title or 'Blog' }}",
+    "keywords": "{% if post.metaKeywords %}{{ post.metaKeywords }}{% else %}{% for cat in post.categories %}{{ cat.title }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}"
+  }
+  </script>
+  
+  {# Structured Data - Breadcrumb #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ sanity.siteUrl }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "{{ sanity.siteUrl }}/blog/"
+      },
+      {% if post.categories.length > 0 %}
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ post.categories[0].title }}",
+        "item": "{{ sanity.siteUrl }}/blog/category/{{ post.categories[0].slug }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "{{ post.title }}",
+        "item": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+      }
+      {% else %}
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ post.title }}",
+        "item": "{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+      }
+      {% endif %}
+    ]
+  }
+  </script>
+</head>
+<body>
+  {% include "./components/header.html" %}
+  
+  {# Reading Progress Bar #}
+  <div class="reading-progress">
+    <div class="reading-progress__bar" id="readingProgressBar"></div>
+  </div>
+  
+  <main class="blog-post">
+    {# Breadcrumbs #}
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a href="/">Home</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a href="/blog/">Blog</a>
+        </li>
+        {% if post.categories.length > 0 %}
+        <li class="breadcrumbs__item">
+          <a href="/blog/category/{{ post.categories[0].slug }}/">{{ post.categories[0].title }}</a>
+        </li>
+        {% endif %}
+        <li class="breadcrumbs__item" aria-current="page">
+          {{ post.title }}
+        </li>
+      </ol>
+    </nav>
+    
+    {# Article Header #}
+    <header class="post-header">
+      <div class="container post-header__container">
+        <div class="post-header__meta">
+          {% if post.categories and post.categories.length > 0 %}
+          <a href="/blog/category/{{ post.categories[0].slug }}/" class="post-header__category" style="color: {{ post.categories[0].color }};">
+            {{ post.categories[0].title }}
+          </a>
+          {% endif %}
+          
+          <time class="post-header__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
+            {{ post.publishedAt | formatDate('long') }}
+          </time>
+          
+          {% if post.readingTime %}
+          <span class="post-header__reading-time">{{ post.readingTime }} min read</span>
+          {% endif %}
+        </div>
+        
+        <h1 class="post-header__title">{{ post.title }}</h1>
+        
+        {% if post.excerpt %}
+        <p class="post-header__excerpt">{{ post.excerpt }}</p>
+        {% endif %}
+        
+        {# Author Info #}
+        {% if post.author %}
+        <div class="post-header__author">
+          {% if post.author.image and post.author.image.localPath %}
+          <a href="/blog/author/{{ post.author.slug }}/">
+            <img 
+              src="/{{ post.author.image.localPath }}" 
+              alt="{{ post.author.name }}"
+              class="post-header__author-image"
+            />
+          </a>
+          {% endif %}
+          <div class="post-header__author-info">
+            <a href="/blog/author/{{ post.author.slug }}/" class="post-header__author-name">
+              {{ post.author.name }}
+            </a>
+            {% if post.author.title %}
+            <span class="post-header__author-title">{{ post.author.title }}</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+        
+        {# Social Share Buttons #}
+        <div class="post-header__share">
+          <span class="post-header__share-label">Share:</span>
+          <a 
+            href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="share-btn share-btn--linkedin"
+            aria-label="Share on LinkedIn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a 
+            href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/&text={{ post.title }}" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="share-btn share-btn--twitter"
+            aria-label="Share on Twitter"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+            </svg>
+          </a>
+          <button 
+            class="share-btn share-btn--copy"
+            data-url="{{ sanity.siteUrl }}/blog/post/{{ post.slug }}/"
+            aria-label="Copy link"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      {# Featured Image #}
+      {% if post.mainImage and post.mainImage.localPath %}
+      <div class="post-header__image-wrapper">
+        <img 
+          src="/{{ post.mainImage.localPath }}" 
+          alt="{{ post.mainImage.alt or post.title }}"
+          class="post-header__image"
+        />
+        {% if post.mainImage.caption %}
+        <p class="post-header__image-caption">{{ post.mainImage.caption }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+    </header>
+    
+    {# Article Content with Sidebar #}
+    <div class="post-content-wrapper container">
+      <div class="post-content-grid">
+        {# Main Content #}
+        <article class="post-content">
+          {{ post.body | portableTextToHtml | safe }}
+          
+          {# Tags #}
+          {% if post.categories and post.categories.length > 0 %}
+          <div class="post-tags">
+            <span class="post-tags__label">Topics:</span>
+            {% for category in post.categories %}
+            <a href="/blog/category/{{ category.slug }}/" class="post-tag" style="border-color: {{ category.color }};">
+              {{ category.title }}
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          
+          {# CTA Section #}
+          {% if post.ctaEnabled and post.ctaTitle %}
+          <div class="post-cta">
+            <h3 class="post-cta__title">{{ post.ctaTitle }}</h3>
+            {% if post.ctaDescription %}
+            <p class="post-cta__description">{{ post.ctaDescription }}</p>
+            {% endif %}
+            {% if post.ctaButtonText and post.ctaButtonLink %}
+            <a href="{{ post.ctaButtonLink }}" class="post-cta__button btn btn--primary">
+              {{ post.ctaButtonText }}
+            </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        </article>
+        
+        {# Sidebar #}
+        <aside class="post-sidebar">
+          {# Sticky Container #}
+          <div class="post-sidebar__sticky">
+            {# Author Bio #}
+            {% if post.author %}
+            {{ authorBio.render(post.author, 'compact') }}
+            {% endif %}
+            
+            {# Share Again #}
+            <div class="sidebar-share">
+              <h3 class="sidebar-share__title">Share this article</h3>
+              <div class="sidebar-share__buttons">
+                <a 
+                  href="https://www.linkedin.com/sharing/share-offsite/?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="share-btn share-btn--linkedin share-btn--large"
+                >
+                  LinkedIn
+                </a>
+                <a 
+                  href="https://twitter.com/intent/tweet?url={{ sanity.siteUrl }}/blog/post/{{ post.slug }}/&text={{ post.title }}" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="share-btn share-btn--twitter share-btn--large"
+                >
+                  Twitter
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    
+    {# Author Bio (Full) #}
+    {% if post.author %}
+    <section class="post-author-section container">
+      {{ authorBio.render(post.author, 'full') }}
+    </section>
+    {% endif %}
+    
+    {# Related Posts #}
+    {% if post.relatedPosts and post.relatedPosts.length > 0 %}
+    <section class="related-posts container">
+      <h2 class="related-posts__title">Related Articles</h2>
+      <div class="related-posts__grid">
+        {% for relatedPost in post.relatedPosts | limit(3) %}
+        {{ postCard.render(relatedPost) }}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Newsletter CTA #}
+    <section class="post-newsletter container">
+      <div class="newsletter-card">
+        <h2 class="newsletter-card__title">Get More Insights Like This</h2>
+        <p class="newsletter-card__description">
+          Subscribe to receive expert analysis on medical retail development and healthcare real estate trends.
+        </p>
+        
+        <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+          <input 
+            type="email" 
+            name="email" 
+            placeholder="Enter your email" 
+            required 
+            class="newsletter-card__input"
+          />
+          <button type="submit" class="newsletter-card__submit btn btn--primary">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+  {% include "./components/footer.html" %}
+  {% include "./components/footer-scripts.html" %}
+</body>
+</html>

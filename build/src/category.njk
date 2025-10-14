@@ -1,0 +1,229 @@
+---
+pagination:
+  data: blogCategories
+  size: 1
+  alias: category
+permalink: /blog/category/{{ category.slug }}/index.html
+---
+
+{% import "./_includes/post-card.njk" as postCard %}
+{% import "./_includes/pagination.njk" as paginationComponent %}
+
+{% set categoryPosts = blogPosts | postsByCategory(category._id) %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  {# SEO Meta Tags #}
+  <title>{{ category.title }} | Ashton Gray Blog</title>
+  <meta name="description" content="{{ category.metaDescription or (category.description or ('Expert insights and articles about ' + category.title + ' in medical retail development')) }}">
+  <meta name="keywords" content="{{ category.metaKeywords or category.title }}">
+  
+  {# Open Graph / Facebook #}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  <meta property="og:title" content="{{ category.title }} | Ashton Gray Blog">
+  <meta property="og:description" content="{{ category.metaDescription or category.description }}">
+  {% if categoryPosts[0] and categoryPosts[0].mainImage %}
+  <meta property="og:image" content="{{ sanity.siteUrl }}/{{ categoryPosts[0].mainImage.localPath }}">
+  {% endif %}
+  
+  {# Twitter #}
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  <meta property="twitter:title" content="{{ category.title }} | Ashton Gray Blog">
+  <meta property="twitter:description" content="{{ category.metaDescription or category.description }}">
+  {% if categoryPosts[0] and categoryPosts[0].mainImage %}
+  <meta property="twitter:image" content="{{ sanity.siteUrl }}/{{ categoryPosts[0].mainImage.localPath }}">
+  {% endif %}
+  
+  {# Canonical URL #}
+  <link rel="canonical" href="{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/">
+  
+  {# Stylesheets #}
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  
+  {# Structured Data - CollectionPage #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{{ category.title }}",
+    "description": "{{ category.description or ('Articles about ' + category.title) }}",
+    "url": "{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ashton Gray",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ sanity.siteUrl }}/logos/ashton-gray-logo.png"
+      }
+    }
+  }
+  </script>
+  
+  {# Structured Data - Breadcrumb #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ sanity.siteUrl }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "{{ sanity.siteUrl }}/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ category.title }}",
+        "item": "{{ sanity.siteUrl }}/blog/category/{{ category.slug }}/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  {% include "./components/header.html" %}
+  
+  <main class="category-page">
+    {# Breadcrumbs #}
+    <nav class="breadcrumbs container" aria-label="Breadcrumb">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a href="/">Home</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a href="/blog/">Blog</a>
+        </li>
+        <li class="breadcrumbs__item" aria-current="page">
+          {{ category.title }}
+        </li>
+      </ol>
+    </nav>
+    
+    {# Category Header #}
+    <header class="category-header">
+      <div class="container">
+        <div class="category-header__icon" style="background-color: {{ category.color }}20; color: {{ category.color }};">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        
+        <h1 class="category-header__title" style="color: {{ category.color }};">
+          {{ category.title }}
+        </h1>
+        
+        {% if category.description %}
+        <p class="category-header__description">{{ category.description }}</p>
+        {% endif %}
+        
+        <div class="category-header__count">
+          {{ categoryPosts.length }} {% if categoryPosts.length == 1 %}article{% else %}articles{% endif %}
+        </div>
+        
+        {# All Categories Link #}
+        <a href="/blog/" class="category-header__back">
+          ← View all categories
+        </a>
+      </div>
+    </header>
+    
+    {# Posts Grid #}
+    {% if categoryPosts.length > 0 %}
+    <section class="category-posts">
+      <div class="container">
+        <div class="category-posts__grid">
+          {% for post in categoryPosts %}
+          {{ postCard.render(post) }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% else %}
+    <section class="category-empty container">
+      <div class="empty-state">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h2 class="empty-state__title">No Articles Yet</h2>
+        <p class="empty-state__description">
+          We haven't published any articles in this category yet. Check back soon!
+        </p>
+        <a href="/blog/" class="btn btn--primary">View All Articles</a>
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Other Categories #}
+    {% if blogCategories.length > 1 %}
+    <section class="other-categories">
+      <div class="container">
+        <h2 class="other-categories__title">Explore Other Topics</h2>
+        <div class="other-categories__grid">
+          {% for cat in blogCategories %}
+          {% if cat._id != category._id %}
+          {% set catPostCount = blogPosts | postsByCategory(cat._id) | length %}
+          <a href="/blog/category/{{ cat.slug }}/" class="category-card" style="border-color: {{ cat.color }};">
+            <div class="category-card__icon" style="background-color: {{ cat.color }}20; color: {{ cat.color }};">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3 class="category-card__title" style="color: {{ cat.color }};">{{ cat.title }}</h3>
+            {% if cat.description %}
+            <p class="category-card__description">{{ cat.description | excerpt(100) }}</p>
+            {% endif %}
+            <span class="category-card__count">{{ catPostCount }} {% if catPostCount == 1 %}article{% else %}articles{% endif %}</span>
+          </a>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    
+    {# Newsletter CTA #}
+    <section class="category-newsletter">
+      <div class="container">
+        <div class="newsletter-card">
+          <h2 class="newsletter-card__title">Stay Updated on {{ category.title }}</h2>
+          <p class="newsletter-card__description">
+            Subscribe to receive the latest articles about {{ category.title | lower }} and other medical retail development insights.
+          </p>
+          
+          <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Enter your email" 
+              required 
+              class="newsletter-card__input"
+            />
+            <button type="submit" class="newsletter-card__submit btn btn--primary">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  {% include "./components/footer.html" %}
+  {% include "./components/footer-scripts.html" %}
+</body>
+</html>
