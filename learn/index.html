@@ -38,8 +38,47 @@
   
   
   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  
+  
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </noscript>
+  
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  
+  
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/blog.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/dropdown-menu.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/mobile-menu.css">
+  <link rel="stylesheet" href="/css/learn.css">
+  
+  
+  <script defer src="/js/load-header.js"></script>
+  <script defer src="/js/header-scripts-loader.js"></script>
   
   
   <script type="application/ld+json">
@@ -61,174 +100,37 @@
   </script>
 </head>
 <body>
-  <!-- Desktop Header Content -->
-<div class="desktop-header">
-  <div class="container">
-    <div class="logo">
-      <a href="/"
-                ><img
-          src="/sanity-images/site-logo.webp"
-          alt="Ashton Gray Logo - Medical Retail Development"
-        /></a>
-    </div>
-    <nav>
-      <ul>
-        
-        <li class="nav-item">
-          
-            <a href="/#solution">OUR APPROACH</a>
-          
-        </li>
-        
-        <li class="nav-item">
-          
-            <a href="/#partners">OUR PARTNERS</a>
-          
-        </li>
-        
-        <li class="nav-item">
-          
-            <a href="/#services">SERVICES</a>
-          
-        </li>
-        
-        <li class="nav-item has-dropdown">
-          
-            <span class="nav-link dropdown-trigger">
-              PROPERTIES
-              <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div class="dropdown-menu">
-              <div class="dropdown-content">
-                
-                <a href="/#properties" class="dropdown-item">
-                  <span class="dropdown-item-text">Map</span>
-                  
-                </a>
-                
-                <a href="/properties" class="dropdown-item">
-                  <span class="dropdown-item-text">All Properties</span>
-                  
-                </a>
-                
-              </div>
-            </div>
-          
-        </li>
-        
-        <li>
-          <a href="/#contact" class="btn-contact">CONTACT US</a>
-        </li>
-      </ul>
-    </nav>
-  </div>
-</div>
-
-<!-- Mobile Menu Content -->
-<div class="mobile-menu">
-  <nav>
-    <div id="menu-visible">
-      <div class="logo">
-        <!-- Logo is no longer a link -->
-        <img
-          src="/sanity-images/site-logo.webp"
-          alt="Ashton Gray Logo - Medical Retail Development"
-        />
-      </div>
-      <div class="menu-actions">
-        <img
-          id="menu-indicator-down"
-          src="https://cdn.sanity.io/images/yc5n5fy1/production/efbed969418d1191673a3e4153c078465dee29fe-24x24.svg"
-          alt="Menu Toggle"
-        />
-        <div class="email-button-container">
-          <a href="/#contact" class="cta-mobile">CONTACT</a>
-        </div>
-      </div>
-    </div>
-    <div id="menu-hidden">
-      <ul>
-        
-        <li class="mobile-nav-item">
-          
-            <a class="full-width" href="/">HOME</a>
-          
-        </li>
-        
-        <li class="mobile-nav-item">
-          
-            <a class="full-width" href="/#solution">OUR APPROACH</a>
-          
-        </li>
-        
-        <li class="mobile-nav-item">
-          
-            <a class="full-width" href="/#partners">OUR PARTNERS</a>
-          
-        </li>
-        
-        <li class="mobile-nav-item">
-          
-            <a class="full-width" href="/#services">SERVICES</a>
-          
-        </li>
-        
-        <li class="mobile-nav-item has-dropdown">
-          
-            <div class="mobile-dropdown-trigger">
-              <span class="mobile-nav-text">PROPERTIES</span>
-              <svg class="mobile-dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="mobile-dropdown-content">
-              
-              <a href="/#properties" class="mobile-dropdown-item">
-                <span class="mobile-dropdown-item-text">Map</span>
-                
-              </a>
-              
-              <a href="/properties" class="mobile-dropdown-item">
-                <span class="mobile-dropdown-item-text">All Properties</span>
-                
-              </a>
-              
-            </div>
-          
-        </li>
-        
-        <li class="mobile-nav-item">
-          
-            <a class="full-width" href="/#contact">CONTACT US</a>
-          
-        </li>
-        
-      </ul>
-    </div>
-  </nav>
-</div>
-
   
-  <main class="blog-page">
+  <header id="header-placeholder" class="below-hero">
+    <header id="header-placeholder" class="below-hero">
+    </header>
+  </header>
+  <header id="mobile-menu">
+  </header>
+  
+  <main class="learn-page">
     
-    <section class="blog-hero">
+    <section class="learn-hero">
       <div class="container">
-        <h1 class="blog-hero__title">Ashton Gray Insights</h1>
-        <p class="blog-hero__subtitle">Expert perspectives on medical retail development, healthcare real estate trends, and commercial property investment strategies.</p>
-        
-        
-        
-        <div class="blog-hero__filters">
-          <a href="/learn/" class="filter-btn filter-btn--active">All Posts</a>
+        <div class="learn-hero__content">
+          <div class="learn-hero__brand">AG Learn</div>
+          <h1 class="learn-hero__title">
+            <span class="learn-hero__title-gradient">Insights & Innovation</span>
+          </h1>
+          <p class="learn-hero__subtitle">Expert perspectives on medical retail development, healthcare real estate trends, and commercial property investment strategies that shape the future.</p>
           
-          <a href="/learn/category/development/" class="filter-btn" style="border-color: #2563eb;">
-            Development
-          </a>
+          
+          
+          <div class="learn-hero__filters">
+            <a href="/learn/" class="learn-filter learn-filter--active">All Posts</a>
+            
+            <a href="/learn/category/development/" class="learn-filter" style="border-color: #2563eb;">
+              Development
+            </a>
+            
+          </div>
           
         </div>
-        
       </div>
     </section>
     
@@ -241,12 +143,12 @@
     
       
     
-    <section class="featured-post">
+    <section class="learn-featured">
       <div class="container">
-        <article class="featured-post__card">
+        <article class="learn-featured__card">
           
-          <a href="/learn/post/testing-title/" class="featured-post__image-link">
-            <div class="featured-post__image">
+          <a href="/learn/post/testing-title/" class="learn-featured__image-link">
+            <div class="learn-featured__image">
               <img 
                 src="/sanity-images/blog/testing-title.webp" 
                 alt="testing alt text"
@@ -256,42 +158,45 @@
           </a>
           
           
-          <div class="featured-post__content">
-            <div class="featured-post__meta">
+          <div class="learn-featured__content">
+            <div class="learn-featured__meta">
               
-              <span class="featured-post__category" style="color: #2563eb;">
+              <span class="learn-featured__category" style="color: #2563eb;">
                 Development
               </span>
               
+              
+              <span class="learn-featured__divider"></span>
               
               <time datetime="2025-10-13T21:01:13.042Z">
                 October 13, 2025
               </time>
               
               
-              <span class="featured-post__reading-time">1 min read</span>
+              <span class="learn-featured__divider"></span>
+              <span class="learn-featured__reading-time">1 min read</span>
               
             </div>
             
-            <h2 class="featured-post__title">
+            <h2 class="learn-featured__title">
               <a href="/learn/post/testing-title/">Testing title</a>
             </h2>
             
             
-            <p class="featured-post__excerpt">A brief walkthrough post to test layout, SEO data, and content flow in the new Eleventy + Sanity blog system.</p>
+            <p class="learn-featured__excerpt">A brief walkthrough post to test layout, SEO data, and content flow in the new Eleventy + Sanity blog system.</p>
             
             
             
-            <div class="featured-post__author">
+            <div class="learn-featured__author">
               
               <div>
-                <span class="featured-post__author-name">Corey Lawrence</span>
+                <span class="learn-featured__author-name">Corey Lawrence</span>
                 
               </div>
             </div>
             
             
-            <a href="/learn/post/testing-title/" class="featured-post__cta btn btn--primary">
+            <a href="/learn/post/testing-title/" class="learn-featured__cta">
               Read Full Article
             </a>
           </div>
@@ -301,11 +206,16 @@
     
     
     
-    <section class="blog-grid">
+    <section class="learn-grid">
       <div class="container">
         
+        <div class="learn-grid__header">
+          <h2 class="learn-grid__title">Latest Articles</h2>
+          <p class="learn-grid__subtitle">Explore our latest insights and industry analysis</p>
+        </div>
         
-        <div class="blog-grid__posts">
+        
+        <div class="learn-grid__posts" data-count="0">
           
             
           
@@ -319,28 +229,31 @@
     </section>
     
     
-    <section class="blog-newsletter">
+    <section class="learn-newsletter">
       <div class="container">
-        <div class="newsletter-card">
-          <h2 class="newsletter-card__title">Stay Informed on Medical Retail Trends</h2>
-          <p class="newsletter-card__description">
+        <div class="learn-newsletter__card">
+          <div class="learn-newsletter__icon">
+            ✉️
+          </div>
+          <h2 class="learn-newsletter__title">Stay Informed on Medical Retail Trends</h2>
+          <p class="learn-newsletter__description">
             Get expert insights delivered directly to your inbox. Subscribe to receive our latest articles on healthcare real estate development and investment opportunities.
           </p>
           
-          <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+          <form class="learn-newsletter__form" action="/api/newsletter" method="POST">
             <input 
               type="email" 
               name="email" 
               placeholder="Enter your email" 
               required 
-              class="newsletter-card__input"
+              class="learn-newsletter__input"
             />
-            <button type="submit" class="newsletter-card__submit btn btn--primary">
+            <button type="submit" class="learn-newsletter__submit">
               Subscribe
             </button>
           </form>
           
-          <p class="newsletter-card__privacy">
+          <p class="learn-newsletter__privacy">
             We respect your privacy. Unsubscribe at any time.
           </p>
         </div>
@@ -348,87 +261,134 @@
     </section>
   </main>
   
-  <!-- Ashton Gray Footer Component -->
-<!-- This component uses Eleventy data from footer.json -->
-<div class="footer-container">
-  <div class="footer-grid">
-    <div class="footer-column" data-animation="fade-up">
-      <div class="footer-logo">
-        <img src="https://cdn.sanity.io/images/yc5n5fy1/production/fe331b454323f847e1cb2e59efe31f7a05a748fa-3156x300.webp" alt="Ashton Gray Logo" />
+  
+  <footer class="site-footer">
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-column" data-animation="fade-up">
+            <div class="footer-logo">
+              <img 
+                src="https://cdn.sanity.io/images/yc5n5fy1/production/fe331b454323f847e1cb2e59efe31f7a05a748fa-3156x300.webp" 
+                alt="Ashton Gray Logo" 
+              />
+            </div>
+            <p class="footer-tagline">The #1 fastest growing medtail developer in the United States.</p>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              
+                
+                  <li><a href="#solution">Our Approach</a></li>
+                
+                  <li><a href="#services">Services</a></li>
+                
+                  <li><a href="#properties">Properties</a></li>
+                
+                  <li><a href="#partners">Our Partners</a></li>
+                
+                  <li><a href="#contact">Contact Us</a></li>
+                
+              
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Services</h4>
+            <ul class="footer-links">
+              
+                
+                  <li><a href="#service-leasing">Leasing</a></li>
+                
+                  <li><a href="#service-development">Development</a></li>
+                
+                  <li><a href="#service-construction">Construction</a></li>
+                
+                  <li><a href="#service-site-selection">Site Selection</a></li>
+                
+                  <li><a href="#service-asset-management">Asset Management</a></li>
+                
+              
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-locations">
+              
+                
+                  <address class="footer-address">
+                    <div class="address-line">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <span>600 N. Robinson Ave, Suite 1000<br />Oklahoma City, OK 73102</span>
+                    </div>
+                  </address>
+                
+                  <address class="footer-address">
+                    <div class="address-line">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <span>3102 Maple Ave, Suite 260<br />Dallas, TX 75201</span>
+                    </div>
+                  </address>
+                
+              
+            </div>
+            <a href="tel:+14053004003" class="footer-phone">(405) 300-4003</a>
+            <div class="footer-social">
+              
+                
+                  <a 
+                    href="https://www.facebook.com/Ashton-Gray-429080484298518/" 
+                    target="_blank" rel="noopener" 
+                    aria-label="Facebook" 
+                    class="social-link"
+                  >
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                
+                  <a 
+                    href="https://www.linkedin.com/company/ashton-gray/" 
+                    target="_blank" rel="noopener" 
+                    aria-label="LinkedIn" 
+                    class="social-link"
+                  >
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                
+                  <a 
+                    href="https://www.instagram.com/ashtongray_ok" 
+                    target="_blank" rel="noopener" 
+                    aria-label="Instagram" 
+                    class="social-link"
+                  >
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                
+                  <a 
+                    href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" 
+                    target="_blank" rel="noopener" 
+                    aria-label="YouTube" 
+                    class="social-link"
+                  >
+                    <i class="fab fa-youtube"></i>
+                  </a>
+                
+              
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom" data-animation="fade-up">
+          <p class="copyright">
+            &copy; <span id="current-year"></span> Ashton Gray Development. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="../../privacy-policy/">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="../../terms-of-use/" target="_blank">Terms of Use</a>
+          </div>
+        </div>
       </div>
-      <p class="footer-tagline">The #1 fastest growing medtail developer in the United States.</p>
-    </div>
-    <div class="footer-column" data-animation="fade-up">
-      <h4 class="footer-heading">Quick Links</h4>
-      <ul class="footer-links">
-        
-        <li><a href="#solution">Our Approach</a></li>
-        
-        <li><a href="#services">Services</a></li>
-        
-        <li><a href="#properties">Properties</a></li>
-        
-        <li><a href="#partners">Our Partners</a></li>
-        
-        <li><a href="#contact">Contact Us</a></li>
-        
-      </ul>
-    </div>
-    <div class="footer-column" data-animation="fade-up">
-      <h4 class="footer-heading">Services</h4>
-      <ul class="footer-links">
-        
-        <li><a href="#service-leasing">Leasing</a></li>
-        
-        <li><a href="#service-development">Development</a></li>
-        
-        <li><a href="#service-construction">Construction</a></li>
-        
-        <li><a href="#service-site-selection">Site Selection</a></li>
-        
-        <li><a href="#service-asset-management">Asset Management</a></li>
-        
-      </ul>
-    </div>
-    <div class="footer-column" data-animation="fade-up">
-      <h4 class="footer-heading">Contact</h4>
-      <div class="footer-locations">
-        
-        <address class="footer-address">
-          600 N. Robinson Ave, Suite 1000<br />Oklahoma City, OK 73102
-        </address>
-        
-        <address class="footer-address">
-          3102 Maple Ave, Suite 260<br />Dallas, TX 75201
-        </address>
-        
-      </div>
-      <a href="tel:+14053004003" class="footer-phone">(405) 300-4003</a>
-      
-      <div class="footer-social">
-        
-        <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" rel="noopener" aria-label="Facebook" class="social-link">
-          <i class="fab fa-facebook-f"></i>
-        </a>
-        
-        <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        
-        <a href="https://www.instagram.com/ashtongray_ok" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
-          <i class="fab fa-instagram"></i>
-        </a>
-        
-        <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" rel="noopener" aria-label="YouTube" class="social-link">
-          <i class="fab fa-youtube"></i>
-        </a>
-        
-      </div>
-      
-    </div>
-  </div>
-</div>
-
+    </footer>
+  </footer>
   <script type="text/javascript">
         _linkedin_partner_id = "7378476";
         window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
@@ -448,5 +408,16 @@
     <noscript>
         <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=7378476&fmt=gif" />
     </noscript>
+  
+  
+  <script src="/js/header.js"></script>
+  <script src="/js/dropdown-menu.js"></script>
+  <script src="/js/footer.js"></script>
+  <script src="/js/mobile-menu.js"></script>
+  <script src="/js/learn-animations.js"></script>
+  <script src="/js/user-metrics.js" defer></script>
+  
+  
+  <script defer src="/js/footer-scripts-loader.js"></script>
 </body>
 </html>

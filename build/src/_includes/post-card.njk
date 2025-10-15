@@ -1,9 +1,9 @@
-{# Post card component for blog listings #}
+{# Post card component for blog listings - Learn Design #}
 {% macro render(post, variant='default') %}
-<article class="post-card post-card--{{ variant }}">
+<article class="learn-post learn-post--{{ variant }}">
   {% if post.mainImage and post.mainImage.localPath %}
-  <a href="/learn/post/{{ post.slug }}/" class="post-card__image-link">
-    <div class="post-card__image">
+  <a href="/learn/post/{{ post.slug }}/" class="learn-post__image-link">
+    <div class="learn-post__image">
       <img 
         src="/{{ post.mainImage.localPath }}" 
         alt="{{ post.mainImage.alt or post.title }}"
@@ -13,49 +13,53 @@
   </a>
   {% endif %}
   
-  <div class="post-card__content">
-    <div class="post-card__meta">
+  <div class="learn-post__content">
+    <div class="learn-post__meta">
       {% if post.categories and post.categories.length > 0 %}
-      <span class="post-card__category" style="color: {{ post.categories[0].color }};">
+      <span class="learn-post__category" style="color: {{ post.categories[0].color }};">
         {{ post.categories[0].title }}
       </span>
       {% endif %}
       
-      <time class="post-card__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
+      <span class="learn-post__divider"></span>
+      
+      <time class="learn-post__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
         {{ post.publishedAt | formatDate('short') }}
       </time>
       
       {% if post.readingTime %}
-      <span class="post-card__reading-time">{{ post.readingTime }} min read</span>
+      <span class="learn-post__divider"></span>
+      <span class="learn-post__reading-time">{{ post.readingTime }} min</span>
       {% endif %}
     </div>
     
-    <h3 class="post-card__title">
+    <h3 class="learn-post__title">
       <a href="/learn/post/{{ post.slug }}/">{{ post.title }}</a>
     </h3>
     
     {% if post.excerpt %}
-    <p class="post-card__excerpt">{{ post.excerpt | excerpt(150) }}</p>
+    <p class="learn-post__excerpt">{{ post.excerpt | excerpt(150) }}</p>
     {% endif %}
     
-    {% if post.author %}
-    <div class="post-card__author">
-      {% if post.author.image and post.author.image.localPath %}
-      <img 
-        src="/{{ post.author.image.localPath }}" 
-        alt="{{ post.author.name }}"
-        class="post-card__author-image"
-        loading="lazy"
-      />
-      {% endif %}
-      <div class="post-card__author-info">
-        <span class="post-card__author-name">{{ post.author.name }}</span>
-        {% if post.author.title %}
-        <span class="post-card__author-title">{{ post.author.title }}</span>
+    <div class="learn-post__footer">
+      {% if post.author %}
+      <div class="learn-post__author">
+        {% if post.author.image and post.author.image.localPath %}
+        <img 
+          src="/{{ post.author.image.localPath }}" 
+          alt="{{ post.author.name }}"
+          class="learn-post__author-avatar"
+          loading="lazy"
+        />
         {% endif %}
+        <span class="learn-post__author-name">{{ post.author.name }}</span>
       </div>
+      {% endif %}
+      
+      <a href="/learn/post/{{ post.slug }}/" class="learn-post__read-more">
+        Read More
+      </a>
     </div>
-    {% endif %}
   </div>
 </article>
 {% endmacro %}

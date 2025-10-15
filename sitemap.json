@@ -1,19 +1,19 @@
 {
   "version": "1.0",
-  "generated": "2025-10-14T02:00:31.117Z",
+  "generated": "2025-10-15T18:01:20.633Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 54,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "weekly",
       "priority": "1.0",
       "type": "homepage"
     },
     {
       "loc": "https://ashtongray.com/blog",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "weekly",
       "priority": "0.9",
       "type": "page"
@@ -27,7 +27,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "weekly",
       "priority": "0.8",
       "type": "properties-index"
@@ -342,14 +342,14 @@
     },
     {
       "loc": "https://ashtongray.com/blog/category/development",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "weekly",
       "priority": "0.6",
       "type": "page"
     },
     {
       "loc": "https://ashtongray.com/blog/author/corey-lawrence",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "monthly",
       "priority": "0.5",
       "type": "page"
@@ -377,7 +377,7 @@
     },
     {
       "loc": "https://ashtongray.com/admin",
-      "lastmod": "2025-10-14",
+      "lastmod": "2025-10-15",
       "changefreq": "yearly",
       "priority": "0.1",
       "type": "admin"

@@ -48,9 +48,48 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
   <link rel="next" href="{{ sanity.siteUrl }}{{ pagination.nextPageHref }}">
   {% endif %}
   
+  {# Fonts #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  
+  {# Font Awesome #}
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </noscript>
+  
+  {# GSAP for animations #}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  
   {# Stylesheets #}
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/blog.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/dropdown-menu.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/mobile-menu.css">
+  <link rel="stylesheet" href="/css/learn.css">
+  
+  {# Header Scripts #}
+  <script defer src="/js/load-header.js"></script>
+  <script defer src="/js/header-scripts-loader.js"></script>
   
   {# Structured Data #}
   <script type="application/ld+json">
@@ -72,26 +111,37 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
   </script>
 </head>
 <body>
-  {% include "./components/header.html" %}
+  {# Main header - populated by load-header.js #}
+  <header id="header-placeholder" class="below-hero">
+    <header id="header-placeholder" class="below-hero">
+    </header>
+  </header>
+  <header id="mobile-menu">
+  </header>
   
-  <main class="blog-page">
+  <main class="learn-page">
     {# Hero Section #}
-    <section class="blog-hero">
+    <section class="learn-hero">
       <div class="container">
-        <h1 class="blog-hero__title">Ashton Gray Insights</h1>
-        <p class="blog-hero__subtitle">Expert perspectives on medical retail development, healthcare real estate trends, and commercial property investment strategies.</p>
-        
-        {# Category Filter #}
-        {% if blogCategories.length > 0 %}
-        <div class="blog-hero__filters">
-          <a href="/learn/" class="filter-btn filter-btn--active">All Posts</a>
-          {% for category in blogCategories %}
-          <a href="/learn/category/{{ category.slug }}/" class="filter-btn" style="border-color: {{ category.color }};">
-            {{ category.title }}
-          </a>
-          {% endfor %}
+        <div class="learn-hero__content">
+          <div class="learn-hero__brand">AG Learn</div>
+          <h1 class="learn-hero__title">
+            <span class="learn-hero__title-gradient">Insights & Innovation</span>
+          </h1>
+          <p class="learn-hero__subtitle">Expert perspectives on medical retail development, healthcare real estate trends, and commercial property investment strategies that shape the future.</p>
+          
+          {# Category Filter #}
+          {% if blogCategories.length > 0 %}
+          <div class="learn-hero__filters">
+            <a href="/learn/" class="learn-filter learn-filter--active">All Posts</a>
+            {% for category in blogCategories %}
+            <a href="/learn/category/{{ category.slug }}/" class="learn-filter" style="border-color: {{ category.color }};">
+              {{ category.title }}
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
-        {% endif %}
       </div>
     </section>
     
@@ -106,12 +156,12 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
     {% if not featuredPost %}
       {% set featuredPost = posts[0] %}
     {% endif %}
-    <section class="featured-post">
+    <section class="learn-featured">
       <div class="container">
-        <article class="featured-post__card">
+        <article class="learn-featured__card">
           {% if featuredPost.mainImage and featuredPost.mainImage.localPath %}
-          <a href="/learn/post/{{ featuredPost.slug }}/" class="featured-post__image-link">
-            <div class="featured-post__image">
+          <a href="/learn/post/{{ featuredPost.slug }}/" class="learn-featured__image-link">
+            <div class="learn-featured__image">
               <img 
                 src="/{{ featuredPost.mainImage.localPath }}" 
                 alt="{{ featuredPost.mainImage.alt or featuredPost.title }}"
@@ -121,50 +171,54 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
           </a>
           {% endif %}
           
-          <div class="featured-post__content">
-            <div class="featured-post__meta">
+          <div class="learn-featured__content">
+            <div class="learn-featured__meta">
               {% if featuredPost.categories and featuredPost.categories.length > 0 %}
-              <span class="featured-post__category" style="color: {{ featuredPost.categories[0].color }};">
+              <span class="learn-featured__category" style="color: {{ featuredPost.categories[0].color }};">
                 {{ featuredPost.categories[0].title }}
               </span>
               {% endif %}
+              
+              <span class="learn-featured__divider"></span>
               
               <time datetime="{{ featuredPost.publishedAt | formatDate('iso') }}">
                 {{ featuredPost.publishedAt | formatDate('long') }}
               </time>
               
               {% if featuredPost.readingTime %}
-              <span class="featured-post__reading-time">{{ featuredPost.readingTime }} min read</span>
+              <span class="learn-featured__divider"></span>
+              <span class="learn-featured__reading-time">{{ featuredPost.readingTime }} min read</span>
               {% endif %}
             </div>
             
-            <h2 class="featured-post__title">
+            <h2 class="learn-featured__title">
               <a href="/learn/post/{{ featuredPost.slug }}/">{{ featuredPost.title }}</a>
             </h2>
             
             {% if featuredPost.excerpt %}
-            <p class="featured-post__excerpt">{{ featuredPost.excerpt }}</p>
+            <p class="learn-featured__excerpt">{{ featuredPost.excerpt }}</p>
             {% endif %}
             
             {% if featuredPost.author %}
-            <div class="featured-post__author">
+            <div class="learn-featured__author">
               {% if featuredPost.author.image and featuredPost.author.image.localPath %}
               <img 
+                class="learn-featured__author-avatar"
                 src="/{{ featuredPost.author.image.localPath }}" 
                 alt="{{ featuredPost.author.name }}"
                 loading="eager"
               />
               {% endif %}
               <div>
-                <span class="featured-post__author-name">{{ featuredPost.author.name }}</span>
+                <span class="learn-featured__author-name">{{ featuredPost.author.name }}</span>
                 {% if featuredPost.author.title %}
-                <span class="featured-post__author-title">{{ featuredPost.author.title }}</span>
+                <span class="learn-featured__author-title">{{ featuredPost.author.title }}</span>
                 {% endif %}
               </div>
             </div>
             {% endif %}
             
-            <a href="/learn/post/{{ featuredPost.slug }}/" class="featured-post__cta btn btn--primary">
+            <a href="/learn/post/{{ featuredPost.slug }}/" class="learn-featured__cta">
               Read Full Article
             </a>
           </div>
@@ -174,13 +228,20 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
     {% endif %}
     
     {# Post Grid #}
-    <section class="blog-grid">
+    <section class="learn-grid">
       <div class="container">
         {% if pagination.pageNumber > 0 %}
-        <h2 class="blog-grid__title">Page {{ pagination.pageNumber + 1 }}</h2>
+        <div class="learn-grid__header">
+          <h2 class="learn-grid__title">Page {{ pagination.pageNumber + 1 }}</h2>
+        </div>
+        {% else %}
+        <div class="learn-grid__header">
+          <h2 class="learn-grid__title">Latest Articles</h2>
+          <p class="learn-grid__subtitle">Explore our latest insights and industry analysis</p>
+        </div>
         {% endif %}
         
-        <div class="blog-grid__posts">
+        <div class="learn-grid__posts" data-count="{{ posts.length - 1 if pagination.pageNumber == 0 else posts.length }}">
           {% for post in posts %}
             {% if pagination.pageNumber > 0 or loop.index0 > 0 %}
             {{ postCard.render(post) }}
@@ -194,28 +255,31 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
     </section>
     
     {# Newsletter CTA #}
-    <section class="blog-newsletter">
+    <section class="learn-newsletter">
       <div class="container">
-        <div class="newsletter-card">
-          <h2 class="newsletter-card__title">Stay Informed on Medical Retail Trends</h2>
-          <p class="newsletter-card__description">
+        <div class="learn-newsletter__card">
+          <div class="learn-newsletter__icon">
+            ✉️
+          </div>
+          <h2 class="learn-newsletter__title">Stay Informed on Medical Retail Trends</h2>
+          <p class="learn-newsletter__description">
             Get expert insights delivered directly to your inbox. Subscribe to receive our latest articles on healthcare real estate development and investment opportunities.
           </p>
           
-          <form class="newsletter-card__form" action="/api/newsletter" method="POST">
+          <form class="learn-newsletter__form" action="/api/newsletter" method="POST">
             <input 
               type="email" 
               name="email" 
               placeholder="Enter your email" 
               required 
-              class="newsletter-card__input"
+              class="learn-newsletter__input"
             />
-            <button type="submit" class="newsletter-card__submit btn btn--primary">
+            <button type="submit" class="learn-newsletter__submit">
               Subscribe
             </button>
           </form>
           
-          <p class="newsletter-card__privacy">
+          <p class="learn-newsletter__privacy">
             We respect your privacy. Unsubscribe at any time.
           </p>
         </div>
@@ -223,7 +287,119 @@ permalink: /learn/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
     </section>
   </main>
   
-  {% include "./components/footer.html" %}
+  {# Footer Section #}
+  <footer class="site-footer">
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-column" data-animation="fade-up">
+            <div class="footer-logo">
+              <img 
+                src="{{ footer.logo.image.url or '../../sanity-images/site-logo.webp' }}" 
+                alt="{{ footer.logo.alt or 'Ashton Gray Logo' }}" 
+              />
+            </div>
+            <p class="footer-tagline">{{ footer.tagline or "The #1 fastest growing medtail developer in the United States." }}</p>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              {% if footer.quickLinks %}
+                {% for link in footer.quickLinks %}
+                  <li><a href="{{ link.url | replace('/', '../../') if not link.url.startsWith('http') }}">{{ link.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="../../">Home</a></li>
+                <li><a href="../../#solution">Our Approach</a></li>
+                <li><a href="../../#partners">Our Partners</a></li>
+                <li><a href="../../#properties">Properties</a></li>
+                <li><a href="../../#contact">Contact</a></li>
+              {% endif %}
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Services</h4>
+            <ul class="footer-links">
+              {% if footer.services %}
+                {% for service in footer.services %}
+                  <li><a href="{{ service.url | replace('/', '../../') if not service.url.startsWith('http') }}">{{ service.label }}</a></li>
+                {% endfor %}
+              {% else %}
+                <li><a href="../../#services">Development</a></li>
+                <li><a href="../../#services">Construction</a></li>
+                <li><a href="../../#services">Site Selection</a></li>
+                <li><a href="../../#services">Property Management</a></li>
+                <li><a href="../../#services">Asset Management</a></li>
+              {% endif %}
+            </ul>
+          </div>
+          <div class="footer-column" data-animation="fade-up">
+            <h4 class="footer-heading">Contact</h4>
+            <div class="footer-locations">
+              {% if footer.locations %}
+                {% for location in footer.locations %}
+                  <address class="footer-address">
+                    <div class="address-line">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <span>{{ location.address | replace('\n', '<br />') | safe }}</span>
+                    </div>
+                  </address>
+                {% endfor %}
+              {% else %}
+                <address class="footer-address">
+                  <div class="address-line">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>600 N. Robinson Ave, Suite 1000<br />Oklahoma City, OK 73102</span>
+                  </div>
+                </address>
+              {% endif %}
+            </div>
+            <a href="tel:+1{{ footer.phone | replace('(', '') | replace(')', '') | replace('.', '') | replace(' ', '') | replace('-', '') }}" class="footer-phone">{{ footer.phone or "405.300.4003" }}</a>
+            <div class="footer-social">
+              {% if footer.socialLinks %}
+                {% for social in footer.socialLinks %}
+                  <a 
+                    href="{{ social.url }}" 
+                    {% if social.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %} 
+                    aria-label="{{ social.ariaLabel }}" 
+                    class="social-link"
+                  >
+                    <i class="{{ social.icon }}"></i>
+                  </a>
+                {% endfor %}
+              {% else %}
+                <a href="https://www.facebook.com/Ashton-Gray-429080484298518/" target="_blank" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/company/ashton-gray/" target="_blank" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/ashtongray_ok/" target="_blank" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UCNumqX4QmpkaXIZd_ckT9Cw" target="_blank" aria-label="YouTube" class="social-link"><i class="fab fa-youtube"></i></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom" data-animation="fade-up">
+          <p class="copyright">
+            &copy; <span id="current-year"></span> Ashton Gray Development. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="../../privacy-policy/">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="../../terms-of-use/" target="_blank">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </footer>
   {% include "./components/footer-scripts.html" %}
+  
+  {# Learn Page Specific Scripts #}
+  <script src="/js/header.js"></script>
+  <script src="/js/dropdown-menu.js"></script>
+  <script src="/js/footer.js"></script>
+  <script src="/js/mobile-menu.js"></script>
+  <script src="/js/learn-animations.js"></script>
+  <script src="/js/user-metrics.js" defer></script>
+  
+  {# Custom CMS Script Loader - Footer #}
+  <script defer src="/js/footer-scripts-loader.js"></script>
 </body>
 </html>
