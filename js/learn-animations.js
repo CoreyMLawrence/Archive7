@@ -4,12 +4,14 @@
  * Uses timelines for better control and GPU acceleration
  */
 
-(function() {
+(function () {
   'use strict';
 
   // Check for GSAP availability
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-    console.warn('GSAP or ScrollTrigger not loaded. Learn animations disabled.');
+    console.warn(
+      'GSAP or ScrollTrigger not loaded. Learn animations disabled.'
+    );
     return;
   }
 
@@ -53,7 +55,7 @@
     animatePostGrid();
     animateNewsletter();
     setupParallaxEffects();
-    
+
     // Refresh ScrollTrigger after all animations are set up
     requestAnimationFrame(() => {
       ScrollTrigger.refresh();
@@ -78,7 +80,7 @@
       defaults: {
         ease: config.defaultEase,
         duration: config.defaultDuration,
-      }
+      },
     });
 
     // Animate brand
@@ -92,42 +94,58 @@
 
     // Animate title
     if (title) {
-      heroTimeline.to(title, {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-      }, '-=0.3');
+      heroTimeline.to(
+        title,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+        },
+        '-=0.3'
+      );
     }
 
     // Animate subtitle
     if (subtitle) {
-      heroTimeline.to(subtitle, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-      }, '-=0.5');
+      heroTimeline.to(
+        subtitle,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+        },
+        '-=0.5'
+      );
     }
 
     // Animate filters with stagger
     if (filters) {
       const filterButtons = filters.querySelectorAll('.learn-filter');
       if (filterButtons.length > 0) {
-        heroTimeline.to(filters, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-        }, '-=0.4');
+        heroTimeline.to(
+          filters,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+          },
+          '-=0.4'
+        );
 
-        heroTimeline.to(filterButtons, {
-          opacity: 1,
-          scale: 1,
-          stagger: 0.08,
-          duration: 0.4,
-          ease: 'back.out(1.7)',
-          onStart: () => {
-            gsap.set(filterButtons, { opacity: 0, scale: 0.8 });
-          }
-        }, '-=0.4');
+        heroTimeline.to(
+          filterButtons,
+          {
+            opacity: 1,
+            scale: 1,
+            stagger: 0.08,
+            duration: 0.4,
+            ease: 'back.out(1.7)',
+            onStart: () => {
+              gsap.set(filterButtons, { opacity: 0, scale: 0.8 });
+            },
+          },
+          '-=0.4'
+        );
       }
     }
 
@@ -151,7 +169,7 @@
         start: config.scrollStart,
         end: config.scrollEnd,
         toggleActions: 'play none none reverse',
-      }
+      },
     });
 
     // Animate card entrance
@@ -172,7 +190,7 @@
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1,
-        }
+        },
       });
     }
 
@@ -206,14 +224,14 @@
           trigger: gridHeader,
           start: 'top 85%',
           toggleActions: 'play none none reverse',
-        }
+        },
       });
     }
 
     // Animate posts with stagger
     posts.forEach((post, index) => {
       const image = post.querySelector('.learn-post__image img');
-      
+
       // Create timeline for each post
       const postTimeline = gsap.timeline({
         scrollTrigger: {
@@ -221,7 +239,7 @@
           start: 'top 85%',
           end: 'bottom 20%',
           toggleActions: 'play none none reverse',
-        }
+        },
       });
 
       // Card entrance
@@ -243,7 +261,7 @@
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1,
-          }
+          },
         });
       }
 
@@ -267,7 +285,7 @@
         start: 'top 80%',
         end: 'bottom 20%',
         toggleActions: 'play none none reverse',
-      }
+      },
     });
 
     // Animate card
@@ -280,24 +298,32 @@
 
     // Animate icon with bounce
     if (icon) {
-      newsletterTimeline.from(icon, {
-        scale: 0,
-        rotation: -180,
-        duration: 0.6,
-        ease: 'back.out(1.7)',
-      }, '-=0.5');
+      newsletterTimeline.from(
+        icon,
+        {
+          scale: 0,
+          rotation: -180,
+          duration: 0.6,
+          ease: 'back.out(1.7)',
+        },
+        '-=0.5'
+      );
     }
 
     // Animate form elements
     if (form) {
       const formElements = form.querySelectorAll('input, button');
-      newsletterTimeline.from(formElements, {
-        opacity: 0,
-        y: 20,
-        stagger: 0.1,
-        duration: 0.5,
-        ease: config.defaultEase,
-      }, '-=0.4');
+      newsletterTimeline.from(
+        formElements,
+        {
+          opacity: 0,
+          y: 20,
+          stagger: 0.1,
+          duration: 0.5,
+          ease: config.defaultEase,
+        },
+        '-=0.4'
+      );
     }
 
     animations.timelines.push(newsletterTimeline);
@@ -319,7 +345,7 @@
           start: 'top top',
           end: 'bottom top',
           scrub: 1,
-        }
+        },
       });
     }
   }
@@ -332,8 +358,10 @@
     // Featured post hover
     const featured = document.querySelector('.learn-featured__card');
     if (featured) {
-      const featuredImage = featured.querySelector('.learn-featured__image img');
-      
+      const featuredImage = featured.querySelector(
+        '.learn-featured__image img'
+      );
+
       featured.addEventListener('mouseenter', () => {
         gsap.to(featuredImage, {
           scale: 1.05,
@@ -353,9 +381,9 @@
 
     // Post cards hover
     const posts = document.querySelectorAll('.learn-post');
-    posts.forEach(post => {
+    posts.forEach((post) => {
       const image = post.querySelector('.learn-post__image img');
-      
+
       post.addEventListener('mouseenter', () => {
         gsap.to(image, {
           scale: 1.08,
@@ -403,7 +431,7 @@
 
         // Refresh ScrollTrigger
         ScrollTrigger.refresh();
-      }
+      },
     });
   }
 
@@ -413,14 +441,14 @@
    */
   function cleanup() {
     // Kill all timelines
-    animations.timelines.forEach(timeline => {
+    animations.timelines.forEach((timeline) => {
       if (timeline && timeline.kill) {
         timeline.kill();
       }
     });
 
     // Kill all scroll triggers
-    ScrollTrigger.getAll().forEach(trigger => {
+    ScrollTrigger.getAll().forEach((trigger) => {
       trigger.kill();
     });
 
@@ -463,5 +491,4 @@
       ScrollTrigger.refresh();
     }, 250);
   });
-
 })();

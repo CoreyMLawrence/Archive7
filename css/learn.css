@@ -75,9 +75,16 @@
 }
 
 @keyframes heroGradientFloat {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(5%, -5%) rotate(3deg); }
-  66% { transform: translate(-5%, 5%) rotate(-3deg); }
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(5%, -5%) rotate(3deg);
+  }
+  66% {
+    transform: translate(-5%, 5%) rotate(-3deg);
+  }
 }
 
 .learn-hero__content {
@@ -437,29 +444,35 @@
 }
 
 /* 1-3 posts: Large cards */
-.learn-grid__posts[data-count="1"],
-.learn-grid__posts[data-count="2"],
-.learn-grid__posts[data-count="3"] {
+.learn-grid__posts[data-count='1'],
+.learn-grid__posts[data-count='2'],
+.learn-grid__posts[data-count='3'] {
   grid-template-columns: 1fr;
   max-width: 900px;
   margin: 0 auto;
 }
 
 /* 4-12 posts: Medium cards, 2 columns */
-.learn-grid__posts[data-count="4"],
-.learn-grid__posts[data-count="5"],
-.learn-grid__posts[data-count="6"],
-.learn-grid__posts[data-count="7"],
-.learn-grid__posts[data-count="8"],
-.learn-grid__posts[data-count="9"],
-.learn-grid__posts[data-count="10"],
-.learn-grid__posts[data-count="11"],
-.learn-grid__posts[data-count="12"] {
+.learn-grid__posts[data-count='4'],
+.learn-grid__posts[data-count='5'],
+.learn-grid__posts[data-count='6'],
+.learn-grid__posts[data-count='7'],
+.learn-grid__posts[data-count='8'],
+.learn-grid__posts[data-count='9'],
+.learn-grid__posts[data-count='10'],
+.learn-grid__posts[data-count='11'],
+.learn-grid__posts[data-count='12'] {
   grid-template-columns: repeat(2, 1fr);
 }
 
 /* 12+ posts: Compact cards, 3 columns */
-.learn-grid__posts[data-count]:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]):not([data-count="6"]):not([data-count="7"]):not([data-count="8"]):not([data-count="9"]):not([data-count="10"]):not([data-count="11"]):not([data-count="12"]) {
+.learn-grid__posts[data-count]:not([data-count='1']):not([data-count='2']):not(
+    [data-count='3']
+  ):not([data-count='4']):not([data-count='5']):not([data-count='6']):not(
+    [data-count='7']
+  ):not([data-count='8']):not([data-count='9']):not([data-count='10']):not(
+    [data-count='11']
+  ):not([data-count='12']) {
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -492,9 +505,9 @@
 }
 
 /* Large cards have taller images */
-.learn-grid__posts[data-count="1"] .learn-post__image,
-.learn-grid__posts[data-count="2"] .learn-post__image,
-.learn-grid__posts[data-count="3"] .learn-post__image {
+.learn-grid__posts[data-count='1'] .learn-post__image,
+.learn-grid__posts[data-count='2'] .learn-post__image,
+.learn-grid__posts[data-count='3'] .learn-post__image {
   height: 400px;
 }
 
@@ -562,9 +575,9 @@
 }
 
 /* Large cards have bigger titles */
-.learn-grid__posts[data-count="1"] .learn-post__title,
-.learn-grid__posts[data-count="2"] .learn-post__title,
-.learn-grid__posts[data-count="3"] .learn-post__title {
+.learn-grid__posts[data-count='1'] .learn-post__title,
+.learn-grid__posts[data-count='2'] .learn-post__title,
+.learn-grid__posts[data-count='3'] .learn-post__title {
   font-size: 2rem;
 }
 
@@ -799,8 +812,13 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Skeleton loader */
@@ -816,8 +834,12 @@
 }
 
 @keyframes skeleton {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /* ============================================
@@ -825,7 +847,9 @@
    ============================================ */
 @media (max-width: 1200px) {
   /* Force 2 columns max on smaller desktops */
-  .learn-grid__posts[data-count]:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]) {
+  .learn-grid__posts[data-count]:not([data-count='1']):not(
+      [data-count='2']
+    ):not([data-count='3']) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -879,9 +903,9 @@
   }
 
   .learn-post__image,
-  .learn-grid__posts[data-count="1"] .learn-post__image,
-  .learn-grid__posts[data-count="2"] .learn-post__image,
-  .learn-grid__posts[data-count="3"] .learn-post__image {
+  .learn-grid__posts[data-count='1'] .learn-post__image,
+  .learn-grid__posts[data-count='2'] .learn-post__image,
+  .learn-grid__posts[data-count='3'] .learn-post__image {
     height: 240px;
   }
 
