@@ -9,12 +9,14 @@ The AG Learn page embodies **Apple-inspired minimalism** merged with the sophist
 ## 🏗️ Architecture Overview
 
 ### **Visual Hierarchy**
+
 1. **Hero Section** - Bold, gradient-accented branding
 2. **Featured Post** - Large immersive hero card
 3. **Post Grid** - Adaptive layout system
 4. **Newsletter CTA** - Prominent conversion section
 
 ### **Key Features**
+
 - ✅ Apple-style glass morphism effects
 - ✅ Smooth gradient overlays and accents
 - ✅ GSAP-powered scroll animations with proper cleanup
@@ -33,25 +35,26 @@ The grid automatically adapts based on post count:
 
 ```css
 /* 1-3 posts: Full-width large cards */
-.learn-grid__posts[data-count="1"],
-.learn-grid__posts[data-count="2"],
-.learn-grid__posts[data-count="3"] {
+.learn-grid__posts[data-count='1'],
+.learn-grid__posts[data-count='2'],
+.learn-grid__posts[data-count='3'] {
   grid-template-columns: 1fr;
   max-width: 900px;
 }
 
 /* 4-12 posts: Two-column grid */
-.learn-grid__posts[data-count="4"] to [data-count="12"] {
+.learn-grid__posts[data-count='4'] to [data-count='12'] {
   grid-template-columns: repeat(2, 1fr);
 }
 
 /* 12+ posts: Three-column masonry */
-.learn-grid__posts[data-count="13+"] {
+.learn-grid__posts[data-count='13+'] {
   grid-template-columns: repeat(3, 1fr);
 }
 ```
 
 ### **Responsive Breakpoints**
+
 - **Desktop (1200px+)**: Full 3-column grid for many posts
 - **Tablet (768px-1199px)**: 2-column grid maximum
 - **Mobile (<768px)**: Single column, optimized cards
@@ -63,19 +66,22 @@ The grid automatically adapts based on post count:
 ### **Performance Optimizations**
 
 1. **Timeline-Based Animations**
+
    - All animations use GSAP timelines for better control
    - Prevents animation conflicts and improves performance
 
 2. **GPU Acceleration**
+
    ```javascript
    gsap.config({
-     force3D: true,      // Force GPU acceleration
-     autoSleep: 60,      // Optimize CPU usage
-     nullTargetWarn: false
+     force3D: true, // Force GPU acceleration
+     autoSleep: 60, // Optimize CPU usage
+     nullTargetWarn: false,
    });
    ```
 
 3. **Proper Cleanup**
+
    - All timelines and ScrollTriggers are tracked
    - Automatic cleanup on page unload
    - Prevents memory leaks
@@ -93,6 +99,7 @@ The grid automatically adapts based on post count:
 ### **Animation Sequence**
 
 #### **Hero Animation (Entrance)**
+
 ```javascript
 Timeline sequence:
 1. Brand fade in (0.6s)
@@ -102,30 +109,34 @@ Timeline sequence:
 ```
 
 #### **Featured Post**
+
 - Slide up on scroll (1.0s ease out)
 - Parallax image movement (-10% vertical)
 - Hover scale effect (1.05x on image)
 
 #### **Post Grid**
+
 - Staggered reveal based on grid size
 - Individual ScrollTriggers for each card
 - Parallax images (-8% vertical)
 - Adaptive delay (longer for fewer posts)
 
 #### **Newsletter Section**
+
 - Card fade in (0.9s)
 - Icon bounce with rotation (0.6s back.out)
 - Form elements stagger (0.1s each)
 
 ### **Parallax Effects**
+
 ```javascript
 // Background parallax
 gsap.to('.learn-hero::before', {
   yPercent: 20,
   ease: 'none',
   scrollTrigger: {
-    scrub: 1  // Smooth scrubbing
-  }
+    scrub: 1, // Smooth scrubbing
+  },
 });
 
 // Image parallax
@@ -133,8 +144,8 @@ gsap.to('img', {
   yPercent: -10,
   ease: 'none',
   scrollTrigger: {
-    scrub: 1
-  }
+    scrub: 1,
+  },
 });
 ```
 
@@ -143,11 +154,12 @@ gsap.to('img', {
 ## 🎨 Design Tokens
 
 ### **Color System**
+
 ```css
---learn-gradient-start: #4285f4;  /* Blue */
---learn-gradient-mid: #a142f4;    /* Purple */
---learn-gradient-end: #e6427a;    /* Pink */
---learn-accent: #11c4d4;          /* Cyan */
+--learn-gradient-start: #4285f4; /* Blue */
+--learn-gradient-mid: #a142f4; /* Purple */
+--learn-gradient-end: #e6427a; /* Pink */
+--learn-accent: #11c4d4; /* Cyan */
 --learn-text-primary: #ffffff;
 --learn-text-secondary: #b0b0b0;
 --learn-bg-primary: #000000;
@@ -156,6 +168,7 @@ gsap.to('img', {
 ```
 
 ### **Typography Scale**
+
 ```css
 Hero Title: clamp(3rem, 8vw, 6rem)
 Featured Title: clamp(2rem, 4vw, 3rem)
@@ -166,6 +179,7 @@ Body Text: 1rem-1.15rem
 ```
 
 ### **Spacing System**
+
 ```css
 Hero Padding: 8rem 0 6rem
 Section Padding: 6rem 0
@@ -178,6 +192,7 @@ Gap (Grid): 2.5rem
 ## 🔧 Component Breakdown
 
 ### **1. Hero Section**
+
 ```html
 <section class="learn-hero">
   <div class="learn-hero__content">
@@ -194,12 +209,14 @@ Gap (Grid): 2.5rem
 ```
 
 **Features:**
+
 - Animated gradient background (20s float animation)
 - Gradient text effects
 - Glass morphism filters
 - Staggered entrance animation
 
 ### **2. Featured Post Card**
+
 ```html
 <section class="learn-featured">
   <article class="learn-featured__card">
@@ -216,6 +233,7 @@ Gap (Grid): 2.5rem
 ```
 
 **Features:**
+
 - Two-column layout (image + content)
 - Parallax image on scroll
 - Hover lift effect (-8px translateY)
@@ -223,6 +241,7 @@ Gap (Grid): 2.5rem
 - Glass overlay fade-in
 
 ### **3. Post Grid**
+
 ```html
 <section class="learn-grid">
   <div class="learn-grid__header">...</div>
@@ -244,6 +263,7 @@ Gap (Grid): 2.5rem
 ```
 
 **Features:**
+
 - Adaptive grid based on `data-count`
 - Individual ScrollTriggers per card
 - Image parallax on scroll
@@ -251,6 +271,7 @@ Gap (Grid): 2.5rem
 - Flexible card heights
 
 ### **4. Newsletter Section**
+
 ```html
 <section class="learn-newsletter">
   <div class="learn-newsletter__card">
@@ -267,6 +288,7 @@ Gap (Grid): 2.5rem
 ```
 
 **Features:**
+
 - Glass morphism card
 - Animated icon with rotation
 - Gradient button with hover lift
@@ -277,7 +299,9 @@ Gap (Grid): 2.5rem
 ## 🚀 Performance Optimizations
 
 ### **CSS Optimizations**
+
 1. **GPU Acceleration**
+
    ```css
    will-change: transform;
    transform: translateZ(0);
@@ -285,6 +309,7 @@ Gap (Grid): 2.5rem
    ```
 
 2. **Backdrop Filters**
+
    ```css
    backdrop-filter: blur(20px);
    /* Creates glass morphism effect efficiently */
@@ -297,7 +322,9 @@ Gap (Grid): 2.5rem
    ```
 
 ### **JavaScript Optimizations**
+
 1. **Debounced Resize Handler**
+
    ```javascript
    window.addEventListener('resize', () => {
      clearTimeout(resizeTimer);
@@ -308,6 +335,7 @@ Gap (Grid): 2.5rem
    ```
 
 2. **RequestAnimationFrame**
+
    ```javascript
    requestAnimationFrame(() => {
      ScrollTrigger.refresh();
@@ -315,13 +343,14 @@ Gap (Grid): 2.5rem
    ```
 
 3. **Lazy Image Loading**
+
    ```html
    <img loading="lazy" src="..." />
    ```
 
 4. **Timeline Reuse**
    ```javascript
-   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' }});
+   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
    // Reuse timeline for multiple animations
    ```
 
@@ -330,6 +359,7 @@ Gap (Grid): 2.5rem
 ## ♿ Accessibility Features
 
 ### **1. Reduced Motion**
+
 ```css
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -340,6 +370,7 @@ Gap (Grid): 2.5rem
 ```
 
 ### **2. Focus States**
+
 ```css
 .learn-filter:focus-visible,
 .learn-newsletter__input:focus-visible {
@@ -349,6 +380,7 @@ Gap (Grid): 2.5rem
 ```
 
 ### **3. High Contrast Mode**
+
 ```css
 @media (prefers-contrast: high) {
   .learn-filter,
@@ -359,6 +391,7 @@ Gap (Grid): 2.5rem
 ```
 
 ### **4. Semantic HTML**
+
 - Proper heading hierarchy (h1 → h2 → h3)
 - ARIA labels where needed
 - Semantic elements (article, section, time)
@@ -368,18 +401,19 @@ Gap (Grid): 2.5rem
 ## 📱 Responsive Design
 
 ### **Mobile Optimizations**
+
 ```css
 @media (max-width: 768px) {
   /* Single column layout */
   .learn-grid__posts {
     grid-template-columns: 1fr !important;
   }
-  
+
   /* Adjusted image heights */
   .learn-post__image {
     height: 240px;
   }
-  
+
   /* Reduced padding */
   .learn-newsletter__card {
     padding: 3rem 2rem;
@@ -388,6 +422,7 @@ Gap (Grid): 2.5rem
 ```
 
 ### **Touch Interactions**
+
 - Larger tap targets (min 44x44px)
 - No hover-only interactions
 - Swipe-friendly spacing
@@ -397,18 +432,21 @@ Gap (Grid): 2.5rem
 ## 🔄 Dynamic Content Handling
 
 ### **Filter Animation**
+
 ```javascript
 LearnAnimations.animateFilterTransition(newPosts);
 // Smoothly fades out old posts, fades in new ones
 ```
 
 ### **Infinite Scroll Ready**
+
 ```javascript
 LearnAnimations.reinit();
 // Reinitializes animations after new content loads
 ```
 
 ### **API Integration**
+
 ```javascript
 // Public API for external use
 window.LearnAnimations = {
@@ -424,6 +462,7 @@ window.LearnAnimations = {
 ## 🎯 Usage Examples
 
 ### **Adding New Posts Dynamically**
+
 ```javascript
 // 1. Append new post HTML
 container.insertAdjacentHTML('beforeend', newPostHTML);
@@ -436,15 +475,19 @@ window.LearnAnimations.reinit();
 ```
 
 ### **Filtering Posts**
+
 ```javascript
 // 1. Get new filtered posts
-const newPosts = document.querySelectorAll('.learn-post[data-category="development"]');
+const newPosts = document.querySelectorAll(
+  '.learn-post[data-category="development"]'
+);
 
 // 2. Animate transition
 window.LearnAnimations.animateFilterTransition(newPosts);
 ```
 
 ### **Manual Cleanup**
+
 ```javascript
 // Before navigating away or rebuilding page
 window.LearnAnimations.cleanup();
@@ -455,7 +498,9 @@ window.LearnAnimations.cleanup();
 ## 🎨 Customization Guide
 
 ### **Changing Colors**
+
 Edit CSS variables in `learn.css`:
+
 ```css
 :root {
   --learn-gradient-start: #YOUR_COLOR;
@@ -464,19 +509,23 @@ Edit CSS variables in `learn.css`:
 ```
 
 ### **Adjusting Animation Speed**
+
 Edit config in `learn-animations.js`:
+
 ```javascript
 const config = {
-  defaultDuration: 0.8,  // Change this
-  staggerAmount: 0.15,   // Change this
+  defaultDuration: 0.8, // Change this
+  staggerAmount: 0.15, // Change this
 };
 ```
 
 ### **Modifying Grid Breakpoints**
+
 Edit data-count ranges in `learn.css`:
+
 ```css
-.learn-grid__posts[data-count="4"],
-.learn-grid__posts[data-count="5"] {
+.learn-grid__posts[data-count='4'],
+.learn-grid__posts[data-count='5'] {
   /* Your custom layout */
 }
 ```
@@ -498,16 +547,19 @@ Edit data-count ranges in `learn.css`:
 ## 🐛 Troubleshooting
 
 ### **Animations Not Playing**
+
 1. Check if GSAP is loaded: `console.log(typeof gsap)`
 2. Check ScrollTrigger: `console.log(typeof ScrollTrigger)`
 3. Check console for errors
 
 ### **Performance Issues**
+
 1. Reduce parallax scrub amount
 2. Disable backdrop-filter on low-end devices
 3. Reduce stagger amount for large grids
 
 ### **Layout Issues**
+
 1. Ensure `data-count` attribute is set correctly
 2. Check if container has proper max-width
 3. Verify grid-template-columns in dev tools
@@ -517,6 +569,7 @@ Edit data-count ranges in `learn.css`:
 ## 🎉 Final Notes
 
 This design system creates a **premium, Apple-quality experience** that:
+
 - ✨ Looks stunning with 1 post or 1000 posts
 - 🚀 Performs at 60fps with optimized GSAP
 - 📱 Works flawlessly on all devices
@@ -542,6 +595,7 @@ learn/
 ```
 
 **Total Implementation:**
+
 - **CSS:** ~1000 lines
 - **JavaScript:** ~500 lines
 - **Zero dependencies** (except GSAP, which you already use)

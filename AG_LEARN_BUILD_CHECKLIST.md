@@ -3,17 +3,20 @@
 ## ✅ Pre-Flight Checklist
 
 ### **1. Files Verified**
+
 - [x] `css/learn.css` created (1000+ lines)
 - [x] `js/learn-animations.js` created (500+ lines)
 - [x] `learn/index.html` updated
 - [x] Documentation created
 
 ### **2. Dependencies**
+
 - [x] GSAP 3.12.4 (already in use site-wide)
 - [x] ScrollTrigger plugin (already in use site-wide)
 - [x] No new dependencies required ✨
 
 ### **3. Build System**
+
 - [ ] Run `npm run build` to verify
 - [ ] Check for CSS compilation errors
 - [ ] Check for JS bundling issues
@@ -24,13 +27,15 @@
 ## 🔧 Integration Steps
 
 ### **Step 1: Verify GSAP is Available**
+
 ```javascript
 // Check in browser console
-console.log(typeof gsap);        // Should output: "object"
+console.log(typeof gsap); // Should output: "object"
 console.log(typeof ScrollTrigger); // Should output: "object"
 ```
 
 ### **Step 2: Test Page Load**
+
 ```bash
 # From workspace root
 npm run build
@@ -40,12 +45,15 @@ npm run dev
 ```
 
 ### **Step 3: Navigate to Learn Page**
+
 ```
 http://localhost:YOUR_PORT/learn/
 ```
 
 ### **Step 4: Verify Animations**
+
 Watch for:
+
 1. Hero section staggered entrance (1-2 seconds)
 2. Featured post reveal on scroll
 3. Grid cards stagger on scroll
@@ -53,7 +61,9 @@ Watch for:
 5. Smooth parallax on images
 
 ### **Step 5: Test Responsive**
+
 Open DevTools (F12):
+
 1. Toggle device toolbar
 2. Test mobile (375px)
 3. Test tablet (768px)
@@ -65,22 +75,25 @@ Open DevTools (F12):
 ## 🎨 Customization Points
 
 ### **Colors** (`css/learn.css` lines 7-20)
+
 ```css
 :root {
-  --learn-gradient-start: #4285f4;  /* ← Change this */
-  --learn-accent: #11c4d4;          /* ← Change this */
+  --learn-gradient-start: #4285f4; /* ← Change this */
+  --learn-accent: #11c4d4; /* ← Change this */
 }
 ```
 
 ### **Animation Speed** (`js/learn-animations.js` lines 32-37)
+
 ```javascript
 const config = {
-  defaultDuration: 0.8,  /* ← Change this */
-  staggerAmount: 0.15,   /* ← Change this */
+  defaultDuration: 0.8 /* ← Change this */,
+  staggerAmount: 0.15 /* ← Change this */,
 };
 ```
 
 ### **Grid Breakpoints** (`css/learn.css` lines 418-443)
+
 ```css
 /* Modify data-count ranges */
 .learn-grid__posts[data-count="4"] { ... }
@@ -91,6 +104,7 @@ const config = {
 ## 🧪 Testing Checklist
 
 ### **Visual Tests**
+
 - [ ] Hero gradient animates smoothly
 - [ ] Text is readable on all backgrounds
 - [ ] Cards have proper spacing
@@ -100,6 +114,7 @@ const config = {
 - [ ] Icons display correctly
 
 ### **Animation Tests**
+
 - [ ] Hero animations play once on load
 - [ ] ScrollTrigger fires at correct positions
 - [ ] Parallax is smooth (60fps)
@@ -108,6 +123,7 @@ const config = {
 - [ ] No console errors/warnings
 
 ### **Responsive Tests**
+
 - [ ] Mobile: Single column layout
 - [ ] Mobile: Touch targets >= 44px
 - [ ] Tablet: 2-column grid
@@ -117,6 +133,7 @@ const config = {
 - [ ] No horizontal scroll
 
 ### **Performance Tests**
+
 - [ ] Page loads in < 3 seconds
 - [ ] Animations run at 60fps
 - [ ] No layout shift (CLS < 0.1)
@@ -125,6 +142,7 @@ const config = {
 - [ ] Smooth on low-end devices
 
 ### **Accessibility Tests**
+
 - [ ] Keyboard navigation works
 - [ ] Focus states visible
 - [ ] Screen reader friendly
@@ -134,6 +152,7 @@ const config = {
 - [ ] Semantic HTML structure
 
 ### **Browser Tests**
+
 - [ ] Chrome/Edge latest
 - [ ] Firefox latest
 - [ ] Safari latest (Mac/iOS)
@@ -146,15 +165,18 @@ const config = {
 ### **Issue: Animations Don't Play**
 
 **Check 1: GSAP Loading**
+
 ```javascript
 // In browser console
 console.log(typeof gsap);
 console.log(typeof ScrollTrigger);
 ```
+
 If undefined → GSAP not loaded properly
 
 **Check 2: Script Order**
 Ensure in HTML:
+
 ```html
 <!-- GSAP first -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
@@ -178,10 +200,11 @@ View source → Verify `<link rel="stylesheet" href="/css/learn.css">`
 Inspect element → Grid should have `data-count="X"` attribute
 
 **Check 3: Container Width**
+
 ```css
 .learn-page .container {
   max-width: 1400px; /* Should be set */
-  margin: 0 auto;    /* Should be centered */
+  margin: 0 auto; /* Should be centered */
 }
 ```
 
@@ -191,12 +214,14 @@ Inspect element → Grid should have `data-count="X"` attribute
 
 **Check 1: Image Sizes**
 Images should be:
+
 - WebP format
 - Max 1920px wide
 - Properly compressed
 
 **Check 2: Animation Count**
 For 100+ posts, consider:
+
 ```javascript
 // Reduce stagger
 stagger: 0.05, // Instead of 0.15
@@ -204,6 +229,7 @@ stagger: 0.05, // Instead of 0.15
 
 **Check 3: Backdrop Filter**
 On low-end devices, disable:
+
 ```css
 @media (max-width: 768px) {
   .learn-post {
@@ -217,12 +243,14 @@ On low-end devices, disable:
 ### **Issue: Responsive Issues**
 
 **Check 1: Viewport Meta**
+
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ```
 
 **Check 2: Grid Breakpoints**
 Use DevTools → Responsive mode → Check widths:
+
 - 320px (small mobile)
 - 375px (iPhone)
 - 768px (tablet)
@@ -231,6 +259,7 @@ Use DevTools → Responsive mode → Check widths:
 
 **Check 3: Text Overflow**
 Long titles should wrap:
+
 ```css
 .learn-post__title {
   word-wrap: break-word;
@@ -273,15 +302,17 @@ window.LearnAnimations.reinit();
 
 ```javascript
 // 1. Get filtered posts
-const filteredPosts = document.querySelectorAll('.learn-post[data-category="development"]');
+const filteredPosts = document.querySelectorAll(
+  '.learn-post[data-category="development"]'
+);
 
 // 2. Hide others
-document.querySelectorAll('.learn-post').forEach(post => {
+document.querySelectorAll('.learn-post').forEach((post) => {
   post.style.display = 'none';
 });
 
 // 3. Show filtered
-filteredPosts.forEach(post => {
+filteredPosts.forEach((post) => {
   post.style.display = 'flex';
 });
 
@@ -294,7 +325,7 @@ window.LearnAnimations.animateFilterTransition(filteredPosts);
 ```javascript
 // Detect scroll bottom
 window.addEventListener('scroll', () => {
-  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 500) {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
     loadMorePosts();
   }
 });
@@ -302,14 +333,14 @@ window.addEventListener('scroll', () => {
 function loadMorePosts() {
   // 1. Fetch new posts
   fetch('/api/posts?page=2')
-    .then(res => res.json())
-    .then(posts => {
+    .then((res) => res.json())
+    .then((posts) => {
       // 2. Append posts
-      posts.forEach(post => appendPost(post));
-      
+      posts.forEach((post) => appendPost(post));
+
       // 3. Update count
       updateGridCount();
-      
+
       // 4. Reinit animations
       window.LearnAnimations.reinit();
     });
@@ -327,8 +358,8 @@ function loadMorePosts() {
 # Compress with imagemin or similar
 # Implement lazy loading
 
-<img 
-  src="image.webp" 
+<img
+  src="image.webp"
   loading="lazy"
   decoding="async"
   alt="..."
@@ -358,7 +389,7 @@ function loadMorePosts() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
 
 <!-- Add integrity hash for security (optional) -->
-<script 
+<script
   src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"
   integrity="sha512-..."
   crossorigin="anonymous"
@@ -370,6 +401,7 @@ function loadMorePosts() {
 ## 🚀 Deployment Checklist
 
 ### **Before Deploy**
+
 - [ ] Run full build (`npm run build`)
 - [ ] Check for console errors
 - [ ] Test on staging environment
@@ -382,6 +414,7 @@ function loadMorePosts() {
 - [ ] Check SEO metadata
 
 ### **After Deploy**
+
 - [ ] Verify production URL works
 - [ ] Test animations on live site
 - [ ] Check CDN assets load
@@ -474,6 +507,7 @@ Your AG Learn page is successfully integrated when:
 The AG Learn page is fully implemented and ready for production. All files are in place, animations are optimized, and the design scales beautifully.
 
 **Next Steps:**
+
 1. Run `npm run build`
 2. Test locally
 3. Deploy to staging
@@ -485,6 +519,7 @@ The AG Learn page is fully implemented and ready for production. All files are i
 ---
 
 **Questions?** Refer to:
+
 - `AG_LEARN_DOCUMENTATION.md` (Full technical docs)
 - `AG_LEARN_IMPLEMENTATION_SUMMARY.md` (Overview)
 - `AG_LEARN_VISUAL_REFERENCE.md` (Visual guide)
