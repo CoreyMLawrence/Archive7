@@ -534,6 +534,16 @@
   }
 
   /**
+   * Refresh ScrollTriggers
+   * Call this whenever page content/layout changes dynamically
+   */
+  function refreshScrollTriggers() {
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.refresh();
+    }
+  }
+
+  /**
    * Public API
    */
   window.LearnAnimations = {
@@ -541,6 +551,7 @@
     cleanup: cleanup,
     reinit: reinit,
     animateFilterTransition: animateFilterTransition,
+    refreshScrollTriggers: refreshScrollTriggers,
   };
 
   // Auto-initialize
