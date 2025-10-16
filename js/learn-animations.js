@@ -111,6 +111,30 @@
   }
 
   /**
+   * Make entire post cards clickable
+   */
+  function initClickableCards() {
+    const postCards = document.querySelectorAll('.learn-post');
+
+    postCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        // Don't trigger if clicking on a link or button
+        if (e.target.tagName === 'A' || e.target.closest('a')) {
+          return;
+        }
+
+        // Find the main post link
+        const postLink = card.querySelector(
+          '.learn-post__title a, .learn-post__cta'
+        );
+        if (postLink) {
+          postLink.click();
+        }
+      });
+    });
+  }
+
+  /**
    * Main animation initialization
    */
   function initAnimations() {
@@ -121,6 +145,7 @@
     animateNewsletter();
     setupParallaxEffects();
     initLiquidGlassEffects(); // Add liquid glass effects
+    initClickableCards(); // Make cards clickable
 
     // Refresh ScrollTrigger after all animations are set up
     requestAnimationFrame(() => {
@@ -385,7 +410,7 @@
           trigger: '.learn-hero',
           start: 'top top',
           end: 'bottom top',
-          scrub: 1,
+          scrub: 1.5,
         },
       });
     }
