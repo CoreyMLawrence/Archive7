@@ -18,20 +18,20 @@
     glassElements.forEach((element, index) => {
       // Offset each element's animation for variety
       const offset = index * 30;
-      
+
       // Animate the border gradient angle
       function animateBorder() {
         let angle = offset;
-        
+
         function updateAngle() {
           angle = (angle + 0.5) % 360;
           element.style.setProperty('--border-angle', `${angle}deg`);
           requestAnimationFrame(updateAngle);
         }
-        
+
         updateAngle();
       }
-      
+
       // Start animation
       animateBorder();
     });
@@ -47,11 +47,11 @@
     );
 
     glassElements.forEach((element) => {
-      element.addEventListener('mouseenter', function() {
+      element.addEventListener('mouseenter', function () {
         this.style.setProperty('--border-opacity', '1');
       });
 
-      element.addEventListener('mouseleave', function() {
+      element.addEventListener('mouseleave', function () {
         this.style.setProperty('--border-opacity', '0.7');
       });
 
@@ -60,13 +60,13 @@
         const rect = element.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         // Calculate angle from center
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
         const angleRad = Math.atan2(y - centerY, x - centerX);
-        const angleDeg = (angleRad * 180 / Math.PI) + 90;
-        
+        const angleDeg = (angleRad * 180) / Math.PI + 90;
+
         element.style.setProperty('--border-angle', `${angleDeg}deg`);
       });
     });
