@@ -277,6 +277,9 @@
 
     // Animate scroll indicator as final step
     if (scrollIndicator) {
+      // Set initial state
+      gsap.set(scrollIndicator, { opacity: 0, y: 20 });
+      
       heroTimeline.to(
         scrollIndicator,
         {
@@ -291,7 +294,7 @@
         '-=0.2'
       );
 
-      // Hide on scroll
+      // Hide on scroll past the hero
       let hasScrolled = false;
       const hideIndicator = () => {
         if (!hasScrolled && window.scrollY > 50) {
