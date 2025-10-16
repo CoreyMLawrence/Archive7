@@ -156,6 +156,7 @@
   /**
    * Hero Section Animation
    * Entrance animation with staggered elements
+   * Enhanced with Apple iOS-style graceful animations
    */
   function animateHero() {
     const hero = document.querySelector('.learn-hero');
@@ -183,14 +184,17 @@
       });
     }
 
-    // Animate title
+    // Animate title with Apple iOS graceful blur-to-focus effect
     if (title) {
       heroTimeline.to(
         title,
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 1.2,
+          ease: 'power4.out', // More graceful easing
         },
         '-=0.3'
       );
@@ -204,6 +208,36 @@
           opacity: 1,
           y: 0,
           duration: 0.8,
+          onComplete: () => {
+            // Trigger shimmer effect after subtitle animates in
+            gsap.to(subtitle, {
+              '--shimmer-delay': '0s',
+              duration: 0,
+              onComplete: () => {
+                // Animate the ::after pseudo-element shimmer
+                gsap.fromTo(
+                  subtitle,
+                  {
+                    '--shimmer-progress': '0%',
+                  },
+                  {
+                    '--shimmer-progress': '200%',
+                    duration: 2.5,
+                    delay: 0.5,
+                    ease: 'power2.inOut',
+                    onStart: () => {
+                      // Trigger CSS animation
+                      const afterElement = subtitle;
+                      afterElement.style.setProperty('--shimmer-active', '1');
+                      setTimeout(() => {
+                        afterElement.style.setProperty('--shimmer-active', '0');
+                      }, 2500);
+                    },
+                  }
+                );
+              },
+            });
+          },
         },
         '-=0.5'
       );

@@ -111,7 +111,8 @@
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(30px) scale(0.96);
+  filter: blur(8px);
 }
 
 .learn-hero__title-gradient {
@@ -121,8 +122,9 @@
   background-clip: text;
 }
 
-/* Hero subtitle */
+/* Hero subtitle with shimmer effect */
 .learn-hero__subtitle {
+  position: relative;
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
   color: var(--learn-text-secondary);
@@ -130,6 +132,34 @@
   margin: 0 auto 2rem;
   opacity: 0;
   transform: translateY(30px);
+  background: linear-gradient(
+    90deg,
+    var(--learn-text-secondary) 0%,
+    var(--learn-text-secondary) 35%,
+    rgba(255, 255, 255, 1) 50%,
+    var(--learn-text-secondary) 65%,
+    var(--learn-text-secondary) 100%
+  );
+  background-size: 200% 100%;
+  background-position: -100% 0;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer animation */
+@keyframes subtitleShimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Apply shimmer when triggered */
+.learn-hero__subtitle[style*='--shimmer-active: 1'] {
+  animation: subtitleShimmer 2.5s cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
 /* Category filters */
