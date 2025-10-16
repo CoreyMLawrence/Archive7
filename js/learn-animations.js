@@ -61,11 +61,11 @@
         const rect = element.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         // Calculate percentage position
         const xPercent = (x / rect.width) * 100;
         const yPercent = (y / rect.height) * 100;
-        
+
         // Create subtle gradient shift based on mouse position
         element.style.setProperty('--mouse-x', `${xPercent}%`);
         element.style.setProperty('--mouse-y', `${yPercent}%`);
@@ -78,19 +78,19 @@
       });
 
       // Add shimmer effect on hover
-      element.addEventListener('mouseenter', function() {
+      element.addEventListener('mouseenter', function () {
         gsap.to(this, {
           '--shimmer-opacity': 1,
           duration: 0.3,
-          ease: 'power2.out'
+          ease: 'power2.out',
         });
       });
 
-      element.addEventListener('mouseleave', function() {
+      element.addEventListener('mouseleave', function () {
         gsap.to(this, {
           '--shimmer-opacity': 0,
           duration: 0.3,
-          ease: 'power2.in'
+          ease: 'power2.in',
         });
       });
     });
@@ -105,7 +105,7 @@
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-        paused: false
+        paused: false,
       });
     });
   }

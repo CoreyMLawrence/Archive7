@@ -169,7 +169,7 @@
   border: 1.5px solid var(--learn-border);
   border-radius: 50px;
   background: var(--learn-glass-bg);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   color: var(--learn-text-secondary);
   text-decoration: none;
   transition: var(--learn-transition);
@@ -220,7 +220,7 @@
   gap: 3rem;
   border-radius: 24px;
   background: var(--learn-card-bg);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   border: 1px solid var(--learn-border);
   overflow: hidden;
   transition: var(--learn-transition);
@@ -392,8 +392,8 @@
 
   /* Apple glassmorphism foundation - More transparent */
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(3px) saturate(200%);
-  -webkit-backdrop-filter: blur(3px) saturate(200%);
+  backdrop-filter: blur(2px) saturate(200%);
+  -webkit-backdrop-filter: blur(2px) saturate(200%);
 
   /* Refined border - More subtle */
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -599,8 +599,8 @@
 
   /* Apple glassmorphism foundation - More transparent */
   background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(3px) saturate(200%);
-  -webkit-backdrop-filter: blur(3px) saturate(200%);
+  backdrop-filter: blur(2px) saturate(200%);
+  -webkit-backdrop-filter: blur(2px) saturate(200%);
 
   /* Refined border - More subtle */
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -745,7 +745,7 @@
   text-decoration: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   transition: all 0.3s ease;
 }
 
@@ -786,7 +786,7 @@
   padding: 4rem;
   border-radius: 24px;
   background: var(--learn-glass-bg);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   border: 1px solid var(--learn-border);
   text-align: center;
   opacity: 0;
