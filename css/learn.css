@@ -382,21 +382,22 @@
   letter-spacing: 0.05em;
   border-radius: 50px;
   position: relative;
-  overflow: hidden;
+  overflow: visible; /* Changed to allow border gradient to show */
 
   /* CSS Variables for dynamic effects */
   --mouse-x: 50%;
   --mouse-y: 50%;
   --shimmer-opacity: 0;
   --pulse: 1;
+  --border-angle: 0deg;
 
   /* Apple glassmorphism foundation - More transparent */
   background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(2px) saturate(200%);
   -webkit-backdrop-filter: blur(2px) saturate(200%);
 
-  /* Refined border - More subtle */
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  /* Remove solid border for gradient border */
+  border: none;
 
   /* Softer shadows for authentic glass look */
   box-shadow:
@@ -415,28 +416,35 @@
   transition:
     transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Dynamic shimmer effect that follows mouse */
+/* Apple's signature gradient border refraction effect */
 .learn-post__cta::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   border-radius: 50px;
-  background: radial-gradient(
-    circle at var(--mouse-x) var(--mouse-y),
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.05) 30%,
-    rgba(255, 255, 255, 0) 60%
+  padding: 1px; /* Border thickness */
+  background: linear-gradient(
+    var(--border-angle, 135deg),
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 75%,
+    rgba(255, 255, 255, 0.25) 100%
   );
-  opacity: var(--shimmer-opacity, 0);
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
+  opacity: var(--border-opacity, 0.7);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Subtle gradient overlay for glass refraction */
@@ -457,10 +465,16 @@
   pointer-events: none;
 }
 
+/* Inner shimmer layer for depth */
+.learn-post__cta > span {
+  position: relative;
+  z-index: 2;
+}
+
 .learn-post__cta:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
+  --border-opacity: 1;
   box-shadow:
     0 12px 40px 0 rgba(0, 0, 0, 0.18),
     0 2px 8px 0 rgba(255, 255, 255, 0.08),
@@ -516,13 +530,58 @@
   flex-direction: column;
   border-radius: 36px;
   background: var(--learn-bg-secondary);
-  overflow: hidden;
+  overflow: hidden; /* Changed from hidden to allow border to show */
   transition: var(--learn-transition);
   opacity: 1;
   transform: translateY(0);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   min-height: 30rem;
-  border: solid 2px var(--learn-border);
+
+  /* CSS Variables for border animation */
+  --border-angle: 0deg;
+  --border-opacity: 0.7;
+
+  /* Remove solid border for gradient border */
+  border: none;
+}
+
+/* Apple's signature gradient border refraction for post cards */
+.learn-post::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  background: linear-gradient(
+    var(--border-angle, 135deg),
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 75%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 1.5px; /* Uniform border thickness */
+  pointer-events: none;
+  opacity: var(--border-opacity, 0.7);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+/* Ensure image stays clipped */
+.learn-post__image {
+  overflow: hidden;
+  border-radius: 36px 36px 0 0;
+}
+
+.learn-post:hover::before {
+  --border-opacity: 1;
 }
 
 /* Full bleed image container */
@@ -531,6 +590,7 @@
   height: 30rem;
   overflow: hidden;
   background: var(--learn-bg-secondary);
+  border-radius: 36px 36px 0 0;
 }
 
 .learn-post__image img {
@@ -597,13 +657,17 @@
   white-space: nowrap;
   flex-shrink: 0;
 
+  /* CSS Variables for border animation */
+  --border-angle: 0deg;
+  --border-opacity: 0.7;
+
   /* Apple glassmorphism foundation - More transparent */
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(2px) saturate(200%);
   -webkit-backdrop-filter: blur(2px) saturate(200%);
 
-  /* Refined border - More subtle */
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Remove solid border for gradient border */
+  border: none;
 
   /* Softer shadows for authentic glass look */
   box-shadow:
@@ -627,29 +691,46 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Hover effects for interactive glass */
-.learn-post__category:hover,
-.learn-post__date:hover,
-.learn-post__reading-time:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 6px 20px 0 rgba(0, 0, 0, 0.15),
-    0 1px 4px 0 rgba(255, 255, 255, 0.1),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
-  transform: translateY(-1px);
-}
-
-/* Inner highlight effect */
+/* Apple's signature gradient border refraction for meta items */
 .learn-post__category::before,
 .learn-post__date::before,
 .learn-post__reading-time::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(
+    var(--border-angle, 135deg),
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--border-opacity, 0.7);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+/* Inner light refraction layer */
+.learn-post__category::after,
+.learn-post__date::after,
+.learn-post__reading-time::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  right: 1px;
   height: 50%;
   border-radius: 20px 20px 0 0;
   background: linear-gradient(
@@ -658,6 +739,7 @@
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
+  z-index: 2;
 }
 
 .learn-post__divider {
