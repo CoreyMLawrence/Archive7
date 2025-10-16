@@ -342,7 +342,9 @@
     if (!featured) return;
 
     const image = featured.querySelector('.learn-featured__image img');
-    const scrollIndicator = document.querySelector('.learn-hero__scroll-indicator');
+    const scrollIndicator = document.querySelector(
+      '.learn-hero__scroll-indicator'
+    );
 
     // Create timeline
     const featuredTimeline = gsap.timeline({
@@ -364,13 +366,17 @@
 
     // Hide scroll indicator when featured post is visible
     if (scrollIndicator) {
-      featuredTimeline.to(scrollIndicator, {
-        opacity: 0,
-        duration: 0.4,
-        onComplete: () => {
-          scrollIndicator.classList.add('hidden');
+      featuredTimeline.to(
+        scrollIndicator,
+        {
+          opacity: 0,
+          duration: 0.4,
+          onComplete: () => {
+            scrollIndicator.classList.add('hidden');
+          },
         },
-      }, 0); // Start at the beginning of the timeline
+        0
+      ); // Start at the beginning of the timeline
     }
 
     // More pronounced parallax to image
