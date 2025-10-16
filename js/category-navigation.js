@@ -1,6 +1,6 @@
 /**
  * Category Navigation and Filtering for Learn Page
- * Simple filtering system for article categories
+ * Beautiful GSAP-driven animations with optimized performance
  * Includes mobile scroll centering functionality
  */
 
@@ -13,16 +13,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryNavButtons = document.querySelectorAll('.category-nav-btn');
     const articles = document.querySelectorAll('.learn-post');
 
-    if (!categoryNav || !categoryNavWrapper || !categoryNavButtons.length || !articles.length) {
+    if (
+      !categoryNav ||
+      !categoryNavWrapper ||
+      !categoryNavButtons.length ||
+      !articles.length
+    ) {
       console.warn('Category navigation elements not found');
       return;
     }
+
+    // Store active timeline for cleanup
+    let activeTimeline = null;
 
     // Function to scroll active button to center (like pillar nav)
     const scrollButtonToCenter = (button) => {
       if (!categoryNavWrapper || !button) return;
 
-      const buttonsContainer = categoryNavWrapper.querySelector('.category-nav-buttons');
+      const buttonsContainer = categoryNavWrapper.querySelector(
+        '.category-nav-buttons'
+      );
       if (!buttonsContainer) return;
 
       // Get dimensions
@@ -32,15 +42,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const maxScrollLeft = totalScrollWidth - containerWidth;
 
       // Check if this is the last button
-      const isLastButton = button === categoryNavButtons[categoryNavButtons.length - 1];
+      const isLastButton =
+        button === categoryNavButtons[categoryNavButtons.length - 1];
 
       // Calculate button position relative to the wrapper's scroll position
       const buttonRect = button.getBoundingClientRect();
       const buttonLeftRelativeToWrapper = buttonRect.left - wrapperRect.left;
-      const buttonRightRelativeToWrapper = buttonLeftRelativeToWrapper + buttonRect.width;
+      const buttonRightRelativeToWrapper =
+        buttonLeftRelativeToWrapper + buttonRect.width;
 
       // Calculate where the button center currently is relative to wrapper
-      const buttonCenterRelativeToWrapper = buttonLeftRelativeToWrapper + buttonRect.width / 2;
+      const buttonCenterRelativeToWrapper =
+        buttonLeftRelativeToWrapper + buttonRect.width / 2;
       const containerCenter = containerWidth / 2;
 
       // Calculate the ideal scroll position to center the button
@@ -79,29 +92,96 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Function to filter articles by category
+    // Function to filter articles by category with GSAP animation
     const filterArticles = (category) => {
+      // Kill any existing timeline for proper cleanup
+      if (activeTimeline) {
+        activeTimeline.kill();
+        activeTimeline = null;
+      }
+
+      // Create arrays for visible and hidden articles
+      const visibleArticles = [];
+      const hiddenArticles = [];
+
       articles.forEach((article) => {
         const articleCategory = article.getAttribute('data-category');
-        
         if (category === 'all' || articleCategory === category) {
-          // Show article with fade-in animation
-          article.style.visibility = 'visible';
-          article.style.position = 'relative';
-          setTimeout(() => {
-            article.style.opacity = '1';
-            article.style.transform = 'translateY(0)';
-          }, 10);
+          visibleArticles.push(article);
         } else {
-          // Hide article with fade-out animation but keep space
-          article.style.opacity = '0';
-          article.style.transform = 'translateY(20px)';
-          setTimeout(() => {
-            article.style.visibility = 'hidden';
-            article.style.position = 'absolute';
-          }, 300);
+          hiddenArticles.push(article);
         }
       });
+
+      // Create master timeline - simple and snappy
+      activeTimeline = gsap.timeline({
+        onComplete: () => {
+          // Clean up hidden articles after animation
+          hiddenArticles.forEach((article) => {
+            gsap.set(article, {
+              position: 'absolute',
+              visibility: 'hidden',
+            });
+          });
+          activeTimeline = null;
+        },
+      });
+
+      // Phase 1: Exit ALL cards quickly (0.25s)
+      activeTimeline.to(
+        articles,
+        {
+          y: 30,
+          opacity: 0,
+          scale: 0.9,
+          duration: 0.25,
+          ease: 'power2.in',
+          force3D: true,
+          stagger: {
+            amount: 0.08,
+            from: 'start',
+          },
+        },
+        0
+      );
+
+      // Phase 2: Set up the grid - position visible cards and hide others
+      activeTimeline.call(() => {
+        visibleArticles.forEach((article) => {
+          gsap.set(article, {
+            position: 'relative',
+            visibility: 'visible',
+            y: 30,
+            opacity: 0,
+            scale: 0.9,
+          });
+        });
+        hiddenArticles.forEach((article) => {
+          gsap.set(article, {
+            position: 'absolute',
+            visibility: 'hidden',
+          });
+        });
+      });
+
+      // Phase 3: Enter visible cards quickly (0.3s)
+      activeTimeline.to(
+        visibleArticles,
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.3,
+          ease: 'power2.out',
+          force3D: true,
+          stagger: {
+            amount: 0.1,
+            from: 'start',
+          },
+          clearProps: 'transform',
+        },
+        '+=0.05' // Tiny 50ms pause between exit and enter
+      );
     };
 
     // Function to update active button
@@ -151,18 +231,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Initial setup - show all articles
+    // Initial setup - prepare all articles for GSAP animations
     articles.forEach((article) => {
-      article.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-      article.style.opacity = '1';
-      article.style.transform = 'translateY(0)';
+      // Remove any CSS transitions - GSAP will handle all animations
+      article.style.transition = 'none';
+      article.style.position = 'relative';
+      article.style.visibility = 'visible';
+
+      // Set initial GSAP properties
+      gsap.set(article, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        clearProps: 'transform',
+      });
     });
 
     // Check if content overflows and handle width accordingly
     const checkAndHandleOverflow = () => {
       if (!categoryNavWrapper) return;
 
-      const buttonsContainer = categoryNavWrapper.querySelector('.category-nav-buttons');
+      const buttonsContainer = categoryNavWrapper.querySelector(
+        '.category-nav-buttons'
+      );
       if (!buttonsContainer) return;
 
       // Check if we're on mobile (768px or less)
@@ -175,7 +266,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // On desktop, check if we need full width
-      const hasHorizontalScroll = buttonsContainer.scrollWidth > buttonsContainer.clientWidth;
+      const hasHorizontalScroll =
+        buttonsContainer.scrollWidth > buttonsContainer.clientWidth;
       const availableWidth = window.innerWidth - 64;
       const contentWidth = buttonsContainer.scrollWidth + 24;
 

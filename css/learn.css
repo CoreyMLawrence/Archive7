@@ -757,12 +757,17 @@
   border-radius: 36px;
   background: var(--learn-bg-secondary);
   overflow: hidden; /* Changed from hidden to allow border to show */
-  transition: var(--learn-transition);
+  /* Removed CSS transitions - GSAP handles all animations */
   opacity: 1;
   transform: translateY(0);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   min-height: 30rem;
   cursor: pointer;
+
+  /* GPU acceleration for smooth GSAP animations */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 
   /* CSS Variables for border animation */
   --border-angle: 0deg;
