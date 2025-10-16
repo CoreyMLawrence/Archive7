@@ -166,6 +166,7 @@
     const title = hero.querySelector('.learn-hero__title');
     const subtitle = hero.querySelector('.learn-hero__subtitle');
     const filters = hero.querySelector('.learn-hero__filters');
+    const scrollIndicator = hero.querySelector('.learn-hero__scroll-indicator');
 
     // Create master timeline for hero
     const heroTimeline = gsap.timeline({
@@ -272,6 +273,61 @@
           '-=0.4'
         );
       }
+    }
+
+    // Animate scroll indicator as final step
+    if (scrollIndicator) {
+      heroTimeline.to(
+        scrollIndicator,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          onComplete: () => {
+            scrollIndicator.classList.add('visible');
+          },
+        },
+        '-=0.2'
+      );
+
+      // Hide on scroll
+      let hasScrolled = false;
+      const hideIndicator = () => {
+        if (!hasScrolled && window.scrollY > 50) {
+          hasScrolled = true;
+          gsap.to(scrollIndicator, {
+            opacity: 0,
+            duration: 0.4,
+            onComplete: () => {
+              scrollIndicator.classList.add('hidden');
+            },
+          });
+          window.removeEventListener('scroll', hideIndicator);
+        }
+      };
+      window.addEventListener('scroll', hideIndicator);
+
+      // Click handler to scroll to featured section
+      scrollIndicator.addEventListener('click', () => {
+        const featuredSection = document.querySelector('.learn-featured');
+        if (featuredSection) {
+          hasScrolled = true;
+          gsap.to(scrollIndicator, {
+            opacity: 0,
+            duration: 0.4,
+            onComplete: () => {
+              scrollIndicator.classList.add('hidden');
+            },
+          });
+          
+          // Smooth scroll to featured section
+          featuredSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      });
     }
 
     animations.timelines.push(heroTimeline);
@@ -394,7 +450,7 @@
               console.log('Video autoplay prevented:', error);
             });
             video.classList.add('played');
-            
+
             // Fade in video smoothly
             gsap.to(video, {
               opacity: 1,
