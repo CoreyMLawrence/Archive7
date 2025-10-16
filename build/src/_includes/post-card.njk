@@ -1,6 +1,6 @@
 {# Post card component for blog listings - Learn Design #}
 {% macro render(post, variant='default') %}
-<article class="learn-post learn-post--{{ variant }}">
+<article class="learn-post"{% if post.categories and post.categories.length > 0 %} data-category="{{ post.categories[0].slug }}"{% endif %}>
   {% if post.mainImage and post.mainImage.localPath %}
   <a href="/learn/post/{{ post.slug }}/" class="learn-post__image-link">
     <div class="learn-post__image">
@@ -12,32 +12,22 @@
     </div>
   </a>
   {% endif %}
-  
   <div class="learn-post__content">
     <h3 class="learn-post__title">
       <a href="/learn/post/{{ post.slug }}/">{{ post.title }}</a>
     </h3>
-    
     {% if post.excerpt %}
     <p class="learn-post__excerpt">{{ post.excerpt }}</p>
     {% endif %}
-    
     <div class="learn-post__meta">
       {% if post.categories and post.categories.length > 0 %}
-      <span class="learn-post__category" style="color: {{ post.categories[0].color }};">
-        {{ post.categories[0].title }}
-      </span>
+      <span class="learn-post__category" style="color: {{ post.categories[0].color }};">{{ post.categories[0].title }}</span>
       {% endif %}
-      
-      <time class="learn-post__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
-        {{ post.publishedAt | formatDate('short') }}
-      </time>
-      
+      <time class="learn-post__date" datetime="{{ post.publishedAt | formatDate('iso') }}">{{ post.publishedAt | formatDate('short') }}</time>
       {% if post.readingTime %}
       <span class="learn-post__reading-time">{{ post.readingTime }}min</span>
       {% endif %}
     </div>
-    
     <a href="/learn/post/{{ post.slug }}/" class="learn-post__cta">
       Read now
     </a>
