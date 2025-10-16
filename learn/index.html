@@ -75,9 +75,11 @@
     <link rel="stylesheet" href="/css/footer.css" />
     <link rel="stylesheet" href="/css/mobile-menu.css" />
     <link rel="stylesheet" href="/css/learn.css" />
+    <link rel="stylesheet" href="/css/category-navigation.css" />
 
     <script defer src="/js/load-header.js"></script>
     <script defer src="/js/header-scripts-loader.js"></script>
+    <script defer src="/js/category-navigation.js"></script>
 
     <script type="application/ld+json">
       {
@@ -196,14 +198,68 @@
         <div class="container">
           <div class="learn-grid__header">
             <h2 class="learn-grid__title">Latest Articles</h2>
-            <p class="learn-grid__subtitle">
-              Explore our latest insights and industry analysis
-            </p>
+
+            <!-- Category Filter Navigation Bar -->
+            <div class="category-nav-container">
+              <nav
+                class="category-nav"
+                role="navigation"
+                aria-label="Article category filter"
+              >
+                <div class="category-nav-wrapper">
+                  <div class="category-nav-buttons">
+                    <button
+                      class="category-nav-btn active"
+                      data-category="all"
+                      aria-pressed="true"
+                    >
+                      All Articles
+                    </button>
+                    <button
+                      class="category-nav-btn"
+                      data-category="development"
+                      aria-pressed="false"
+                    >
+                      Development
+                    </button>
+                    <button
+                      class="category-nav-btn"
+                      data-category="investing"
+                      aria-pressed="false"
+                    >
+                      Investing
+                    </button>
+                    <button
+                      class="category-nav-btn"
+                      data-category="market-insights"
+                      aria-pressed="false"
+                    >
+                      Market Insights
+                    </button>
+                    <button
+                      class="category-nav-btn"
+                      data-category="site-strategy"
+                      aria-pressed="false"
+                    >
+                      Site Strategy
+                    </button>
+                    <button
+                      class="category-nav-btn"
+                      data-category="trends"
+                      aria-pressed="false"
+                    >
+                      Trends
+                    </button>
+                    <div id="category-nav-spacer"></div>
+                  </div>
+                </div>
+              </nav>
+            </div>
           </div>
 
           <div class="learn-grid__posts" data-count="20">
             <!-- Card 1 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="market-insights">
               <a
                 href="/learn/post/medtail-boom/"
                 class="learn-post__image-link"
@@ -240,7 +296,7 @@
             </article>
 
             <!-- Card 2 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="investing">
               <a
                 href="/learn/post/healthcare-real-estate-101/"
                 class="learn-post__image-link"
@@ -282,7 +338,7 @@
             </article>
 
             <!-- Card 3 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="development">
               <a
                 href="/learn/post/mob-to-medtail/"
                 class="learn-post__image-link"
@@ -319,7 +375,7 @@
             </article>
 
             <!-- Card 4 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="site-strategy">
               <a
                 href="/learn/post/great-medtail-location/"
                 class="learn-post__image-link"
@@ -361,7 +417,7 @@
             </article>
 
             <!-- Card 5 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/designing-for-care/"
                 class="learn-post__image-link"
@@ -401,7 +457,7 @@
             </article>
 
             <!-- Card 6 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="investing">
               <a
                 href="/learn/post/business-case-medtail/"
                 class="learn-post__image-link"
@@ -443,7 +499,7 @@
             </article>
 
             <!-- Card 7 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="development">
               <a
                 href="/learn/post/retail-vacancies-healthcare/"
                 class="learn-post__image-link"
@@ -485,7 +541,7 @@
             </article>
 
             <!-- Card 8 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/think-like-retailers/"
                 class="learn-post__image-link"
@@ -527,7 +583,7 @@
             </article>
 
             <!-- Card 9 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/medtail-vs-mob/"
                 class="learn-post__image-link"
@@ -564,7 +620,7 @@
             </article>
 
             <!-- Card 10 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="investing">
               <a
                 href="/learn/post/healthcare-lease-different/"
                 class="learn-post__image-link"
@@ -606,7 +662,7 @@
             </article>
 
             <!-- Card 11 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/strengthening-communities/"
                 class="learn-post__image-link"
@@ -648,7 +704,7 @@
             </article>
 
             <!-- Card 12 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/telehealth-hybrid-future/"
                 class="learn-post__image-link"
@@ -690,7 +746,7 @@
             </article>
 
             <!-- Card 13 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/wellness-retail/"
                 class="learn-post__image-link"
@@ -729,7 +785,7 @@
             </article>
 
             <!-- Card 14 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="market-insights">
               <a
                 href="/learn/post/healthcare-economics/"
                 class="learn-post__image-link"
@@ -771,7 +827,7 @@
             </article>
 
             <!-- Card 15 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="market-insights">
               <a
                 href="/learn/post/market-ready-medtail/"
                 class="learn-post__image-link"
@@ -813,7 +869,7 @@
             </article>
 
             <!-- Card 16 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/trust-through-design/"
                 class="learn-post__image-link"
@@ -855,7 +911,7 @@
             </article>
 
             <!-- Card 17 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/healthcare-partnerships/"
                 class="learn-post__image-link"
@@ -897,7 +953,7 @@
             </article>
 
             <!-- Card 18 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="investing">
               <a
                 href="/learn/post/investing-in-purpose/"
                 class="learn-post__image-link"
@@ -939,7 +995,7 @@
             </article>
 
             <!-- Card 19 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="development">
               <a
                 href="/learn/post/healthcare-anchors/"
                 class="learn-post__image-link"
@@ -981,7 +1037,7 @@
             </article>
 
             <!-- Card 20 -->
-            <article class="learn-post">
+            <article class="learn-post" data-category="trends">
               <a
                 href="/learn/post/ashton-gray-approach/"
                 class="learn-post__image-link"

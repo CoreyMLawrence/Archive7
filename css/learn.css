@@ -729,11 +729,24 @@
   margin: 0 auto;
 }
 
-/* Adaptive grid system */
+/* Fixed grid system - maintains card widths when filtering */
 .learn-grid__posts {
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Responsive breakpoints for fixed grid */
+@media (max-width: 1200px) {
+  .learn-grid__posts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-grid__posts {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Individual post card - FULL BLEED DESIGN */
