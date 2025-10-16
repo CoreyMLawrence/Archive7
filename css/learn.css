@@ -45,12 +45,12 @@
    ============================================ */
 .learn-hero {
   position: relative;
-  min-height: 45vh;
+  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8rem 0 6rem;
-  background: var(--learn-bg-primary);
+  padding: 6rem 0 4rem;
+  background: #000000;
   overflow: hidden;
 }
 
@@ -62,13 +62,6 @@
   left: -25%;
   width: 150%;
   height: 200%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(66, 133, 244, 0.15) 0%,
-    rgba(161, 66, 244, 0.1) 35%,
-    rgba(230, 66, 122, 0.05) 70%,
-    transparent 100%
-  );
   animation: heroGradientFloat 20s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
@@ -101,12 +94,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.15em;
-  background: linear-gradient(
-    90deg,
-    var(--learn-gradient-start),
-    var(--learn-gradient-mid),
-    var(--learn-gradient-end)
-  );
+  background: linear-gradient(135deg, #4285f4 0%, #5a9fff 50%, #11c4d4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -127,12 +115,7 @@
 }
 
 .learn-hero__title-gradient {
-  background: linear-gradient(
-    135deg,
-    #ffffff 0%,
-    #f0f0f0 50%,
-    var(--learn-accent) 100%
-  );
+  background: #fff;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -140,11 +123,11 @@
 
 /* Hero subtitle */
 .learn-hero__subtitle {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
   color: var(--learn-text-secondary);
-  max-width: 700px;
-  margin: 0 auto 3rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
   opacity: 0;
   transform: translateY(30px);
 }
@@ -210,7 +193,7 @@
    ============================================ */
 .learn-featured {
   padding: 4rem 0;
-  background: var(--learn-bg-secondary);
+  background: #000;
 }
 
 .learn-featured__card {
