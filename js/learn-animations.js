@@ -46,6 +46,71 @@
   }
 
   /**
+   * Apple Liquid Glass Effect Enhancement
+   * Adds subtle shimmer and glow effects on interaction
+   */
+  function initLiquidGlassEffects() {
+    // Target all glass elements
+    const glassElements = document.querySelectorAll(
+      '.learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
+    );
+
+    glassElements.forEach((element) => {
+      // Track mouse position for shimmer effect
+      element.addEventListener('mousemove', (e) => {
+        const rect = element.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Calculate percentage position
+        const xPercent = (x / rect.width) * 100;
+        const yPercent = (y / rect.height) * 100;
+        
+        // Create subtle gradient shift based on mouse position
+        element.style.setProperty('--mouse-x', `${xPercent}%`);
+        element.style.setProperty('--mouse-y', `${yPercent}%`);
+      });
+
+      // Reset on mouse leave
+      element.addEventListener('mouseleave', () => {
+        element.style.removeProperty('--mouse-x');
+        element.style.removeProperty('--mouse-y');
+      });
+
+      // Add shimmer effect on hover
+      element.addEventListener('mouseenter', function() {
+        gsap.to(this, {
+          '--shimmer-opacity': 1,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      });
+
+      element.addEventListener('mouseleave', function() {
+        gsap.to(this, {
+          '--shimmer-opacity': 0,
+          duration: 0.3,
+          ease: 'power2.in'
+        });
+      });
+    });
+
+    // Add shimmer animation to CTAs
+    const ctaButtons = document.querySelectorAll('.learn-post__cta');
+    ctaButtons.forEach((cta) => {
+      // Create a subtle pulsing effect
+      gsap.to(cta, {
+        '--pulse': '1.02',
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        paused: false
+      });
+    });
+  }
+
+  /**
    * Main animation initialization
    */
   function initAnimations() {
@@ -55,6 +120,7 @@
     animatePostGrid();
     animateNewsletter();
     setupParallaxEffects();
+    initLiquidGlassEffects(); // Add liquid glass effects
 
     // Refresh ScrollTrigger after all animations are set up
     requestAnimationFrame(() => {

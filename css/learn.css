@@ -372,7 +372,7 @@
   transform: translateX(5px);
 }
 
-/* Post grid CTA button */
+/* Post grid CTA button - Apple Liquid Glass Effect */
 .learn-post__cta {
   display: block;
   width: 100%;
@@ -381,23 +381,96 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   border-radius: 50px;
-  background: transparent;
-  color: white;
-  border: solid 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+
+  /* CSS Variables for dynamic effects */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --shimmer-opacity: 0;
+  --pulse: 1;
+
+  /* Apple glassmorphism foundation - More transparent */
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(3px) saturate(200%);
+  -webkit-backdrop-filter: blur(3px) saturate(200%);
+
+  /* Refined border - More subtle */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  /* Softer shadows for authentic glass look */
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+
+  color: rgba(255, 255, 255, 0.95);
   text-decoration: none;
   text-align: center;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
   cursor: pointer;
   margin-top: 1.5rem;
-  backdrop-filter: blur(3px);
-  --webkit-backdrop-filter: blur(3px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+  /* Smooth transitions */
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dynamic shimmer effect that follows mouse */
+.learn-post__cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50px;
+  background: radial-gradient(
+    circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: var(--shimmer-opacity, 0);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Subtle gradient overlay for glass refraction */
+.learn-post__cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  border-radius: 50px 50px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 1;
+  pointer-events: none;
 }
 
 .learn-post__cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 40px 0 rgba(0, 0, 0, 0.18),
+    0 2px 8px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.learn-post__cta:active {
+  transform: translateY(0px);
+  transition-duration: 0.1s;
 }
 
 /* ============================================
@@ -494,14 +567,14 @@
   z-index: 2;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.8) 0%,
-    rgba(0, 0, 0, 0.5) 80%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 80%,
     transparent 100%
   );
   padding-top: 5rem;
 }
 
-/* Meta info - minimal and clean */
+/* Meta info - Apple Liquid Glass Effect */
 .learn-post__meta {
   display: flex;
   align-items: center;
@@ -514,30 +587,81 @@
   flex-wrap: nowrap;
 }
 
-.learn-post__category {
-  font-weight: 700;
-  color: white !important;
+/* Individual meta items with glass morphism */
+.learn-post__category,
+.learn-post__date,
+.learn-post__reading-time {
+  position: relative;
   padding: 0.35rem 0.9rem;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(3px);
   white-space: nowrap;
   flex-shrink: 0;
+
+  /* Apple glassmorphism foundation - More transparent */
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(3px) saturate(200%);
+  -webkit-backdrop-filter: blur(3px) saturate(200%);
+
+  /* Refined border - More subtle */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  /* Softer shadows for authentic glass look */
+  box-shadow:
+    0 4px 16px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+
+  /* Smooth transition */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.learn-post__divider {
-  display: none; /* Remove dividers for cleaner look */
+.learn-post__category {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .learn-post__date,
 .learn-post__reading-time {
   color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effects for interactive glass */
+.learn-post__category:hover,
+.learn-post__date:hover,
+.learn-post__reading-time:hover {
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(3px);
-  padding: 0.35rem 0.9rem;
-  border-radius: 20px;
-  white-space: nowrap;
-  flex-shrink: 0;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 6px 20px 0 rgba(0, 0, 0, 0.15),
+    0 1px 4px 0 rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Inner highlight effect */
+.learn-post__category::before,
+.learn-post__date::before,
+.learn-post__reading-time::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.learn-post__divider {
+  display: none; /* Remove dividers for cleaner look */
 }
 
 /* Title - Bold and prominent */
