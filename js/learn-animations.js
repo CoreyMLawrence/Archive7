@@ -154,7 +154,7 @@
 
   /**
    * Featured Post Animation
-   * Slide in with parallax image
+   * Slide in with pronounced parallax image
    */
   function animateFeaturedPost() {
     const featured = document.querySelector('.learn-featured__card');
@@ -180,16 +180,16 @@
       ease: config.defaultEase,
     });
 
-    // Add subtle parallax to image
+    // More pronounced parallax to image
     if (image) {
       gsap.to(image, {
-        yPercent: -10,
+        yPercent: -10, // More pronounced parallax
         ease: 'none',
         scrollTrigger: {
           trigger: featured,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 1,
+          scrub: 1.5, // Smoother scrubbing
         },
       });
     }
@@ -199,7 +199,7 @@
 
   /**
    * Post Grid Animation
-   * Staggered reveal based on grid size
+   * Parallax images only - no slide-up animations
    */
   function animatePostGrid() {
     const grid = document.querySelector('.learn-grid__posts');
@@ -207,10 +207,6 @@
 
     const posts = grid.querySelectorAll('.learn-post');
     if (posts.length === 0) return;
-
-    // Get grid count for adaptive stagger
-    const gridCount = grid.getAttribute('data-count') || posts.length;
-    const isLargeGrid = parseInt(gridCount) > 6;
 
     // Animate grid header if exists
     const gridHeader = document.querySelector('.learn-grid__header');
@@ -228,44 +224,23 @@
       });
     }
 
-    // Animate posts with stagger
-    posts.forEach((post, index) => {
+    // Pronounced parallax for images only
+    posts.forEach((post) => {
       const image = post.querySelector('.learn-post__image img');
 
-      // Create timeline for each post
-      const postTimeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: post,
-          start: 'top 85%',
-          end: 'bottom 20%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-
-      // Card entrance
-      postTimeline.to(post, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: config.defaultEase,
-        delay: isLargeGrid ? 0 : index * 0.1, // Reduced delay for large grids
-      });
-
-      // Subtle parallax for images
+      // Pronounced parallax effect with smooth scrubbing
       if (image) {
         gsap.to(image, {
-          yPercent: -8,
+          yPercent: -10, // More pronounced parallax movement
           ease: 'none',
           scrollTrigger: {
             trigger: post,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1,
+            scrub: 1.5, // Smoother, more controlled scrubbing
           },
         });
       }
-
-      animations.timelines.push(postTimeline);
     });
   }
 
@@ -338,7 +313,7 @@
     const heroBackground = document.querySelector('.learn-hero::before');
     if (heroBackground) {
       gsap.to('.learn-hero::before', {
-        yPercent: 20,
+        yPercent: 10,
         ease: 'none',
         scrollTrigger: {
           trigger: '.learn-hero',
