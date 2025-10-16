@@ -374,6 +374,10 @@
           onComplete: () => {
             scrollIndicator.classList.add('hidden');
           },
+          onReverseComplete: () => {
+            scrollIndicator.classList.remove('hidden');
+            scrollIndicator.classList.add('visible');
+          },
         },
         0
       ); // Start at the beginning of the timeline
