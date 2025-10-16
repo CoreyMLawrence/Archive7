@@ -1,7 +1,7 @@
 /**
  * ScrollTrigger Utilities
  * Global utilities for managing GSAP ScrollTrigger refreshes
- * 
+ *
  * IMPORTANT: Call refreshScrollTriggers() whenever dynamic content changes affect page layout:
  * - Filtering/hiding/showing content
  * - Adding/removing DOM elements
@@ -16,7 +16,7 @@
   /**
    * Refresh all ScrollTrigger instances
    * Call this after any dynamic content changes that affect page layout
-   * 
+   *
    * @param {number} delay - Optional delay in ms before refreshing (default: 0)
    * @returns {void}
    */
@@ -41,7 +41,7 @@
   /**
    * Refresh ScrollTriggers after animation completes
    * Useful when you want to refresh after a GSAP timeline finishes
-   * 
+   *
    * @param {gsap.core.Timeline} timeline - GSAP timeline
    * @returns {void}
    */
@@ -58,7 +58,7 @@
 
   /**
    * Debounced ScrollTrigger refresh for resize events
-   * 
+   *
    * @param {number} wait - Debounce delay in ms (default: 250)
    * @returns {Function} - Debounced refresh function
    */
@@ -75,7 +75,7 @@
   /**
    * Setup automatic refresh on window resize
    * Call this once during initialization
-   * 
+   *
    * @param {number} debounceDelay - Debounce delay in ms (default: 250)
    * @returns {Function} - Cleanup function to remove the listener
    */
@@ -92,7 +92,7 @@
   /**
    * Observe DOM mutations and refresh ScrollTrigger
    * Useful for observing a container where content is dynamically added/removed
-   * 
+   *
    * @param {HTMLElement} element - Element to observe
    * @param {Object} options - MutationObserver options
    * @returns {MutationObserver} - Observer instance (call .disconnect() to stop)
@@ -122,7 +122,7 @@
   /**
    * Kill all ScrollTrigger instances
    * Useful for cleanup before re-initializing
-   * 
+   *
    * @returns {void}
    */
   function killAllScrollTriggers() {
@@ -137,7 +137,7 @@
 
   /**
    * Refresh ScrollTriggers for a specific trigger element
-   * 
+   *
    * @param {string|HTMLElement} trigger - Selector or element
    * @returns {void}
    */

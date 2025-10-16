@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           });
           activeTimeline = null;
-          
+
           // Refresh ScrollTrigger after filtering changes page layout
           // This ensures all scroll-based animations work correctly with the new page height
           if (typeof ScrollTrigger !== 'undefined') {
