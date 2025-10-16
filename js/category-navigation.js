@@ -271,23 +271,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isMobile) {
         // On mobile, always use full width
+        categoryNavWrapper.classList.add('overflow');
         categoryNavWrapper.style.width = 'calc(100vw - 2rem)';
         return;
       }
 
-      // On desktop, check if we need full width
-      const hasHorizontalScroll =
-        buttonsContainer.scrollWidth > buttonsContainer.clientWidth;
-      const availableWidth = window.innerWidth - 64;
-      const contentWidth = buttonsContainer.scrollWidth + 24;
+      // On desktop, always remove overflow class first, then check if we need it
+      categoryNavWrapper.classList.remove('overflow');
+      categoryNavWrapper.style.width = 'fit-content';
 
-      if (hasHorizontalScroll || contentWidth > availableWidth * 0.85) {
-        categoryNavWrapper.style.width = 'calc(100vw - 2rem)';
-      }
+      // Force a reflow to ensure the width change takes effect
+      categoryNavWrapper.offsetWidth;
+
+      // Wait a frame to let the DOM update, then check if scrolling is needed
+      requestAnimationFrame(() => {
+        const hasHorizontalScroll =
+          categoryNavWrapper.scrollWidth > categoryNavWrapper.clientWidth;
+
+        if (hasHorizontalScroll) {
+          // Content overflows, use full width
+          categoryNavWrapper.classList.add('overflow');
+          categoryNavWrapper.style.width = 'calc(100vw - 2rem)';
+        } else {
+          // Content fits, keep fit-content
+          categoryNavWrapper.classList.remove('overflow');
+          categoryNavWrapper.style.width = 'fit-content';
+        }
+      });
+    };
+
+    // Debounced resize handler
+    let resizeTimeout;
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        checkAndHandleOverflow();
+      }, 150);
     };
 
     // Check overflow on load and resize
     checkAndHandleOverflow();
-    window.addEventListener('resize', checkAndHandleOverflow);
+    window.addEventListener('resize', handleResize);
   }
 });

@@ -141,6 +141,11 @@
   box-shadow: 0 0 4px rgba(66, 133, 244, 0.4);
 }
 
+/* When content overflows, use full width */
+.category-nav-wrapper.overflow {
+  width: calc(100vw - 2rem) !important;
+}
+
 /* Force full width on mobile and when content overflows */
 @media (max-width: 768px) {
   .category-nav-wrapper {
