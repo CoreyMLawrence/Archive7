@@ -279,7 +279,7 @@
     if (scrollIndicator) {
       // Set initial state
       gsap.set(scrollIndicator, { opacity: 0, y: 20 });
-      
+
       heroTimeline.to(
         scrollIndicator,
         {
