@@ -14,6 +14,14 @@
   {% endif %}
   
   <div class="learn-post__content">
+    <h3 class="learn-post__title">
+      <a href="/learn/post/{{ post.slug }}/">{{ post.title }}</a>
+    </h3>
+    
+    {% if post.excerpt %}
+    <p class="learn-post__excerpt">{{ post.excerpt }}</p>
+    {% endif %}
+    
     <div class="learn-post__meta">
       {% if post.categories and post.categories.length > 0 %}
       <span class="learn-post__category" style="color: {{ post.categories[0].color }};">
@@ -21,45 +29,18 @@
       </span>
       {% endif %}
       
-      <span class="learn-post__divider"></span>
-      
       <time class="learn-post__date" datetime="{{ post.publishedAt | formatDate('iso') }}">
         {{ post.publishedAt | formatDate('short') }}
       </time>
       
       {% if post.readingTime %}
-      <span class="learn-post__divider"></span>
-      <span class="learn-post__reading-time">{{ post.readingTime }} min</span>
+      <span class="learn-post__reading-time">{{ post.readingTime }}min</span>
       {% endif %}
     </div>
     
-    <h3 class="learn-post__title">
-      <a href="/learn/post/{{ post.slug }}/">{{ post.title }}</a>
-    </h3>
-    
-    {% if post.excerpt %}
-    <p class="learn-post__excerpt">{{ post.excerpt | excerpt(150) }}</p>
-    {% endif %}
-    
-    <div class="learn-post__footer">
-      {% if post.author %}
-      <div class="learn-post__author">
-        {% if post.author.image and post.author.image.localPath %}
-        <img 
-          src="/{{ post.author.image.localPath }}" 
-          alt="{{ post.author.name }}"
-          class="learn-post__author-avatar"
-          loading="lazy"
-        />
-        {% endif %}
-        <span class="learn-post__author-name">{{ post.author.name }}</span>
-      </div>
-      {% endif %}
-      
-      <a href="/learn/post/{{ post.slug }}/" class="learn-post__read-more">
-        Read More
-      </a>
-    </div>
+    <a href="/learn/post/{{ post.slug }}/" class="learn-post__cta">
+      Read now
+    </a>
   </div>
 </article>
 {% endmacro %}
