@@ -1069,39 +1069,52 @@
       <section class="learn-newsletter">
         <div class="container">
           <div class="learn-newsletter__card">
-            <div class="learn-newsletter__icon">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <h2 class="learn-newsletter__title">
-              Stay Informed on Medical Retail Trends
-            </h2>
-            <p class="learn-newsletter__description">
-              Get expert insights delivered directly to your inbox. Subscribe to
-              receive our latest articles on healthcare real estate development
-              and investment opportunities.
-            </p>
-
-            <form
-              class="learn-newsletter__form"
-              action="/api/newsletter"
-              method="POST"
+            <video
+              class="learn-newsletter__video"
+              muted
+              playsinline
+              preload="metadata"
             >
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-                class="learn-newsletter__input"
+              <source
+                src="../sanity-images/blog/Generate_Panning_Video.mp4"
+                type="video/mp4"
               />
-              <button type="submit" class="learn-newsletter__submit">
-                Subscribe
-              </button>
-            </form>
+            </video>
+            <div class="learn-newsletter__content">
+              <div class="learn-newsletter__icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <h2 class="learn-newsletter__title">
+                Stay Informed on Medical Retail Trends
+              </h2>
+              <p class="learn-newsletter__description">
+                Get expert insights delivered directly to your inbox. Subscribe
+                to receive our latest articles on healthcare real estate
+                development and investment opportunities.
+              </p>
 
-            <p class="learn-newsletter__privacy">
-              <i class="fas fa-lock"></i>
-              We respect your privacy. Unsubscribe at any time.
-            </p>
+              <form
+                class="learn-newsletter__form"
+                action="/api/newsletter"
+                method="POST"
+              >
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                  class="learn-newsletter__input"
+                />
+                <button type="submit" class="learn-newsletter__submit">
+                  Subscribe
+                </button>
+              </form>
+
+              <p class="learn-newsletter__privacy">
+                <i class="fas fa-lock"></i>
+                We respect your privacy. Unsubscribe at any time.
+              </p>
+            </div>
           </div>
         </div>
       </section>

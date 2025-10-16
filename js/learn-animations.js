@@ -370,7 +370,7 @@
   }
 
   /**
-   * Newsletter Section Animation
+   * Newsletter Section Animation with Video Background
    */
   function animateNewsletter() {
     const newsletter = document.querySelector('.learn-newsletter__card');
@@ -378,6 +378,7 @@
 
     const icon = newsletter.querySelector('.learn-newsletter__icon');
     const form = newsletter.querySelector('.learn-newsletter__form');
+    const video = newsletter.querySelector('.learn-newsletter__video');
 
     const newsletterTimeline = gsap.timeline({
       scrollTrigger: {
@@ -385,6 +386,23 @@
         start: 'top 80%',
         end: 'bottom 20%',
         toggleActions: 'play none none reverse',
+        onEnter: () => {
+          // Play video once when entering viewport
+          if (video && !video.classList.contains('played')) {
+            video.classList.add('playing');
+            video.play().catch((error) => {
+              console.log('Video autoplay prevented:', error);
+            });
+            video.classList.add('played');
+            
+            // Fade in video smoothly
+            gsap.to(video, {
+              opacity: 1,
+              duration: 1.5,
+              ease: 'power2.inOut',
+            });
+          }
+        },
       },
     });
 
