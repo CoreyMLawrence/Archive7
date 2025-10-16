@@ -320,7 +320,7 @@
               scrollIndicator.classList.add('hidden');
             },
           });
-          
+
           // Smooth scroll to featured section
           featuredSection.scrollIntoView({
             behavior: 'smooth',
@@ -342,6 +342,7 @@
     if (!featured) return;
 
     const image = featured.querySelector('.learn-featured__image img');
+    const scrollIndicator = document.querySelector('.learn-hero__scroll-indicator');
 
     // Create timeline
     const featuredTimeline = gsap.timeline({
@@ -360,6 +361,17 @@
       duration: 1,
       ease: config.defaultEase,
     });
+
+    // Hide scroll indicator when featured post is visible
+    if (scrollIndicator) {
+      featuredTimeline.to(scrollIndicator, {
+        opacity: 0,
+        duration: 0.4,
+        onComplete: () => {
+          scrollIndicator.classList.add('hidden');
+        },
+      }, 0); // Start at the beginning of the timeline
+    }
 
     // More pronounced parallax to image
     if (image) {
