@@ -461,14 +461,11 @@
 
   /**
    * Post Grid Animation
-   * Parallax images only - no slide-up animations
+   * No parallax - handled by CSS for better performance
    */
   function animatePostGrid() {
     const grid = document.querySelector('.learn-grid__posts');
     if (!grid) return;
-
-    const posts = grid.querySelectorAll('.learn-post');
-    if (posts.length === 0) return;
 
     // Animate grid header if exists
     const gridHeader = document.querySelector('.learn-grid__header');
@@ -487,25 +484,7 @@
       trackAnimation(headerTween);
     }
 
-    // Pronounced parallax for images only
-    posts.forEach((post) => {
-      const image = post.querySelector('.learn-post__image img');
-
-      // Pronounced parallax effect with smooth scrubbing
-      if (image) {
-        const parallaxTween = gsap.to(image, {
-          yPercent: -10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: post,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.5,
-          },
-        });
-        trackAnimation(parallaxTween);
-      }
-    });
+    // Parallax is now handled by CSS for smooth, performant animation
   }
 
   /**
