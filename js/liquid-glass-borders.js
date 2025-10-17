@@ -12,7 +12,7 @@
    */
   function initAnimatedBorders() {
     const glassElements = document.querySelectorAll(
-      '.learn-post, .learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
+      '.learn-hero, .learn-post, .learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
     );
 
     glassElements.forEach((element, index) => {
@@ -43,7 +43,7 @@
    */
   function initInteractiveBorders() {
     const glassElements = document.querySelectorAll(
-      '.learn-post, .learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
+      '.learn-hero, .learn-post, .learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
     );
 
     glassElements.forEach((element) => {
@@ -52,7 +52,9 @@
       });
 
       element.addEventListener('mouseleave', function () {
-        this.style.setProperty('--border-opacity', '0.7');
+        // Hero gets slightly lower opacity when not hovered
+        const defaultOpacity = element.classList.contains('learn-hero') ? '0.6' : '0.7';
+        this.style.setProperty('--border-opacity', defaultOpacity);
       });
 
       // Track mouse position for directional gradient

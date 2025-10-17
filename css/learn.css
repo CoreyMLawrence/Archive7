@@ -45,26 +45,106 @@
    ============================================ */
 .learn-hero {
   position: relative;
-  min-height: 90vh;
+  height: calc(100vh - 6rem);
+  width: calc(100vw - 4rem);
+  margin: 2rem 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6rem 0 4rem;
   background: #000000;
-  overflow: visible; /* Changed to visible so scroll indicator can be positioned outside */
+  overflow: visible;
+  border-radius: 24px;
+  top: 2.5rem;
+  left: 0.5rem;
+
+  /* CSS Variables for dynamic border effects */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --border-angle: 135deg;
+  --border-opacity: 0.6;
+  overflow: hidden;
 }
 
-/* Animated gradient background */
+/* Apple's signature gradient border refraction for hero */
 .learn-hero::before {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -25%;
-  width: 150%;
-  height: 200%;
-  animation: heroGradientFloat 20s ease-in-out infinite;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: linear-gradient(
+    var(--border-angle, 135deg),
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(66, 133, 244, 0.2) 15%,
+    rgba(161, 66, 244, 0.15) 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(161, 66, 244, 0.15) 65%,
+    rgba(66, 133, 244, 0.2) 85%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+/* Show border when video is playing */
+.learn-hero.video-playing::before {
+  opacity: var(--border-opacity, 0.6);
+}
+
+.learn-hero.video-playing:hover::before {
+  --border-opacity: 0.9;
+}
+
+/* Inner container to clip video within border */
+.learn-hero__video-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  z-index: 0;
+}
+
+/* Video background */
+.learn-hero__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.learn-hero__video.playing {
+  opacity: 1;
+}
+
+/* Dark overlay for text readability */
+.learn-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
   z-index: 1;
+  pointer-events: none;
+  border-radius: 24px;
 }
 
 @keyframes heroGradientFloat {
@@ -82,10 +162,11 @@
 
 .learn-hero__content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   text-align: center;
   max-width: 900px;
   margin: 0 auto;
+  padding: 0 2rem;
 }
 
 /* Hero branding */
@@ -165,7 +246,7 @@
 /* Scroll indicator */
 .learn-hero__scroll-indicator {
   position: absolute;
-  top: 90vh; /* Position it 10vh from the bottom to appear at ~90vh from top (hero is 80vh + 10vh = 90vh) */
+  bottom: 2rem;
   left: 50%;
   transform: translateX(-50%);
   width: 48px;
@@ -176,7 +257,7 @@
   border-radius: 50%;
   background: #4285f4;
   color: white;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   border: none;
   cursor: pointer;
   opacity: 0;
@@ -184,7 +265,7 @@
     0 8px 24px rgba(66, 133, 244, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   z-index: 100;
-  font-size: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .learn-hero__scroll-indicator:hover {
@@ -1531,8 +1612,19 @@
 
 @media (max-width: 992px) {
   .learn-hero {
-    min-height: 60vh;
-    padding: 6rem 0 4rem;
+    height: calc(100vh - 3rem);
+    width: calc(100vw - 1.5rem);
+    margin: 1.5rem 0.75rem;
+    border-radius: 20px;
+  }
+
+  .learn-hero::before {
+    border-radius: 20px;
+  }
+
+  .learn-hero::after,
+  .learn-hero__video-container {
+    border-radius: 20px;
   }
 
   .learn-featured__card {
@@ -1567,7 +1659,27 @@
   }
 
   .learn-hero {
-    padding: 5rem 0 3rem;
+    height: calc(100vh - 2rem);
+    width: calc(100vw - 1rem);
+    margin: 1rem 0.5rem;
+    border-radius: 16px;
+  }
+
+  .learn-hero::before {
+    border-radius: 16px;
+  }
+
+  .learn-hero::after,
+  .learn-hero__video-container {
+    border-radius: 16px;
+  }
+
+  .learn-hero__content {
+    padding: 0 1.5rem;
+  }
+
+  .learn-hero__scroll-indicator {
+    bottom: 1.5rem;
   }
 
   .learn-hero__filters {
@@ -1611,6 +1723,33 @@
 }
 
 @media (max-width: 480px) {
+  .learn-hero {
+    height: calc(100vh - 1.5rem);
+    width: calc(100vw - 0.75rem);
+    margin: 0.75rem 0.375rem;
+    border-radius: 12px;
+  }
+
+  .learn-hero::before {
+    border-radius: 12px;
+  }
+
+  .learn-hero::after,
+  .learn-hero__video-container {
+    border-radius: 12px;
+  }
+
+  .learn-hero__content {
+    padding: 0 1rem;
+  }
+
+  .learn-hero__scroll-indicator {
+    bottom: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
   .learn-hero__filters {
     width: 100%;
   }

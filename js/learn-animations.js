@@ -167,6 +167,27 @@
     const subtitle = hero.querySelector('.learn-hero__subtitle');
     const filters = hero.querySelector('.learn-hero__filters');
     const scrollIndicator = hero.querySelector('.learn-hero__scroll-indicator');
+    const video = hero.querySelector('.learn-hero__video');
+
+    // Play video once on load with 800ms delay
+    if (video) {
+      video.addEventListener('loadedmetadata', () => {
+        setTimeout(() => {
+          video
+            .play()
+            .then(() => {
+              video.classList.add('playing');
+              // Add class to hero to trigger border animation
+              hero.classList.add('video-playing');
+            })
+            .catch((error) => {
+              console.warn('Video autoplay failed:', error);
+            });
+        }, 800);
+      });
+      // Remove loop attribute - play only once
+      video.removeAttribute('loop');
+    }
 
     // Create master timeline for hero
     const heroTimeline = gsap.timeline({
