@@ -27,11 +27,39 @@
     scrollEnd: 'bottom 20%',
   };
 
-  // Store all timelines and scroll triggers for cleanup
-  const animations = {
+  // Store all animations, event listeners, and resources for cleanup
+  const resources = {
     timelines: [],
+    tweens: [],
     scrollTriggers: [],
+    eventListeners: [],
+    contexts: [],
   };
+
+  /**
+   * Add event listener with automatic cleanup tracking
+   */
+  function addTrackedListener(element, event, handler, options) {
+    element.addEventListener(event, handler, options);
+    resources.eventListeners.push({ element, event, handler, options });
+  }
+
+  /**
+   * Store GSAP animation for cleanup
+   */
+  function trackAnimation(animation) {
+    if (animation.scrollTrigger) {
+      resources.scrollTriggers.push(animation.scrollTrigger);
+    }
+    if (animation.getChildren) {
+      // It's a timeline
+      resources.timelines.push(animation);
+    } else {
+      // It's a tween
+      resources.tweens.push(animation);
+    }
+    return animation;
+  }
 
   /**
    * Initialize all animations when DOM is ready
@@ -48,66 +76,76 @@
   /**
    * Apple Liquid Glass Effect Enhancement
    * Adds subtle shimmer and glow effects on interaction
+   * Now with proper cleanup and GSAP context usage
    */
   function initLiquidGlassEffects() {
-    // Target all glass elements
-    const glassElements = document.querySelectorAll(
-      '.learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
-    );
+    const ctx = gsap.context(() => {
+      // Target all glass elements
+      const glassElements = document.querySelectorAll(
+        '.learn-post__cta, .learn-post__category, .learn-post__date, .learn-post__reading-time'
+      );
 
-    glassElements.forEach((element) => {
-      // Track mouse position for shimmer effect
-      element.addEventListener('mousemove', (e) => {
-        const rect = element.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+      glassElements.forEach((element) => {
+        // Track mouse position for shimmer effect
+        const handleMouseMove = (e) => {
+          const rect = element.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
 
-        // Calculate percentage position
-        const xPercent = (x / rect.width) * 100;
-        const yPercent = (y / rect.height) * 100;
+          // Calculate percentage position
+          const xPercent = (x / rect.width) * 100;
+          const yPercent = (y / rect.height) * 100;
 
-        // Create subtle gradient shift based on mouse position
-        element.style.setProperty('--mouse-x', `${xPercent}%`);
-        element.style.setProperty('--mouse-y', `${yPercent}%`);
+          // Create subtle gradient shift based on mouse position
+          element.style.setProperty('--mouse-x', `${xPercent}%`);
+          element.style.setProperty('--mouse-y', `${yPercent}%`);
+        };
+
+        // Reset on mouse leave
+        const handleMouseLeave = () => {
+          element.style.removeProperty('--mouse-x');
+          element.style.removeProperty('--mouse-y');
+        };
+
+        // Add shimmer effect on hover
+        const handleMouseEnter = () => {
+          gsap.to(element, {
+            '--shimmer-opacity': 1,
+            duration: 0.3,
+            ease: 'power2.out',
+          });
+        };
+
+        const handleMouseLeaveShimmer = () => {
+          gsap.to(element, {
+            '--shimmer-opacity': 0,
+            duration: 0.3,
+            ease: 'power2.in',
+          });
+        };
+
+        addTrackedListener(element, 'mousemove', handleMouseMove);
+        addTrackedListener(element, 'mouseleave', handleMouseLeave);
+        addTrackedListener(element, 'mouseenter', handleMouseEnter);
+        addTrackedListener(element, 'mouseleave', handleMouseLeaveShimmer);
       });
 
-      // Reset on mouse leave
-      element.addEventListener('mouseleave', () => {
-        element.style.removeProperty('--mouse-x');
-        element.style.removeProperty('--mouse-y');
-      });
-
-      // Add shimmer effect on hover
-      element.addEventListener('mouseenter', function () {
-        gsap.to(this, {
-          '--shimmer-opacity': 1,
-          duration: 0.3,
-          ease: 'power2.out',
+      // Add shimmer animation to CTAs
+      const ctaButtons = document.querySelectorAll('.learn-post__cta');
+      ctaButtons.forEach((cta) => {
+        // Create a subtle pulsing effect - track it for cleanup
+        const pulseAnimation = gsap.to(cta, {
+          '--pulse': '1.02',
+          duration: 2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
         });
-      });
-
-      element.addEventListener('mouseleave', function () {
-        gsap.to(this, {
-          '--shimmer-opacity': 0,
-          duration: 0.3,
-          ease: 'power2.in',
-        });
+        trackAnimation(pulseAnimation);
       });
     });
 
-    // Add shimmer animation to CTAs
-    const ctaButtons = document.querySelectorAll('.learn-post__cta');
-    ctaButtons.forEach((cta) => {
-      // Create a subtle pulsing effect
-      gsap.to(cta, {
-        '--pulse': '1.02',
-        duration: 2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        paused: false,
-      });
-    });
+    resources.contexts.push(ctx);
   }
 
   /**
@@ -116,21 +154,23 @@
   function initClickableCards() {
     const postCards = document.querySelectorAll('.learn-post');
 
-    postCards.forEach((card) => {
-      card.addEventListener('click', (e) => {
-        // Don't trigger if clicking on a link or button
-        if (e.target.tagName === 'A' || e.target.closest('a')) {
-          return;
-        }
+    const handleCardClick = function (e) {
+      // Don't trigger if clicking on a link or button
+      if (e.target.tagName === 'A' || e.target.closest('a')) {
+        return;
+      }
 
-        // Find the main post link
-        const postLink = card.querySelector(
-          '.learn-post__title a, .learn-post__cta'
-        );
-        if (postLink) {
-          postLink.click();
-        }
-      });
+      // Find the main post link
+      const postLink = this.querySelector(
+        '.learn-post__title a, .learn-post__cta'
+      );
+      if (postLink) {
+        postLink.click();
+      }
+    };
+
+    postCards.forEach((card) => {
+      addTrackedListener(card, 'click', handleCardClick);
     });
   }
 
@@ -171,7 +211,7 @@
 
     // Play video once on load with 800ms delay
     if (video) {
-      video.addEventListener('loadedmetadata', () => {
+      const handleLoadedMetadata = () => {
         setTimeout(() => {
           video
             .play()
@@ -184,9 +224,13 @@
               console.warn('Video autoplay failed:', error);
             });
         }, 800);
+      };
+
+      addTrackedListener(video, 'loadedmetadata', handleLoadedMetadata, {
+        once: true,
       });
-      // Remove loop attribute - play only once
-      video.removeAttribute('loop');
+      // Ensure loop is disabled
+      video.loop = false;
     }
 
     // Create master timeline for hero
@@ -232,12 +276,12 @@
           duration: 0.8,
           onComplete: () => {
             // Trigger shimmer effect after subtitle animates in
-            gsap.to(subtitle, {
+            const shimmerTween = gsap.to(subtitle, {
               '--shimmer-delay': '0s',
               duration: 0,
               onComplete: () => {
                 // Animate the ::after pseudo-element shimmer
-                gsap.fromTo(
+                const shimmerProgress = gsap.fromTo(
                   subtitle,
                   {
                     '--shimmer-progress': '0%',
@@ -257,8 +301,10 @@
                     },
                   }
                 );
+                trackAnimation(shimmerProgress);
               },
             });
+            trackAnimation(shimmerTween);
           },
         },
         '-=0.5'
@@ -320,30 +366,32 @@
       const hideIndicator = () => {
         if (!hasScrolled && window.scrollY > 50) {
           hasScrolled = true;
-          gsap.to(scrollIndicator, {
+          const fadeOut = gsap.to(scrollIndicator, {
             opacity: 0,
             duration: 0.4,
             onComplete: () => {
               scrollIndicator.classList.add('hidden');
             },
           });
+          trackAnimation(fadeOut);
           window.removeEventListener('scroll', hideIndicator);
         }
       };
-      window.addEventListener('scroll', hideIndicator);
+      addTrackedListener(window, 'scroll', hideIndicator);
 
       // Click handler to scroll to featured section
-      scrollIndicator.addEventListener('click', () => {
+      const handleIndicatorClick = () => {
         const featuredSection = document.querySelector('.learn-featured');
         if (featuredSection) {
           hasScrolled = true;
-          gsap.to(scrollIndicator, {
+          const fadeOut = gsap.to(scrollIndicator, {
             opacity: 0,
             duration: 0.4,
             onComplete: () => {
               scrollIndicator.classList.add('hidden');
             },
           });
+          trackAnimation(fadeOut);
 
           // Smooth scroll to featured section
           featuredSection.scrollIntoView({
@@ -351,10 +399,11 @@
             block: 'start',
           });
         }
-      });
+      };
+      addTrackedListener(scrollIndicator, 'click', handleIndicatorClick);
     }
 
-    animations.timelines.push(heroTimeline);
+    trackAnimation(heroTimeline);
   }
 
   /**
@@ -370,7 +419,7 @@
       '.learn-hero__scroll-indicator'
     );
 
-    // Create timeline
+    // Create timeline with ScrollTrigger
     const featuredTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: featured,
@@ -407,21 +456,7 @@
       ); // Start at the beginning of the timeline
     }
 
-    // More pronounced parallax to image
-    if (image) {
-      gsap.to(image, {
-        yPercent: -10, // More pronounced parallax
-        ease: 'none',
-        scrollTrigger: {
-          trigger: featured,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.5, // Smoother scrubbing
-        },
-      });
-    }
-
-    animations.timelines.push(featuredTimeline);
+    trackAnimation(featuredTimeline);
   }
 
   /**
@@ -438,7 +473,7 @@
     // Animate grid header if exists
     const gridHeader = document.querySelector('.learn-grid__header');
     if (gridHeader) {
-      gsap.to(gridHeader, {
+      const headerTween = gsap.to(gridHeader, {
         opacity: 1,
         y: 0,
         duration: config.defaultDuration,
@@ -449,6 +484,7 @@
           toggleActions: 'play none none reverse',
         },
       });
+      trackAnimation(headerTween);
     }
 
     // Pronounced parallax for images only
@@ -457,16 +493,17 @@
 
       // Pronounced parallax effect with smooth scrubbing
       if (image) {
-        gsap.to(image, {
-          yPercent: -10, // More pronounced parallax movement
+        const parallaxTween = gsap.to(image, {
+          yPercent: -10,
           ease: 'none',
           scrollTrigger: {
             trigger: post,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1.5, // Smoother, more controlled scrubbing
+            scrub: 1.5,
           },
         });
+        trackAnimation(parallaxTween);
       }
     });
   }
@@ -498,11 +535,12 @@
             video.classList.add('played');
 
             // Fade in video smoothly
-            gsap.to(video, {
+            const videoFade = gsap.to(video, {
               opacity: 1,
               duration: 1.5,
               ease: 'power2.inOut',
             });
+            trackAnimation(videoFade);
           }
         },
       },
@@ -546,7 +584,7 @@
       );
     }
 
-    animations.timelines.push(newsletterTimeline);
+    trackAnimation(newsletterTimeline);
   }
 
   /**
@@ -555,9 +593,9 @@
    */
   function setupParallaxEffects() {
     // Hero background parallax
-    const heroBackground = document.querySelector('.learn-hero::before');
-    if (heroBackground) {
-      gsap.to('.learn-hero::before', {
+    const hero = document.querySelector('.learn-hero');
+    if (hero) {
+      const bgParallax = gsap.to('.learn-hero::before', {
         yPercent: 10,
         ease: 'none',
         scrollTrigger: {
@@ -567,59 +605,71 @@
           scrub: 1.5,
         },
       });
+      trackAnimation(bgParallax);
     }
   }
 
   /**
    * Hover Animations
-   * Add micro-interactions to cards
+   * Add micro-interactions to cards using GSAP context
    */
   function setupHoverAnimations() {
-    // Featured post hover
-    const featured = document.querySelector('.learn-featured__card');
-    if (featured) {
-      const featuredImage = featured.querySelector(
-        '.learn-featured__image img'
-      );
+    const ctx = gsap.context(() => {
+      // Featured post hover
+      const featured = document.querySelector('.learn-featured__card');
+      if (featured) {
+        const featuredImage = featured.querySelector(
+          '.learn-featured__image img'
+        );
 
-      featured.addEventListener('mouseenter', () => {
-        gsap.to(featuredImage, {
-          scale: 1.05,
-          duration: 0.6,
-          ease: 'power2.out',
-        });
-      });
+        const handleFeaturedEnter = () => {
+          gsap.to(featuredImage, {
+            scale: 1.05,
+            duration: 0.6,
+            ease: 'power2.out',
+          });
+        };
 
-      featured.addEventListener('mouseleave', () => {
-        gsap.to(featuredImage, {
-          scale: 1,
-          duration: 0.6,
-          ease: 'power2.out',
-        });
-      });
-    }
+        const handleFeaturedLeave = () => {
+          gsap.to(featuredImage, {
+            scale: 1,
+            duration: 0.6,
+            ease: 'power2.out',
+          });
+        };
 
-    // Post cards hover
-    const posts = document.querySelectorAll('.learn-post');
-    posts.forEach((post) => {
-      const image = post.querySelector('.learn-post__image img');
+        addTrackedListener(featured, 'mouseenter', handleFeaturedEnter);
+        addTrackedListener(featured, 'mouseleave', handleFeaturedLeave);
+      }
 
-      post.addEventListener('mouseenter', () => {
-        gsap.to(image, {
-          scale: 1.08,
-          duration: 0.6,
-          ease: 'power2.out',
-        });
-      });
+      // Post cards hover
+      const posts = document.querySelectorAll('.learn-post');
+      posts.forEach((post) => {
+        const image = post.querySelector('.learn-post__image img');
+        if (!image) return;
 
-      post.addEventListener('mouseleave', () => {
-        gsap.to(image, {
-          scale: 1,
-          duration: 0.6,
-          ease: 'power2.out',
-        });
+        const handlePostEnter = () => {
+          gsap.to(image, {
+            scale: 1.08,
+            duration: 0.6,
+            ease: 'power2.out',
+          });
+        };
+
+        const handlePostLeave = () => {
+          gsap.to(image, {
+            scale: 1,
+            duration: 0.6,
+            ease: 'power2.out',
+          });
+        };
+
+        addTrackedListener(post, 'mouseenter', handlePostEnter);
+        addTrackedListener(post, 'mouseleave', handlePostLeave);
       });
     });
+
+    resources.contexts.push(ctx);
   }
 
   /**
@@ -657,24 +707,48 @@
 
   /**
    * Cleanup function
-   * Kill all animations and scroll triggers
+   * Kill all animations, scroll triggers, and remove event listeners
    */
   function cleanup() {
+    // Kill all GSAP contexts
+    resources.contexts.forEach((ctx) => {
+      if (ctx && ctx.revert) {
+        ctx.revert();
+      }
+    });
+
     // Kill all timelines
-    animations.timelines.forEach((timeline) => {
+    resources.timelines.forEach((timeline) => {
       if (timeline && timeline.kill) {
         timeline.kill();
       }
     });
 
-    // Kill all scroll triggers
-    ScrollTrigger.getAll().forEach((trigger) => {
-      trigger.kill();
+    // Kill all tweens
+    resources.tweens.forEach((tween) => {
+      if (tween && tween.kill) {
+        tween.kill();
+      }
     });
 
-    // Clear arrays
-    animations.timelines = [];
-    animations.scrollTriggers = [];
+    // Kill all scroll triggers
+    resources.scrollTriggers.forEach((trigger) => {
+      if (trigger && trigger.kill) {
+        trigger.kill();
+      }
+    });
+
+    // Remove all event listeners
+    resources.eventListeners.forEach(({ element, event, handler, options }) => {
+      element.removeEventListener(event, handler, options);
+    });
+
+    // Clear all arrays
+    resources.timelines = [];
+    resources.tweens = [];
+    resources.scrollTriggers = [];
+    resources.eventListeners = [];
+    resources.contexts = [];
   }
 
   /**
@@ -712,14 +786,15 @@
   init();
 
   // Cleanup on page unload
-  window.addEventListener('beforeunload', cleanup);
+  addTrackedListener(window, 'beforeunload', cleanup);
 
   // Re-initialize on window resize (debounced)
   let resizeTimer;
-  window.addEventListener('resize', () => {
+  const handleResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 250);
-  });
+  };
+  addTrackedListener(window, 'resize', handleResize);
 })();

@@ -1,10 +1,27 @@
 /**
  * Apple Liquid Glass Border Refraction Effect
  * Creates animated gradient borders that simulate light refraction through glass
+ * Optimized with proper cleanup and performance management
  */
 
 (function () {
   'use strict';
+
+  // Store animation frames and event listeners for cleanup
+  const resources = {
+    animationFrames: [],
+    eventListeners: [],
+  };
+
+  let isActive = false;
+
+  /**
+   * Add event listener with automatic cleanup tracking
+   */
+  function addTrackedListener(element, event, handler, options) {
+    element.addEventListener(event, handler, options);
+    resources.eventListeners.push({ element, event, handler, options });
+  }
 
   /**
    * Animated border gradient angle
@@ -18,22 +35,21 @@
     glassElements.forEach((element, index) => {
       // Offset each element's animation for variety
       const offset = index * 30;
+      let angle = offset;
+      let rafId = null;
 
       // Animate the border gradient angle
-      function animateBorder() {
-        let angle = offset;
+      function updateAngle() {
+        if (!isActive) return;
 
-        function updateAngle() {
-          angle = (angle + 0.5) % 360;
-          element.style.setProperty('--border-angle', `${angle}deg`);
-          requestAnimationFrame(updateAngle);
-        }
-
-        updateAngle();
+        angle = (angle + 0.5) % 360;
+        element.style.setProperty('--border-angle', `${angle}deg`);
+        rafId = requestAnimationFrame(updateAngle);
+        resources.animationFrames.push(rafId);
       }
 
       // Start animation
-      animateBorder();
+      updateAngle();
     });
   }
 
@@ -47,19 +63,21 @@
     );
 
     glassElements.forEach((element) => {
-      element.addEventListener('mouseenter', function () {
+      const handleMouseEnter = function () {
         this.style.setProperty('--border-opacity', '1');
-      });
+      };
 
-      element.addEventListener('mouseleave', function () {
+      const handleMouseLeave = function () {
         // Hero gets slightly lower opacity when not hovered
-        const defaultOpacity = element.classList.contains('learn-hero') ? '0.6' : '0.7';
+        const defaultOpacity = this.classList.contains('learn-hero')
+          ? '0.6'
+          : '0.7';
         this.style.setProperty('--border-opacity', defaultOpacity);
-      });
+      };
 
       // Track mouse position for directional gradient
-      element.addEventListener('mousemove', (e) => {
-        const rect = element.getBoundingClientRect();
+      const handleMouseMove = function (e) {
+        const rect = this.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
@@ -69,9 +87,37 @@
         const angleRad = Math.atan2(y - centerY, x - centerX);
         const angleDeg = (angleRad * 180) / Math.PI + 90;
 
-        element.style.setProperty('--border-angle', `${angleDeg}deg`);
-      });
+        this.style.setProperty('--border-angle', `${angleDeg}deg`);
+      };
+
+      addTrackedListener(element, 'mouseenter', handleMouseEnter);
+      addTrackedListener(element, 'mouseleave', handleMouseLeave);
+      addTrackedListener(element, 'mousemove', handleMouseMove);
     });
+  }
+
+  /**
+   * Cleanup function
+   * Cancel all animation frames and remove event listeners
+   */
+  function cleanup() {
+    isActive = false;
+
+    // Cancel all animation frames
+    resources.animationFrames.forEach((frameId) => {
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+      }
+    });
+
+    // Remove all event listeners
+    resources.eventListeners.forEach(({ element, event, handler, options }) => {
+      element.removeEventListener(event, handler, options);
+    });
+
+    // Clear arrays
+    resources.animationFrames = [];
+    resources.eventListeners = [];
   }
 
   /**
@@ -80,15 +126,28 @@
   function init() {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
+        isActive = true;
         initAnimatedBorders();
         initInteractiveBorders();
       });
     } else {
+      isActive = true;
       initAnimatedBorders();
       initInteractiveBorders();
     }
   }
 
+  /**
+   * Public API
+   */
+  window.LiquidGlassBorders = {
+    init: init,
+    cleanup: cleanup,
+  };
+
   // Auto-initialize
   init();
+
+  // Cleanup on page unload
+  window.addEventListener('beforeunload', cleanup);
 })();
