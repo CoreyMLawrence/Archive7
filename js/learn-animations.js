@@ -207,30 +207,40 @@
     const subtitle = hero.querySelector('.learn-hero__subtitle');
     const filters = hero.querySelector('.learn-hero__filters');
     const scrollIndicator = hero.querySelector('.learn-hero__scroll-indicator');
-    const video = hero.querySelector('.learn-hero__video');
+    const videos = hero.querySelectorAll('.learn-hero__video');
 
-    // Play video once on load with 800ms delay
-    if (video) {
+    // Play both videos (main and glow) once on load with 800ms delay
+    if (videos.length > 0) {
       const handleLoadedMetadata = () => {
         setTimeout(() => {
-          video
-            .play()
-            .then(() => {
-              video.classList.add('playing');
-              // Add class to hero to trigger border animation
-              hero.classList.add('video-playing');
-            })
-            .catch((error) => {
-              console.warn('Video autoplay failed:', error);
-            });
+          // Play all video elements
+          videos.forEach((video) => {
+            video
+              .play()
+              .then(() => {
+                video.classList.add('playing');
+              })
+              .catch((error) => {
+                console.warn('Video autoplay failed:', error);
+              });
+          });
+          
+          // Add class to hero to trigger border animation
+          hero.classList.add('video-playing');
         }, 800);
       };
 
-      addTrackedListener(video, 'loadedmetadata', handleLoadedMetadata, {
-        once: true,
-      });
-      // Ensure loop is disabled
-      video.loop = false;
+      // Listen to the main video for metadata loaded
+      const mainVideo = hero.querySelector('.learn-hero__video--main');
+      if (mainVideo) {
+        addTrackedListener(mainVideo, 'loadedmetadata', handleLoadedMetadata, {
+          once: true,
+        });
+        // Ensure loop is disabled
+        videos.forEach((video) => {
+          video.loop = false;
+        });
+      }
     }
 
     // Create master timeline for hero

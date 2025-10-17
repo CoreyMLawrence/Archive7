@@ -108,16 +108,29 @@
 
     <main class="learn-page">
       <section class="learn-hero">
-        <video
-          class="learn-hero__video"
-          autoplay
-          muted
-          playsinline
-          preload="metadata"
-        >
-          <source src="/sanity-images/blog/learn-hero.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        <div class="learn-hero__video-wrapper">
+          <!-- Glow layer (blurred and expanded) -->
+          <video
+            class="learn-hero__video learn-hero__video--glow"
+            autoplay
+            muted
+            playsinline
+            preload="metadata"
+          >
+            <source src="/sanity-images/blog/learn-hero.mp4" type="video/mp4" />
+          </video>
+          <!-- Main video layer -->
+          <video
+            class="learn-hero__video learn-hero__video--main"
+            autoplay
+            muted
+            playsinline
+            preload="metadata"
+          >
+            <source src="/sanity-images/blog/learn-hero.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
         <div class="container">
           <div class="learn-hero__content">
             <div class="learn-hero__brand">AG Learn</div>

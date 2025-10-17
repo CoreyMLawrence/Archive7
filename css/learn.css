@@ -40,9 +40,7 @@
   padding: 0 2rem;
 }
 
-/* ============================================
-   HERO SECTION - Apple-Style
-   ============================================ */
+/* Hero section positioning adjustments for glow effect */
 .learn-hero {
   position: relative;
   height: calc(100vh - 6rem);
@@ -52,7 +50,7 @@
   align-items: center;
   justify-content: center;
   background: #000000;
-  overflow: visible;
+  overflow: visible; /* Changed to visible to allow glow to extend */
   border-radius: 24px;
   top: 2.5rem;
   left: 0.5rem;
@@ -62,7 +60,6 @@
   --mouse-y: 50%;
   --border-angle: 135deg;
   --border-opacity: 0.6;
-  overflow: hidden;
 }
 
 /* Apple's signature gradient border refraction for hero */
@@ -105,30 +102,54 @@
   --border-opacity: 0.9;
 }
 
-/* Inner container to clip video within border */
-.learn-hero__video-container {
+/* Video wrapper to contain both layers */
+.learn-hero__video-wrapper {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: visible; /* Allow glow to extend beyond */
   border-radius: 24px;
   z-index: 0;
 }
 
-/* Video background */
+/* Base video styles */
 .learn-hero__video {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 0;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.8s ease;
 }
 
-.learn-hero__video.playing {
+/* Glow layer - blurred and expanded */
+.learn-hero__video--glow {
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(1.01); /* Expand beyond borders */
+  filter: blur(20px) brightness(1.3) saturate(1.4);
+  opacity: 0;
+  border-radius: 0px;
+}
+
+/* Main video layer - sharp and contained */
+.learn-hero__video--main {
+  z-index: 2;
+  border-radius: 24px;
+  overflow: hidden;
+  clip-path: inset(
+    0 round 24px
+  ); /* Ensure video stays within rounded corners */
+}
+
+/* Show both layers when playing */
+.learn-hero__video--main.playing {
   opacity: 1;
+}
+
+.learn-hero__video--glow.playing {
+  opacity: 0.5; /* Subtle glow effect */
 }
 
 /* Dark overlay for text readability */
