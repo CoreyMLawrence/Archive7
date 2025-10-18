@@ -224,7 +224,7 @@
                 console.warn('Video autoplay failed:', error);
               });
           });
-          
+
           // Add class to hero to trigger border animation
           hero.classList.add('video-playing');
         }, 800);
@@ -235,10 +235,6 @@
       if (mainVideo) {
         addTrackedListener(mainVideo, 'loadedmetadata', handleLoadedMetadata, {
           once: true,
-        });
-        // Ensure loop is disabled
-        videos.forEach((video) => {
-          video.loop = false;
         });
       }
     }

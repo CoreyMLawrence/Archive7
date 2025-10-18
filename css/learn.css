@@ -51,7 +51,7 @@
   justify-content: center;
   background: #000000;
   overflow: visible; /* Changed to visible to allow glow to extend */
-  border-radius: 24px;
+  border-radius: 36px;
   top: 2.5rem;
   left: 0.5rem;
 
@@ -67,7 +67,7 @@
   content: '';
   position: absolute;
   inset: 0px;
-  border-radius: 24px;
+  border-radius: 36px;
   padding: 1.5px;
   background: linear-gradient(
     var(--border-angle, 135deg),
@@ -107,7 +107,7 @@
   position: absolute;
   inset: 0;
   overflow: visible; /* Allow glow to extend beyond */
-  border-radius: 24px;
+  border-radius: 36px;
   z-index: 0;
 }
 
@@ -136,7 +136,7 @@
 /* Main video layer - sharp and contained */
 .learn-hero__video--main {
   z-index: 2;
-  border-radius: 24px;
+  border-radius: 36px;
   overflow: hidden;
   clip-path: inset(
     0 round 24px
@@ -165,7 +165,7 @@
   );
   z-index: 1;
   pointer-events: none;
-  border-radius: 24px;
+  border-radius: 36px;
 }
 
 @keyframes heroGradientFloat {
@@ -1410,6 +1410,8 @@
   position: relative;
   z-index: 3;
   padding: 4rem;
+  max-width: 700px;
+  margin: auto;
 } /* Apple's signature gradient border refraction */
 .learn-newsletter__card::before {
   content: '';
