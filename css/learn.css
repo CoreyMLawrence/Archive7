@@ -40,6 +40,10 @@
   padding: 0 2rem;
 }
 
+.in-hero {
+  padding-top: 1.5rem; /* Reserve space for fixed header */
+}
+
 /* Hero section positioning adjustments for glow effect */
 .learn-hero {
   position: relative;
