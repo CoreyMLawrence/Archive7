@@ -43,13 +43,6 @@
 .in-hero {
   padding-top: 0.5rem;
   padding-bottom: 0;
-  opacity: 0;
-  transition: opacity 1.5s ease;
-}
-
-.in-hero.visible {
-  opacity: 1;
-  transition: opacity 1.5s ease;
 }
 
 /* Hero section positioning adjustments for glow effect */
