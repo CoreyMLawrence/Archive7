@@ -783,3 +783,36 @@
   };
   addTrackedListener(window, 'resize', handleResize);
 })();
+// simple js function: on load, if page starts at top, fade in header after 2s
+// if not at top, show immediately
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.in-hero');
+  if (!header) return;
+
+  const delay = 2000;
+  const topThreshold = 1; // tiny buffer for mobile/iOS scroll quirks
+  let timer;
+
+  function reveal() {
+    if (!header.classList.contains('visible')) {
+      header.classList.add('visible');
+    }
+    clearTimeout(timer);
+    window.removeEventListener('scroll', onScroll);
+  }
+
+  function onScroll() {
+    reveal();
+  }
+
+  // let layout settle first to avoid false zero scroll on load
+  requestAnimationFrame(() => {
+    const atTop = (window.scrollY || window.pageYOffset) <= topThreshold;
+    if (atTop) {
+      timer = setTimeout(reveal, delay);
+      window.addEventListener('scroll', onScroll, { passive: true });
+    } else {
+      reveal();
+    }
+  });
+});
