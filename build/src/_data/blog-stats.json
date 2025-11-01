@@ -1,5 +1,5 @@
 {
-  "totalPosts": 7,
+  "totalPosts": 8,
   "totalAuthors": 1,
   "totalCategories": 5,
   "featuredPosts": 0,
@@ -9,7 +9,7 @@
   "postsByCategory": [
     {
       "category": "Development",
-      "count": 2
+      "count": 3
     },
     {
       "category": "Market Insights",
@@ -31,8 +31,8 @@
   "postsByAuthor": [
     {
       "author": "Corey Lawrence",
-      "count": 7
+      "count": 8
     }
   ],
-  "lastUpdated": "2025-11-01T01:14:59.452Z"
+  "lastUpdated": "2025-11-01T01:17:36.211Z"
 }

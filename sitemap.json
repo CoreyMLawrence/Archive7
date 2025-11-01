@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T01:15:26.143Z",
+  "generated": "2025-11-01T01:18:01.992Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 64,
+  "totalUrls": 65,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -328,6 +328,13 @@
     },
     {
       "loc": "https://ashtongray.com/blog/post/mob-to-medtail",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/post/retail-vacancies-healthcare",
       "lastmod": "2025-11-01",
       "changefreq": "monthly",
       "priority": "0.7",
