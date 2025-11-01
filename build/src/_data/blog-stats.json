@@ -1,15 +1,15 @@
 {
-  "totalPosts": 3,
+  "totalPosts": 4,
   "totalAuthors": 1,
   "totalCategories": 3,
   "featuredPosts": 0,
   "pillarPosts": 0,
-  "avgWordCount": 357,
+  "avgWordCount": 359,
   "avgReadingTime": 2,
   "postsByCategory": [
     {
       "category": "Development",
-      "count": 1
+      "count": 2
     },
     {
       "category": "Market Insights",
@@ -23,8 +23,8 @@
   "postsByAuthor": [
     {
       "author": "Corey Lawrence",
-      "count": 3
+      "count": 4
     }
   ],
-  "lastUpdated": "2025-11-01T00:53:37.601Z"
+  "lastUpdated": "2025-11-01T00:55:20.116Z"
 }

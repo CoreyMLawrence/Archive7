@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T00:54:02.256Z",
+  "generated": "2025-11-01T00:55:44.293Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 58,
+  "totalUrls": 59,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -300,6 +300,13 @@
     },
     {
       "loc": "https://ashtongray.com/blog/post/healthcare-real-estate-101",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/post/mob-to-medtail",
       "lastmod": "2025-11-01",
       "changefreq": "monthly",
       "priority": "0.7",

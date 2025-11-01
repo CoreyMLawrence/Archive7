@@ -1,5 +1,413 @@
 [
   {
+    "_createdAt": "2025-11-01T00:53:38Z",
+    "_id": "2829660b-2adf-4187-b6b0-1d5f4afb9ccb",
+    "_updatedAt": "2025-11-01T00:55:15Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "33cc2c492d0c",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "303855ad14e2",
+            "_type": "span",
+            "marks": [],
+            "text": "The evolution of where care happens"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "73b0a22f7b1d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "8c711f2833b5",
+            "_type": "span",
+            "marks": [],
+            "text": "For decades, healthcare operated behind the doors of traditional medical office buildings. They were efficient, centralized, and purpose-built for clinical work. But today, how and where people want to receive care has changed."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b6305d25483b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "66b55270b7cf",
+            "_type": "span",
+            "marks": [],
+            "text": "Patients are looking for access that fits into their daily routines. They want quick, familiar, and convenient care options — not another separate destination on their to-do list. That shift has pushed healthcare delivery into retail, mixed-use, and neighborhood settings."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "450f8e1e5a44",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "8eb230b40fc4",
+            "_type": "span",
+            "marks": [],
+            "text": "What’s driving the transition"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "448f3e60dd5e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0d6b6fad342d",
+            "_type": "span",
+            "marks": [],
+            "text": "Several trends are reshaping how healthcare real estate is developed:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "97cf7766d5da",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4b46afb0c147",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Consumer behavior:"
+          },
+          {
+            "_key": "9c3e0af0328e",
+            "_type": "span",
+            "marks": [],
+            "text": " Patients expect healthcare to be as accessible as retail."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c34da5d9f626",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c1125cc409ec",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Real estate availability:"
+          },
+          {
+            "_key": "b0d4d92959bc",
+            "_type": "span",
+            "marks": [],
+            "text": " Vacant or repurposed retail spaces offer prime locations close to neighborhoods."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "01c84e1e1d6e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "730ab87506d2",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Operational efficiency:"
+          },
+          {
+            "_key": "acf379857034",
+            "_type": "span",
+            "marks": [],
+            "text": " Smaller, outpatient-style spaces lower costs and improve scalability."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9ac24050f7f6",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "03c2d402041e",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Experience design:"
+          },
+          {
+            "_key": "b8b30375c6c5",
+            "_type": "span",
+            "marks": [],
+            "text": " Community-based settings create a more comfortable, approachable environment for patients."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "cef701076f70",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "17b4a2062e0a",
+            "_type": "span",
+            "marks": [],
+            "text": "This move from MOB to medtail isn’t just about where care happens — it’s about aligning healthcare with modern life."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9bc475f423b4",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "b461e83338ab",
+            "_type": "span",
+            "marks": [],
+            "text": "Designing for the new model"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "1ee117a4dbff",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0d90b11c5f6f",
+            "_type": "span",
+            "marks": [],
+            "text": "Medtail developments require a careful balance of retail accessibility and healthcare functionality. Parking, signage, and visibility matter as much as compliance and workflow. The most successful projects are those that respect both worlds: patient experience and practical operations."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e3eee95c37b1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d94da877d042",
+            "_type": "span",
+            "marks": [],
+            "text": "Good design makes care approachable. When spaces are easy to find, easy to navigate, and part of familiar surroundings, patients are more likely to keep appointments and stay connected to care."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "18c907637740",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "97f71c3da842",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "62fdc96ae3e0",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "8628ff970c32",
+            "_type": "span",
+            "marks": [],
+            "text": "If you’re a healthcare provider, investor, or community planner, the shift to medtail opens new opportunities to connect care with convenience. It allows you to meet patients where they already are while strengthening community infrastructure."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b1fd46898134",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "46432cba9c61",
+            "_type": "span",
+            "marks": [],
+            "text": "At Ashton Gray, this is the focus of every project we take on — helping healthcare providers deliver care in spaces that feel close, familiar, and built for real life."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "70cd51eff80e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c6914d702248",
+            "_type": "span",
+            "marks": [],
+            "text": "Building the future of healthcare access"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "1f605193eb0a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4e6f33f16e3e",
+            "_type": "span",
+            "marks": [],
+            "text": "The move from MOB to medtail is more than a trend. It’s a rethinking of how communities experience care. By bringing healthcare into everyday spaces, we make it easier for people to stay healthy and connected."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "43e82c477aeb",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "165873cf64ed",
+            "_type": "span",
+            "marks": [],
+            "text": "Better access leads to better care. Better care builds stronger communities. And that starts with developing healthcare where life happens."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "2cc009fe-d410-407f-8ff4-6216af76dce8",
+        "color": "#2563eb",
+        "description": "News, insights, and case studies on Ashton Gray’s healthcare-anchored retail and mixed-use development projects—covering site selection, design, construction, and delivery.",
+        "slug": "development",
+        "title": "Development"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "Why healthcare delivery is moving out of traditional medical office buildings and into community spaces.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Mixed-use retail center featuring a medical clinic representing the shift from medical office buildings to medtail spaces.",
+      "asset": {
+        "_id": "image-42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024.png"
+      },
+      "assetId": "image-42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024-png",
+      "caption": "Healthcare is expanding beyond traditional medical office buildings, finding new homes in mixed-use and community-driven spaces.",
+      "localPath": "sanity-images/blog/mob-to-medtail.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T00:53:32.926Z",
+    "relatedPosts": [
+      {
+        "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+        "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+        "mainImage": {
+          "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+          "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:32:29.546Z",
+        "slug": "the-medtail-boom",
+        "title": "The Medtail Boom"
+      },
+      {
+        "_id": "ca52c829-88ec-45bf-b36d-a0ca857905cc",
+        "excerpt": "Healthcare should work with your life, not against it. It should fit into your Tuesday afternoon between picking up the kids and grabbing groceries. It shouldn't require taking half a day off work or rearranging your entire schedule.",
+        "mainImage": {
+          "alt": "Modern outpatient healthcare building located close to neighborhoods",
+          "assetId": "image-8e39e40d37ca73d58638b3cf05d8828436271fef-1024x1024-png"
+        },
+        "publishedAt": "2025-10-28T22:27:21.027Z",
+        "slug": "where-healthcare-meets-real-life",
+        "title": "Where Healthcare Meets Real Life"
+      },
+      {
+        "_id": "cb6a346d-f524-4f9b-b8be-0d88bd9a69d8",
+        "excerpt": "A practical guide for medical professionals ready to think like developers and invest in healthcare real estate.",
+        "mainImage": {
+          "alt": "Doctor reviewing medical building plans for a healthcare real estate investment project.",
+          "assetId": "image-2139fa9454bf5546fec6d58ff2268c1d9f7972ea-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:48:25.097Z",
+        "slug": "healthcare-real-estate-101",
+        "title": "Healthcare Real Estate Basics"
+      }
+    ],
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "mob-to-medtail",
+    "title": "From MOB to Medtail",
+    "wordCount": 366,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T00:53:32.926Z"
+  },
+  {
     "_createdAt": "2025-11-01T00:48:26Z",
     "_id": "cb6a346d-f524-4f9b-b8be-0d88bd9a69d8",
     "_updatedAt": "2025-11-01T00:52:35Z",
