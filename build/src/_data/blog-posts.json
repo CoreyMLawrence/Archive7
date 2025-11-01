@@ -1,5 +1,233 @@
 [
   {
+    "_createdAt": "2025-11-01T01:36:43Z",
+    "_id": "6ebc0d8a-72c6-47b9-9a97-76b09cd52933",
+    "_updatedAt": "2025-11-01T01:40:40Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "43f11f41f7bb",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ed0e313ac9d8",
+            "_type": "span",
+            "marks": [],
+            "text": "Stability you can count on"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "2a68850f5479",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ebd41637ad1b",
+            "_type": "span",
+            "marks": [],
+            "text": "Retail leasing moves quickly: short-term leases, frequent tenant turnover, and changing consumer patterns. Healthcare leasing is different. Providers invest heavily in their locations and build-out is expensive. That means long-term commitment and fewer disruptions. For you, that translates into fewer vacancies, less downtime and more predictable returns."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0304eb962369",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a9561f7e67aa",
+            "_type": "span",
+            "marks": [],
+            "text": "The lease term advantage"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "7917fa1904bd",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "14dc20c2582a",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare tenants often sign initial terms of 7 to 15 years, plus renewals. That gives landlords and developers a clear horizon. Retail leases tend to be 3 to 5 years and rely on trend shifts. When you anchor a property with a healthcare tenant, you anchor it with purpose and staying power."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0038f401f65d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "b3307a327e52",
+            "_type": "span",
+            "marks": [],
+            "text": "Fewer cycles, lower risk"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "d8c2bd935f9d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "01409f4883d6",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare services are essential. Even when the economy changes, people still seek care. Retail businesses face shifting consumer habits, online competition and crowded categories. By choosing healthcare tenancy, your real estate remains relevant and resilient. That means better performance through cycles and higher value over time."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f83c26b5781b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a045d92a086a",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "1bf8efffec54",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "76372173902a",
+            "_type": "span",
+            "marks": [],
+            "text": "If you’re a developer or investor, think of healthcare tenants not just as occupants, but as strategic partners in long-term value. Choose sites that support care, align with patient access and accommodate build-out needs. When you do, you build assets that work both for the bottom line and the community."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f04e94ed5fa7",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "72c4e40da853",
+            "_type": "span",
+            "marks": [],
+            "text": "Longer leases. Fewer vacancies. Stronger returns. When you build around healthcare tenancy, you build for stability, for growth and for people."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "c1021182-4561-4918-b697-245b59e190d8",
+        "color": "#16a34a",
+        "description": "Guides and insights for medical professionals ready to think like investors. Learn how ownership, development, and strategy in healthcare real estate can build long-term stability and value.",
+        "slug": "investing",
+        "title": "Investing"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "Healthcare leases outlast retail by offering longer terms, fewer turnovers and consistent demand. Discover why that matters for investors, developers and your real estate strategy.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Clinic opening ceremony showing healthcare provider signing long-term lease in a retail-style real estate setting",
+      "asset": {
+        "_id": "image-f0acb0319c10d9ce45f47233b14ea93aa68163c3-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/f0acb0319c10d9ce45f47233b14ea93aa68163c3-1024x1024.png"
+      },
+      "assetId": "image-f0acb0319c10d9ce45f47233b14ea93aa68163c3-1024x1024-png",
+      "caption": "Healthcare tenants sign longer leases and bring stability to real estate portfolios built around patient access and community value.",
+      "localPath": "sanity-images/blog/healthcare-lease-different.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T01:36:40.314Z",
+    "relatedPosts": [
+      {
+        "_id": "d2c84b9d-8518-47d2-93cf-705d9e4671e6",
+        "excerpt": "Healthcare tenants bring consistency, community value, and resilience to modern real estate portfolios. Learn why medtail is becoming one of the most dependable long-term investments.",
+        "mainImage": {
+          "alt": "Healthcare lease signage on a retail property showing the value of healthcare tenants in real estate portfolios.",
+          "assetId": "image-93ce4d532816ec92241c2a819bbf83a02d5d9311-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T01:11:26.225Z",
+        "slug": "business-case-medtail",
+        "title": "The Case for Medtail"
+      },
+      {
+        "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+        "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+        "mainImage": {
+          "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+          "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:32:29.546Z",
+        "slug": "the-medtail-boom",
+        "title": "The Medtail Boom"
+      },
+      {
+        "_id": "bf8f24bc-c1aa-481f-8aaf-0ebb78c49c38",
+        "excerpt": "Adaptive reuse is redefining retail and healthcare real estate. Vacant stores and malls are becoming essential access points for healthcare, bringing services where people already are.",
+        "mainImage": {
+          "alt": "Retail space undergoing renovation to become a healthcare clinic in a community retail center.",
+          "assetId": "image-7a66e8fff9f752bc453135e4082893c665fdd7a2-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T01:14:38.858Z",
+        "slug": "retail-vacancies-healthcare",
+        "title": "Retail to Healthcare"
+      }
+    ],
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "healthcare-lease-different",
+    "title": "Built to Last",
+    "wordCount": 234,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T01:36:40.314Z"
+  },
+  {
     "_createdAt": "2025-11-01T01:28:49Z",
     "_id": "6ad346bb-e2e4-4dd0-b38c-566f872baf7e",
     "_updatedAt": "2025-11-01T01:30:31Z",

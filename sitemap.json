@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T01:31:53.509Z",
+  "generated": "2025-11-01T01:42:23.906Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 67,
+  "totalUrls": 68,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -314,6 +314,13 @@
     },
     {
       "loc": "https://ashtongray.com/blog/post/great-medtail-sites",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/post/healthcare-lease-different",
       "lastmod": "2025-11-01",
       "changefreq": "monthly",
       "priority": "0.7",
