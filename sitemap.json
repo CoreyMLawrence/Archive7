@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T00:40:37.857Z",
+  "generated": "2025-11-01T00:48:12.089Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 55,
+  "totalUrls": 56,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -297,6 +297,13 @@
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/post/the-medtail-boom",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/blog/post/where-healthcare-meets-real-life",

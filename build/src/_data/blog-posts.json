@@ -1,5 +1,303 @@
 [
   {
+    "_createdAt": "2025-11-01T00:32:31Z",
+    "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+    "_updatedAt": "2025-11-01T00:46:29Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "672ebab6bce7",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "7e1ee41a9aad",
+            "_type": "span",
+            "marks": [],
+            "text": "A shifting market, a growing opportunity"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "e7245bd1d892",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "359d7ef8c355",
+            "_type": "span",
+            "marks": [],
+            "text": "The U.S. healthcare real estate market is rapidly expanding. In 2024 the industry’s size was estimated at about $1.32 trillion, and it is expected to grow at a compound annual rate of roughly 6.2 percent through 2030."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9cf8d72b651f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2201ddad4d34",
+            "_type": "span",
+            "marks": [],
+            "text": "At the same time, outpatient and retail-adjacent care settings are gaining momentum. Expanded outpatient services, consumer preference for convenience, and retail space vacancies all create openings for what many call “medtail,” meaning medical care delivered in retail-style settings."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bbdf267eea70",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "882eaddba019",
+            "_type": "span",
+            "marks": [],
+            "text": "Why retail locations are winning"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "dd402b444931",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "370c0a0a729b",
+            "_type": "span",
+            "marks": [],
+            "text": "Several forces are converging:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bde9b4ceb10a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "dbee343a2189",
+            "_type": "span",
+            "marks": [],
+            "text": "Patients want care on their terms, closer to where they live, work, and shop."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "136afc5902ce",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0ca864e48dae",
+            "_type": "span",
+            "marks": [],
+            "text": "Traditional retail footprints are becoming available, as store closures and changing retail habits create under-used space that can be reimagined."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "da507c1f3c1c",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a009d79fca18",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare providers are seeking more flexible, efficient models than large hospital campuses."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1339b1d8594f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "82e3cb43475c",
+            "_type": "span",
+            "marks": [],
+            "text": "By embedding clinics in shopping centers, mixed-use developments, or near everyday destinations, care becomes less of an extraordinary event and more a normal part of life. That shift supports better patient follow-through and outcomes."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ae4ba9eff254",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1382f906a974",
+            "_type": "span",
+            "marks": [],
+            "text": "Design and execution matter"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "438aba379de3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "fee82daa6162",
+            "_type": "span",
+            "marks": [],
+            "text": "It is not just about location. The built environment affects experience in practical ways, including convenient parking, clear signage, and interior layouts that feel more familiar than clinical. When the physical space works for people, they are more likely to engage."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e5c290a59ab4",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f85e4fadbcb6",
+            "_type": "span",
+            "marks": [],
+            "text": "That kind of access and usability does not happen by accident. It takes developers and partners who understand both patient behavior and real-world workflows. This is where thoughtful planning meets outcome-driven design."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ea158cf8567a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e2815285fe46",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "d77dcb83fba3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "19ce5645ee83",
+            "_type": "span",
+            "marks": [],
+            "text": "If you are a healthcare provider, a community leader, or an investor, the medtail trend signals something important: the right site can shift care from being a disruption to being a natural part of life. For you, that means easier access for patients, higher utilization, and ultimately better health outcomes. For communities, it means clinics that feel integrated, not isolated."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9d9cf285de34",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "37477a0c261e",
+            "_type": "span",
+            "marks": [],
+            "text": "The future is built where life happens"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "71cfb09fbd77",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f71634e1a2cc",
+            "_type": "span",
+            "marks": [],
+            "text": "Better access leads to better care. Better care strengthens communities. And it all starts when we build healthcare in the places people already go, because care is most effective when it is convenient, familiar, and aligned with life."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "7fca525c-559c-485e-a77e-1f87233f3b0d",
+        "color": "#0d9488",
+        "description": "Clear, data-driven perspectives on the trends shaping healthcare real estate. From shifting patient behavior to evolving development strategies, Market Insights explores what’s next for providers, investors, and communities.",
+        "slug": "market-insights",
+        "title": "Market Insights"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+      "asset": {
+        "_id": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024.png"
+      },
+      "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png",
+      "caption": "Retail spaces are transforming into convenient outpatient clinics as medical retail real estate continues to grow across the United States.",
+      "localPath": "sanity-images/blog/the-medtail-boom.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T00:32:29.546Z",
+    "relatedPosts": null,
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "the-medtail-boom",
+    "title": "The Medtail Boom",
+    "wordCount": 357,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T00:32:29.546Z"
+  },
+  {
     "_createdAt": "2025-10-28T22:27:51Z",
     "_id": "ca52c829-88ec-45bf-b36d-a0ca857905cc",
     "_updatedAt": "2025-10-31T20:43:13Z",
