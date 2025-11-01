@@ -1,10 +1,10 @@
 {
-  "totalPosts": 9,
+  "totalPosts": 10,
   "totalAuthors": 1,
   "totalCategories": 5,
   "featuredPosts": 0,
   "pillarPosts": 0,
-  "avgWordCount": 304,
+  "avgWordCount": 309,
   "avgReadingTime": 2,
   "postsByCategory": [
     {
@@ -25,14 +25,14 @@
     },
     {
       "category": "Planning & Design",
-      "count": 2
+      "count": 3
     }
   ],
   "postsByAuthor": [
     {
       "author": "Corey Lawrence",
-      "count": 9
+      "count": 10
     }
   ],
-  "lastUpdated": "2025-11-01T01:28:09.906Z"
+  "lastUpdated": "2025-11-01T01:31:26.306Z"
 }

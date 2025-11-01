@@ -1,5 +1,331 @@
 [
   {
+    "_createdAt": "2025-11-01T01:28:49Z",
+    "_id": "6ad346bb-e2e4-4dd0-b38c-566f872baf7e",
+    "_updatedAt": "2025-11-01T01:30:31Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "7c10de39ffe4",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "42b31b15e69c",
+            "_type": "span",
+            "marks": [],
+            "text": "Two models, one goal: better access"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "374e57834f25",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "3cf2dd898f81",
+            "_type": "span",
+            "marks": [],
+            "text": "Medical Office Buildings (MOBs) have long served as the backbone of outpatient care. They are built for depth—specialized equipment, complex procedures, and institutional tenants. But the way people seek care has changed."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "61757d51bd31",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "b3dfdda8cb89",
+            "_type": "span",
+            "marks": [],
+            "text": "Medtail brings healthcare into retail and mixed-use environments. It meets patients where they already go, reducing barriers to entry and improving follow-through. It’s a model built for modern expectations: convenient, connected, and community-driven."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5c94c154cc4b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c277e8dbb921",
+            "_type": "span",
+            "marks": [],
+            "text": "Returns that follow behavior"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "bebcc0ff37c7",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d15070d825a6",
+            "_type": "span",
+            "marks": [],
+            "text": "MOBs remain steady assets with predictable leases, but that stability can come at the cost of adaptability. Medtail assets often outperform because they track where demand is heading. Outpatient visits are rising, and consumers prefer care close to home. That drives stronger occupancy, faster lease-up, and competitive long-term returns."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "004ca3ce4248",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "5f3cdb264fb2",
+            "_type": "span",
+            "marks": [],
+            "text": "For investors, Medtail provides exposure to healthcare’s resilience with retail’s flexibility. It converts vacant or underused properties into income-producing assets that align with how people actually live and move."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "36ea81de5aa6",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "58c4bcfe8d74",
+            "_type": "span",
+            "marks": [],
+            "text": "Flexibility that builds long-term value"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "4cd0130db290",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2d1f40ede712",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare delivery keeps evolving. Telehealth, same-day procedures, and preventive care all require spaces that can change quickly. Medtail offers that agility. Spaces can adapt to new service lines or tenants without heavy reconstruction."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "356a95845d76",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "538ef90f1577",
+            "_type": "span",
+            "marks": [],
+            "text": "Traditional MOBs, while highly specialized, often carry higher capital costs and longer delivery timelines. Medtail locations, by contrast, are typically faster to activate and easier to scale across markets."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "52cab2d502e2",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "7cd908abbf3a",
+            "_type": "span",
+            "marks": [],
+            "text": "Access that drives loyalty"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "b9c1def96a03",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0403e31dcecc",
+            "_type": "span",
+            "marks": [],
+            "text": "Patients choose convenience. When care is located near retail corridors and neighborhood centers, they are more likely to schedule—and keep—appointments. That accessibility strengthens provider networks, builds brand loyalty, and improves community health outcomes."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0114f00203d3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "fcc63510eeb8",
+            "_type": "span",
+            "marks": [],
+            "text": "For you as a developer or investor, that translates into measurable value: higher foot traffic, longer tenant retention, and a meaningful community presence."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5b52d2812b12",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e4e7929fc513",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "f22711cef755",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2a6c5e222bb1",
+            "_type": "span",
+            "marks": [],
+            "text": "If your goal is to build resilient, high-performing healthcare real estate, Medtail delivers. It supports patient access, creates adaptive investment opportunities, and makes underutilized retail assets productive again."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "650756ec0d8e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "5b49e1c34e1a",
+            "_type": "span",
+            "marks": [],
+            "text": "The healthcare market is shifting toward convenience, experience, and access. Medtail is not a niche trend—it is the infrastructure behind that shift."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0319138c6896",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4fbc398e867d",
+            "_type": "span",
+            "marks": [],
+            "text": "Better access leads to better care. Better care builds stronger communities. And it starts by thinking retail and building healthcare."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "c024c75a-0983-4b86-ac10-b94d11ad5713",
+        "color": "#9333ea",
+        "description": "How thoughtful planning and intentional design shape the future of healthcare real estate. Explore how layout, flow, and patient experience influence performance, access, and long-term value.",
+        "slug": "planning-and-design",
+        "title": "Planning & Design"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "Healthcare real estate is changing fast. See why Medtail’s flexible, patient-focused approach is outperforming traditional medical office buildings in access, efficiency, and long-term value.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Comparison between retail-based medical clinic and traditional medical office building showing advantages of Medtail sites.",
+      "asset": {
+        "_id": "image-ef03b5abf50db2ea6aa5c20db7513b1c3f385f42-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/ef03b5abf50db2ea6aa5c20db7513b1c3f385f42-1024x1024.png"
+      },
+      "assetId": "image-ef03b5abf50db2ea6aa5c20db7513b1c3f385f42-1024x1024-png",
+      "caption": "Medtail’s blend of retail access and healthcare delivery is redefining how real estate creates value for patients and investors alike.",
+      "localPath": "sanity-images/blog/medtail-vs-mob.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T01:27:23.650Z",
+    "relatedPosts": [
+      {
+        "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+        "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+        "mainImage": {
+          "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+          "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:32:29.546Z",
+        "slug": "the-medtail-boom",
+        "title": "The Medtail Boom"
+      },
+      {
+        "_id": "d2c84b9d-8518-47d2-93cf-705d9e4671e6",
+        "excerpt": "Healthcare tenants bring consistency, community value, and resilience to modern real estate portfolios. Learn why medtail is becoming one of the most dependable long-term investments.",
+        "mainImage": {
+          "alt": "Healthcare lease signage on a retail property showing the value of healthcare tenants in real estate portfolios.",
+          "assetId": "image-93ce4d532816ec92241c2a819bbf83a02d5d9311-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T01:11:26.225Z",
+        "slug": "business-case-medtail",
+        "title": "The Case for Medtail"
+      },
+      {
+        "_id": "2829660b-2adf-4187-b6b0-1d5f4afb9ccb",
+        "excerpt": "Why healthcare delivery is moving out of traditional medical office buildings and into community spaces.",
+        "mainImage": {
+          "alt": "Mixed-use retail center featuring a medical clinic representing the shift from medical office buildings to medtail spaces.",
+          "assetId": "image-42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:53:32.926Z",
+        "slug": "mob-to-medtail",
+        "title": "From MOB to Medtail"
+      }
+    ],
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "medtail-vs-mob",
+    "title": "Medtail vs MOB",
+    "wordCount": 355,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T01:27:23.650Z"
+  },
+  {
     "_createdAt": "2025-11-01T01:25:14Z",
     "_id": "0b88b431-e097-426b-8272-d4bc78ccab6f",
     "_updatedAt": "2025-11-01T01:27:03Z",
