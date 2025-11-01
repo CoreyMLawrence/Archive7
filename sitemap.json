@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T01:11:49.458Z",
+  "generated": "2025-11-01T01:15:26.143Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 63,
+  "totalUrls": 64,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -297,6 +297,13 @@
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/post/business-case-medtail",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
     },
     {
       "loc": "https://ashtongray.com/blog/post/designing-for-care",
