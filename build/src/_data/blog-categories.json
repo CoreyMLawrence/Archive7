@@ -9,5 +9,16 @@
     "seoTitle": "Healthcare Real Estate Development | Ashton Gray",
     "slug": "development",
     "title": "Development"
+  },
+  {
+    "_id": "7fca525c-559c-485e-a77e-1f87233f3b0d",
+    "color": "#0d9488",
+    "description": "Clear, data-driven perspectives on the trends shaping healthcare real estate. From shifting patient behavior to evolving development strategies, Market Insights explores what’s next for providers, investors, and communities.",
+    "featured": false,
+    "order": 1,
+    "seoDescription": "Explore data-driven insights on healthcare real estate trends, patient access, and development strategy from Ashton Gray’s Market Insights series.",
+    "seoTitle": "Healthcare Real Estate Market Insights | Ashton Gray",
+    "slug": "market-insights",
+    "title": "Market Insights"
   }
 ]

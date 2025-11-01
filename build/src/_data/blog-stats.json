@@ -1,7 +1,7 @@
 {
   "totalPosts": 1,
   "totalAuthors": 1,
-  "totalCategories": 1,
+  "totalCategories": 2,
   "featuredPosts": 0,
   "pillarPosts": 0,
   "avgWordCount": 317,
@@ -10,6 +10,10 @@
     {
       "category": "Development",
       "count": 1
+    },
+    {
+      "category": "Market Insights",
+      "count": 0
     }
   ],
   "postsByAuthor": [
@@ -18,5 +22,5 @@
       "count": 1
     }
   ],
-  "lastUpdated": "2025-11-01T00:35:51.811Z"
+  "lastUpdated": "2025-11-01T00:40:10.035Z"
 }
