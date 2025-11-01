@@ -1,10 +1,10 @@
 {
-  "totalPosts": 4,
+  "totalPosts": 5,
   "totalAuthors": 1,
-  "totalCategories": 3,
+  "totalCategories": 4,
   "featuredPosts": 0,
   "pillarPosts": 0,
-  "avgWordCount": 359,
+  "avgWordCount": 336,
   "avgReadingTime": 2,
   "postsByCategory": [
     {
@@ -18,13 +18,17 @@
     {
       "category": "Investing",
       "count": 1
+    },
+    {
+      "category": "Site Strategy",
+      "count": 1
     }
   ],
   "postsByAuthor": [
     {
       "author": "Corey Lawrence",
-      "count": 4
+      "count": 5
     }
   ],
-  "lastUpdated": "2025-11-01T00:58:20.505Z"
+  "lastUpdated": "2025-11-01T01:02:39.407Z"
 }

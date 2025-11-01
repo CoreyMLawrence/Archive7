@@ -31,5 +31,16 @@
     "seoTitle": "Healthcare Real Estate Investing Insights | Ashton Gray",
     "slug": "investing",
     "title": "Investing"
+  },
+  {
+    "_id": "537202ee-3633-4168-abf6-5f67a8bee67d",
+    "color": "#2563eb",
+    "description": "Explore how access, visibility, parking, and zoning shape the best medtail sites. Learn how to choose high-impact locations for healthcare-integrated real estate.",
+    "featured": false,
+    "order": 3,
+    "seoDescription": "Explore how access, visibility, parking, and zoning shape the best medtail sites. Learn how to choose high-impact locations for medtail real estate.",
+    "seoTitle": "Great Medtail Sites: Access, Visibility & Zoning Insights",
+    "slug": "site-strategy",
+    "title": "Site Strategy"
   }
 ]
