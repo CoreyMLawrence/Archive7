@@ -4,8 +4,8 @@
   "totalCategories": 1,
   "featuredPosts": 0,
   "pillarPosts": 0,
-  "avgWordCount": 94,
-  "avgReadingTime": 1,
+  "avgWordCount": 317,
+  "avgReadingTime": 2,
   "postsByCategory": [
     {
       "category": "Development",
@@ -18,5 +18,5 @@
       "count": 1
     }
   ],
-  "lastUpdated": "2025-10-15T18:01:15.784Z"
+  "lastUpdated": "2025-11-01T00:35:51.811Z"
 }

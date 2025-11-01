@@ -1,8 +1,8 @@
 [
   {
-    "_createdAt": "2025-10-13T21:01:17Z",
-    "_id": "5a8837c7-83e3-430d-b4c5-4b684d0b982e",
-    "_updatedAt": "2025-10-14T00:44:48Z",
+    "_createdAt": "2025-10-28T22:27:51Z",
+    "_id": "ca52c829-88ec-45bf-b36d-a0ca857905cc",
+    "_updatedAt": "2025-10-31T20:43:13Z",
     "author": {
       "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
       "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
@@ -19,42 +19,154 @@
     },
     "body": [
       {
-        "_key": "c05efb9eaa40",
+        "_key": "4c608dea2d6c",
         "_type": "block",
         "children": [
           {
-            "_key": "6e26c846980c",
+            "_key": "c8ab072ce772",
             "_type": "span",
             "marks": [],
-            "text": "This is a sample post created to test the full publishing flow from Sanity to Eleventy. The goal is to confirm that images, metadata, author details, and related post logic all render properly within the new blog architecture."
+            "text": "Care that fits into your day"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "53a5172e47b5",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "de8b9903ac17",
+            "_type": "span",
+            "marks": [],
+            "text": "Between work, family, and everything else competing for your time, adding a 40-minute drive to a medical appointment is a real barrier. What if your clinic was simply there? At the shopping center where you buy groceries. Next to the stores you visit every week. Integrated into the places you already know and trust."
           }
         ],
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "e4c4f6e3c38b",
+        "_key": "44c852aad579",
         "_type": "block",
         "children": [
           {
-            "_key": "0f1cd8080119",
+            "_key": "b41194c1bb58",
             "_type": "span",
             "marks": [],
-            "text": "As part of this test, I’m checking that excerpts display correctly on listing pages, that featured images include alt text for accessibility, and that the author card links to the archive page."
+            "text": "When care is part of your normal routine, something changes. You don’t cancel. You don’t postpone. You just go. Convenience drives behavior, and removing friction helps people stay consistent with care. One small shift can make the difference between putting off an appointment for months and walking in next week."
           }
         ],
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "67dd9c7cab92",
+        "_key": "bd708eec475a",
         "_type": "block",
         "children": [
           {
-            "_key": "81c000e90a5e",
+            "_key": "bab32bb4e9c6",
             "_type": "span",
             "marks": [],
-            "text": "Once verified, this post will serve as a baseline for future content styling, structured data, and SEO validation across all Ashton Gray blog entries."
+            "text": "That kind of access doesn’t happen by accident. It takes planning, partnerships, and a clear understanding of how people move through their day — the kind of insight we bring to every community we help shape."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "10380bde2f22",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "41383d0f249b",
+            "_type": "span",
+            "marks": [],
+            "text": "Spaces that make care easier"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "14eaaf02a815",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "695f72903c2f",
+            "_type": "span",
+            "marks": [],
+            "text": "Good healthcare design respects your time. Parking is simple. Signs are clear. The layout makes sense without requiring a map. When a space works well, you feel more at ease walking in. That matters. You’re already managing whatever brought you there; the building shouldn’t add to your load."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "600342ae29f9",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "b6350f8fd2fa",
+            "_type": "span",
+            "marks": [],
+            "text": "Every decision about a building’s placement and layout shapes how people experience care. Our goal is to make those decisions work for you — creating spaces that make healthcare feel close, simple, and part of daily life."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2bc035d615d3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d52fd1d1ed29",
+            "_type": "span",
+            "marks": [],
+            "text": "When healthcare is easy to reach and simple to use, people follow through. They catch issues earlier. They stay on track with treatment. Families stay healthier, and communities grow stronger."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d1fc401cec7b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "61861df6aa47",
+            "_type": "span",
+            "marks": [],
+            "text": "Building for real life"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "d7e48e93fbf2",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ea4630684c98",
+            "_type": "span",
+            "marks": [],
+            "text": "The goal is simple: make it easier for people to take care of their health without disrupting everything else they’re managing."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "81d804437b5a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "de45568d9d48",
+            "_type": "span",
+            "marks": [],
+            "text": "Better access leads to better outcomes. Better outcomes strengthen communities. That’s why we build with one focus in mind: helping healthcare fit where life already happens."
           }
         ],
         "markDefs": [],
@@ -73,40 +185,40 @@
     ],
     "ctaHeadline": null,
     "ctaType": "newsletter",
-    "excerpt": "A brief walkthrough post to test layout, SEO data, and content flow in the new Eleventy + Sanity blog system.",
+    "excerpt": "Healthcare should work with your life, not against it. It should fit into your Tuesday afternoon between picking up the kids and grabbing groceries. It shouldn't require taking half a day off work or rearranging your entire schedule.",
     "featured": false,
-    "featuredSnippet": "This post explains how Ashton Gray integrates Sanity CMS with Eleventy to create a fast, SEO-friendly blog for healthcare real estate development. It covers setup, structure, and performance testing for future content publishing.",
-    "focusKeyword": "real estate development blog",
+    "featuredSnippet": null,
+    "focusKeyword": null,
     "gatedContentUrl": null,
     "mainImage": {
-      "alt": "testing alt text",
+      "alt": "Modern outpatient healthcare building located close to neighborhoods",
       "asset": {
-        "_id": "image-2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375-webp",
+        "_id": "image-8e39e40d37ca73d58638b3cf05d8828436271fef-1024x1024-png",
         "metadata": {
           "dimensions": {
             "_type": "sanity.imageDimensions",
-            "aspectRatio": 1.7777777777777777,
-            "height": 3375,
-            "width": 6000
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
           }
         },
-        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375.webp"
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/8e39e40d37ca73d58638b3cf05d8828436271fef-1024x1024.png"
       },
-      "assetId": "image-2cdb24e9ce1381152479bf5bc83ac901786eaa75-6000x3375-webp",
-      "caption": "Tax Efficient caption",
-      "localPath": "sanity-images/blog/testing-title.webp"
+      "assetId": "image-8e39e40d37ca73d58638b3cf05d8828436271fef-1024x1024-png",
+      "caption": "Healthcare designed for real life in growing communities",
+      "localPath": "sanity-images/blog/where-healthcare-meets-real-life.webp"
     },
     "noIndex": false,
     "pillarContent": false,
-    "publishedAt": "2025-10-13T21:01:13.042Z",
+    "publishedAt": "2025-10-28T22:27:21.027Z",
     "relatedPosts": null,
-    "seoDescription": "Inside Ashton Gray’s Sanity setup—how the team builds a fast, SEO-optimized blog platform for healthcare real estate development and content delivery.",
-    "seoTitle": "Testing Eleventy + Sanity for Real Estate Development",
-    "slug": "testing-title",
-    "title": "Testing title",
-    "wordCount": 94,
-    "readingTime": 1,
-    "publishedAtFormatted": "October 13, 2025",
-    "publishedAtISO": "2025-10-13T21:01:13.042Z"
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "where-healthcare-meets-real-life",
+    "title": "Where Healthcare Meets Real Life",
+    "wordCount": 317,
+    "readingTime": 2,
+    "publishedAtFormatted": "October 28, 2025",
+    "publishedAtISO": "2025-10-28T22:27:21.027Z"
   }
 ]
