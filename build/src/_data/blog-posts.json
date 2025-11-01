@@ -1,5 +1,261 @@
 [
   {
+    "_createdAt": "2025-11-01T01:25:14Z",
+    "_id": "0b88b431-e097-426b-8272-d4bc78ccab6f",
+    "_updatedAt": "2025-11-01T01:27:03Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "1f4cd2395a7e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c06f26295e59",
+            "_type": "span",
+            "marks": [],
+            "text": "Start by mapping how people move"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "d6689b9a4a5d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "5e24a192b373",
+            "_type": "span",
+            "marks": [],
+            "text": "Retail site planners know the importance of where people already go. High-traffic corridors, intersections people use daily, familiar stops for errands—these matter for healthcare too. When you position care where life already happens, your project becomes reachable instead of remote."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d7c5ee110c79",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "5701f3fd3f85",
+            "_type": "span",
+            "marks": [],
+            "text": "That means looking at traffic patterns, commuter routes, retail nodes, and how people navigate a region. It is less about building something new and more about fitting into what already exists."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "9c46f8285951",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "05751e3e765d",
+            "_type": "span",
+            "marks": [],
+            "text": "Borrowing retail standards for access and visibility"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "2e038ae9519f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "70ac6ffb7a22",
+            "_type": "span",
+            "marks": [],
+            "text": "Retail locations live or die by visibility and accessibility. Parking that is clear and convenient. Signage you can spot. Entrances that make sense. Healthcare locations require all of this and more. If your clinic is tucked away, even strong services may be under-used. By selecting sites that meet retail criteria, you reduce barriers and increase uptake."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d632cb14b924",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ed07036aa534",
+            "_type": "span",
+            "marks": [],
+            "text": "Retail analytics emphasize trade areas, competitor presence, and foot-traffic behavior. When healthcare real estate applies those same metrics, it gains an edge: fewer surprises, stronger patient flow, and higher utilization."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "34966f0bd487",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4a62021fd11c",
+            "_type": "span",
+            "marks": [],
+            "text": "Data drives location strategy"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "16807e0f4082",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c453969945aa",
+            "_type": "span",
+            "marks": [],
+            "text": "Retail site selection today is powered by tools: GIS mapping, foot-traffic heat maps, demographic overlays, mobility trends. Healthcare real estate must not rely on instinct alone. Data reveals where patients live, how they move, what stops they make.\nUnderstanding that allows you to choose locations that align with both care delivery and real estate value. It is where strategy becomes precise rather than guesswork."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "7ef3202985b0",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "0b5fb8c4da5b",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "cab6249f26eb",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c6e493f5ad09",
+            "_type": "span",
+            "marks": [],
+            "text": "If you are a healthcare developer, provider, or real estate investor, thinking like retail adds clarity. It means selecting sites that serve people, not just fill buildings. It means designing for community patterns instead of clinical corridors alone.\nWhen you apply retail site discipline, your healthcare project becomes part of life—not an interruption, but a convenience. That turns a clinic into a destination people choose and reuse."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "0b55a6c3b2a3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1f73258a3ec1",
+            "_type": "span",
+            "marks": [],
+            "text": "Better locations lead to better access. Better access drives better care. And that begins when you think like retail."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "c024c75a-0983-4b86-ac10-b94d11ad5713",
+        "color": "#9333ea",
+        "description": "How thoughtful planning and intentional design shape the future of healthcare real estate. Explore how layout, flow, and patient experience influence performance, access, and long-term value.",
+        "slug": "planning-and-design",
+        "title": "Planning & Design"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "Lessons from retail site selection give healthcare projects the competitive edge through access, visibility and data-driven location strategy.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Developer studying a site plan and retail intersection layout for healthcare-integrated real estate.",
+      "asset": {
+        "_id": "image-cc5358d43572ff9fd6331d91e22cd92793292fa3-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/cc5358d43572ff9fd6331d91e22cd92793292fa3-1024x1024.png"
+      },
+      "assetId": "image-cc5358d43572ff9fd6331d91e22cd92793292fa3-1024x1024-png",
+      "caption": "Applying retail site selection insights helps healthcare real estate projects capture the right locations with higher impact.",
+      "localPath": "sanity-images/blog/think-like-retail.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T01:25:11.063Z",
+    "relatedPosts": [
+      {
+        "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+        "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+        "mainImage": {
+          "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+          "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:32:29.546Z",
+        "slug": "the-medtail-boom",
+        "title": "The Medtail Boom"
+      },
+      {
+        "_id": "0d33a6ed-81f0-4f82-84d6-d5285353005f",
+        "excerpt": "Access, visibility, parking and zoning. The four cornerstones of a successful healthcare-integrated site.",
+        "mainImage": {
+          "alt": "Aerial view of a high-traffic retail intersection suitable for medtail location.",
+          "assetId": "image-8a206bd8460930b7750051c97926b57ace6c87ab-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:55:29.415Z",
+        "slug": "great-medtail-sites",
+        "title": "Great Medtail Sites"
+      },
+      {
+        "_id": "2829660b-2adf-4187-b6b0-1d5f4afb9ccb",
+        "excerpt": "Why healthcare delivery is moving out of traditional medical office buildings and into community spaces.",
+        "mainImage": {
+          "alt": "Mixed-use retail center featuring a medical clinic representing the shift from medical office buildings to medtail spaces.",
+          "assetId": "image-42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:53:32.926Z",
+        "slug": "mob-to-medtail",
+        "title": "From MOB to Medtail"
+      }
+    ],
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "think-like-retail",
+    "title": "Think Like Retail",
+    "wordCount": 329,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T01:25:11.063Z"
+  },
+  {
     "_createdAt": "2025-11-01T01:14:45Z",
     "_id": "bf8f24bc-c1aa-481f-8aaf-0ebb78c49c38",
     "_updatedAt": "2025-11-01T01:16:26Z",
