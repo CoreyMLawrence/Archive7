@@ -1,5 +1,455 @@
 [
   {
+    "_createdAt": "2025-11-01T00:48:26Z",
+    "_id": "cb6a346d-f524-4f9b-b8be-0d88bd9a69d8",
+    "_updatedAt": "2025-11-01T00:52:35Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "d54d2d138aa5",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "937aa335284c",
+            "_type": "span",
+            "marks": [],
+            "text": "Why real estate matters for healthcare professionals"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "403e76d7ed07",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "fabf8ff394e3",
+            "_type": "span",
+            "marks": [],
+            "text": "Owning or investing in healthcare real estate is more than a financial move. It is about control, stability, and the ability to shape how care is delivered. For many providers, real estate is their most powerful business asset."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2510b073b102",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "edb95423988f",
+            "_type": "span",
+            "marks": [],
+            "text": "When you control your space, you control your patient experience, your growth strategy, and your long-term costs. That shift—from tenant to owner—can transform the economics of your practice."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3365fe8c91c3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "176311b41166",
+            "_type": "span",
+            "marks": [],
+            "text": "The fundamentals: what makes healthcare real estate unique"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "5b97e86cc412",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d1009560478a",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare real estate sits at the intersection of medicine, finance, and development. It requires a balance between clinical needs and business goals. Unlike traditional commercial properties, medical spaces demand specialized planning for technology, compliance, and patient flow."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "d235a3055be9",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "eddb075b6eeb",
+            "_type": "span",
+            "marks": [],
+            "text": "Key considerations include:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2a50e95ac70a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "252d3cd8997c",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Location:"
+          },
+          {
+            "_key": "d7046b5a8269",
+            "_type": "span",
+            "marks": [],
+            "text": " Convenience for patients and proximity to referral networks."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8f86efcb4d8a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "abaea28aabf5",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Design:"
+          },
+          {
+            "_key": "8c4838f173f2",
+            "_type": "span",
+            "marks": [],
+            "text": " Accessibility, privacy, and compliance with medical standards."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "bab49ce47455",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "1971af06cb67",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Infrastructure:"
+          },
+          {
+            "_key": "d497a217eae2",
+            "_type": "span",
+            "marks": [],
+            "text": " Power, HVAC, and systems that support modern equipment."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2d92eaf866d5",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ec35bc54099f",
+            "_type": "span",
+            "marks": [
+              "strong"
+            ],
+            "text": "Longevity:"
+          },
+          {
+            "_key": "5b5c830d4387",
+            "_type": "span",
+            "marks": [],
+            "text": " Spaces designed to evolve as technology and care models change."
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "07d97a05e34d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e646a1cc9257",
+            "_type": "span",
+            "marks": [],
+            "text": "Understanding these factors early helps investors and providers make informed, sustainable decisions."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c4a893e4d454",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "187b0d45895d",
+            "_type": "span",
+            "marks": [],
+            "text": "From practitioner to investor mindset"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "abfb82dcb197",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2b6f87a90c6c",
+            "_type": "span",
+            "marks": [],
+            "text": "Medical professionals are used to thinking about outcomes and efficiency. Real estate works the same way. Success depends on planning, data, and partnership."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c6ca72bd10c8",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "fe8c5995c21b",
+            "_type": "span",
+            "marks": [],
+            "text": "Start by asking:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "3da17b2b3208",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "3bab6569e951",
+            "_type": "span",
+            "marks": [],
+            "text": "What problem is my property solving?"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "48f32776e772",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "37b1b9760634",
+            "_type": "span",
+            "marks": [],
+            "text": "Who are the partners I need—architects, developers, or investors—to do this well?"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "b2429901e06a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a06c1a37a2eb",
+            "_type": "span",
+            "marks": [],
+            "text": "How can this investment improve both patient access and financial performance?"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "275327dd355a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "72a54b16af87",
+            "_type": "span",
+            "marks": [],
+            "text": "Adopting an investor mindset means balancing clinical priorities with operational and financial goals. It is not about speculation; it is about building long-term value for your practice and your community."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ac0f2b6a121b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "200d55839462",
+            "_type": "span",
+            "marks": [],
+            "text": "Partnering with the right experts"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "22efd338302c",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4dea6c3270d6",
+            "_type": "span",
+            "marks": [],
+            "text": "Healthcare real estate development is complex. Zoning, compliance, financing, and design all intersect. Choosing partners who understand both healthcare and real estate can mean the difference between a smooth project and costly delays."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "8788a90ffa5a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d2a0c3d4f93b",
+            "_type": "span",
+            "marks": [],
+            "text": "Work with teams that plan from the inside out—starting with the patient journey, then building the environment around it. The right guidance turns a difficult process into a strategic advantage."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ed54b3626c1c",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "a2745d99befb",
+            "_type": "span",
+            "marks": [],
+            "text": "Building your future in healthcare real estate"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "c3580cd7333a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "4f5e732facc3",
+            "_type": "span",
+            "marks": [],
+            "text": "Real estate ownership gives you leverage. It can stabilize costs, diversify income, and provide a tangible foundation for growth. Whether you are opening a new practice, expanding outpatient care, or developing a multi-tenant facility, understanding the fundamentals helps you make smarter decisions."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aba56b6015bf",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c098b5ebf23c",
+            "_type": "span",
+            "marks": [],
+            "text": "The goal is simple: build spaces that support care, create financial strength, and serve communities for years to come."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "c1021182-4561-4918-b697-245b59e190d8",
+        "color": "#16a34a",
+        "description": "Guides and insights for medical professionals ready to think like investors. Learn how ownership, development, and strategy in healthcare real estate can build long-term stability and value.",
+        "slug": "investing",
+        "title": "Investing"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "A practical guide for medical professionals ready to think like developers and invest in healthcare real estate.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Doctor reviewing medical building plans for a healthcare real estate investment project.",
+      "asset": {
+        "_id": "image-2139fa9454bf5546fec6d58ff2268c1d9f7972ea-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/2139fa9454bf5546fec6d58ff2268c1d9f7972ea-1024x1024.png"
+      },
+      "assetId": "image-2139fa9454bf5546fec6d58ff2268c1d9f7972ea-1024x1024-png",
+      "caption": "More physicians are exploring real estate ownership as part of their long-term strategy to control costs and build equity.",
+      "localPath": "sanity-images/blog/healthcare-real-estate-101.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T00:48:25.097Z",
+    "relatedPosts": null,
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "healthcare-real-estate-101",
+    "title": "Healthcare Real Estate Basics",
+    "wordCount": 396,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T00:48:25.097Z"
+  },
+  {
     "_createdAt": "2025-11-01T00:32:31Z",
     "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
     "_updatedAt": "2025-11-01T00:46:29Z",

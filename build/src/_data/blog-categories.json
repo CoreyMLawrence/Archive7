@@ -20,5 +20,16 @@
     "seoTitle": "Healthcare Real Estate Market Insights | Ashton Gray",
     "slug": "market-insights",
     "title": "Market Insights"
+  },
+  {
+    "_id": "c1021182-4561-4918-b697-245b59e190d8",
+    "color": "#16a34a",
+    "description": "Guides and insights for medical professionals ready to think like investors. Learn how ownership, development, and strategy in healthcare real estate can build long-term stability and value.",
+    "featured": false,
+    "order": 2,
+    "seoDescription": "Explore healthcare real estate investing strategies for medical professionals. Learn how fund ownership can strengthen your portfolio and create lasting value.",
+    "seoTitle": "Healthcare Real Estate Investing Insights | Ashton Gray",
+    "slug": "investing",
+    "title": "Investing"
   }
 ]
