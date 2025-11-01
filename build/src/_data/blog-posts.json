@@ -1,5 +1,208 @@
 [
   {
+    "_createdAt": "2025-11-01T01:03:32Z",
+    "_id": "4be1b723-183c-4ff1-9f44-bfe5efff3d90",
+    "_updatedAt": "2025-11-01T01:10:07Z",
+    "author": {
+      "_id": "bc7eba24-5c23-4981-bc57-3f23a5719ff2",
+      "bio": "Corey Lawrence is a full-stack developer and AI consultant focused on building clean, high-performance web systems that bridge design, data, and storytelling. He works at the intersection of technology and marketing to create intuitive, content-driven digital experiences.",
+      "expertise": [
+        "Web Development",
+        "AI Integration",
+        "Digital Marketing Systmes",
+        "Brand Design & Storytelling"
+      ],
+      "imageRef": "image-652a7a1088ec8f4ea8ca64d8503ebfc47a40bbb8-576x576-png",
+      "name": "Corey Lawrence",
+      "role": "Full-Stack Developer & AI Consultant",
+      "slug": "corey-lawrence"
+    },
+    "body": [
+      {
+        "_key": "04244650004d",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "24db5c9caf2d",
+            "_type": "span",
+            "marks": [],
+            "text": "Why design matters for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "e4c8b5c8e619",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f8ae038e8b74",
+            "_type": "span",
+            "marks": [],
+            "text": "When you walk into a healthcare facility, you’re not just there for treatment—you’re also navigating an environment. If that space feels confusing, crowded, or impersonal, it adds stress before care even begins. But when design aligns with your needs, care feels more accessible and reassuring."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "90941c0eddea",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f93d65f841bc",
+            "_type": "span",
+            "marks": [],
+            "text": "The elements that build trust"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "59e1fd94dd56",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d4557f40a976",
+            "_type": "span",
+            "marks": [],
+            "text": "You may not always notice design consciously, but you feel its effects. Clear signage guides you in. Parking is easy to find. Waiting areas feel calm instead of chaotic. Natural light, comfortable seating, and intuitive way-finding all contribute to confidence.\nResearch shows that a well-designed space influences patient satisfaction, staff engagement, and even outcomes."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6a058a7e0f0a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "3f200fbc2095",
+            "_type": "span",
+            "marks": [],
+            "text": "Design that supports care delivery"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "70e2653d54c6",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "5350b5db4086",
+            "_type": "span",
+            "marks": [],
+            "text": "Design is not decoration. It’s infrastructure for care. For you as a provider or investor, that means paying attention to how spaces function: exam rooms with flexibility, tech-ready infrastructure, and layouts optimized for patient flow and staff efficiency. Evidence-based design connects environment and outcome."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "27e78bca030f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f921d854a745",
+            "_type": "span",
+            "marks": [],
+            "text": "What this means for you"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "9ff911423b93",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "d5dc44fcf402",
+            "_type": "span",
+            "marks": [],
+            "text": "Whether you are a healthcare provider, building owner, or investor, design is a strategic tool. Spaces that feel right lead to better patient experiences, higher retention, smoother operations, and stronger value for your investment.\nWhen you choose facilities designed around how people move, feel, and choose care, you build something that lasts."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "canonicalUrl": null,
+    "categories": [
+      {
+        "_id": "c024c75a-0983-4b86-ac10-b94d11ad5713",
+        "color": "#9333ea",
+        "description": "How thoughtful planning and intentional design shape the future of healthcare real estate. Explore how layout, flow, and patient experience influence performance, access, and long-term value.",
+        "slug": "planning-and-design",
+        "title": "Planning & Design"
+      }
+    ],
+    "ctaHeadline": null,
+    "ctaType": "newsletter",
+    "excerpt": "Thoughtful design does more than look good. It shapes comfort, trust, and efficiency—turning healthcare spaces into environments that support better care and stronger connections.",
+    "featured": false,
+    "featuredSnippet": null,
+    "focusKeyword": null,
+    "gatedContentUrl": null,
+    "mainImage": {
+      "alt": "Modern clinic interior designed for patient comfort and efficient healthcare delivery",
+      "asset": {
+        "_id": "image-dde7bb654eff71cbf359a7f6c1dd17ecca1c87c3-1024x1024-png",
+        "metadata": {
+          "dimensions": {
+            "_type": "sanity.imageDimensions",
+            "aspectRatio": 1,
+            "height": 1024,
+            "width": 1024
+          }
+        },
+        "url": "https://cdn.sanity.io/images/yc5n5fy1/production/dde7bb654eff71cbf359a7f6c1dd17ecca1c87c3-1024x1024.png"
+      },
+      "assetId": "image-dde7bb654eff71cbf359a7f6c1dd17ecca1c87c3-1024x1024-png",
+      "caption": "Thoughtful clinic design makes every visit feel simpler, more comfortable, and more trustworthy.",
+      "localPath": "sanity-images/blog/designing-for-care.webp"
+    },
+    "noIndex": false,
+    "pillarContent": false,
+    "publishedAt": "2025-11-01T01:03:27.729Z",
+    "relatedPosts": [
+      {
+        "_id": "d5c09532-8f64-4996-af19-4903b6289a90",
+        "excerpt": "How post-pandemic patient habits and retail vacancies are fueling the rapid rise of medical retail real estate.",
+        "mainImage": {
+          "alt": "Retail shopping center with a modern medical clinic illustrating the growth of medical retail real estate and the medtail trend in healthcare access.",
+          "assetId": "image-beb249b35679c5cac9dceb3d7872ba63f0ae6053-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:32:29.546Z",
+        "slug": "the-medtail-boom",
+        "title": "The Medtail Boom"
+      },
+      {
+        "_id": "2829660b-2adf-4187-b6b0-1d5f4afb9ccb",
+        "excerpt": "Why healthcare delivery is moving out of traditional medical office buildings and into community spaces.",
+        "mainImage": {
+          "alt": "Mixed-use retail center featuring a medical clinic representing the shift from medical office buildings to medtail spaces.",
+          "assetId": "image-42d2f2a6b7d08f4cea2c84d41979b364b05c1527-1024x1024-png"
+        },
+        "publishedAt": "2025-11-01T00:53:32.926Z",
+        "slug": "mob-to-medtail",
+        "title": "From MOB to Medtail"
+      }
+    ],
+    "seoDescription": null,
+    "seoTitle": null,
+    "slug": "designing-for-care",
+    "title": "Design for Care",
+    "wordCount": 215,
+    "readingTime": 2,
+    "publishedAtFormatted": "November 1, 2025",
+    "publishedAtISO": "2025-11-01T01:03:27.729Z"
+  },
+  {
     "_createdAt": "2025-11-01T00:56:30Z",
     "_id": "0d33a6ed-81f0-4f82-84d6-d5285353005f",
     "_updatedAt": "2025-11-01T01:01:23Z",

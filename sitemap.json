@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generated": "2025-11-01T01:05:46.789Z",
+  "generated": "2025-11-01T01:11:49.458Z",
   "baseUrl": "https://ashtongray.com",
-  "totalUrls": 61,
+  "totalUrls": 63,
   "urls": [
     {
       "loc": "https://ashtongray.com/",
@@ -299,6 +299,13 @@
       "type": "property"
     },
     {
+      "loc": "https://ashtongray.com/blog/post/designing-for-care",
+      "lastmod": "2025-11-01",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "type": "page"
+    },
+    {
       "loc": "https://ashtongray.com/blog/post/great-medtail-sites",
       "lastmod": "2025-11-01",
       "changefreq": "monthly",
@@ -384,6 +391,13 @@
     },
     {
       "loc": "https://ashtongray.com/blog/category/market-insights",
+      "lastmod": "2025-11-01",
+      "changefreq": "weekly",
+      "priority": "0.6",
+      "type": "page"
+    },
+    {
+      "loc": "https://ashtongray.com/blog/category/planning-and-design",
       "lastmod": "2025-11-01",
       "changefreq": "weekly",
       "priority": "0.6",

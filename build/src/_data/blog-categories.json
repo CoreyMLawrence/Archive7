@@ -42,5 +42,16 @@
     "seoTitle": "Great Medtail Sites: Access, Visibility & Zoning Insights",
     "slug": "site-strategy",
     "title": "Site Strategy"
+  },
+  {
+    "_id": "c024c75a-0983-4b86-ac10-b94d11ad5713",
+    "color": "#9333ea",
+    "description": "How thoughtful planning and intentional design shape the future of healthcare real estate. Explore how layout, flow, and patient experience influence performance, access, and long-term value.",
+    "featured": false,
+    "order": 4,
+    "seoDescription": "Discover how planning and design decisions drive better healthcare access, patient experience, and long-term real estate performance.",
+    "seoTitle": "Planning and Design in Healthcare Real Estate | Ashton Gray",
+    "slug": "planning-and-design",
+    "title": "Planning & Design"
   }
 ]

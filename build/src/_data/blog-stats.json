@@ -1,10 +1,10 @@
 {
-  "totalPosts": 5,
+  "totalPosts": 6,
   "totalAuthors": 1,
-  "totalCategories": 4,
+  "totalCategories": 5,
   "featuredPosts": 0,
   "pillarPosts": 0,
-  "avgWordCount": 336,
+  "avgWordCount": 316,
   "avgReadingTime": 2,
   "postsByCategory": [
     {
@@ -22,13 +22,17 @@
     {
       "category": "Site Strategy",
       "count": 1
+    },
+    {
+      "category": "Planning & Design",
+      "count": 1
     }
   ],
   "postsByAuthor": [
     {
       "author": "Corey Lawrence",
-      "count": 5
+      "count": 6
     }
   ],
-  "lastUpdated": "2025-11-01T01:05:21.944Z"
+  "lastUpdated": "2025-11-01T01:11:20.821Z"
 }

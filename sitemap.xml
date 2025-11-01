@@ -253,6 +253,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ashtongray.com/blog/post/designing-for-care</loc>
+    <lastmod>2025-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ashtongray.com/blog/post/great-medtail-sites</loc>
     <lastmod>2025-11-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -326,6 +332,12 @@
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/market-insights</loc>
+    <lastmod>2025-11-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ashtongray.com/blog/category/planning-and-design</loc>
     <lastmod>2025-11-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
