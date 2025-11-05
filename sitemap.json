@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2025-11-05T15:40:00.317Z",
+  "generated": "2025-11-05T20:14:12.235Z",
   "baseUrl": "https://ashtongray.com",
   "totalUrls": 68,
   "urls": [
@@ -202,7 +202,7 @@
     },
     {
       "loc": "https://ashtongray.com/properties/ag-prosper",
-      "lastmod": "2025-09-29",
+      "lastmod": "2025-11-05",
       "changefreq": "monthly",
       "priority": "0.8",
       "type": "property"
