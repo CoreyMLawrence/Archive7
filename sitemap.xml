@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ashtongray.com/</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/team</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/properties</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -140,12 +140,6 @@
   </url>
   <url>
     <loc>https://ashtongray.com/properties/ag-ocala</loc>
-    <lastmod>2025-10-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ashtongray.com/properties/ag-odessa</loc>
     <lastmod>2025-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -331,6 +325,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ashtongray.com/properties/ag-odessa</loc>
+    <lastmod>2025-11-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ashtongray.com/properties/ag-pea-ridge</loc>
     <lastmod>2025-08-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -350,61 +350,61 @@
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/development</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/investing</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/market-insights</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/planning-and-design</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog/category/site-strategy</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/blog/author/corey-lawrence</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/map</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/privacy-policy</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/terms-of-use</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ashtongray.com/admin</loc>
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2025-11-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.1</priority>
   </url>
