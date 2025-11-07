@@ -298,14 +298,17 @@ async function createPropertyCard(property, index) {
 function initializeAnimations() {
   // Always run page-level animations
 
-  // Simple hero fade in
-  gsap.from('.properties-hero h1', {
-    y: 20,
-    opacity: 0,
-    duration: 0.6,
-    ease: 'power2.out',
-    force3D: true,
-  });
+  // Simple hero fade in with transform
+  const heroTitle = document.querySelector('.properties-hero h1');
+  if (heroTitle) {
+    gsap.to(heroTitle, {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: 'power2.out',
+      force3D: true,
+    });
+  }
 
   // Get all property cards
   const cards = document.querySelectorAll('.property-card');
@@ -393,69 +396,15 @@ function initializeAnimations() {
           '>-0.1'
         ); // start just after first row
       }
-      // After cards, animate the search bar (pulse effect)
-      tl.add(() => {
-        const searchBox = document.querySelector('.search-box');
-        if (searchBox && window.gsap) {
-          // Pulse effect: scale up then back
-          gsap.fromTo(
-            searchBox,
-            {
-              scale: 1,
-              y: 0,
-              force3D: true,
-            },
-            {
-              scale: 1.04,
-              y: -2,
-              duration: 0.22,
-              ease: 'power2.out',
-              force3D: true,
-              onComplete: () => {
-                gsap.to(searchBox, {
-                  scale: 1,
-                  y: 0,
-                  duration: 0.18,
-                  ease: 'power2.out',
-                  force3D: true,
-                });
-              },
-            }
-          );
-        }
-      });
     }
   }, 50); // Small delay to ensure cache state is set
 
-  // Add resize handler to recalculate grid layout if needed
+  // Add resize handler but don't recalculate grid layout after initial load
   let resizeTimeout;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
-      // Only recalculate if cards are visible and not from cache
-      const cards = document.querySelectorAll('.property-card');
-      const isFromCache = window.IS_FROM_CACHE || false;
-
-      if (!isFromCache && cards.length > 0) {
-        // Get current visibility state
-        const firstCard = cards[0];
-        const computedStyle = window.getComputedStyle(firstCard);
-        const isVisible =
-          computedStyle.opacity !== '0' &&
-          computedStyle.visibility !== 'hidden';
-
-        // If cards are already visible, no need to re-animate
-        if (isVisible) {
-          // Just ensure they stay visible with proper layout
-          gsap.set(cards, {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            clearProps: 'transform,opacity',
-            force3D: true,
-          });
-        }
-      }
+      // No additional grid refresh needed after initial load
     }, 250);
   });
 }
