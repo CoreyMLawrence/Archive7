@@ -15,6 +15,9 @@
   overflow: hidden;
 }
 
+.contact-section *:not(i) {
+  font-family: var(--font-primary);
+}
 .contact-container {
   max-width: 1400px;
   margin: 0 auto;

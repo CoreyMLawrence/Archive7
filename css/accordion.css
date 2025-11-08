@@ -9,6 +9,10 @@
   padding: 8rem 0 6rem;
 }
 
+.accordion-section * {
+  font-family: var(--font-primary);
+}
+
 .tab-navigation-wrapper {
   height: 3rem;
   width: 100%;

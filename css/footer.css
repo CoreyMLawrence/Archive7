@@ -8,6 +8,10 @@
   font-family: 'Inter', sans-serif;
 }
 
+.site-footer *:not(i) {
+  font-family: var(--font-primary);
+}
+
 /* Container */
 .footer-container {
   max-width: 1400px;

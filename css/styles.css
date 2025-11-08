@@ -30,7 +30,7 @@
   --gradient-orange-hover: #c6560f;
 
   /* Font Variables - simplified */
-  --font-primary: poppins;
+  --font-primary: 'Cormorant Garamond', serif;
   --font-secondary: 'Inter', sans-serif;
 
   /* Design Variables - with triangular focus */

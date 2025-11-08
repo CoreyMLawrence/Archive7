@@ -57,7 +57,9 @@
 
     <!-- Load Google Fonts asynchronously -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
+  rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
@@ -89,13 +91,13 @@
     <style>
       /* Font loading optimization to prevent layout shifts */
       @font-face {
-        font-family: 'Poppins';
+  font-family: 'Cormorant Garamond', serif;
         font-style: normal;
         font-weight: 400;
         font-display: swap;
         src:
-          local('Poppins'),
-          url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
+          local('Cormorant Garamond'),
+          url(https://fonts.gstatic.com/s/cormorantgaramond/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
             format('woff2');
       }
 
@@ -114,7 +116,7 @@
       }
 
       .legal-content h1 {
-        font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
         font-weight: 800;
         margin-bottom: 2rem;
         font-size: 3rem;
