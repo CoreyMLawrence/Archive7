@@ -1,6 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@300;400;500;600;700&display=swap');
 /* Single source of truth for font imports and family variables. */
-
+:root {
+  --font-primary: 'Merriweather', serif;
+  --font-secondary: 'Montserrat', sans-serif;
+}
 /**
  * Global CSS Variables
  * Core design system for AshtonGray
@@ -31,10 +34,6 @@
   --gradient-purple-hover: #842ed1;
   --gradient-pink-hover: #c13667;
   --gradient-orange-hover: #c6560f;
-
-  /* Font Variables - simplified */
-  --font-primary: 'Cormorant Garamond', serif;
-  --font-secondary: 'Montserrat', sans-serif;
 
   /* Design Variables - with triangular focus */
   --border-radius: 4px;
