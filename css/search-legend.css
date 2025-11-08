@@ -10,6 +10,11 @@
   flex-shrink: 0;
 }
 
+/* Search Legend Container - maintains height when legend becomes positioned */
+.search-legend-container *:not(i) {
+  font-family: var(--font-primary);
+}
+
 /* Search Legend Navigation - starts in normal flow */
 .search-legend-navigation {
   justify-content: center;
