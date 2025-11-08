@@ -144,6 +144,9 @@ async function createVideoThumbnail(videoPath, propertyId) {
 // Properties Grid Logic
 document.addEventListener('DOMContentLoaded', async () => {
   try {
+    // Run initial animations immediately
+    initializeInitialAnimations();
+
     // Set current year in footer
     const currentYearElement = document.getElementById('current-year');
     if (currentYearElement) {
@@ -171,8 +174,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     document.dispatchEvent(event);
 
-    // Initialize animations regardless of cache status
-    initializeAnimations();
+    // Initialize card animations after grid is created
+    initializeCardAnimations();
 
     // Listen for cache clear events to reset the grid
     document.addEventListener('cacheCleared', () => {
@@ -180,7 +183,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       // Ensure IS_FROM_CACHE is false so animations always play
       window.IS_FROM_CACHE = false;
       // Re-run animations to ensure search box animates
-      initializeAnimations();
+      initializeInitialAnimations();
+      initializeCardAnimations();
     });
   } catch (error) {
     console.error('Error loading properties:', error);
@@ -295,9 +299,8 @@ async function createPropertyCard(property, index) {
   return card;
 }
 
-function initializeAnimations() {
-  // Always run page-level animations
-
+// Run immediately on page load - no waiting for async operations
+function initializeInitialAnimations() {
   // Simple hero fade in with transform
   const heroTitle = document.querySelector('.properties-hero h1');
   if (heroTitle) {
@@ -309,7 +312,10 @@ function initializeAnimations() {
       force3D: true,
     });
   }
+}
 
+// Run after property cards are created
+function initializeCardAnimations() {
   // Get all property cards
   const cards = document.querySelectorAll('.property-card');
 
