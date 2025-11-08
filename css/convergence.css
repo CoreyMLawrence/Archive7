@@ -58,23 +58,23 @@
 
 .niche-triangle {
   position: absolute;
-  width: 100%;         /* Use full container width */
-  height: 100%;        /* Use full container height */
-  left: 50%;           /* Center horizontally */
-  top: 50%;            /* Center vertically */
+  width: 100%; /* Use full container width */
+  height: 100%; /* Use full container height */
+  left: 50%; /* Center horizontally */
+  top: 50%; /* Center vertically */
   transform: translate(-50%, -50%); /* Perfect centering */
-  transform-origin: center center;  /* Scale from the center */
+  transform-origin: center center; /* Scale from the center */
   fill: none;
   stroke: var(--teal);
   stroke-width: 5;
-  stroke-linecap: round;  
+  stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
   pointer-events: none;
   z-index: 10;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
-  will-change: transform;           /* Optimize for animations */
-  backface-visibility: hidden;      /* Reduce pixelation */
+  will-change: transform; /* Optimize for animations */
+  backface-visibility: hidden; /* Reduce pixelation */
   -webkit-backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
