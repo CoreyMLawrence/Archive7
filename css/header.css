@@ -124,7 +124,7 @@ nav ul {
 }
 
 nav ul li a {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 400;
   letter-spacing: 0.5px;

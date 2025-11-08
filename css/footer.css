@@ -5,11 +5,11 @@
   padding: 5rem 0 2rem;
   position: relative;
   overflow: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-secondary);
 }
 
 .site-footer *:not(i) {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
 }
 
 /* Container */

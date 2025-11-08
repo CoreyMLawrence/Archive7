@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+/* Single source of truth for font imports and family variables. */
+
 /**
  * Global CSS Variables
  * Core design system for AshtonGray
@@ -31,7 +34,7 @@
 
   /* Font Variables - simplified */
   --font-primary: 'Cormorant Garamond', serif;
-  --font-secondary: 'Inter', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
 
   /* Design Variables - with triangular focus */
   --border-radius: 4px;
@@ -67,14 +70,27 @@ html {
   font-size: 16px;
 }
 
-body {
-  font-family: var(--font-primary);
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-secondary);
   background-color: var(--pure-black);
   color: var(--white);
   line-height: 1.5;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
 }
 
 section {

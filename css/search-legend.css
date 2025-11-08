@@ -12,7 +12,7 @@
 
 /* Search Legend Container - maintains height when legend becomes positioned */
 .search-legend-container *:not(i) {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
 }
 
 /* Search Legend Navigation - starts in normal flow */

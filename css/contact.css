@@ -16,6 +16,15 @@
 }
 
 .contact-section *:not(i) {
+  font-family: var(--font-secondary);
+}
+
+.contact-section h1,
+.contact-section h2,
+.contact-section h3,
+.contact-section h4,
+.contact-section h5,
+.contact-section h6 {
   font-family: var(--font-primary);
 }
 .contact-container {

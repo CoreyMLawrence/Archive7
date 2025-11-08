@@ -28,7 +28,7 @@
 }
 
 .circle span {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-weight: 600;
   font-size: 1.5rem;
   color: var(--white);
@@ -81,7 +81,7 @@
 }
 
 .niche-triangle text {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-weight: 600;
   font-size: 16px;
   fill: var(--rich-black);

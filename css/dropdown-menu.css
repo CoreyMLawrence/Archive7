@@ -16,7 +16,7 @@
 }
 
 .dropdown-trigger {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 400;
   letter-spacing: 0.5px;
@@ -154,7 +154,7 @@
   .mobile-dropdown-trigger {
     /* Match the styling of regular mobile menu items exactly */
     color: var(--white);
-    font-family: var(--font-primary);
+    font-family: var(--font-secondary);
     font-size: 1rem !important;
     font-weight: 400;
     letter-spacing: 0.5px;

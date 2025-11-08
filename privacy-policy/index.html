@@ -13,13 +13,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
 
     <title>Privacy Policy | Ashton Gray</title>
-
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <!-- Preload critical CSS -->
+  <!-- Preload critical CSS -->
     <link rel="preload" href="../css/styles.css" as="style" />
     <link rel="preload" href="../css/header.css" as="style" />
     <link rel="preload" href="../css/dropdown-menu.css" as="style" />
@@ -54,19 +50,7 @@
       defer
     ></script>
 
-    <!-- Load Google Fonts asynchronously -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    
 
     <!-- Load Font Awesome asynchronously -->
     <link
@@ -86,18 +70,6 @@
     </noscript>
 
     <style>
-      /* Font loading optimization to prevent layout shifts */
-      @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src:
-          local('Poppins'),
-          url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
-            format('woff2');
-      }
-
       a {
         color: #4285f4;
       }
@@ -111,13 +83,13 @@
       }
 
       .legal-content {
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-secondary);
         line-height: 1.6;
         color: rgba(255, 255, 255, 0.85);
       }
 
       .legal-content h1 {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-weight: 800;
         margin-bottom: 2rem;
         font-size: 3rem;
@@ -126,7 +98,7 @@
       .legal-content h2 {
         margin-top: 40px;
         margin-bottom: 20px;
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-weight: 700;
         font-size: 1.75rem;
       }
@@ -204,17 +176,7 @@
 
     <!-- Mobile Menu Placeholder -->
     <header id="mobile-menu"></header>
-    <!-- Main Content -->
-    <main>
-      <div class="legal-content-section">
-        <div class="legal-content">
-          <h1>Privacy Policy</h1>
-          <h2>Who We Are</h2>
-          <p>
-            Ashton Gray LLC respects your privacy and is committed to protecting
-            the Personal Data that you share with us on our website,
-            www.ashtongray.com (the “Website”). The Website is owned and
-            operated by Ashton Gray LLC (called in this notice “Ashton Gray
+    <!-- Main Content -->operated by Ashton Gray LLC (called in this notice “Ashton Gray
             LLC,” “we,” “our” or “us”).
           </p>
           <p>

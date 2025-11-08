@@ -76,9 +76,6 @@
     <!-- Preload critical resources -->
     <script preload src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
     <script preload src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
-    <link rel="preload" as="font" href="https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2" type="font/woff2" crossorigin />
-    <link as="font" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" type="font/woff2" crossorigin />
-    
     <!-- Favicon and App Icons -->
     <link rel="icon" href="{{ sanity.siteImages.favicon.url or 'sanity-images/site-favicon.png' }}?updated={{ sanity.buildTimestamp }}" type="image/png" />
     <link rel="apple-touch-icon" href="{{ sanity.siteImages.appleTouchIcon.url or 'sanity-images/site-favicon.png' }}?updated={{ sanity.buildTimestamp }}" />
@@ -92,13 +89,9 @@
     <!-- DNS Prefetch for Performance -->
     <link rel="dns-prefetch" href="//www.google-analytics.com" />
     <link rel="dns-prefetch" href="//www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
 
     <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Preload critical CSS -->
@@ -131,20 +124,6 @@
     
     <!-- Custom CMS Script Loader - Header -->
     <script defer src="js/header-scripts-loader.js"></script>
-
-    <!-- Load Google Fonts asynchronously -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
 
     <!-- Load Font Awesome asynchronously -->
     <link
@@ -311,19 +290,6 @@
     </script>
 
     <style>
-      /* Font loading optimization to prevent layout shifts */
-
-      @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src:
-          local('Poppins'),
-          url(https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
-            format('woff2');
-      }
-
       /* Critical mobile menu styles to prevent layout shifts */
       @media screen and (max-width: 1049px) {
         header:not(#mobile-menu) {

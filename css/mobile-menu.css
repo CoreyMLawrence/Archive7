@@ -109,7 +109,7 @@
 
 #menu-hidden a {
   color: var(--white);
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-size: 1rem !important; /* Match example code */
   font-weight: 400;
   letter-spacing: 0.5px;

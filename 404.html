@@ -14,10 +14,6 @@
     <meta name="robots" content="noindex, nofollow" />
 
     <title>Page Not Found | Ashton Gray</title>
-
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Preload critical CSS -->
@@ -55,20 +51,7 @@
       defer
     ></script>
 
-    <!-- Load Google Fonts asynchronously -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet"
-    />
-    rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    
 
     <!-- Load Font Awesome asynchronously -->
     <link
@@ -88,18 +71,6 @@
     </noscript>
 
     <style>
-      /* Font loading optimization to prevent layout shifts */
-      @font-face {
-        font-family: 'Cormorant Garamond', serif;
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src:
-          local('Cormorant Garamond'),
-          url(https://fonts.gstatic.com/s/cormorantgaramond/v20/pxiEyp8kv8JHgFVrJJfecg.woff2)
-            format('woff2');
-      }
-
       a {
         color: #4285f4;
       }
@@ -118,7 +89,7 @@
       }
 
       .error-content {
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-secondary);
         line-height: 1.6;
         color: rgba(255, 255, 255, 0.85);
         text-align: center;
@@ -135,7 +106,7 @@
       }
 
       .error-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-weight: 700;
         font-size: 2.5rem;
         margin-bottom: 1.5rem;
@@ -164,7 +135,7 @@
         max-width: 50px;
         padding: 0.75rem 2rem;
         border-radius: 10rem;
-        font-family: var(--font-primary);
+        font-family: var(--font-secondary);
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;

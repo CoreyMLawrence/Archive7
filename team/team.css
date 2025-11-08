@@ -860,7 +860,6 @@
 }
 
 .member-name {
-  font-family: var(--font-primary);
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 700;
   color: var(--white);

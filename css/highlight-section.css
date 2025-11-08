@@ -35,7 +35,7 @@
 
 /* Main paragraph style */
 .highlight-text {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.5;
   font-weight: 500;
