@@ -1,43 +1,40 @@
 // Load header content dynamically (drop-in replacement)
-// Robustly resolves /components/header.html by walking up ancestor paths
-// Works from any directory depth and supports remote-hosted scripts
 (function () {
   // Utility: build all ancestor base paths for a given URL
   function buildAncestorBases(urlObj) {
-    // Ensure we are working with a URL object
     const u =
       urlObj instanceof URL
         ? urlObj
         : new URL(String(urlObj), window.location.href);
-    const parts = u.pathname.split('/').filter(Boolean); // no empty
+    const parts = u.pathname.split('/').filter(Boolean);
     const bases = [];
-    // Add each ancestor directory from deepest to root
+
     for (let i = parts.length; i >= 0; i--) {
       const basePath = '/' + parts.slice(0, i).join('/') + (i === 0 ? '' : '/');
       bases.push(u.origin + basePath);
     }
-    // Ensure root exists
+
     if (!bases.includes(u.origin + '/')) bases.push(u.origin + '/');
-    // Deduplicate while preserving order
+
     return [...new Set(bases)];
   }
 
   // Utility: find the script element for this file if possible
   function findThisScript() {
-    // Prefer currentScript if available at execution time
     if (document.currentScript && document.currentScript.src) {
       return document.currentScript.src;
     }
-    // Fallback: try to locate a script that looks like this loader
-    const candidates = Array.from(document.getElementsByTagName('script'))
+
+    const scripts = Array.from(document.getElementsByTagName('script'))
       .map((s) => s.src)
       .filter(Boolean);
-    // Heuristics: look for common names
+
     const hintNames = ['load-header', 'header-loader', 'header', 'nav'];
-    const match = candidates.find((src) =>
+    const match = scripts.find((src) =>
       hintNames.some((hint) => src.includes(hint))
     );
-    return match || candidates[candidates.length - 1] || '';
+
+    return match || scripts[scripts.length - 1] || '';
   }
 
   // Utility: attempt to fetch a URL with a timeout
@@ -45,6 +42,7 @@
     const { timeout = 8000 } = options;
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), timeout);
+
     try {
       const resp = await fetch(resource, {
         ...options,
@@ -56,13 +54,13 @@
     }
   }
 
-  // Utility: try a list of candidate URLs, return the first that responds OK
+  // Try a list of candidate URLs, return the first that responds OK with HTML
   async function findFirstAvailable(urls) {
     for (const url of urls) {
       try {
         const resp = await fetchWithTimeout(url, { method: 'GET' });
         if (resp.ok) {
-          const ct = resp.headers.get('content-type') || '';
+          const ct = (resp.headers.get('content-type') || '').toLowerCase();
           if (
             ct.includes('text/html') ||
             ct.includes('application/xhtml') ||
@@ -73,74 +71,23 @@
           }
         }
       } catch (_e) {
-        // ignore and try next
+        // try next
       }
     }
-    throw new Error('No header.html found in components folder up the tree');
+    throw new Error('No header.html found in components folders');
   }
 
-  // Utility: absolutize relative URLs inside loaded HTML against the header file URL
-  function absolutizeUrls(container, headerUrl) {
-    const base = new URL(headerUrl);
-
-    // Helper to resolve a single URL value
-    const resolveVal = (val) => {
-      if (!val) return val;
-      const trimmed = val.trim();
-      if (
-        trimmed.startsWith('#') ||
-        trimmed.startsWith('data:') ||
-        trimmed.startsWith('mailto:') ||
-        trimmed.startsWith('tel:') ||
-        trimmed.startsWith('javascript:') ||
-        /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed) // absolute with scheme
-      ) {
-        return trimmed; // leave as is
-      }
-      if (trimmed.startsWith('//') || trimmed.startsWith('/')) {
-        return trimmed; // protocol or root absolute, leave
-      }
-      try {
-        return new URL(trimmed, base).href;
-      } catch {
-        return trimmed;
-      }
-    };
-
-    // src and href
-    container.querySelectorAll('[src]').forEach((el) => {
-      el.setAttribute('src', resolveVal(el.getAttribute('src')));
-    });
-    container.querySelectorAll('[href]').forEach((el) => {
-      el.setAttribute('href', resolveVal(el.getAttribute('href')));
-    });
-
-    // srcset for responsive images
-    container.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
-      const srcset = el.getAttribute('srcset');
-      if (!srcset) return;
-      const parts = srcset
-        .split(',')
-        .map((p) => p.trim())
-        .filter(Boolean)
-        .map((entry) => {
-          const [url, descriptor] = entry.split(/\s+/, 2);
-          const abs = resolveVal(url);
-          return descriptor ? `${abs} ${descriptor}` : abs;
-        });
-      el.setAttribute('srcset', parts.join(', '));
-    });
-  }
-
-  // Compose candidate header URLs
+  // Build candidate header URLs from document and script locations
   function buildHeaderCandidates() {
     const candidates = [];
 
-    // 1) Search from the document location up the path
+    // From document location
     const docBases = buildAncestorBases(new URL(window.location.href));
-    docBases.forEach((b) => candidates.push(b + 'components/header.html'));
+    docBases.forEach((b) => {
+      candidates.push(b + 'components/header.html');
+    });
 
-    // 2) If the script is hosted elsewhere or nested, try from its location up too
+    // From script location (for remote or nested hosting)
     const scriptSrc = findThisScript();
     if (scriptSrc) {
       try {
@@ -148,35 +95,47 @@
         const scriptBases = buildAncestorBases(sUrl);
         scriptBases.forEach((b) => {
           const candidate = b + 'components/header.html';
-          if (!candidates.includes(candidate)) candidates.push(candidate);
+          if (!candidates.includes(candidate)) {
+            candidates.push(candidate);
+          }
         });
       } catch {
-        // ignore malformed script src
+        // ignore
       }
     }
 
-    // 3) Optional cached hit goes to the front
+    // Put cached working URLs first if available
     try {
       const cacheKey = 'headerCandidateCache';
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        const arr = JSON.parse(cached);
-        if (Array.isArray(arr)) {
-          // Put cached first while keeping uniqueness
-          const set = new Set(arr.concat(candidates));
-          return arr
-            .concat(candidates.filter((c) => !arr.includes(c)))
-            .filter((c) => set.has(c));
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || '[]');
+      if (Array.isArray(cached) && cached.length) {
+        const seen = new Set();
+        const ordered = [];
+
+        // cached first
+        for (const u of cached) {
+          if (!seen.has(u)) {
+            seen.add(u);
+            ordered.push(u);
+          }
         }
+        // then the rest
+        for (const u of candidates) {
+          if (!seen.has(u)) {
+            seen.add(u);
+            ordered.push(u);
+          }
+        }
+        return ordered;
       }
     } catch {
-      // storage not available
+      // ignore storage issues
     }
 
     return candidates;
   }
 
-  // Persist a working header URL for faster future loads
+  // Cache a working header URL for faster future loads
   function cacheWorkingUrl(url) {
     try {
       const cacheKey = 'headerCandidateCache';
@@ -184,8 +143,124 @@
       const next = [url, ...existing.filter((u) => u !== url)].slice(0, 8);
       sessionStorage.setItem(cacheKey, JSON.stringify(next));
     } catch {
-      // ignore storage errors
+      // ignore
     }
+  }
+
+  // Decide if an href is likely a static asset (not a nav route)
+  function isAssetHref(href) {
+    if (!href) return false;
+    if (href.startsWith('/assets')) return true;
+    if (href.startsWith('/images')) return true;
+    if (href.startsWith('/sanity-images')) return true;
+    return /\.(png|jpe?g|webp|gif|svg|ico|css|js|map|woff2?|ttf|eot)(\?|#|$)/i.test(
+      href
+    );
+  }
+
+  // Make URLs inside the loaded header HTML absolute in a safe way
+  function absolutizeUrls(container, headerUrl) {
+    const base = new URL(headerUrl);
+
+    // Resolve for src attributes (images, scripts, etc)
+    const resolveSrc = (val) => {
+      if (!val) return val;
+      const trimmed = val.trim();
+
+      if (
+        trimmed.startsWith('#') ||
+        trimmed.startsWith('data:') ||
+        trimmed.startsWith('mailto:') ||
+        trimmed.startsWith('tel:') ||
+        trimmed.startsWith('javascript:') ||
+        /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)
+      ) {
+        return trimmed;
+      }
+
+      // Root relative src: anchor to header origin
+      if (trimmed.startsWith('/')) {
+        try {
+          return new URL(trimmed, base.origin).href;
+        } catch {
+          return trimmed;
+        }
+      }
+
+      // Relative src: resolve against header file location
+      try {
+        return new URL(trimmed, base).href;
+      } catch {
+        return trimmed;
+      }
+    };
+
+    // Resolve for href attributes with nav vs asset handling
+    const resolveHref = (val) => {
+      if (!val) return val;
+      const trimmed = val.trim();
+
+      if (
+        trimmed.startsWith('#') ||
+        trimmed.startsWith('data:') ||
+        trimmed.startsWith('mailto:') ||
+        trimmed.startsWith('tel:') ||
+        trimmed.startsWith('javascript:') ||
+        /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)
+      ) {
+        return trimmed;
+      }
+
+      if (trimmed.startsWith('/')) {
+        // If it looks like an asset path, bind to header origin (for logos, etc)
+        if (isAssetHref(trimmed)) {
+          try {
+            return new URL(trimmed, base.origin).href;
+          } catch {
+            return trimmed;
+          }
+        }
+        // Otherwise treat as site nav root link and leave as is
+        return trimmed;
+      }
+
+      // Relative href: resolve against header file location
+      try {
+        return new URL(trimmed, base).href;
+      } catch {
+        return trimmed;
+      }
+    };
+
+    // src
+    container.querySelectorAll('[src]').forEach((el) => {
+      const next = resolveSrc(el.getAttribute('src'));
+      if (next) el.setAttribute('src', next);
+    });
+
+    // href
+    container.querySelectorAll('[href]').forEach((el) => {
+      const next = resolveHref(el.getAttribute('href'));
+      if (next) el.setAttribute('href', next);
+    });
+
+    // srcset for responsive images and sources
+    container.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
+      const srcset = el.getAttribute('srcset');
+      if (!srcset) return;
+
+      const parts = srcset
+        .split(',')
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((entry) => {
+          const [url, descriptor] = entry.split(/\s+/, 2);
+          const resolved = resolveSrc(url);
+          return descriptor ? `${resolved} ${descriptor}` : resolved;
+        });
+
+      el.setAttribute('srcset', parts.join(', '));
+    });
   }
 
   // Main loader
@@ -194,7 +269,6 @@
     const mobileMenu = document.getElementById('mobile-menu');
     if (!headerPlaceholder || !mobileMenu) return;
 
-    // Build the candidate list and find the first available header
     let result;
     try {
       const candidates = buildHeaderCandidates();
@@ -205,33 +279,28 @@
       return;
     }
 
-    // Parse HTML
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = result.html;
 
-    // Ensure asset links inside the header resolve correctly
+    // Normalize asset and link URLs based on where header.html was found
     absolutizeUrls(tempDiv, result.url);
 
-    // Extract desktop header content
     const desktopHeader = tempDiv.querySelector('.desktop-header');
     if (desktopHeader) {
       headerPlaceholder.innerHTML = desktopHeader.innerHTML;
     }
 
-    // Extract mobile menu content
     const mobileMenuContent = tempDiv.querySelector('.mobile-menu');
     if (mobileMenuContent) {
       mobileMenu.innerHTML = mobileMenuContent.innerHTML;
     }
 
-    // Fire event to signal completion
     const event = new CustomEvent('headerLoaded', {
       detail: { source: result.url },
     });
     document.dispatchEvent(event);
   }
 
-  // Load header as soon as possible
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadHeader);
   } else {
