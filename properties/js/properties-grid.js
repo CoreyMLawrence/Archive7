@@ -204,11 +204,38 @@ async function createPropertyGrid(properties) {
   // Clear loading spinner
   grid.innerHTML = '';
 
-  // Create property cards asynchronously
+  // Calculate cards per row to know when first row is complete
+  const containerWidth =
+    grid.getBoundingClientRect().width || window.innerWidth;
+  const estimatedCardWidth = 280; // Approximate card width for initial calculation
+  const gap = 20;
+  const cardsPerRow = Math.max(
+    1,
+    Math.floor((containerWidth + gap) / (estimatedCardWidth + gap))
+  );
+
+  // Create property cards without waiting - render them immediately
+  const cardPromises = [];
   for (let i = 0; i < properties.length; i++) {
     const property = properties[i];
-    const card = await createPropertyCard(property, i);
-    grid.appendChild(card);
+    // Don't await - create cards asynchronously
+    const cardPromise = createPropertyCard(property, i);
+
+    cardPromise.then((card) => {
+      grid.appendChild(card);
+    });
+
+    cardPromises.push(cardPromise);
+
+    // Trigger animations after first row is added to DOM
+    if (i === cardsPerRow - 1) {
+      cardPromise.then(() => {
+        // First row is complete, start animations
+        setTimeout(() => {
+          initializeCardAnimations();
+        }, 50);
+      });
+    }
   }
 }
 

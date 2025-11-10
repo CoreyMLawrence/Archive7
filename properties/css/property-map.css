@@ -122,7 +122,7 @@
     0 8px 16px rgba(0, 0, 0, 0.2);
   max-width: 320px;
   min-width: 280px;
-  font-family: var(--font-secondary);
+  font-family: 'Inter', sans-serif;
   overflow: hidden;
   transform: translateY(-8px);
 }
